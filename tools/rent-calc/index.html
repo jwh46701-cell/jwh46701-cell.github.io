@@ -304,7 +304,7 @@ function render() {
     const oj = option(jeonse, 0), ob = option(deposit, monthly);
     loanRate = saveRate;
     const win = Math.abs(oj.total - ob.total) <= 0.5 ? "비슷함" : (oj.total < ob.total ? "전세" : "반전세");
-    return "<tr class='" + (Math.abs(lr - loanRate) < 0.001 ? "now" : "") + "'><td>연 " + lr.toFixed(2) + "%</td><td>" + man(oj.interest) + "만</td><td>" + man(oj.total) + "만</td><td>" + man(ob.total) + "만</td><td>" + win + "</td></tr>";
+    return "<tr class='" + (Math.abs(lr - loanRate) < 0.001 ? "now" : "") + "'><td>연 " + lr.toFixed(2) + "%</td><td>" + man(oj.interest) + "</td><td>" + man(oj.total) + "</td><td>" + man(ob.total) + "</td><td>" + win + "</td></tr>";
   }).join("");
 
   // 전세 vs 반전세 손익분기 대출금리
