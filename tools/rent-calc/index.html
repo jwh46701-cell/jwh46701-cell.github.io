@@ -122,7 +122,6 @@
       <div class="row"><span>법정 상한 기준 월세 <span style="font-weight:400">(기준금리 3.25% + 2%)</span></span><strong id="capRent">0원</strong></div>
     </div>
     <div class="warn hide" id="capWarn"></div>
-    <p class="note" style="margin:12px 0 0" id="convNote"></p>
   </div>
 
   <div class="card">
@@ -151,7 +150,7 @@
     <h2>전세대출 금리 민감도</h2>
     <table>
       <thead>
-        <tr><th>대출금리</th><th>전세<br>월 이자</th><th>전세<br>실질 주거비</th><th>반전세<br>실질 주거비</th><th>유리한 쪽</th></tr>
+        <tr><th>대출금리</th><th>전세 월 이자<br>(만원/월)</th><th>전세 실질<br>(만원/월)</th><th>반전세 실질<br>(만원/월)</th><th>유리한 쪽</th></tr>
       </thead>
       <tbody id="loanBody"></tbody>
     </table>
@@ -257,7 +256,7 @@ function render() {
   const warnEl = $("capWarn");
   if (isFinite(actual) && gap > 0 && actual > CAP_RATE + 1e-9) {
     warnEl.classList.remove("hide");
-    warnEl.innerHTML = "이 매물의 전환율 " + pct(actual) + "은 법정 상한 " + pct(CAP_RATE) + "(기준금리 3.25% + 2%)을 넘습니다. 다만 이 상한은 <b>계약 기간 중이나 갱신 시 보증금을 월세로 전환</b>할 때만 적용되며, 새로 맺는 계약의 시장 월세에는 적용되지 않습니다. 상한 기준 월세는 " + won(capRent) + "입니다.";
+    warnEl.innerHTML = "이 매물의 전환율 " + pct(actual) + "는 법정 상한 " + pct(CAP_RATE) + "(기준금리 3.25% + 2%)를 넘습니다. 다만 이 상한은 <b>계약 기간 중이나 갱신 시 보증금을 월세로 전환</b>할 때만 적용되며, 새로 맺는 계약의 시장 월세에는 적용되지 않습니다. 상한 기준 월세는 " + won(capRent) + "입니다.";
   } else {
     warnEl.classList.add("hide");
   }
