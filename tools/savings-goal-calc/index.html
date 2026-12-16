@@ -403,7 +403,9 @@ function render() {
   // 해설
   let msg = "";
   if (months === 0) {
-    msg = "현재 시드머니 " + won(s.seed) + "가 이미 목표 금액 " + won(s.target) + "을 넘어섰습니다 (" + wonSigned(s.seed - s.target) + "). 목표 금액을 높이거나, 남는 금액의 운용 계획을 세워 보세요.";
+    msg = s.seed > s.target
+      ? "현재 시드머니 " + won(s.seed) + "이 이미 목표 금액 " + won(s.target) + "보다 " + won(s.seed - s.target) + " 많습니다. 목표 금액을 높이거나, 남는 금액의 운용 계획을 세워 보세요."
+      : "현재 시드머니 " + won(s.seed) + "이 목표 금액 " + won(s.target) + "과 같습니다. 목표 금액을 높이거나, 남는 금액의 운용 계획을 세워 보세요.";
   } else if (months === null) {
     msg = "현재 조건(월 저축액 " + won(s.monthly) + ", 연 수익률 " + s.rate + "%)으로는 100년이 지나도 목표 금액 " + won(s.target) + "에 도달하지 못합니다. 월 저축액이나 수익률을 올려 보세요.";
   } else {
