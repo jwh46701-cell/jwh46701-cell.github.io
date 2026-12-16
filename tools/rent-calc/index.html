@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="보증금과 월세로 전월세 전환율을 계산하고, 전환율 4.5%·5%·법정 상한과 전세대출 이자율을 넣어 전세·반전세·월세의 월 실질 주거비를 비교합니다.">
+<title>2026 전월세 전환율 · 전세 vs 월세 비교 계산기</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#14171a; --sub:#5c6470; --line:#e5e7eb; --accent:#15803d; --soft:#dcfce7; --accent2:#1d4ed8; --soft2:rgba(29,78,216,.07); --warn:#b45309; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111315; --card:#1a1d21; --ink:#f3f4f6; --sub:#9ca3af; --line:#2a2f36; --accent:#22c55e; --soft:rgba(34,197,94,.16); --accent2:#60a5fa; --soft2:rgba(96,165,250,.14); --warn:#fbbf24; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif; background:var(--bg); color:var(--ink); padding:20px 16px 40px; }
+  .wrap { max-width:540px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+  h1 { font-size:20px; margin:0 0 6px; letter-spacing:-.01em; }
+  h2 { font-size:15px; margin:0 0 12px; }
+  p { font-size:13px; color:var(--sub); margin:0 0 16px; line-height:1.55; }
+  label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+  .hint { font-size:11.5px; color:var(--sub); font-weight:400; margin-left:4px; }
+  input { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font-size:15px; margin-bottom:14px; font-variant-numeric:tabular-nums; }
+  input:focus { outline:2px solid var(--accent); outline-offset:-1px; }
+  .seg { display:flex; gap:6px; background:var(--bg); border:1px solid var(--line); border-radius:11px; padding:4px; margin-bottom:16px; }
+  .seg button { flex:1; border:0; background:transparent; color:var(--sub); font-size:13.5px; font-weight:600; padding:9px 6px; border-radius:8px; cursor:pointer; font-family:inherit; }
+  .seg button.on { background:var(--card); color:var(--accent); box-shadow:0 1px 3px rgba(0,0,0,.08); border:1px solid var(--line); }
+  .seg.tight button { font-size:12.5px; padding:8px 4px; }
+  .two { display:flex; gap:10px; }
+  .two > div { flex:1; min-width:0; }
+  .res { background:var(--soft); border-radius:14px; padding:16px; }
+  .big { text-align:center; padding:4px 0 14px; border-bottom:1px dashed rgba(21,128,61,.35); margin-bottom:12px; }
+  .big span { display:block; font-size:12.5px; color:var(--sub); margin-bottom:4px; }
+  .big strong { font-size:28px; color:var(--accent); letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .big em { display:block; font-size:11.5px; color:var(--sub); font-style:normal; margin-top:5px; line-height:1.5; }
+  .row { display:flex; justify-content:space-between; gap:10px; font-size:13.5px; padding:5px 0; }
+  .row span { color:var(--sub); }
+  .row strong { font-variant-numeric:tabular-nums; font-weight:600; text-align:right; }
+  .row strong.cut { color:var(--warn); }
+  .row strong.good { color:var(--accent); }
+  .sep { border-top:1px solid rgba(0,0,0,.07); margin:8px 0; }
+  @media (prefers-color-scheme: dark) { .sep { border-top-color:rgba(255,255,255,.09); } }
+  .row.total { font-size:15px; font-weight:700; padding-top:8px; }
+  .row.total span { color:var(--ink); }
+  .warn { margin-top:12px; font-size:12px; line-height:1.6; color:var(--warn); background:rgba(180,83,9,.08); border-radius:10px; padding:10px 12px; }
+  @media (prefers-color-scheme: dark) { .warn { background:rgba(251,191,36,.12); } }
+  table { width:100%; border-collapse:collapse; font-size:12px; margin-top:4px; }
+  th, td { padding:8px 3px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; vertical-align:bottom; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--sub); font-weight:600; font-size:11px; line-height:1.35; }
+  tr:last-child td { border-bottom:none; }
+  tr.pick td { color:var(--accent); font-weight:700; background:var(--soft2); }
+  tr.now td { font-weight:700; }
+  td small { display:block; font-size:10px; color:var(--sub); font-weight:400; }
+  .note { font-size:11.5px; color:var(--sub); line-height:1.65; }
+  ul { padding-left:16px; margin:0; }
+  .note li { margin-bottom:5px; }
+  details summary { font-size:13px; font-weight:600; color:var(--accent2); cursor:pointer; padding:4px 0; }
+  .hide { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>🏘️ 2026 전월세 전환율 · 전세 vs 월세 비교 계산기</h1>
+    <p>전세 시세와 매물의 보증금·월세를 넣으면 전월세 전환율을 뽑아내고, 전세대출 이자율까지 반영해 전세·반전세·월세의 월 실질 주거비를 비교합니다.</p>
+
+    <label for="jeonse">전세 시세 <span class="hint">같은 집의 전세보증금 · 비교 기준</span></label>
+    <input id="jeonse" type="number" value="300000000" min="0" step="1000000" inputmode="numeric">
+
+    <div class="two">
+      <div>
+        <label for="deposit">매물 보증금 (원)</label>
+        <input id="deposit" type="number" value="100000000" min="0" step="1000000" inputmode="numeric">
+      </div>
+      <div>
+        <label for="monthly">매물 월세 (원)</label>
+        <input id="monthly" type="number" value="900000" min="0" step="10000" inputmode="numeric">
+      </div>
+    </div>
+
+    <label>비교에 쓸 전환율 <span class="hint">보증금을 월세로 바꿀 때 적용할 연 이율</span></label>
+    <div class="seg tight" id="convSeg">
+      <button type="button" data-val="4.5">4.5%</button>
+      <button type="button" data-val="5" class="on">5%</button>
+      <button type="button" data-val="5.25">법정 5.25%</button>
+      <button type="button" data-val="custom">직접</button>
+    </div>
+    <div id="customWrap" class="hide">
+      <label for="convCustom">직접 입력 전환율 <span class="hint">연 %</span></label>
+      <input id="convCustom" type="number" value="6" min="0" max="30" step="0.1" inputmode="decimal">
+    </div>
+
+    <div class="two">
+      <div>
+        <label for="loanRate">전세대출 이자율 <span class="hint">연 %</span></label>
+        <input id="loanRate" type="number" value="4" min="0" max="20" step="0.01" inputmode="decimal">
+      </div>
+      <div>
+        <label for="loanRatio">대출 비율 <span class="hint">보증금의 %</span></label>
+        <input id="loanRatio" type="number" value="80" min="0" max="100" step="5" inputmode="numeric">
+      </div>
+    </div>
+
+    <label for="oppRate">내 현금 기회비용 <span class="hint">연 % · 보증금 중 내 돈에 붙는 수익률, 0이면 제외</span></label>
+    <input id="oppRate" type="number" value="3" min="0" max="15" step="0.1" inputmode="decimal">
+  </div>
+
+  <div class="card">
+    <h2>이 매물의 전월세 전환율</h2>
+    <div class="res">
+      <div class="big">
+        <span>전월세 전환율</span>
+        <strong id="convBig">0.00%</strong>
+        <em id="convSub"></em>
+      </div>
+      <div class="row"><span>월세를 1년치로 환산</span><strong id="annualRent">0원</strong></div>
+      <div class="row"><span>월세로 바꾸는 보증금 (전세 − 매물 보증금)</span><strong id="gap">0원</strong></div>
+      <div class="row"><span>선택 전환율 기준 월세</span><strong id="expectedRent">0원</strong></div>
+      <div class="sep"></div>
+      <div class="row"><span>이 매물 월세 − 전환율 기준 월세</span><strong id="rentDiff">0원</strong></div>
+      <div class="row"><span>법정 상한 기준 월세 <span style="font-weight:400">(기준금리 3.25% + 2%)</span></span><strong id="capRent">0원</strong></div>
+    </div>
+    <div class="warn hide" id="capWarn"></div>
+    <p class="note" style="margin:12px 0 0" id="convNote"></p>
+  </div>
+
+  <div class="card">
+    <h2>전세 · 반전세 · 월세 실질 주거비 비교</h2>
+    <table>
+      <thead>
+        <tr><th>유형</th><th>보증금<br>(만원)</th><th>월세<br>(만원)</th><th>대출이자<br>(만원/월)</th><th>기회비용<br>(만원/월)</th><th>실질 주거비<br>(만원/월)</th></tr>
+      </thead>
+      <tbody id="compareBody"></tbody>
+    </table>
+    <p class="note" style="margin:10px 0 0" id="compareNote"></p>
+  </div>
+
+  <div class="card">
+    <h2>전환율별 월세 비교</h2>
+    <table>
+      <thead>
+        <tr><th>전환율</th><th>보증금 유지 시<br>월세</th><th>보증금 0<br>월세</th><th>실질 주거비<br>(보증금 유지)</th></tr>
+      </thead>
+      <tbody id="rateBody"></tbody>
+    </table>
+    <p class="note" style="margin:10px 0 0" id="rateNote"></p>
+  </div>
+
+  <div class="card">
+    <h2>전세대출 금리 민감도</h2>
+    <table>
+      <thead>
+        <tr><th>대출금리</th><th>전세<br>월 이자</th><th>전세<br>실질 주거비</th><th>반전세<br>실질 주거비</th><th>유리한 쪽</th></tr>
+      </thead>
+      <tbody id="loanBody"></tbody>
+    </table>
+    <p class="note" style="margin:10px 0 0" id="loanNote"></p>
+  </div>
+
+  <div class="card">
+    <h2>계산 기준</h2>
+    <div class="note">
+      <ul>
+        <li><b>전월세 전환율</b> = 월세 × 12 ÷ (전세보증금 − 매물 보증금) × 100. 전세를 보증금과 월세로 나눌 때 월세가 보증금 차액의 연 몇 %에 해당하는지를 나타냅니다. 이 값이 낮을수록 같은 월세에 보증금 부담이 크다는 뜻입니다.</li>
+        <li><b>법정 상한 전환율</b>은 주택임대차보호법 제7조의2에 따라 <b>연 10%와 (한국은행 기준금리 + 연 2%) 중 낮은 비율</b>입니다. 2026년 11월 26일 기준금리 3.25% 인상 기준으로 <b>연 5.25%</b>이며, 시행령 제9조의 월차임 전환 산정률은 연 10분의 1(10%), 이율은 연 2%입니다.</li>
+        <li>이 상한은 <b>계약 기간 중 또는 갱신할 때 보증금의 전부·일부를 월세로 바꾸는 경우</b>에만 적용됩니다. 새로 맺는 계약의 시장 월세에는 적용되지 않으므로, 신규 계약 매물의 전환율이 5.25%를 넘는다고 해서 곧바로 위법은 아닙니다.</li>
+        <li><b>실질 월 주거비</b> = 월세 + 대출이자 + 내 현금 기회비용. 대출금은 각 유형의 보증금 × 대출 비율로 계산하고(월세 유형은 보증금이 0이면 대출 없음), 내 현금은 보증금에서 대출금을 뺀 금액입니다. 기회비용은 내 현금 × 연 이율 ÷ 12이며 0으로 두면 빠집니다.</li>
+        <li>비교표의 <b>반전세(보증금 절반)</b>와 <b>월세(보증금 0)</b>는 선택한 전환율로 전세보증금을 월세로 환산한 값입니다. 즉 같은 전환율을 적용했을 때 보증금을 얼마나 줄이고 월세를 얼마나 늘리는 조합인지를 보여줍니다.</li>
+        <li>전세대출 보증료·보험료, 취득세·임대료 인상률, 대출 한도(보증금 대비 비율 상한), 금리 변동, 월세의 연 인상은 반영하지 않습니다. 실제 조건은 금융기관과 임대차 계약에 따라 다르며 참고용 추정치입니다.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const won = n => (n < 0 ? "−" : "") + Math.abs(Math.round(n)).toLocaleString("ko-KR") + "원";
+const man = n => (n < 0 ? "−" : "") + (Math.abs(n) / 10000).toLocaleString("ko-KR", { maximumFractionDigits: 1 }) + "만";
+const pct = n => (Math.round(n * 100) / 100).toFixed(2) + "%";
+const num = (id, min, max) => {
+  let v = Number($(id).value);
+  if (!isFinite(v)) v = 0;
+  return Math.max(min, Math.min(max, v));
+};
+
+const BASE_RATE = 3.25;                 // 한국은행 기준금리 (2026-11-26 결정)
+const CAP_RATE = Math.min(10, BASE_RATE + 2); // 법정 상한 전월세전환율 = 5.25%
+const state = { conv: "5" };
+
+function chosenConv() {
+  return state.conv === "custom" ? num("convCustom", 0, 30) : Number(state.conv);
+}
+
+$("convSeg").querySelectorAll("button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.conv = btn.dataset.val;
+    $("convSeg").querySelectorAll("button").forEach(b => b.classList.toggle("on", b === btn));
+    $("customWrap").classList.toggle("hide", state.conv !== "custom");
+    render();
+  });
+});
+
+// 보증금·월세·대출 조건으로 한 유형의 월 주거비 계산
+function option(deposit, monthly) {
+  const dep = Math.max(0, deposit);
+  const loan = dep * loanRatio / 100;
+  const cash = dep - loan;
+  const interest = loan * loanRate / 100 / 12;
+  const opp = cash * oppRate / 100 / 12;
+  return { dep: dep, monthly: Math.max(0, monthly), loan: loan, cash: cash, interest: interest, opp: opp, total: Math.max(0, monthly) + interest + opp };
+}
+
+let loanRate = 0, loanRatio = 0, oppRate = 0;
+
+function render() {
+  const jeonse = num("jeonse", 0, 20000000000);
+  const deposit = num("deposit", 0, 20000000000);
+  const monthly = num("monthly", 0, 100000000);
+  loanRate = num("loanRate", 0, 20);
+  loanRatio = num("loanRatio", 0, 100);
+  oppRate = num("oppRate", 0, 15);
+  const conv = chosenConv();
+  const gap = Math.max(0, jeonse - deposit);
+
+  // 1) 이 매물의 전월세 전환율
+  let actual = NaN;
+  if (gap > 0) actual = monthly * 12 / gap * 100;
+  else if (monthly === 0) actual = 0;
+
+  $("annualRent").textContent = won(monthly * 12);
+  $("gap").textContent = won(gap);
+  const expectedRent = gap * conv / 100 / 12;
+  $("expectedRent").textContent = won(expectedRent) + (conv > 0 ? " (전환율 " + pct(conv) + ")" : "");
+  const capRent = gap * CAP_RATE / 100 / 12;
+  $("capRent").textContent = won(capRent);
+
+  const convBig = $("convBig");
+  if (!isFinite(actual)) {
+    convBig.textContent = "—";
+    $("convSub").textContent = "전세 시세가 매물 보증금보다 커야 전환율을 계산할 수 있습니다";
+    $("rentDiff").textContent = "—";
+  } else {
+    convBig.textContent = pct(actual);
+    const d = actual - conv; // 전환율 차이 (%p)
+    if (conv > 0 && gap > 0) {
+      $("convSub").textContent = "법정 상한 " + pct(CAP_RATE) + " · 선택 전환율 " + pct(conv) + " 대비 " + (Math.abs(d) < 0.005 ? "같음" : (d > 0 ? "+" : "−") + pct(Math.abs(d)));
+    } else {
+      $("convSub").textContent = "법정 상한 " + pct(CAP_RATE) + " · 보증금 차액 " + won(gap);
+    }
+    const diff = monthly - expectedRent;
+    const diffEl = $("rentDiff");
+    diffEl.className = diff > 0.5 ? "cut" : (diff < -0.5 ? "good" : "");
+    diffEl.textContent = (diff > 0.5 ? "+" : "") + won(diff) + (Math.abs(diff) <= 0.5 ? " (같음)" : "");
+  }
+
+  // 법정 상한 경고
+  const warnEl = $("capWarn");
+  if (isFinite(actual) && gap > 0 && actual > CAP_RATE + 1e-9) {
+    warnEl.classList.remove("hide");
+    warnEl.innerHTML = "이 매물의 전환율 " + pct(actual) + "은 법정 상한 " + pct(CAP_RATE) + "(기준금리 3.25% + 2%)을 넘습니다. 다만 이 상한은 <b>계약 기간 중이나 갱신 시 보증금을 월세로 전환</b>할 때만 적용되며, 새로 맺는 계약의 시장 월세에는 적용되지 않습니다. 상한 기준 월세는 " + won(capRent) + "입니다.";
+  } else {
+    warnEl.classList.add("hide");
+  }
+
+  // 2) 옵션 비교
+  const rows = [
+    { key: "jeonse", name: "전세", o: option(jeonse, 0) },
+    { key: "ban", name: "반전세 · 이 매물", o: option(deposit, monthly) },
+    { key: "half", name: "반전세 · 보증금 절반", o: option(jeonse / 2, jeonse / 2 * conv / 100 / 12) },
+    { key: "monthly", name: "월세 · 보증금 0", o: option(0, jeonse * conv / 100 / 12) }
+  ];
+  const active = rows.slice(0, Math.min(2, rows.length));
+  const best = active.reduce((a, b) => (b.o.total < a.o.total ? b : a), active[0]);
+  const bestAll = rows.reduce((a, b) => (b.o.total < a.o.total ? b : a), rows[0]);
+  $("compareBody").innerHTML = rows.map(r =>
+    "<tr class='" + (r === bestAll ? "pick" : "") + "'><td>" + r.name + "<small>대출 " + man(r.o.loan) + "</small></td><td>" + man(r.o.dep) + "</td><td>" + man(r.o.monthly) + "</td><td>" + man(r.o.interest) + "</td><td>" + man(r.o.opp) + "</td><td>" + man(r.o.total) + "</td></tr>"
+  ).join("");
+
+  const j = rows[0].o, b = rows[1].o;
+  const dJB = b.total - j.total;
+  const cmpTxt = Math.abs(dJB) <= 0.5
+    ? "이 조건에서는 전세와 반전세(이 매물)의 실질 주거비가 같습니다."
+    : (dJB < 0 ? "반전세(이 매물)가 전세보다 월 " + won(-dJB) + " 저렴합니다." : "전세가 반전세(이 매물)보다 월 " + won(dJB) + " 저렴합니다.");
+  $("compareNote").innerHTML = cmpTxt + " 네 유형 중 실질 주거비가 가장 낮은 것은 <b>" + bestAll.name + "</b>(" + won(bestAll.o.total) + ")입니다. 전세는 대출이자·기회비용만, 월세 유형은 보증금 0 대신 전세보증금 전액을 선택 전환율 " + pct(conv) + "로 월세로 바꾼 값입니다.";
+
+  // 3) 전환율별 비교
+  const rates = [4.5, 5, CAP_RATE].filter((v, i, a) => a.indexOf(v) === i);
+  if (!rates.some(r => Math.abs(r - conv) < 0.001)) rates.push(Math.round(conv * 100) / 100);
+  rates.sort((a, b2) => a - b2);
+  $("rateBody").innerHTML = rates.map(r => {
+    const m1 = gap * r / 100 / 12;
+    const m0 = jeonse * r / 100 / 12;
+    const o1 = option(deposit, m1);
+    const isNow = Math.abs(r - conv) < 0.001;
+    const isCap = Math.abs(r - CAP_RATE) < 0.001;
+    return "<tr class='" + (isNow ? "now pick" : "") + "'><td>" + r.toFixed(2) + "%" + (isCap ? " <small style='display:inline;color:var(--sub)'>법정 상한</small>" : "") + "</td><td>" + won(m1) + "</td><td>" + won(m0) + "</td><td>" + won(o1.total) + "</td></tr>";
+  }).join("");
+  $("rateNote").textContent = "전환율이 1%p 오르면 보증금 " + won(deposit) + "을 유지한 채 월세는 약 " + won(gap * 0.01 / 12) + ", 보증금 0인 월세는 약 " + won(jeonse * 0.01 / 12) + " 오릅니다. 전환율이 낮을수록 임차인에게는 월세 부담이 작아집니다.";
+
+  // 4) 전세대출 금리 민감도
+  const pts = [loanRate - 1, loanRate - 0.5, loanRate, loanRate + 0.5, loanRate + 1].map(v => Math.max(0, Math.min(20, Math.round(v * 100) / 100)));
+  const uniq = pts.filter((v, i) => pts.indexOf(v) === i);
+  $("loanBody").innerHTML = uniq.map(lr => {
+    const saveRate = loanRate; loanRate = lr;
+    const oj = option(jeonse, 0), ob = option(deposit, monthly);
+    loanRate = saveRate;
+    const win = Math.abs(oj.total - ob.total) <= 0.5 ? "비슷함" : (oj.total < ob.total ? "전세" : "반전세");
+    return "<tr class='" + (Math.abs(lr - loanRate) < 0.001 ? "now" : "") + "'><td>연 " + lr.toFixed(2) + "%</td><td>" + man(oj.interest) + "만</td><td>" + man(oj.total) + "만</td><td>" + man(ob.total) + "만</td><td>" + win + "</td></tr>";
+  }).join("");
+
+  // 전세 vs 반전세 손익분기 대출금리
+  const denom = j.loan - b.loan;
+  let loanNote = "";
+  if (b.total < j.total) loanNote += "지금 조건에서는 반전세(이 매물)가 전세보다 월 " + won(j.total - b.total) + " 유리합니다. ";
+  else if (j.total < b.total) loanNote += "지금 조건에서는 전세가 반전세(이 매물)보다 월 " + won(b.total - j.total) + " 유리합니다. ";
+  else loanNote += "지금 조건에서는 전세와 반전세(이 매물)의 실질 주거비가 같습니다. ";
+  if (Math.abs(denom) > 1) {
+    const or = oppRate / 100;
+    const be = (12 * monthly + (b.cash - j.cash) * or) / denom; // 소수 비율
+    const bePct = be * 100;
+    if (isFinite(bePct) && bePct >= 0) {
+      if (denom > 0) loanNote += "대출금리가 연 " + pct(bePct) + "보다 높으면 반전세(이 매물)가, 낮으면 전세가 유리해집니다.";
+      else loanNote += "대출금리가 연 " + pct(bePct) + "보다 높으면 전세가, 낮으면 반전세(이 매물)가 유리해집니다.";
+    }
+  }
+  $("loanNote").textContent = loanNote;
+}
+
+["jeonse", "deposit", "monthly", "loanRate", "loanRatio", "oppRate", "convCustom"].forEach(id => $(id).addEventListener("input", render));
+render();
+</script>
+</body>
+</html>
