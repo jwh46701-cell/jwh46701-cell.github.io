@@ -281,7 +281,7 @@
 const $ = id => document.getElementById(id);
 const INPUT_IDS = ["qty", "avg", "price", "addPrice", "addQty", "budget", "fx", "buyFee", "sellFee"];
 const DEFAULTS = {
-  KRW: { qty: "100", avg: "50000", price: "40000", addPrice: "35000", addQty: "28", budget: "1000000", fx: "1400", buyFee: "0.015", sellFee: "0.215" },
+  KRW: { qty: "100", avg: "50000", price: "44000", addPrice: "35000", addQty: "28", budget: "1000000", fx: "1400", buyFee: "0.015", sellFee: "0.215" },
   USD: { qty: "10", avg: "150", price: "120", addPrice: "105", addQty: "9", budget: "1000", fx: "1400", buyFee: "0.25", sellFee: "0.25" }
 };
 let cur = "KRW", mode = "budget", fx = 1400;
@@ -441,7 +441,7 @@ function render() {
 
   // 본전 · 목표 · 손절
   $("beNote").textContent = s.reflect ? "매수 수수료 반영 평단 " + priceF(r.basis) + "에서 매도 비용 차감" : "= 새 평단";
-  $("beOut").textContent = priceF(roundP(r.beP));
+  $("beOut").textContent = priceF(r.beP);
   let bePct = NaN;
   if (now > 0 && r.beP > 0) bePct = (r.beP / now - 1) * 100;
   $("bePct").textContent = isFinite(bePct) ? pctF(bePct) + (bePct <= 0 ? " (이미 본전 위)" : "") : "—";
@@ -475,7 +475,7 @@ function render() {
       const cmpP = roundP(s.p * 0.8);
       const lossBefore = s.qty0 * (cmpP - s.avg0);
       const lossAfter = r.qty1 * (cmpP - r.basis);
-      msg += " 대신 보유 수량이 " + qtyF(s.qty0) + "주에서 " + qtyF(r.qty1) + "주로 늘어, 매수가 아래로 떨어질 때 1원 하락당 손실이 " + qtyF(s.qty0) + "원에서 " + qtyF(r.qty1) + "원씩 커집니다" +
+      msg += " 대신 보유 수량이 " + qtyF(s.qty0) + "주에서 " + qtyF(r.qty1) + "주로 늘어, 매수가 아래로 떨어질 때 1원 하락당 손실이 " + qtyF(s.qty0) + "원에서 " + qtyF(r.qty1) + "원으로 늘어납니다" +
         (lossBefore < 0 && lossAfter < 0 ? " (예: " + priceF(cmpP) + "까지 하락하면 " + money(Math.abs(lossBefore)) + " → " + money(Math.abs(lossAfter)) + ")" : "") + ".";
     }
   } else if (s.qty0 <= 0) {
@@ -581,7 +581,7 @@ function render() {
   ];
   if (s.reflect) {
     steps.push(["매수 수수료 반영 평단 <small>추가 매수분에 " + (s.buyFee * 100).toFixed(3) + "% 가산</small>", priceF(r.avgFee), ""]);
-    steps.push(["본전가 <small>평단 ÷ (1 − " + (s.sellFee * 100).toFixed(3) + "%)</small>", priceF(roundP(r.beP)), "good"]);
+    steps.push(["본전가 <small>평단 ÷ (1 − " + (s.sellFee * 100).toFixed(3) + "%)</small>", priceF(r.beP), "good"]);
   } else {
     steps.push(["본전가 <small>세금·수수료 미반영</small>", priceF(r.avg1), ""]);
   }
