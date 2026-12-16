@@ -269,7 +269,7 @@ function render() {
 
   $("principal").textContent = won(P);
   $("termText").textContent = monthsText(n);
-  $("graceText").textContent = g > 0 ? g + "개월" : "없음";
+  $("graceText").textContent = g > 0 ? (method === "bullet" ? "해당 없음 (이자만 납부)" : g + "개월") : "없음";
   $("interest").textContent = won(t.interest);
   $("total").textContent = won(t.pay);
   $("interestRatio").textContent = P > 0 ? pct(t.interest / P * 100) : "0.00%";
@@ -320,7 +320,7 @@ function render() {
       bal: chunk[chunk.length - 1].bal
     });
   }
-  let yHtml = years.map((y, idx) => "<tr><td>" + y.label + (idx === 0 && g > 0 ? " (거치 " + Math.min(g, 12) + "개월 포함)" : "") + "</td><td>" + won(y.pay) + "</td><td>" + won(y.principal) + "</td><td>" + won(y.interest) + "</td><td>" + won(y.bal) + "</td></tr>").join("");
+  let yHtml = years.map((y, idx) => "<tr><td>" + y.label + (idx === 0 && g > 0 && method !== "bullet" ? " (거치 " + Math.min(g, 12) + "개월 포함)" : "") + "</td><td>" + won(y.pay) + "</td><td>" + won(y.principal) + "</td><td>" + won(y.interest) + "</td><td>" + won(y.bal) + "</td></tr>").join("");
   $("yearBody").innerHTML = yHtml;
   $("yearNote").textContent = "첫 해 이자는 " + won(years[0].interest) + ", 마지막 해 이자는 " + won(years[years.length - 1].interest) + "입니다. 총 " + n + "회차 중 " + years.length + "개 연도로 묶었습니다.";
 

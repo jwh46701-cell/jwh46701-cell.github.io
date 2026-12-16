@@ -262,15 +262,15 @@ function render() {
   $("priceOut").textContent = won(price);
   $("salesSupply").textContent = won(m.supply);
   $("salesVat").textContent = won(m.salesVat);
-  $("costSupply").textContent = "−" + won(m.costSupply);
-  $("feeSupply").textContent = "−" + won(m.feeSupply);
-  $("shipSupply").textContent = "−" + won(m.shipSupply);
+  $("costSupply").textContent = m.costSupply === 0 ? "0원" : "−" + won(m.costSupply);
+  $("feeSupply").textContent = m.feeSupply === 0 ? "0원" : "−" + won(m.feeSupply);
+  $("shipSupply").textContent = m.shipSupply === 0 ? "0원" : "−" + won(m.shipSupply);
   $("marginRateSupply").textContent = pct(m.rateSupply);
   $("marginRatePrice").textContent = pct(m.ratePrice);
   $("vatPay").textContent = won(m.vatPay) + (m.vatPay < 0 ? " (환급)" : "");
 
   const cash = price - m.fee - ship;
-  $("marginNote").textContent = "정산금은 약 " + won(cash) + "이고, 여기서 납부 부가세 " + won(m.vatPay) + "를 빼면 손에 남는 금액이 " + won(cash - m.vatPay) + "입니다(원가 제외). 판매가 100원당 마진은 " + won(m.margin / Math.max(1, price) * 100) + "입니다.";
+  $("marginNote").textContent = "정산금은 약 " + won(cash) + "이고, 여기서 납부 부가세 " + won(m.vatPay) + "을 빼면 손에 남는 금액이 " + won(cash - m.vatPay) + "입니다(원가 제외). 판매가 100원당 마진은 " + won(m.margin / Math.max(1, price) * 100) + "입니다.";
 
   // 목표 마진율별 필요 판매가
   const target = num("target", 0, 95);
