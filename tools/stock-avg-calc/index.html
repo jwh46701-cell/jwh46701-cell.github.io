@@ -555,7 +555,7 @@ function render() {
     $("scaleBody").innerHTML = ratios.map(function (ratio) {
       const amt = r.cost0 * ratio;
       let q = amt / s.p;
-      if (mode === "budget" && s.lot) q = Math.floor(q + 1e-9);
+      if (s.lot) q = Math.floor(q + 1e-9);
       const c = q * s.p;
       const a = s.qty0 + q > 0 ? (r.cost0 + c) / (s.qty0 + q) : 0;
       const chg = s.avg0 > 0 ? (a / s.avg0 - 1) * 100 : NaN;
