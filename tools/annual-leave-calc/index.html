@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="입사일과 기준일로 2026년 근로기준법 제60조 연차 발생 일수(1년 미만 월차 최대 11일, 1년 이상 15일, 2년마다 1일 가산 최대 25일)를 계산하고, 월 통상임금으로 1일 통상임금과 미사용 연차수당을 계산합니다.">
+<title>2026 연차 개수 · 미사용 연차수당 계산기</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#14171a; --sub:#5c6470; --line:#e5e7eb; --accent:#15803d; --soft:#dcfce7; --accent2:#1d4ed8; --soft2:rgba(29,78,216,.07); --warn:#b45309; color-scheme:light dark; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111315; --card:#1a1d21; --ink:#f3f4f6; --sub:#9ca3af; --line:#2a2f36; --accent:#22c55e; --soft:rgba(34,197,94,.16); --accent2:#60a5fa; --soft2:rgba(96,165,250,.14); --warn:#fbbf24; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif; background:var(--bg); color:var(--ink); padding:20px 16px 40px; }
+  .wrap { max-width:540px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+  h1 { font-size:20px; margin:0 0 6px; letter-spacing:-.01em; line-height:1.35; }
+  h2 { font-size:15px; margin:0 0 12px; }
+  p { font-size:13px; color:var(--sub); margin:0 0 16px; line-height:1.55; }
+  label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+  .hint { font-size:11.5px; color:var(--sub); font-weight:400; margin-left:4px; }
+  input, select { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font-size:15px; margin-bottom:14px; font-variant-numeric:tabular-nums; font-family:inherit; }
+  input:focus, select:focus { outline:2px solid var(--accent); outline-offset:-1px; }
+  .two { display:flex; gap:10px; }
+  .two > div { flex:1; min-width:0; }
+  .mini { font-size:11.5px; color:var(--sub); margin:-6px 0 14px; line-height:1.5; }
+  .res { background:var(--soft); border-radius:14px; padding:16px; }
+  .big { text-align:center; padding:4px 0 14px; border-bottom:1px dashed rgba(21,128,61,.35); margin-bottom:12px; }
+  .big span { display:block; font-size:12.5px; color:var(--sub); margin-bottom:4px; }
+  .big strong { font-size:28px; color:var(--accent); letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .big em { display:block; font-size:11.5px; color:var(--sub); font-style:normal; margin-top:5px; line-height:1.5; }
+  .row { display:flex; justify-content:space-between; gap:10px; font-size:13.5px; padding:5px 0; }
+  .row span { color:var(--sub); }
+  .row strong { font-variant-numeric:tabular-nums; font-weight:600; text-align:right; }
+  .row strong.cut { color:var(--warn); }
+  .row strong.good { color:var(--accent); }
+  .row small { display:block; font-size:10.5px; color:var(--sub); font-weight:400; margin-top:2px; }
+  .sep { border-top:1px solid rgba(0,0,0,.07); margin:8px 0; }
+  @media (prefers-color-scheme: dark) { .sep { border-top-color:rgba(255,255,255,.09); } }
+  .row.total { font-size:15px; font-weight:700; padding-top:8px; }
+  .row.total span { color:var(--ink); }
+  .warn { margin-top:12px; font-size:12px; line-height:1.6; color:var(--warn); background:rgba(180,83,9,.08); border-radius:10px; padding:10px 12px; }
+  @media (prefers-color-scheme: dark) { .warn { background:rgba(251,191,36,.12); } }
+  table { width:100%; border-collapse:collapse; font-size:12px; margin-top:4px; }
+  th, td { padding:8px 3px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; vertical-align:bottom; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--sub); font-weight:600; font-size:11px; line-height:1.35; }
+  tr:last-child td { border-bottom:none; }
+  tr.pick td { color:var(--accent); font-weight:700; background:var(--soft2); }
+  td small { display:block; font-size:10px; color:var(--sub); font-weight:400; }
+  .note { font-size:11.5px; color:var(--sub); line-height:1.65; }
+  ul { padding-left:16px; margin:0; }
+  .note li { margin-bottom:5px; }
+  details { margin-top:4px; }
+  details summary { font-size:13px; font-weight:600; color:var(--accent2); cursor:pointer; padding:4px 0; }
+  details[open] summary { margin-bottom:10px; }
+  .hide { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>🌴 2026 연차 개수 · 미사용 연차수당 계산기</h1>
+    <p>입사일과 기준일을 넣으면 근로기준법 제60조대로 연차 발생 일수(1년 미만 월차 최대 11일 · 1년 이상 15일 · 3년 이상 2년마다 1일 가산, 최대 25일)를 계산하고, 월 통상임금으로 1일 통상임금과 미사용 연차수당까지 보여줍니다.</p>
+
+    <div class="two">
+      <div>
+        <label for="hire">입사일</label>
+        <input id="hire" type="date" value="2021-03-02">
+      </div>
+      <div>
+        <label for="base">기준일 <span class="hint">오늘</span></label>
+        <input id="base" type="date" value="2026-12-16">
+      </div>
+    </div>
+
+    <label for="mode">연차 부여 방식</label>
+    <select id="mode">
+      <option value="hire">입사일 기준 (입사기념일에 발생)</option>
+      <option value="fiscal">회계연도 기준 (매년 1월 1일 발생)</option>
+    </select>
+    <p class="mini" id="modeLine">—</p>
+
+    <div class="two">
+      <div>
+        <label for="normal">월 통상임금 <span class="hint">세전</span></label>
+        <input id="normal" type="number" value="3000000" min="0" step="100000" inputmode="numeric">
+      </div>
+      <div>
+        <label for="hours">월 소정근로시간 <span class="hint">주40h=209</span></label>
+        <input id="hours" type="number" value="209" min="1" max="400" step="1" inputmode="numeric">
+      </div>
+    </div>
+
+    <label for="unused">미사용 연차 일수 <span class="hint">수당으로 받을 일수</span></label>
+    <input id="unused" type="number" value="5" min="0" max="60" step="0.5" inputmode="decimal">
+  </div>
+
+  <div class="card">
+    <h2>지금 쓸 수 있는 연차</h2>
+    <div class="res">
+      <div class="big">
+        <span>이번 연차연도 발생 일수</span>
+        <strong id="bigDays">0일</strong>
+        <em id="bigSub"></em>
+      </div>
+      <div class="row"><span>근속기간</span><strong id="serviceOut">—</strong></div>
+      <div class="row"><span>발생일 · 사용기한</span><strong id="periodOut">—</strong></div>
+      <div class="row"><span>사용기한 남은 날</span><strong id="ddayOut">—</strong></div>
+      <div class="sep"></div>
+      <div class="row"><span>미사용 <small>위 발생 일수와 별개로 입력한 값</small></span><strong id="unusedOut">—</strong></div>
+      <div class="row total"><span>미사용 연차수당</span><strong class="good" id="payOut">0원</strong></div>
+    </div>
+    <div class="warn hide" id="warnBox"></div>
+  </div>
+
+  <div class="card">
+    <h2>연차수당 계산 과정</h2>
+    <div id="stepRows"></div>
+    <p class="note" id="stepNote" style="margin:12px 0 0"></p>
+  </div>
+
+  <div class="card">
+    <h2>연차 발생 내역</h2>
+    <table>
+      <thead>
+        <tr><th>연차연도</th><th>발생일</th><th>발생<br>일수</th><th>사용기한</th></tr>
+      </thead>
+      <tbody id="histBody"></tbody>
+    </table>
+    <p class="note" style="margin:10px 0 0" id="histNote"></p>
+  </div>
+
+  <div class="card">
+    <h2>미사용 일수별 연차수당</h2>
+    <table>
+      <thead>
+        <tr><th>미사용<br>일수</th><th>1일 통상임금</th><th>연차수당<br>(세전)</th><th>비고</th></tr>
+      </thead>
+      <tbody id="scaleBody"></tbody>
+    </table>
+    <p class="note" style="margin:10px 0 0" id="scaleNote"></p>
+  </div>
+
+  <div class="card">
+    <h2>계산 기준</h2>
+    <div class="note">
+      <ul>
+        <li><b>1년 미만</b>: 계속근로 1개월을 개근할 때마다 1일의 유급휴가가 발생하고 최대 11일입니다(근로기준법 제60조 제2항). 최초 1년의 근로가 끝날 때까지 사용하지 않으면 소멸합니다(제60조 제7항).</li>
+        <li><b>1년 이상</b>: 1년간 80% 이상 출근하면 15일이 발생합니다(제60조 제1항). 3년 이상 계속근로하면 최초 1년을 초과하는 계속근로 연수 <b>매 2년마다 1일</b>이 가산되어 근속 1~2년 15일 · 3~4년 16일 · 5~6년 17일 … <b>21년 이상 25일</b>이 한도입니다(제60조 제4항).</li>
+        <li><b>입사일 기준</b>은 입사기념일에 연차가 새로 발생해 1년 동안 사용합니다. <b>회계연도 기준</b>은 매년 1월 1일에 발생해 12월 31일까지 사용하며, 입사 첫해는 월할(15일 × 재직월수 ÷ 12, 1년 미만 상한 11일)로 계산했습니다. 중도 입사자 첫해 부여 방식은 회사 취업규칙에 따라 다를 수 있습니다.</li>
+        <li><b>1일 통상임금</b> = 월 통상임금 ÷ 월 소정근로시간 × 1일 소정근로시간(8시간). 주 40시간제면 월 소정근로시간 209시간(48시간 × 4.345주)이라 월 300만원 기준 1일 114,833원입니다.</li>
+        <li><b>미사용 연차수당</b> = 1일 통상임금 × 미사용 일수. 취업규칙에서 통상임금 또는 평균임금으로 정할 수 있고, 정한 바가 없으면 통상임금으로 지급합니다(제60조 제5항).</li>
+        <li><b>사용촉진제도</b>(제61조)를 회사가 적법하게 2차까지 서면으로 시행했다면 소멸된 연차의 수당 지급 의무가 없습니다. 절차를 지키지 않았다면 미사용분을 지급해야 합니다. 회계연도 기준 회사는 7월 1~10일 1차 촉구, 10월 31일까지 2차 지정통보가 기준입니다.</li>
+        <li><b>퇴사 시 정산</b>: 남은 연차는 퇴직일 기준으로 수당 정산되고, 이 수당은 퇴직금 산정용 평균임금에 포함됩니다(최근 3개월 임금에 3/12 반영). 임금채권 소멸시효는 3년입니다.</li>
+        <li><b>적용 대상</b>: 상시 5인 이상 사업장에서 4주 평균 1주 소정근로시간이 15시간 이상인 근로자입니다. 5인 미만 사업장과 초단시간 근로자에게는 연차 규정이 적용되지 않고, 단시간 근로자는 주 40시간에 비례해 부여·계산합니다.</li>
+        <li><b>2025년 10월 23일 개정</b>: 육아기 근로시간 단축, 임신기 근로시간 단축으로 줄어든 시간도 출근한 것으로 보아 출근율 80% 판정과 연차 일수에서 불이익을 받지 않습니다(제60조 제6항).</li>
+        <li>반영하지 않는 것: 결근·휴직으로 출근율 80%에 못 미칠 때의 일수 감액, 개근하지 못한 달의 월차, 회사가 법정보다 더 주는 연차, 이월·저축연차, 사용촉진 실제 시행 여부, 평균임금이 통상임금보다 높은 경우. 참고용 추정치이며 실제 일수·금액은 취업규칙과 회사 규정으로 확인하세요.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const DAY = 86400000;
+const won = n => (n < 0 ? "−" : "") + Math.round(Math.abs(n)).toLocaleString("ko-KR") + "원";
+const pct = n => (Math.round(n * 1000) / 1000).toLocaleString("ko-KR") + "%";
+const num = (id, min, max) => {
+  const el = $(id);
+  let v = el.value === "" ? 0 : Number(el.value);
+  if (!isFinite(v)) v = 0;
+  return Math.max(min, Math.min(max, v));
+};
+function toDate(s) {
+  const p = String(s || "").split("-");
+  if (p.length !== 3) return null;
+  const d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+  return isNaN(d.getTime()) ? null : d;
+}
+const fmtDate = d => d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
+const shiftDays = (d, n) => new Date(d.getTime() + n * DAY);
+const addYears = (d, n) => {
+  const y = d.getUTCFullYear() + n, m = d.getUTCMonth(), day = d.getUTCDate();
+  const dim = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m, Math.min(day, dim)));
+};
+function fullMonths(a, b) {
+  let m = (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + (b.getUTCMonth() - a.getUTCMonth());
+  if (b.getUTCDate() < a.getUTCDate()) m--;
+  return Math.max(0, m);
+}
+function elapsed(hire, base) {
+  let y = base.getUTCFullYear() - hire.getUTCFullYear();
+  let m = base.getUTCMonth() - hire.getUTCMonth();
+  let d = base.getUTCDate() - hire.getUTCDate();
+  if (d < 0) {
+    m--;
+    const pm = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), 0));
+    d += pm.getUTCDate();
+  }
+  if (m < 0) { y--; m += 12; }
+  return { y: y, m: m, d: d };
+}
+const annualCount = n => Math.min(25, 15 + Math.floor((Math.max(1, Math.floor(n)) - 1) / 2));
+
+function buildPeriods(hire, base, mode) {
+  const list = [];
+  if (mode === "hire") {
+    for (let k = 1; k <= 61; k++) {
+      const start = addYears(hire, k - 1), oneYear = addYears(hire, k);
+      if (start > base) break;
+      const expiry = shiftDays(oneYear, -1);
+      let days, kind;
+      let months = 0;
+      if (k === 1) {
+        months = fullMonths(hire, base < expiry ? base : expiry);
+        days = Math.min(11, months);
+        kind = "월차";
+      } else {
+        days = annualCount(k - 1);
+        kind = "연차";
+      }
+      list.push({ label: k + "년차", start: start, expiry: expiry, days: days, kind: kind, first: k === 1, service: k - 1, months: months });
+    }
+  } else {
+    const y0 = hire.getUTCFullYear();
+    for (let y = y0; y <= y0 + 61; y++) {
+      const start = new Date(Date.UTC(y, 0, 1)), expiry = new Date(Date.UTC(y, 11, 31));
+      if (start > base) break;
+      let days, kind, service = 0, months = 0;
+      if (y === y0) {
+        months = fullMonths(hire, base < expiry ? base : expiry);
+        days = Math.min(11, Math.floor(15 * months / 12));
+        kind = "월할";
+        service = 0;
+      } else {
+        service = Math.max(1, elapsed(hire, start).y);
+        days = annualCount(service);
+        kind = "연차";
+      }
+      list.push({ label: y + "년", year: y, start: start, expiry: expiry, days: days, kind: kind, first: y === y0, service: service, months: months });
+    }
+  }
+  return list;
+}
+
+let unusedTouched = false;
+
+function render() {
+  const hire = toDate($("hire").value);
+  const base = toDate($("base").value);
+  const mode = $("mode").value;
+  const normal = num("normal", 0, 2000000000);
+  const hours = num("hours", 1, 400) || 209;
+
+  $("modeLine").textContent = mode === "hire"
+    ? "입사기념일마다 연차가 새로 발생하고 그날부터 1년 동안 사용합니다. 근로기준법의 기본 방식입니다."
+    : "매년 1월 1일에 연차가 발생해 12월 31일까지 사용합니다. 입사 첫해는 월할로 계산했습니다.";
+
+  const valid = !!(hire && base && base >= hire);
+
+  if (!valid) {
+    ["bigDays"].forEach(id => $(id).textContent = "—");
+    $("bigSub").textContent = "";
+    ["serviceOut", "periodOut", "ddayOut", "unusedOut"].forEach(id => $(id).textContent = "—");
+    $("payOut").textContent = "—";
+    $("stepRows").innerHTML = "";
+    $("stepNote").textContent = "";
+    $("histBody").innerHTML = "<tr><td colspan='4'>—</td></tr>";
+    $("histNote").textContent = "";
+    $("scaleBody").innerHTML = "<tr><td colspan='4'>—</td></tr>";
+    $("scaleNote").textContent = "";
+    const w = $("warnBox");
+    w.classList.remove("hide");
+    w.textContent = "기준일이 입사일보다 뒤여야 계산할 수 있습니다.";
+    return;
+  }
+
+  const periods = buildPeriods(hire, base, mode);
+  const cur = periods[periods.length - 1];
+  const totalDays = periods.reduce((s, p) => s + p.days, 0);
+
+  if (!unusedTouched) $("unused").value = cur.days;
+  const unused = num("unused", 0, 60);
+
+  const timeWage = normal / hours;
+  const dayWage = timeWage * 8;
+  const pay = dayWage * unused;
+
+  const sv = elapsed(hire, base);
+  const serviceText = sv.y + "년 " + sv.m + "개월" + (sv.d > 0 ? " " + sv.d + "일" : "");
+
+  $("bigDays").textContent = cur.days + "일";
+  let sub;
+  if (cur.kind === "월차") {
+    sub = "근속 1년 미만 · 1개월 개근마다 1일 (최대 11일)";
+  } else if (cur.kind === "월할") {
+    sub = "회계연도 첫해 월할 · 15일 × 재직 " + cur.months + "개월 ÷ 12";
+  } else {
+    const add = cur.days - 15;
+    sub = "근속 " + cur.service + "년 기준 15일" + (add > 0 ? " + 가산 " + add + "일" : "") + " (한도 25일)";
+  }
+  $("bigSub").textContent = sub;
+
+  $("serviceOut").textContent = serviceText;
+  $("periodOut").innerHTML = fmtDate(cur.start) + " ~ " + fmtDate(cur.expiry) +
+    "<small>" + cur.label + " · " + (mode === "hire" ? "입사기념일 발생" : "1월 1일 발생") + "</small>";
+  const dday = Math.round((cur.expiry - base) / DAY) + 1;
+  const ddayEl = $("ddayOut");
+  ddayEl.textContent = dday <= 0 ? "지남" : (dday === 1 ? "오늘까지" : dday + "일 남음");
+  ddayEl.className = dday <= 30 ? "cut" : "";
+  $("unusedOut").innerHTML = unused + "일" + (unused > cur.days ? "<small>이번 연차연도 발생 " + cur.days + "일 초과</small>" : "");
+
+  const payEl = $("payOut");
+  payEl.textContent = normal > 0 ? won(pay) : "월 통상임금을 입력하세요";
+
+  // 계산 과정
+  const rows = [
+    ["월 통상임금 <small>기본급 + 통상적 수당</small>", won(normal), ""],
+    ["시간당 통상임금 <small>월 통상임금 ÷ " + hours + "시간</small>", won(timeWage), ""],
+    ["1일 통상임금 <small>시간당 × 8시간</small>", won(dayWage), "good"],
+    ["미사용 연차 일수", unused + "일", ""],
+  ];
+  $("stepRows").innerHTML = rows.map(([l, v, c]) =>
+    "<div class='row'><span>" + l + "</span><strong class='" + c + "'>" + v + "</strong></div>").join("") +
+    "<div class='sep'></div><div class='row total'><span>미사용 연차수당 (세전)</span><strong class='good'>" + won(pay) + "</strong></div>";
+  $("stepNote").innerHTML = normal > 0
+    ? "1일 통상임금 " + won(dayWage) + " × " + unused + "일 = <b>" + won(pay) + "</b>. " +
+      "이번 연차연도 발생 " + cur.days + "일 중 " + unused + "일을 쓰지 않았다면 이 금액이 수당으로 정산됩니다." +
+      (cur.days > 0 ? " 이번 연차연도 발생 " + cur.days + "일을 모두 쓰지 않으면 " + won(dayWage * cur.days) + "입니다." : "")
+    : "월 통상임금을 입력하면 1일 통상임금과 연차수당이 계산됩니다.";
+
+  // 경고
+  const warns = [];
+  const serviceDays = Math.round((base - hire) / DAY);
+  if (serviceDays < 365) warns.push("근속 1년 미만(" + serviceDays + "일)이라 이번 연차연도 연차는 월차(최대 11일)입니다. 1주년이 되면 15일이 새로 발생합니다.");
+  if (cur.days === 0) warns.push("아직 발생한 연차가 없습니다. 1개월을 개근하면 1일씩 발생합니다.");
+  if (mode === "fiscal" && cur.first) warns.push("회계연도 첫해라 월할로 계산했습니다. 회사가 첫해에 월차(최대 11일)로 부여하는 경우에는 일수가 달라질 수 있습니다.");
+  if (unused > cur.days) warns.push("미사용 " + unused + "일이 이번 연차연도 발생 " + cur.days + "일보다 많습니다. 이월·저축 연차나 지난 연차를 합산한 값인지 확인하세요.");
+  if (dday > 0 && dday <= 60) warns.push("사용기한이 " + dday + "일 남았습니다(" + fmtDate(cur.expiry) + "까지). 소멸 전에 사용하거나, 사용촉진을 하지 않은 회사라면 수당으로 청구할 수 있습니다.");
+  if (normal === 0) warns.push("월 통상임금을 입력해야 연차수당이 계산됩니다. 통상임금에는 기본급과 통상적 수당(직무·직책수당 등)이 들어갑니다.");
+  const wb = $("warnBox");
+  if (warns.length) { wb.classList.remove("hide"); wb.innerHTML = warns.join("<br>"); }
+  else { wb.classList.add("hide"); }
+
+  // 발생 내역
+  const shown = periods.slice(-8);
+  $("histBody").innerHTML = shown.map(p => {
+    const now = p === cur;
+    return "<tr class='" + (now ? "pick" : "") + "'><td>" + p.label + (now ? "<small>이번 연차연도</small>" : "") +
+      "</td><td>" + fmtDate(p.start) + "</td><td>" + p.days + "일<small>" + p.kind + "</small></td><td>" + fmtDate(p.expiry) + "</td></tr>";
+  }).join("");
+  $("histNote").textContent = "연차연도 " + periods.length + "개 · 누적 발생 " + totalDays + "일" +
+    (periods.length > shown.length ? " (최근 8개만 표시, 이전 " + (periods.length - shown.length) + "개 생략)" : "") +
+    ". 각 연차연도의 연차는 사용기한이 지나면 소멸하며, 소멸 시점에 수당 청구권이 생깁니다.";
+
+  // 규모별
+  const set = [1, 2, 3, 5, 7, 10, 15, 20];
+  $("scaleBody").innerHTML = set.map((d, i) => {
+    const now = Math.abs(d - unused) < 1e-9;
+    return "<tr class='" + (now ? "pick" : "") + "'><td>" + d + "일</td><td>" + Math.round(dayWage).toLocaleString("ko-KR") + "원</td><td>" +
+      Math.round(dayWage * d).toLocaleString("ko-KR") + "원</td><td>" + (now ? "지금 조건" : d + "일분") + "</td></tr>";
+  }).join("");
+  $("scaleNote").textContent = normal > 0
+    ? "미사용 연차수당은 세전 금액이고, 근로소득으로 과세됩니다. 단시간 근로자는 주 소정근로시간에 비례해 1일 통상임금이 줄어듭니다. 남은 연차를 모두 쓰지 않고 퇴사하면 퇴직일 기준으로 정산됩니다."
+    : "월 통상임금을 입력하면 일수별 금액이 표시됩니다.";
+}
+
+["hire", "base", "normal", "hours"].forEach(id => $(id).addEventListener("input", render));
+$("mode").addEventListener("change", render);
+$("unused").addEventListener("input", () => { unusedTouched = true; render(); });
+render();
+</script>
+</body>
+</html>
