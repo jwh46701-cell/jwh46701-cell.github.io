@@ -177,11 +177,11 @@
       <div class="row"><span>총 납입 원금 <small id="principalNote"></small></span><strong id="principalOut">—</strong></div>
       <div class="row"><span>세전 이자</span><strong id="grossOut">—</strong></div>
       <div class="row"><span>이자소득세 <small id="taxNote"></small></span><strong class="cut" id="taxOut">—</strong></div>
-      <div class="row"><span>세후 이자</span><strong class="good" id="netIntOut">—</strong></div>
+      <div class="row"><span id="netIntLabel">세후 이자</span><strong class="good" id="netIntOut">—</strong></div>
       <div class="sep"></div>
       <div class="row"><span>달성 시점 예상 잔액 <small id="finalNote">세후</small></span><strong id="finalOut">—</strong></div>
       <div class="row"><span>목표 대비</span><strong id="overOut">—</strong></div>
-      <div class="row"><span>세후 실효 연 수익률 <small id="effNote"></small></span><strong id="effOut">—</strong></div>
+      <div class="row"><span><span id="effLabel">세후 실효 연 수익률</span> <small id="effNote"></small></span><strong id="effOut">—</strong></div>
     </div>
     <p class="note" id="insight" style="margin:12px 0 0"></p>
     <div class="warn hide" id="warnBox"></div>
@@ -190,7 +190,7 @@
   <div class="card">
     <h2>월 적립액 증액 시 단축 기간</h2>
     <table>
-      <thead><tr><th>월 적립액</th><th>달성 기간</th><th>달성 시점</th><th>단축</th><th>총 납입 원금</th><th>세후 이자</th></tr></thead>
+      <thead><tr><th>월 적립액</th><th>달성 기간</th><th>달성 시점</th><th>단축</th><th>총 납입 원금</th><th id="boostIntTh">세후 이자</th></tr></thead>
       <tbody id="boostBody"></tbody>
     </table>
     <p class="note" style="margin:10px 0 0" id="boostNote"></p>
@@ -199,7 +199,7 @@
   <div class="card">
     <h2>연 수익률별 달성 기간</h2>
     <table>
-      <thead><tr><th>연 수익률</th><th>세후 실효</th><th>달성 기간</th><th>달성 시점</th><th>세후 이자</th></tr></thead>
+      <thead><tr><th>연 수익률</th><th id="rateEffTh">세후 실효</th><th>달성 기간</th><th>달성 시점</th><th id="rateIntTh">세후 이자</th></tr></thead>
       <tbody id="rateBody"></tbody>
     </table>
     <p class="note" style="margin:10px 0 0" id="rateNote"></p>
@@ -208,7 +208,7 @@
   <div class="card">
     <h2>기간별 잔액 진행</h2>
     <table>
-      <thead><tr><th>시점</th><th>예상 잔액</th><th>목표 달성률</th><th>누적 원금</th><th>누적 세후 이자</th></tr></thead>
+      <thead><tr><th>시점</th><th>예상 잔액</th><th>목표 달성률</th><th>누적 원금</th><th id="pathIntTh">누적 세후 이자</th></tr></thead>
       <tbody id="pathBody"></tbody>
     </table>
     <p class="note" style="margin:10px 0 0" id="pathNote"></p>
@@ -388,6 +388,12 @@ function render() {
   $("netIntOut").textContent = cur ? won(cur.gross - cur.tax) : "—";
 
   $("finalNote").textContent = s.taxOn ? "세후" : "세전";
+  $("netIntLabel").textContent = s.taxOn ? "세후 이자" : "세전 이자";
+  $("effLabel").textContent = s.taxOn ? "세후 실효 연 수익률" : "실효 연 수익률";
+  $("boostIntTh").textContent = s.taxOn ? "세후 이자" : "세전 이자";
+  $("rateIntTh").textContent = s.taxOn ? "세후 이자" : "세전 이자";
+  $("pathIntTh").textContent = s.taxOn ? "누적 세후 이자" : "누적 세전 이자";
+  $("rateEffTh").textContent = s.taxOn ? "세후 실효" : "실효 수익률";
   $("finalOut").textContent = cur ? won(cur.balance) : "—";
   $("overOut").textContent = cur ? wonSigned(cur.balance - s.target) : "—";
   $("overOut").className = cur ? (cur.balance - s.target >= 0 ? "good" : "cut") : "";
@@ -404,7 +410,7 @@ function render() {
     msg = "현재 시드머니 " + won(s.seed) + "에 매월 " + won(s.monthly) + "씩, 연 " + s.rate + "% " + (method === "monthly" ? "월복리" : "단리") +
       (s.taxOn ? "(이자소득세 15.4% 반영)" : "(세전)") + "로 모으면 " +
       months + "개월(" + periodText(months) + ") 뒤인 " + addMonths(months) + "에 목표 " + won(s.target) + "을 넘어섭니다. " +
-      "그동안 원금 " + won(cur.principal) + "이 들어가고 세후 이자 " + won(cur.gross - cur.tax) + "이 더해져 예상 잔액은 " + won(cur.balance) + "입니다.";
+      "그동안 원금 " + won(cur.principal) + "이 들어가고 " + (s.taxOn ? "세후 이자 " : "이자 ") + won(cur.gross - cur.tax) + "이 더해져 예상 잔액은 " + won(cur.balance) + "입니다.";
     if (s.monthly > 0) {
       const plus = Math.round(s.monthly * 1.1);
       const mPlus = monthsTo(s.target, s.seed, plus, s.rate, method, tr);
@@ -528,22 +534,26 @@ function render() {
     }
     const steps = [
       ["목표까지 남은 금액 <small>목표 " + won(s.target) + " − 시드머니 " + won(s.seed) + "</small>", won(s.target - s.seed), ""],
-      ["세후 월 이자율 <small>연 " + s.rate + "% ÷ 12 × (1 − " + (s.taxOn ? "15.4%" : "0%") + ")</small>", (iNet * 100).toFixed(4) + "%", ""],
+      [(s.taxOn ? "세후 월 이자율" : "월 이자율") + " <small>연 " + s.rate + "% ÷ 12 × (1 − " + (s.taxOn ? "15.4%" : "0%") + ")</small>", (iNet * 100).toFixed(4) + "%", ""],
       ["시드머니만 " + months + "개월 굴린 금액 <small>" + (method === "monthly" ? "월복리" : "단리") + "·" + (s.taxOn ? "세후" : "세전") + "</small>", won(seedFV), ""],
       ["매월 " + won(s.monthly) + " 적립분만 굴린 금액 <small>" + months + "개월</small>", won(contribFV), ""],
       ["목표 달성 시점 예상 잔액 <small>합계</small>", won(cur.balance), "good"],
       ["총 납입 원금 <small>시드머니 + " + months + "개월 × " + won(s.monthly) + "</small>", won(cur.principal), ""],
       ["세전 이자", won(cur.gross), ""],
       ["이자소득세 <small>" + (s.taxOn ? "15.4%" : "비과세·세전") + "</small>", (s.taxOn ? "−" + won(cur.tax) : "0원"), "cut"],
-      ["세후 이자 <small>예상 잔액 − 납입 원금</small>", won(cur.balance - cur.principal), "good"]
+      [(s.taxOn ? "세후 이자" : "세전 이자") + " <small>예상 잔액 − 납입 원금</small>", won(cur.balance - cur.principal), "good"]
     ];
     stepRows.innerHTML = steps.map(function (row, i) {
       const sepBefore = (i === 5) ? "<div class='sep'></div>" : "";
       return sepBefore + "<div class='row'><span style='color:var(--sub)'>" + row[0] + "</span><strong class='" + row[2] + "'>" + row[1] + "</strong></div>";
     }).join("");
     $("stepNote").textContent = method === "monthly"
-      ? "매월 초에 월 저축액을 넣은 뒤 한 달치 이자를 붙이고, 이자의 " + (s.taxOn ? "15.4%" : "0%") + "를 세금으로 뗀 세후 이자를 다시 잔액에 더하는 방식입니다. 목표 금액을 처음 넘어서는 달을 달성 시점으로 계산했습니다."
-      : "시드머니는 전체 기간, 매월 납입액은 납입한 달부터 목표 달성까지 남은 개월 수만큼 단리 이자를 붙이고, 이자 합계에서 " + (s.taxOn ? "15.4%" : "0%") + "를 세금으로 뗐습니다. 목표 금액을 처음 넘어서는 달을 달성 시점으로 계산했습니다.";
+      ? (s.taxOn
+        ? "매월 초에 월 저축액을 넣은 뒤 한 달치 이자를 붙이고, 이자의 15.4%를 세금으로 뗀 세후 이자를 다시 잔액에 더하는 방식입니다. 목표 금액을 처음 넘어서는 달을 달성 시점으로 계산했습니다."
+        : "매월 초에 월 저축액을 넣은 뒤 한 달치 이자를 붙여 다시 잔액에 더하는 방식입니다(세금 미반영·세전). 목표 금액을 처음 넘어서는 달을 달성 시점으로 계산했습니다.")
+      : (s.taxOn
+        ? "시드머니는 전체 기간, 매월 납입액은 납입한 달부터 목표 달성까지 남은 개월 수만큼 단리 이자를 붙이고, 이자 합계에서 15.4%를 세금으로 뗐습니다. 목표 금액을 처음 넘어서는 달을 달성 시점으로 계산했습니다."
+        : "시드머니는 전체 기간, 매월 납입액은 납입한 달부터 목표 달성까지 남은 개월 수만큼 단리 이자를 붙였습니다(세금 미반영·세전). 목표 금액을 처음 넘어서는 달을 달성 시점으로 계산했습니다.");
   }
 }
 
