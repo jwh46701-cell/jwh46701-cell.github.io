@@ -11,26 +11,54 @@
     :root { --bg:#111315; --card:#1a1d21; --ink:#f3f4f6; --sub:#9ca3af; --line:#2a2f36; --accent:#22c55e; }
   }
   * { box-sizing: border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif; background:var(--bg); color:var(--ink); padding:24px 16px; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif; background:var(--bg); color:var(--ink); padding:28px 16px 40px; }
   .wrap { max-width:640px; margin:0 auto; }
-  h1 { font-size:22px; margin:0 0 6px; }
-  p { color:var(--sub); font-size:14px; margin:0 0 20px; }
+  h1 { font-size:22px; margin:0 0 6px; letter-spacing:-.01em; }
+  .lead { color:var(--sub); font-size:13.5px; margin:0 0 22px; line-height:1.6; }
   .list { display:grid; gap:12px; }
-  .item { display:block; text-decoration:none; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
-  .item strong { display:block; font-size:16px; margin-bottom:4px; }
-  .item span { font-size:13px; color:var(--sub); }
+  .item { display:flex; gap:14px; align-items:flex-start; text-decoration:none; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; transition:border-color .15s, transform .15s; }
+  .item:hover, .item:active { border-color:var(--accent); }
+  .ico { font-size:22px; line-height:1.2; }
+  .txt { flex:1; min-width:0; }
+  .txt strong { display:block; font-size:15.5px; margin-bottom:5px; letter-spacing:-.01em; }
+  .txt span { display:block; font-size:12.5px; color:var(--sub); line-height:1.55; }
+  .tag { display:inline-block; margin-top:8px; font-size:11px; font-weight:600; color:var(--accent); border:1px solid var(--line); border-radius:999px; padding:2px 8px; }
+  footer { margin-top:26px; font-size:11.5px; color:var(--sub); line-height:1.7; border-top:1px solid var(--line); padding-top:14px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>생활·재테크 미니 툴 모음</h1>
-  <p>자주 쓰는 계산기와 실용 도구를 가볍게 모아둔 페이지입니다.</p>
+  <p class="lead">자주 쓰는 계산기와 실용 도구를 가볍게 모아둔 페이지입니다. 2026년 기준 요율·세율을 반영했습니다.</p>
   <div class="list">
     <a class="item" href="tools/pay-calc/">
-      <strong>💰 2026 주휴수당 · 알바 실수령액 계산기</strong>
-      <span>시급과 주간 근무시간만 넣으면 주휴수당과 예상 월급을 바로 계산합니다.</span>
+      <div class="ico">💰</div>
+      <div class="txt">
+        <strong>2026 주휴수당 · 알바 실수령액 계산기</strong>
+        <span>시급과 주간 근무시간만 넣으면 주휴수당과 예상 월급을 바로 계산합니다.</span>
+        <span class="tag">급여 · 아르바이트</span>
+      </div>
+    </a>
+    <a class="item" href="tools/salary-calc/">
+      <div class="ico">💵</div>
+      <div class="txt">
+        <strong>2026 연봉 실수령액 계산기</strong>
+        <span>연봉·부양가족 수를 넣으면 4대보험과 근로소득세를 뺀 월 실수령액을 계산합니다.</span>
+        <span class="tag">직장인 · 세금</span>
+      </div>
+    </a>
+    <a class="item" href="tools/compound-calc/">
+      <div class="ico">🏦</div>
+      <div class="txt">
+        <strong>2026 예금·적금 이자 계산기</strong>
+        <span>단리와 복리를 비교하고 이자소득세 15.4%를 뺀 세후 만기 수령액을 보여줍니다.</span>
+        <span class="tag">예금 · 적금</span>
+      </div>
     </a>
   </div>
+  <footer>
+    모든 계산기는 참고용 추정치이며 법적 효력이 없습니다. 실제 금액은 근무 형태, 회사 규정, 금융기관 약관에 따라 달라질 수 있습니다.
+  </footer>
 </div>
 </body>
 </html>

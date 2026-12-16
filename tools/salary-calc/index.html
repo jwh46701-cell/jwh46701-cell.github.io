@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>2026 연봉 실수령액 계산기 · 월급 4대보험 세금 공제</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#14171a; --sub:#5c6470; --line:#e5e7eb; --accent:#15803d; --soft:#dcfce7; --warn:#b45309; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111315; --card:#1a1d21; --ink:#f3f4f6; --sub:#9ca3af; --line:#2a2f36; --accent:#22c55e; --soft:rgba(34,197,94,.16); --warn:#fbbf24; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif; background:var(--bg); color:var(--ink); padding:20px 16px 40px; }
+  .wrap { max-width:540px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+  h1 { font-size:20px; margin:0 0 6px; letter-spacing:-.01em; }
+  h2 { font-size:15px; margin:0 0 12px; }
+  p { font-size:13px; color:var(--sub); margin:0 0 16px; line-height:1.55; }
+  label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+  .hint { font-size:11.5px; color:var(--sub); font-weight:400; margin-left:4px; }
+  input { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font-size:15px; margin-bottom:14px; font-variant-numeric:tabular-nums; }
+  input:focus { outline:2px solid var(--accent); outline-offset:-1px; }
+  .res { background:var(--soft); border-radius:14px; padding:16px; }
+  .big { text-align:center; padding:4px 0 14px; border-bottom:1px dashed rgba(21,128,61,.35); margin-bottom:12px; }
+  .big span { display:block; font-size:12.5px; color:var(--sub); margin-bottom:4px; }
+  .big strong { font-size:29px; color:var(--accent); letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .row { display:flex; justify-content:space-between; gap:10px; font-size:13.5px; padding:5px 0; }
+  .row span { color:var(--sub); }
+  .row strong { font-variant-numeric:tabular-nums; font-weight:600; }
+  .row.minor span, .row.minor strong { font-size:12.5px; color:var(--sub); font-weight:400; padding-left:10px; }
+  .row.cut strong { color:var(--warn); }
+  .sep { border-top:1px solid rgba(0,0,0,.07); margin:8px 0; }
+  @media (prefers-color-scheme: dark) { .sep { border-top-color:rgba(255,255,255,.09); } }
+  .row.total { font-size:15px; font-weight:700; padding-top:8px; }
+  .row.total span { color:var(--ink); }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:4px; }
+  th, td { padding:8px 4px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--sub); font-weight:600; font-size:12px; }
+  tr:last-child td { border-bottom:none; }
+  .note { font-size:11.5px; color:var(--sub); line-height:1.65; }
+  .note li { margin-bottom:5px; }
+  ul { padding-left:16px; margin:0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>💵 2026 연봉 실수령액 계산기</h1>
+    <p>연봉을 넣으면 2026년 요율 기준 4대보험료와 근로소득세를 공제한 월 실수령액을 계산합니다.</p>
+    <label for="salary">연봉 <span class="hint">세전, 만원 단위</span></label>
+    <input id="salary" type="number" value="4000" min="0" step="100" inputmode="numeric">
+    <label for="nontax">월 비과세액 <span class="hint">식대·자가운전보조금 등 / 없으면 0</span></label>
+    <input id="nontax" type="number" value="200000" min="0" step="10000" inputmode="numeric">
+    <label for="family">부양가족 수 <span class="hint">본인 포함 (기본공제 1인당 150만원)</span></label>
+    <input id="family" type="number" value="1" min="1" max="20" step="1" inputmode="numeric">
+  </div>
+
+  <div class="card">
+    <h2>월 실수령액</h2>
+    <div class="res">
+      <div class="big">
+        <span>세전 <b id="gross">0원</b> → 예상 실수령</span>
+        <strong id="net">0원</strong>
+      </div>
+      <div class="row"><span>국민연금 (4.75%)</span><strong id="np">0원</strong></div>
+      <div class="row"><span>건강보험 (3.595%)</span><strong id="hi">0원</strong></div>
+      <div class="row"><span>장기요양 (건보료의 13.14%)</span><strong id="ltc">0원</strong></div>
+      <div class="row"><span>고용보험 (0.9%)</span><strong id="ei">0원</strong></div>
+      <div class="row"><span>4대보험 합계</span><strong id="insSum">0원</strong></div>
+      <div class="sep"></div>
+      <div class="row"><span>소득세</span><strong id="it">0원</strong></div>
+      <div class="row"><span>지방소득세 (소득세의 10%)</span><strong id="lt">0원</strong></div>
+      <div class="row"><span>세금 합계</span><strong id="taxSum">0원</strong></div>
+      <div class="sep"></div>
+      <div class="row total"><span>공제 총액</span><strong id="cutSum">0원</strong></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>연간 기준 계산 과정</h2>
+    <table>
+      <tbody>
+        <tr><td>연봉 (세전)</td><td id="y0">0원</td></tr>
+        <tr><td>과세대상 총급여</td><td id="y1">0원</td></tr>
+        <tr><td>(-) 근로소득공제</td><td id="y2">0원</td></tr>
+        <tr><td>(=) 근로소득금액</td><td id="y3">0원</td></tr>
+        <tr><td>(-) 인적공제</td><td id="y4">0원</td></tr>
+        <tr><td>(-) 연금보험료공제</td><td id="y5">0원</td></tr>
+        <tr><td>(=) 과세표준</td><td id="y6">0원</td></tr>
+        <tr><td>산출세액</td><td id="y7">0원</td></tr>
+        <tr><td>(-) 근로소득세액공제</td><td id="y8">0원</td></tr>
+        <tr><td>(-) 표준세액공제</td><td id="y9">0원</td></tr>
+        <tr><td>(=) 결정세액 (소득세)</td><td id="y10">0원</td></tr>
+        <tr><td>연간 4대보험 (근로자)</td><td id="y11">0원</td></tr>
+        <tr><td><b>연 실수령액</b></td><td id="y12"><b>0원</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>계산 기준 (2026년)</h2>
+    <div class="note">
+      <ul>
+        <li><b>4대보험</b>: 국민연금 9.5%(근로자 4.75%, 기준소득월액 41만~659만원), 건강보험 7.19%(근로자 3.595%), 장기요양 건보료의 13.14%, 고용보험 실업급여 1.8%(근로자 0.9%). 근로자 부담분만 공제했고 산재보험은 사업주 전액 부담이라 빠졌습니다. 보험료는 원 단위 절사.</li>
+        <li><b>근로소득세</b>: 과세표준 = 총급여 − 근로소득공제(최대 2,000만원) − 인적공제(1인당 150만원) − 연금보험료공제(국민연금 근로자 부담분). 8단계 기본세율(6~45%) 적용 후 근로소득세액공제(산출세액 130만원 이하 55%, 초과분 30%, 총급여별 한도 74만~20만원)와 표준세액공제 13만원을 뺍니다. 지방소득세는 결정세액의 10%.</li>
+        <li><b>반영하지 않은 것</b>: 건강보험료 소득공제, 신용카드·연말정산 추가 소득공제, 자녀세액공제·출산·결혼세액공제, 연금계좌·보험료·의료비 세액공제, 중소기업 취업자 감면. 실제 회사 급여명세서는 국세청 근로소득 간이세액표로 매달 원천징수하므로 이 계산과 몇만원 차이가 날 수 있고, 연말정산에서 정산됩니다.</li>
+        <li>국민연금 기준소득월액 상·하한은 매년 7월에 바뀝니다(2026.7~2027.6: 41만~659만원). 연봉이 아주 높으면 상한에 걸려 연금보험료가 더 늘지 않습니다.</li>
+        <li>참고용 추정치이며 법적 효력은 없습니다.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const won = n => Math.round(n).toLocaleString("ko-KR") + "원";
+const floorWon = n => Math.floor(n);
+
+const BRACKETS = [
+  { limit: 14000000,   rate: 0.06, prog: 0 },
+  { limit: 50000000,   rate: 0.15, prog: 1260000 },
+  { limit: 88000000,   rate: 0.24, prog: 5760000 },
+  { limit: 150000000,  rate: 0.35, prog: 15440000 },
+  { limit: 300000000,  rate: 0.38, prog: 19940000 },
+  { limit: 500000000,  rate: 0.40, prog: 25940000 },
+  { limit: 1000000000, rate: 0.42, prog: 35940000 },
+  { limit: Infinity,   rate: 0.45, prog: 65940000 }
+];
+
+const PENSION_RATE = 0.0475, PENSION_MIN = 410000, PENSION_MAX = 6590000;
+const HEALTH_RATE = 0.03595, LTC_RATE = 0.1314, EMPLOY_RATE = 0.009;
+const PERSONAL_DEDUCT = 1500000, STANDARD_CREDIT = 130000;
+
+function workingDeduction(total) {
+  let d;
+  if (total <= 5000000) d = total * 0.7;
+  else if (total <= 15000000) d = 3500000 + (total - 5000000) * 0.4;
+  else if (total <= 45000000) d = 7500000 + (total - 15000000) * 0.15;
+  else if (total <= 100000000) d = 12000000 + (total - 45000000) * 0.05;
+  else d = 14750000 + (total - 100000000) * 0.02;
+  return Math.min(d, 20000000, total);
+}
+
+function calcTax(base) {
+  if (base <= 0) return 0;
+  for (const b of BRACKETS) {
+    if (base <= b.limit) return Math.floor(base * b.rate - b.prog);
+  }
+  return 0;
+}
+
+function earnedCredit(tax, total) {
+  if (tax <= 0) return 0;
+  let raw = tax <= 1300000 ? tax * 0.55 : 715000 + (tax - 1300000) * 0.3;
+  let cap;
+  if (total <= 33000000) cap = 740000;
+  else if (total <= 70000000) cap = Math.max(660000, 740000 - (total - 33000000) * 0.008);
+  else if (total <= 120000000) cap = Math.max(500000, 660000 - (total - 70000000) * 0.5);
+  else cap = Math.max(200000, 500000 - (total - 120000000) * 0.5);
+  return Math.min(raw, cap, tax);
+}
+
+function calc() {
+  const annual = Math.max(0, Number($("salary").value) || 0) * 10000;
+  const nontaxMonth = Math.max(0, Number($("nontax").value) || 0);
+  const family = Math.max(1, Math.min(20, Number($("family").value) || 1));
+
+  const total = Math.max(0, annual - nontaxMonth * 12);       // 과세대상 총급여
+  const monthTaxable = Math.floor(total / 12) || 0;
+  const monthGross = monthTaxable + nontaxMonth;
+
+  // 4대보험 (월)
+  const pensionBase = Math.min(Math.max(monthTaxable, PENSION_MIN), PENSION_MAX);
+  const pension = monthTaxable > 0 ? floorWon(pensionBase * PENSION_RATE) : 0;
+  const health = floorWon(monthTaxable * HEALTH_RATE);
+  const ltc = floorWon(health * LTC_RATE);
+  const employ = floorWon(monthTaxable * EMPLOY_RATE);
+  const insMonth = pension + health + ltc + employ;
+
+  // 근로소득세 (연)
+  const workDeduct = workingDeduction(total);
+  const earnedIncome = total - workDeduct;
+  const personal = PERSONAL_DEDUCT * family;
+  const pensionYear = pension * 12;
+  const taxBase = Math.max(0, earnedIncome - personal - pensionYear);
+  const calculated = calcTax(taxBase);
+  const credit = Math.floor(earnedCredit(calculated, total));
+  const incomeTaxYear = Math.max(0, calculated - credit - (calculated > 0 ? STANDARD_CREDIT : 0));
+  const localTaxYear = floorWon(incomeTaxYear * 0.1);
+
+  const incomeTaxMonth = Math.round(incomeTaxYear / 12);
+  const localTaxMonth = Math.round(localTaxYear / 12);
+  const taxMonth = incomeTaxMonth + localTaxMonth;
+
+  const cut = insMonth + taxMonth;
+  const net = monthGross - cut;
+
+  $("gross").textContent = won(monthGross);
+  $("net").textContent = won(net);
+  $("np").textContent = "−" + won(pension);
+  $("hi").textContent = "−" + won(health);
+  $("ltc").textContent = "−" + won(ltc);
+  $("ei").textContent = "−" + won(employ);
+  $("insSum").textContent = "−" + won(insMonth);
+  $("it").textContent = "−" + won(incomeTaxMonth);
+  $("lt").textContent = "−" + won(localTaxMonth);
+  $("taxSum").textContent = "−" + won(taxMonth);
+  $("cutSum").textContent = "−" + won(cut);
+
+  $("y0").textContent = won(annual);
+  $("y1").textContent = won(total);
+  $("y2").textContent = "−" + won(workDeduct);
+  $("y3").textContent = won(earnedIncome);
+  $("y4").textContent = "−" + won(personal);
+  $("y5").textContent = "−" + won(pensionYear);
+  $("y6").textContent = won(taxBase);
+  $("y7").textContent = won(calculated);
+  $("y8").textContent = "−" + won(credit);
+  $("y9").textContent = "−" + won(calculated > 0 ? STANDARD_CREDIT : 0);
+  $("y10").textContent = won(incomeTaxYear);
+  $("y11").textContent = "−" + won(insMonth * 12);
+  $("y12").innerHTML = "<b>" + won(net * 12) + "</b>";
+}
+
+["salary", "nontax", "family"].forEach(id => $(id).addEventListener("input", calc));
+calc();
+</script>
+</body>
+</html>

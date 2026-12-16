@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>2026 예금·적금 이자 계산기 · 단리 복리 세후 수령액</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#14171a; --sub:#5c6470; --line:#e5e7eb; --accent:#15803d; --soft:#dcfce7; --accent2:#1d4ed8; --soft2:rgba(29,78,216,.07); --warn:#b45309; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111315; --card:#1a1d21; --ink:#f3f4f6; --sub:#9ca3af; --line:#2a2f36; --accent:#22c55e; --soft:rgba(34,197,94,.16); --accent2:#60a5fa; --soft2:rgba(96,165,250,.14); --warn:#fbbf24; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif; background:var(--bg); color:var(--ink); padding:20px 16px 40px; }
+  .wrap { max-width:540px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+  h1 { font-size:20px; margin:0 0 6px; letter-spacing:-.01em; }
+  h2 { font-size:15px; margin:0 0 12px; }
+  p { font-size:13px; color:var(--sub); margin:0 0 16px; line-height:1.55; }
+  label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+  .hint { font-size:11.5px; color:var(--sub); font-weight:400; margin-left:4px; }
+  input { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font-size:15px; margin-bottom:14px; font-variant-numeric:tabular-nums; }
+  input:focus { outline:2px solid var(--accent); outline-offset:-1px; }
+  .seg { display:flex; gap:6px; background:var(--bg); border:1px solid var(--line); border-radius:11px; padding:4px; margin-bottom:16px; }
+  .seg button { flex:1; border:0; background:transparent; color:var(--sub); font-size:13.5px; font-weight:600; padding:9px 6px; border-radius:8px; cursor:pointer; font-family:inherit; }
+  .seg button.on { background:var(--card); color:var(--accent); box-shadow:0 1px 3px rgba(0,0,0,.08); border:1px solid var(--line); }
+  .seg.tight button { font-size:12.5px; padding:8px 4px; }
+  .res { background:var(--soft); border-radius:14px; padding:16px; }
+  .big { text-align:center; padding:4px 0 14px; border-bottom:1px dashed rgba(21,128,61,.35); margin-bottom:12px; }
+  .big span { display:block; font-size:12.5px; color:var(--sub); margin-bottom:4px; }
+  .big strong { font-size:29px; color:var(--accent); letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .row { display:flex; justify-content:space-between; gap:10px; font-size:13.5px; padding:5px 0; }
+  .row span { color:var(--sub); }
+  .row strong { font-variant-numeric:tabular-nums; font-weight:600; }
+  .row strong.cut { color:var(--warn); }
+  .sep { border-top:1px solid rgba(0,0,0,.07); margin:8px 0; }
+  @media (prefers-color-scheme: dark) { .sep { border-top-color:rgba(255,255,255,.09); } }
+  .row.total { font-size:15px; font-weight:700; padding-top:8px; }
+  .row.total span { color:var(--ink); }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:4px; }
+  th, td { padding:8px 3px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--sub); font-weight:600; font-size:11.5px; }
+  tr:last-child td { border-bottom:none; }
+  tr.pick td { color:var(--accent); font-weight:700; background:var(--soft2); }
+  tr.now td { font-weight:700; }
+  .note { font-size:11.5px; color:var(--sub); line-height:1.65; }
+  ul { padding-left:16px; margin:0; }
+  .note li { margin-bottom:5px; }
+  .hide { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>🏦 2026 예금·적금 이자 계산기</h1>
+    <p>목돈 예금과 매월 납입 적금의 세전·세후 이자를 단리와 복리로 비교합니다. 일반과세 15.4%가 적용됩니다.</p>
+
+    <div class="seg" id="modeSeg">
+      <button type="button" data-val="deposit" class="on">예금 (목돈)</button>
+      <button type="button" data-val="saving">적금 (매월)</button>
+    </div>
+
+    <label for="amount" id="amountLabel">예치 원금 (원)</label>
+    <input id="amount" type="number" value="10000000" min="0" step="100000" inputmode="numeric">
+
+    <label for="rate">연 이자율 <span class="hint">세전, %</span></label>
+    <input id="rate" type="number" value="3" min="0" max="30" step="0.01" inputmode="decimal">
+
+    <label for="months">기간 <span class="hint">개월</span></label>
+    <input id="months" type="number" value="12" min="1" max="600" step="1" inputmode="numeric">
+
+    <div id="timingBox" class="hide">
+      <label>납입 시점</label>
+      <div class="seg tight" id="timingSeg">
+        <button type="button" data-val="begin" class="on">매월 초</button>
+        <button type="button" data-val="end">매월 말</button>
+      </div>
+    </div>
+
+    <label>과세 구분</label>
+    <div class="seg tight" id="taxSeg">
+      <button type="button" data-val="general" class="on">일반과세 15.4%</button>
+      <button type="button" data-val="free">비과세</button>
+      <button type="button" data-val="custom">직접입력</button>
+    </div>
+    <div id="customTaxBox" class="hide">
+      <label for="taxRate">적용 세율 <span class="hint">지방소득세 포함 합계 %</span></label>
+      <input id="taxRate" type="number" value="15.4" min="0" max="50" step="0.1" inputmode="decimal">
+    </div>
+
+    <label>이자 계산 방식</label>
+    <div class="seg tight" id="methodSeg">
+      <button type="button" data-val="simple" class="on">단리</button>
+      <button type="button" data-val="yearly">연복리</button>
+      <button type="button" data-val="monthly">월복리</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>만기 수령액</h2>
+    <div class="res">
+      <div class="big">
+        <span id="bigLabel">단리 기준 세후</span>
+        <strong id="net">0원</strong>
+      </div>
+      <div class="row"><span id="principalLabel">원금</span><strong id="principal">0원</strong></div>
+      <div class="row"><span>세전 이자</span><strong id="interest">0원</strong></div>
+      <div class="sep"></div>
+      <div class="row"><span>이자소득세 14%</span><strong class="cut" id="incomeTax">0원</strong></div>
+      <div class="row"><span>지방소득세 1.4%</span><strong class="cut" id="localTax">0원</strong></div>
+      <div class="row"><span>세금 합계</span><strong class="cut" id="taxSum">0원</strong></div>
+      <div class="sep"></div>
+      <div class="row total"><span>세후 이자</span><strong id="netInterest">0원</strong></div>
+      <div class="row"><span id="yieldLabel">세후 연 수익률</span><strong id="yield">0%</strong></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>단리 vs 복리 비교</h2>
+    <table>
+      <thead>
+        <tr><th>방식</th><th>세전 이자</th><th>세금</th><th>세후 수령액</th></tr>
+      </thead>
+      <tbody id="compareBody"></tbody>
+    </table>
+    <p class="note" id="compareNote" style="margin:10px 0 0"></p>
+  </div>
+
+  <div class="card">
+    <h2>기간별 세후 이자</h2>
+    <table>
+      <thead>
+        <tr><th>기간</th><th>단리</th><th>복리</th><th>차이</th></tr>
+      </thead>
+      <tbody id="periodBody"></tbody>
+    </table>
+    <p class="note" style="margin:10px 0 0">같은 금액·금리에서 기간만 바꿨을 때의 세후 이자입니다. 복리는 월복리 기준(적금은 매월 초 납입)입니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>계산 기준</h2>
+    <div class="note">
+      <ul>
+        <li><b>예금 단리</b> = 원금 × 연이율 × 개월 ÷ 12 · <b>월복리</b> = 원금 × {(1 + 연이율 ÷ 12)<sup>개월</sup> − 1} · <b>연복리</b> = 원금 × {(1 + 연이율)<sup>년</sup> − 1}</li>
+        <li><b>적금</b>은 매월 같은 금액을 납입하고 만기일에 원리금을 한꺼번에 받는 만기일시지급식으로 계산합니다. 1회차 납입금이 가장 오래 이자가 붙고 마지막 회차는 한 달치만 붙습니다.</li>
+        <li><b>세금</b>은 이자소득세 14% + 지방소득세(소득세의 10%) 1.4% = 15.4%입니다. 소득세와 지방소득세를 각각 10원 미만 절사해 실제 은행 원천징수와 비슷하게 맞췄습니다.</li>
+        <li>한 해 이자·배당 등 금융소득이 2,000만원을 넘으면 초과분이 종합과세 대상이 되어 세율이 달라질 수 있습니다. ISA·비과세종합저축·조합 예탁금 저율과세 상품은 과세 구분에서 세율을 직접 입력해 확인하세요.</li>
+        <li>은행별 일할 계산·우대금리·중도해지 이율에 따라 실제 금액은 조금 달라질 수 있습니다. 참고용이며 법적 효력은 없습니다.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const won = n => Math.round(n).toLocaleString("ko-KR") + "원";
+const pct = n => (Math.round(n * 100) / 100).toFixed(2) + "%";
+const floor10 = n => Math.floor(n / 10) * 10;
+
+const state = { mode: "deposit", timing: "begin", tax: "general", method: "simple" };
+const LABEL = { simple: "단리", yearly: "연복리", monthly: "월복리" };
+
+function bindSeg(segId, key, after) {
+  $(segId).querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = btn.dataset.val;
+      state[key] = val;
+      $(segId).querySelectorAll("button").forEach(b => b.classList.toggle("on", b === btn));
+      if (after) after(val);
+      render();
+    });
+  });
+}
+
+function taxOf(interest) {
+  if (interest <= 0) return { income: 0, local: 0, total: 0 };
+  if (state.tax === "free") return { income: 0, local: 0, total: 0 };
+  if (state.tax === "custom") {
+    const r = Math.max(0, Math.min(50, Number($("taxRate").value) || 0)) / 100;
+    const total = floor10(interest * r);
+    return { income: total, local: 0, total: total, custom: true };
+  }
+  const income = floor10(interest * 0.14);
+  const local = floor10(income * 0.10);
+  return { income: income, local: local, total: income + local, custom: false };
+}
+
+// 세전 이자: method = simple | yearly | monthly
+function grossInterest(amount, rate, months, method, mode, timing) {
+  const r = rate / 100;
+  if (mode === "deposit") {
+    if (method === "simple") return amount * r * (months / 12);
+    if (method === "yearly") return amount * (Math.pow(1 + r, months / 12) - 1);
+    return amount * (Math.pow(1 + r / 12, months) - 1);
+  }
+  let sum = 0;
+  for (let i = 1; i <= months; i++) {
+    const d = timing === "begin" ? months - i + 1 : months - i;
+    if (d <= 0) continue;
+    if (method === "simple") sum += amount * r * (d / 12);
+    else sum += amount * (Math.pow(1 + r / 12, d) - 1);
+  }
+  return sum;
+}
+
+function principalOf(amount, months) {
+  return state.mode === "deposit" ? amount : amount * months;
+}
+
+function netOf(amount, rate, months, method) {
+  const g = grossInterest(amount, rate, months, method, state.mode, state.timing);
+  const t = taxOf(g);
+  return { gross: g, tax: t, net: g - t.total };
+}
+
+function methodsForMode() {
+  return state.mode === "deposit" ? ["simple", "yearly", "monthly"] : ["simple", "monthly"];
+}
+
+function render() {
+  const amount = Math.max(0, Number($("amount").value) || 0);
+  const rate = Math.max(0, Math.min(30, Number($("rate").value) || 0));
+  const months = Math.max(1, Math.min(600, Math.floor(Number($("months").value) || 1)));
+  const isDeposit = state.mode === "deposit";
+
+  // 모드에 맞게 UI 정리
+  $("amountLabel").textContent = isDeposit ? "예치 원금 (원)" : "월 납입액 (원)";
+  $("principalLabel").textContent = isDeposit ? "원금" : "총 납입액";
+  $("timingBox").classList.toggle("hide", isDeposit);
+  $("customTaxBox").classList.toggle("hide", state.tax !== "custom");
+  $("methodSeg").querySelector('[data-val="yearly"]').classList.toggle("hide", !isDeposit);
+  if (!isDeposit && state.method === "yearly") {
+    state.method = "monthly";
+    $("methodSeg").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.val === "monthly"));
+  }
+  $("bigLabel").textContent = LABEL[state.method] + " 기준 세후";
+
+  const principal = principalOf(amount, months);
+  const cur = netOf(amount, rate, months, state.method);
+
+  $("net").textContent = won(principal + cur.net);
+  $("principal").textContent = won(principal);
+  $("interest").textContent = won(cur.gross);
+  if (cur.tax.custom) {
+    $("incomeTax").textContent = "−" + won(cur.tax.total) + " (입력 세율)";
+    $("localTax").textContent = "−" + won(0);
+  } else {
+    $("incomeTax").textContent = "−" + won(cur.tax.income);
+    $("localTax").textContent = "−" + won(cur.tax.local);
+  }
+  $("taxSum").textContent = "−" + won(cur.tax.total);
+  $("netInterest").textContent = won(cur.net);
+
+  const years = months / 12;
+  const yieldRate = principal > 0 ? (cur.net / principal) / years * 100 : 0;
+  $("yieldLabel").textContent = isDeposit ? "세후 연 수익률" : "세후 연 수익률 (총 납입액 기준)";
+  $("yield").textContent = pct(yieldRate);
+
+  // 단리 vs 복리 비교
+  const rows = methodsForMode().map(m => {
+    const r = netOf(amount, rate, months, m);
+    return { m: m, g: r.gross, t: r.tax.total, n: r.net };
+  });
+  $("compareBody").innerHTML = rows.map(r => {
+    const cls = r.m === state.method ? "pick" : "";
+    return "<tr class='" + cls + "'><td>" + LABEL[r.m] + "</td><td>" + won(r.g) + "</td><td>−" + won(r.t) + "</td><td>" + won(principal + r.n) + "</td></tr>";
+  }).join("");
+
+  const best = rows.reduce((a, b) => (b.n > a.n ? b : a), rows[0]);
+  const worst = rows.reduce((a, b) => (b.n < a.n ? b : a), rows[0]);
+  const diff = best.n - worst.n;
+  $("compareNote").textContent = diff > 0
+    ? LABEL[best.m] + "가 " + LABEL[worst.m] + "보다 세후 이자가 " + won(diff) + " 더 많습니다 (기간 " + months + "개월, 연 " + rate + "%)."
+    : "이 조건에서는 방식에 따른 차이가 없습니다.";
+
+  // 기간별 비교
+  const periods = [6, 12, 24, 36];
+  if (!periods.includes(months)) periods.push(months);
+  periods.sort((a, b) => a - b);
+  $("periodBody").innerHTML = periods.map(m => {
+    const s = netOf(amount, rate, m, "simple").net;
+    const c = netOf(amount, rate, m, "monthly").net;
+    return "<tr class='" + (m === months ? "now" : "") + "'><td>" + m + "개월</td><td>" + won(s) + "</td><td>" + won(c) + "</td><td>" + (c - s >= 0 ? "+" : "−") + won(Math.abs(c - s)) + "</td></tr>";
+  }).join("");
+}
+
+bindSeg("modeSeg", "mode", val => {
+  // 기본값이 그대로일 때만 금액 기본값을 모드에 맞게 바꿔준다
+  const amt = Number($("amount").value);
+  if (val === "saving" && amt === 10000000) $("amount").value = 500000;
+  if (val === "deposit" && amt === 500000) $("amount").value = 10000000;
+});
+bindSeg("timingSeg", "timing");
+bindSeg("taxSeg", "tax");
+bindSeg("methodSeg", "method");
+
+["amount", "rate", "months", "taxRate"].forEach(id => $(id).addEventListener("input", render));
+render();
+</script>
+</body>
+</html>
