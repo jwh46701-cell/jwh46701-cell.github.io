@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="기존 보유 수량·평균단가에 추가 매수 가격과 수량(또는 예산)을 넣으면 주식 물타기 후 새 평균단가, 총 투자금, 현재 수익률, 본전 도달 상승률, 목표 수익률 매도가와 -7% 손절가를 계산합니다. 원화·달러 전환, 2026년 증권거래세율과 매도 수수료 반영, 매수가·투자 규모별 시뮬레이션 제공.">
+<title>주식 물타기 · 평균단가 계산기 (2026)</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#14171a; --sub:#5c6470; --line:#e5e7eb; --accent:#15803d; --soft:#dcfce7; --accent2:#1d4ed8; --soft2:rgba(29,78,216,.07); --warn:#b45309; --cut:#b91c1c; --softcut:rgba(185,28,28,.07); color-scheme:light dark; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111315; --card:#1a1d21; --ink:#f3f4f6; --sub:#9ca3af; --line:#2a2f36; --accent:#22c55e; --soft:rgba(34,197,94,.16); --accent2:#60a5fa; --soft2:rgba(96,165,250,.14); --warn:#fbbf24; --cut:#f87171; --softcut:rgba(248,113,113,.12); }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif; background:var(--bg); color:var(--ink); padding:20px 16px 40px; }
+  .wrap { max-width:540px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+  h1 { font-size:20px; margin:0 0 6px; letter-spacing:-.01em; line-height:1.35; }
+  h2 { font-size:15px; margin:0 0 12px; }
+  p { font-size:13px; color:var(--sub); margin:0 0 16px; line-height:1.55; }
+  label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+  .hint { font-size:11.5px; color:var(--sub); font-weight:400; margin-left:4px; }
+  input, select { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font-size:15px; margin-bottom:14px; font-variant-numeric:tabular-nums; font-family:inherit; }
+  input:focus, select:focus { outline:2px solid var(--accent); outline-offset:-1px; }
+  .two { display:flex; gap:10px; }
+  .two > div { flex:1; min-width:0; }
+  .mini { font-size:11.5px; color:var(--sub); margin:-6px 0 14px; line-height:1.5; }
+  .check { display:flex; align-items:flex-start; gap:10px; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); margin-bottom:14px; cursor:pointer; }
+  .check input[type=checkbox] { width:18px; height:18px; margin:2px 0 0; flex:none; accent-color:var(--accent); }
+  .check span { font-size:13px; font-weight:600; line-height:1.45; }
+  .check span small { display:block; font-size:11px; font-weight:400; color:var(--sub); margin-top:2px; line-height:1.45; }
+  .unit { position:relative; }
+  .unit input { padding-right:36px; margin-bottom:0; }
+  .unit span { position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:12.5px; color:var(--sub); pointer-events:none; }
+  .seg { display:flex; gap:8px; margin-bottom:16px; }
+  .seg button { flex:1; padding:10px 8px; border:1px solid var(--line); background:var(--bg); color:var(--sub); border-radius:10px; font-size:13px; font-weight:600; font-family:inherit; cursor:pointer; }
+  .seg button.on { border-color:var(--accent); color:var(--accent); background:var(--soft); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:-6px 0 14px; }
+  .chips button { padding:6px 10px; border:1px solid var(--line); background:var(--bg); color:var(--sub); border-radius:999px; font-size:11.5px; font-weight:600; font-family:inherit; cursor:pointer; font-variant-numeric:tabular-nums; }
+  .chips button.on { border-color:var(--accent); color:var(--accent); background:var(--soft); }
+  .res { background:var(--soft); border-radius:14px; padding:16px; }
+  .big { text-align:center; padding:4px 0 14px; border-bottom:1px dashed rgba(21,128,61,.35); margin-bottom:12px; }
+  .big span { display:block; font-size:12.5px; color:var(--sub); margin-bottom:4px; }
+  .big strong { font-size:27px; color:var(--accent); letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .big em { display:block; font-size:11.5px; color:var(--sub); font-style:normal; margin-top:5px; line-height:1.5; }
+  .row { display:flex; justify-content:space-between; gap:10px; font-size:13.5px; padding:5px 0; }
+  .row span { color:var(--sub); }
+  .row strong { font-variant-numeric:tabular-nums; font-weight:600; text-align:right; }
+  .row strong.cut { color:var(--cut); }
+  .row strong.good { color:var(--accent); }
+  .row strong.small { font-size:12.5px; font-weight:500; }
+  .row small { display:block; font-size:10.5px; color:var(--sub); font-weight:400; margin-top:2px; }
+  .sep { border-top:1px solid rgba(0,0,0,.07); margin:8px 0; }
+  @media (prefers-color-scheme: dark) { .sep { border-top-color:rgba(255,255,255,.09); } }
+  .res.plain { background:var(--bg); }
+  .warn { margin-top:12px; font-size:12px; line-height:1.6; color:var(--warn); background:rgba(180,83,9,.08); border-radius:10px; padding:10px 12px; }
+  @media (prefers-color-scheme: dark) { .warn { background:rgba(251,191,36,.12); } }
+  table { width:100%; border-collapse:collapse; font-size:12px; margin-top:4px; }
+  th, td { padding:8px 3px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; vertical-align:bottom; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--sub); font-weight:600; font-size:11px; line-height:1.35; }
+  tr:last-child td { border-bottom:none; }
+  tr.pick td { color:var(--accent); font-weight:700; background:var(--soft2); }
+  td small { display:block; font-size:10px; color:var(--sub); font-weight:400; }
+  td.cut { color:var(--cut); }
+  td.good { color:var(--accent); }
+  .note { font-size:11.5px; color:var(--sub); line-height:1.65; }
+  ul { padding-left:16px; margin:0; }
+  .note li { margin-bottom:5px; }
+  details { margin-top:4px; }
+  details summary { font-size:13px; font-weight:600; color:var(--accent2); cursor:pointer; padding:4px 0; }
+  details[open] summary { margin-bottom:10px; }
+  .hide { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>📉 주식 물타기 · 평균단가 계산기</h1>
+    <p>보유 중인 주식에 추가 매수를 더했을 때 새 평균단가와 본전 도달 상승률, 목표 수익률 매도가, -7% 손절가를 한 번에 계산합니다. 원화·달러 모두 지원하고, 2026년 증권거래세율과 매도 수수료까지 반영해 실질 본전가를 보여줍니다.</p>
+
+    <label>통화</label>
+    <div class="seg" id="curSeg">
+      <button type="button" data-cur="KRW" class="on">원화 (국내 주식)</button>
+      <button type="button" data-cur="USD">달러 (미국 주식)</button>
+    </div>
+
+    <div class="two">
+      <div class="unit">
+        <label for="qty">보유 수량</label>
+        <input id="qty" type="number" value="100" min="0" max="1000000000" step="any" inputmode="decimal" aria-label="보유 수량">
+        <span>주</span>
+      </div>
+      <div class="unit">
+        <label for="avg">평균 매수 단가</label>
+        <input id="avg" type="number" value="50000" min="0" max="1000000000" step="any" inputmode="decimal" aria-label="평균 매수 단가">
+        <span id="avgUnit">원</span>
+      </div>
+    </div>
+    <div class="unit">
+      <label for="price">현재가 <span class="hint">수익률·본전 계산에 사용</span></label>
+      <input id="price" type="number" value="40000" min="0" max="1000000000" step="any" inputmode="decimal" aria-label="현재가">
+      <span id="priceUnit">원</span>
+    </div>
+    <div id="fxWrap" class="unit hide">
+      <label for="fx">환율 <span class="hint">1달러 = ? 원</span></label>
+      <input id="fx" type="number" value="1400" min="1" max="100000" step="1" inputmode="numeric" aria-label="원달러 환율">
+      <span>원</span>
+    </div>
+    <p class="mini" id="holdLine">—</p>
+  </div>
+
+  <div class="card">
+    <h2>추가 매수 (물타기)</h2>
+
+    <label>매수 방식</label>
+    <div class="seg" id="modeSeg">
+      <button type="button" data-mode="budget" class="on">예산으로 사기</button>
+      <button type="button" data-mode="qty">가격·수량 입력</button>
+    </div>
+
+    <label for="addPrice">추가 매수 가격</label>
+    <input id="addPrice" type="number" value="35000" min="0" max="1000000000" step="any" inputmode="decimal">
+    <div class="chips" id="priceChips"></div>
+
+    <div id="budgetWrap">
+      <div class="unit">
+        <label for="budget">추가 투입 예산</label>
+        <input id="budget" type="number" value="1000000" min="0" max="1000000000000" step="any" inputmode="decimal">
+        <span id="budgetUnit">원</span>
+      </div>
+      <label class="check" for="lotOne">
+        <input id="lotOne" type="checkbox" checked>
+        <span>1주 단위로만 매수 <small>국내 주식은 소수점 매수가 안 되므로 예산에 들어가는 만큼만 내림 계산합니다. 미국 주식 소수점 매수는 해제하세요.</small></span>
+      </label>
+    </div>
+
+    <div id="qtyWrap" class="hide">
+      <div class="unit">
+        <label for="addQty">추가 매수 수량</label>
+        <input id="addQty" type="number" value="28" min="0" max="1000000000" step="any" inputmode="decimal">
+        <span>주</span>
+      </div>
+    </div>
+    <p class="mini" id="addLine">—</p>
+  </div>
+
+  <div class="card">
+    <h2>목표가 · 손절가 기준</h2>
+    <label for="targetRate">목표 수익률 <span class="hint">새 평단 대비</span></label>
+    <div class="two" style="margin-bottom:14px">
+      <div class="unit" style="flex:0 0 40%">
+        <input id="targetRate" type="number" value="10" min="0" max="1000" step="0.1" inputmode="decimal">
+        <span>%</span>
+      </div>
+      <div style="flex:1"></div>
+    </div>
+    <div class="chips" id="targetChips">
+      <button type="button" data-r="5">+5%</button>
+      <button type="button" data-r="10" class="on">+10%</button>
+      <button type="button" data-r="15">+15%</button>
+      <button type="button" data-r="20">+20%</button>
+      <button type="button" data-r="30">+30%</button>
+    </div>
+
+    <div class="unit">
+      <label for="stopRate">손절 기준 <span class="hint">새 평단 대비 하락률</span></label>
+      <input id="stopRate" type="number" value="7" min="0" max="100" step="0.1" inputmode="decimal">
+      <span>%</span>
+    </div>
+
+    <details>
+      <summary>세금 · 수수료 설정 (2026년 기준)</summary>
+      <div class="two">
+        <div class="unit">
+          <label for="buyFee">매수 수수료율</label>
+          <input id="buyFee" type="number" value="0.015" min="0" max="10" step="0.001" inputmode="decimal">
+          <span>%</span>
+        </div>
+        <div class="unit">
+          <label for="sellFee">매도 세금·수수료율</label>
+          <input id="sellFee" type="number" value="0.215" min="0" max="10" step="0.001" inputmode="decimal">
+          <span>%</span>
+        </div>
+      </div>
+      <label class="check" for="reflectCost" style="margin-top:12px">
+        <input id="reflectCost" type="checkbox">
+        <span>세금·수수료 반영 <small>켜면 매수 수수료를 넣은 실질 평단과, 매도 비용을 뺀 뒤 손익분기(본전)가 되는 가격으로 본전·목표가를 계산합니다.</small></span>
+      </label>
+      <p class="mini" style="margin:0">기본값 — 국내: 매수 0.015%, 매도 0.215%(증권거래세 0.05% + 농어촌특별세 0.15% + 수수료 0.015%) / 해외: 매수·매도 0.25% 안팎. 증권사별로 다르니 실제 요율로 바꿔 주세요.</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>물타기 결과</h2>
+    <div class="res">
+      <div class="big">
+        <span>새 평균단가</span>
+        <strong id="avgBig">—</strong>
+        <em id="avgSub"></em>
+      </div>
+      <div class="row"><span>보유 수량</span><strong id="qtyOut">—</strong></div>
+      <div class="row"><span>총 투자금 <small id="costNote"></small></span><strong id="costOut">—</strong></div>
+      <div class="row"><span>평단가 변동</span><strong id="avgChg">—</strong></div>
+      <div class="sep"></div>
+      <div class="row"><span>현재가 <small>입력값</small></span><strong id="nowOut">—</strong></div>
+      <div class="row"><span>평가금액 <small>현재가 기준</small></span><strong id="evalOut">—</strong></div>
+      <div class="row"><span>평가손익</span><strong id="plOut">—</strong></div>
+      <div class="row"><span>수익률 <small>평단 대비</small></span><strong id="retOut">—</strong></div>
+    </div>
+    <p class="note" id="insight" style="margin:12px 0 0"></p>
+    <div class="warn hide" id="warnBox"></div>
+  </div>
+
+  <div class="card">
+    <h2>본전가 · 목표가 · 손절가</h2>
+    <div class="res">
+      <div class="row"><span>본전가 <small id="beNote"></small></span><strong class="good" id="beOut">—</strong></div>
+      <div class="row"><span>본전 도달 상승률 <small>현재가 대비</small></span><strong id="bePct">—</strong></div>
+      <div class="sep"></div>
+      <div class="row"><span>목표 수익률 매도가 <small id="tNote"></small></span><strong class="good" id="tOut">—</strong></div>
+      <div class="row"><span>목표 도달 시 평가손익</span><strong id="tPl">—</strong></div>
+      <div class="sep"></div>
+      <div class="row"><span>손절가 <small id="sNote"></small></span><strong class="cut" id="sOut">—</strong></div>
+      <div class="row"><span>손절 시 예상 손실</span><strong class="cut" id="sLoss">—</strong></div>
+      <div class="row"><span>현재가 → 손절가</span><strong id="sGap">—</strong></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>물타기 전 vs 후</h2>
+    <table>
+      <thead><tr><th>구분</th><th>물타기 전</th><th>물타기 후</th></tr></thead>
+      <tbody id="cmpBody"></tbody>
+    </table>
+    <p class="note" style="margin:10px 0 0" id="cmpNote"></p>
+  </div>
+
+  <div class="card">
+    <h2>추가 매수 가격대별</h2>
+    <table>
+      <thead><tr><th>매수가</th><th id="simQtyTh">수량</th><th>투입금액</th><th>새 평단</th><th>평단 변동</th><th>본전 상승률</th></tr></thead>
+      <tbody id="simBody"></tbody>
+    </table>
+    <p class="note" style="margin:10px 0 0" id="simNote"></p>
+  </div>
+
+  <div class="card">
+    <h2>투자 규모별 (내 매수가 기준)</h2>
+    <table>
+      <thead><tr><th>추가 투입</th><th>수량</th><th>새 평단</th><th>평단 변동</th><th>총 투자금</th><th>본전 상승률</th></tr></thead>
+      <tbody id="scaleBody"></tbody>
+    </table>
+    <p class="note" style="margin:10px 0 0" id="scaleNote"></p>
+  </div>
+
+  <div class="card">
+    <h2>계산 과정</h2>
+    <div id="stepRows"></div>
+    <p class="note" id="stepNote" style="margin:12px 0 0"></p>
+  </div>
+
+  <div class="card">
+    <h2>계산 기준</h2>
+    <div class="note">
+      <ul>
+        <li><b>새 평균단가</b> = (기존 매입금액 + 추가 매입금액) ÷ (기존 수량 + 추가 수량). 기존 매입금액은 입력한 <b>보유 수량 × 평균단가</b>로 계산하므로, 실제 매입 총액(수수료·환전 포함)과는 조금 다를 수 있습니다.</li>
+        <li><b>예산으로 사기</b>는 추가 수량 = 예산 ÷ 매수가로 계산합니다. 1주 단위 매수를 켜면 소수점을 버려 실제 투입금액이 예산보다 작아집니다(예: 예산 100만원, 매수가 3만 5천원 → 28주, 투입 98만원).</li>
+        <li><b>본전가</b>는 새 평단과 같습니다. 세금·수수료 반영을 켜면 매수 수수료를 더한 실질 평단에서 매도 비용을 뺀 뒤 본전이 되는 가격(평단 ÷ (1 − 매도비용률))으로 계산합니다.</li>
+        <li><b>본전 도달 상승률</b> = (본전가 ÷ 현재가 − 1) × 100. 현재가가 이미 본전가보다 높으면 음수, 즉 "이미 이익 구간"으로 표시됩니다.</li>
+        <li><b>목표 수익률 매도가</b> = 새 평단 × (1 + 목표 수익률). <b>손절가</b> = 새 평단 × (1 − 손절률). 원화는 원 단위로 반올림했고, 실제 주문 가격은 호가 단위에 맞춰 달라집니다.</li>
+        <li><b>2026년 증권거래세</b>(2026. 1. 1. 이후 양도분, 증권거래세법 시행령 제5조·대통령령 제36001호): 코스피 0.05% + 농어촌특별세 0.15% = 매도 시 0.20%, 코스닥·K-OTC 0.20%, 코넥스 0.10%. 2025년까지는 코스피 0%(농특세만), 코스닥 0.15%였습니다. ETF·ETN·채권은 거래세가 없어 실제 비용이 더 낮습니다.</li>
+        <li><b>미국 주식</b>은 증권거래세가 없고 온라인 수수료가 0.25% 안팎입니다(환전 스프레드 별도). 양도차익은 연 250만원 기본공제 후 22%(소득세 20% + 지방소득세 2%)로 분리과세되지만 연 단위 결산이라 이 계산기의 본전가에는 넣지 않았습니다.</li>
+        <li><b>물타기의 한계</b>: 평단가는 낮아지지만 총 투자금이 늘고, 주가가 더 떨어질 때 손실 절대액도 커집니다. 아래 "물타기 전 vs 후"에서 손실 규모가 어떻게 달라지는지 확인하고, 미리 정한 금액을 나눠 사는 분할 매수와 손절 기준을 함께 세워 두세요.</li>
+        <li>참고용 계산이며 투자 권유가 아닙니다. 실제 수수료·세금·환율은 증권사와 시장 상황에 따라 달라집니다.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const INPUT_IDS = ["qty", "avg", "price", "addPrice", "addQty", "budget", "fx", "buyFee", "sellFee"];
+const DEFAULTS = {
+  KRW: { qty: "100", avg: "50000", price: "40000", addPrice: "35000", addQty: "28", budget: "1000000", fx: "1400", buyFee: "0.015", sellFee: "0.215" },
+  USD: { qty: "10", avg: "150", price: "120", addPrice: "105", addQty: "9", budget: "1000", fx: "1400", buyFee: "0.25", sellFee: "0.25" }
+};
+let cur = "KRW", mode = "budget", fx = 1400;
+const saved = { KRW: Object.assign({}, DEFAULTS.KRW), USD: Object.assign({}, DEFAULTS.USD) };
+
+/* ---------- 서식 ---------- */
+const isKRW = () => cur === "KRW";
+const nKR = v => Math.round(v).toLocaleString("ko-KR");
+const nUS = v => v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function money(v) {
+  if (!isFinite(v)) return "—";
+  return isKRW() ? nKR(v) + "원" : "$" + nUS(v);
+}
+function moneyS(v) {
+  if (!isFinite(v) || Math.abs(v) < 0.005) return money(0);
+  return (v < 0 ? "−" : "+") + money(Math.abs(v));
+}
+function priceF(v) {
+  if (!isFinite(v)) return "—";
+  return isKRW() ? v.toLocaleString("ko-KR", { maximumFractionDigits: 2 }) + "원" : "$" + nUS(v);
+}
+function qtyF(v) {
+  if (!isFinite(v)) return "—";
+  return v.toLocaleString(isKRW() ? "ko-KR" : "en-US", { maximumFractionDigits: 4 });
+}
+function pctF(v, d) {
+  if (!isFinite(v)) return "—";
+  const s = Math.abs(v).toFixed(d === undefined ? 1 : d) + "%";
+  if (v > 1e-9) return "+" + s;
+  if (v < -1e-9) return "−" + s;
+  return s;
+}
+function roundP(v) { return isKRW() ? Math.round(v) : Math.round(v * 100) / 100; }
+function approxKRW(v) {
+  if (isKRW() || !isFinite(v)) return "";
+  return " ≈ " + nKR(v * fx) + "원";
+}
+
+/* ---------- 입력 ---------- */
+function read() {
+  const n = (id, min, max) => {
+    const el = $(id);
+    let v = el.value === "" ? NaN : Number(el.value);
+    if (!isFinite(v)) v = 0;
+    return Math.max(min, Math.min(max, v));
+  };
+  fx = n("fx", 1, 100000) || 1;
+  return {
+    qty0: n("qty", 0, 1e9),
+    avg0: n("avg", 0, 1e9),
+    now: n("price", 0, 1e9),
+    p: n("addPrice", 0, 1e9),
+    qIn: n("addQty", 0, 1e9),
+    budget: n("budget", 0, 1e12),
+    buyFee: n("buyFee", 0, 10) / 100,
+    sellFee: n("sellFee", 0, 10) / 100,
+    lot: $("lotOne").checked,
+    reflect: $("reflectCost").checked,
+    targetRate: n("targetRate", 0, 1000),
+    stopRate: n("stopRate", 0, 100)
+  };
+}
+
+function compute(s) {
+  const cost0 = s.qty0 * s.avg0;
+  let addQty, addCost;
+  if (mode === "budget") {
+    addQty = s.p > 0 ? s.budget / s.p : 0;
+    if (s.lot) addQty = Math.floor(addQty + 1e-9);
+    addCost = addQty * s.p;
+  } else {
+    addQty = s.qIn;
+    addCost = addQty * s.p;
+  }
+  const qty1 = s.qty0 + addQty;
+  const cost1 = cost0 + addCost;
+  const avg1 = qty1 > 0 ? cost1 / qty1 : 0;
+  const cost1Fee = cost0 + addCost * (1 + s.buyFee);
+  const avgFee = qty1 > 0 ? cost1Fee / qty1 : 0;
+  const basis = s.reflect ? avgFee : avg1;
+  const denom = Math.max(1e-9, 1 - s.sellFee);
+  const beP = s.reflect ? basis / denom : avg1;
+  const tRate = s.targetRate / 100;
+  const targetP = s.reflect ? basis * (1 + tRate) / denom : avg1 * (1 + tRate);
+  const stopP = basis * (1 - s.stopRate / 100);
+  return { cost0: cost0, addQty: addQty, addCost: addCost, qty1: qty1, cost1: cost1, avg1: avg1, avgFee: avgFee, basis: basis, beP: beP, targetP: targetP, stopP: stopP, tRate: tRate };
+}
+
+/* ---------- 칩 ---------- */
+function buildPriceChips() {
+  const now = Number($("price").value) || 0;
+  const box = $("priceChips");
+  if (now <= 0) { box.innerHTML = ""; return; }
+  box.innerHTML = [-3, -5, -10, -15, -20].map(function (m) {
+    const p = roundP(now * (1 + m / 100));
+    return '<button type="button" data-p="' + p + '">' + m + "% " + priceF(p) + "</button>";
+  }).join("");
+}
+
+/* ---------- 렌더 ---------- */
+function render() {
+  const s = read();
+  const r = compute(s);
+  const now = s.now;
+  buildPriceChips();
+
+  document.querySelectorAll("#priceChips button").forEach(function (b) {
+    const v = Number(b.dataset.p);
+    b.classList.toggle("on", Math.abs(v - s.p) < (isKRW() ? 1 : 0.011));
+  });
+  document.querySelectorAll("#targetChips button").forEach(function (b) {
+    b.classList.toggle("on", Math.abs(Number(b.dataset.r) - s.targetRate) < 1e-9);
+  });
+
+  // 단위
+  $("avgUnit").textContent = isKRW() ? "원" : "$";
+  $("priceUnit").textContent = isKRW() ? "원" : "$";
+  $("budgetUnit").textContent = isKRW() ? "원" : "$";
+
+  // 보유 요약
+  if (s.qty0 > 0 && s.avg0 > 0) {
+    const eval0 = s.qty0 * now;
+    const pl0 = eval0 - r.cost0;
+    $("holdLine").textContent = "현재 보유: " + qtyF(s.qty0) + "주 × " + priceF(s.avg0) + " = " + money(r.cost0) +
+      (now > 0 ? " · 평가 " + money(eval0) + " (" + moneyS(pl0) + ", " + pctF(now / s.avg0 * 100 - 100) + ")" : " · 현재가를 입력하면 평가손익이 나옵니다");
+  } else {
+    $("holdLine").textContent = "기존 보유가 없으면 추가 매수만으로 평단가를 계산합니다.";
+  }
+
+  // 추가 매수 요약
+  if (r.addQty > 0) {
+    $("addLine").textContent = "추가 매수 " + qtyF(r.addQty) + "주 × " + priceF(s.p) + " = " + money(r.addCost) +
+      (r.cost0 > 0 ? " (기존 투자금의 " + Math.round(r.addCost / r.cost0 * 100) + "%)" : "") +
+      (mode === "budget" && s.lot ? " · 예산 " + money(s.budget) + " 중 " + money(s.budget - r.addCost) + " 남음" : "");
+  } else {
+    $("addLine").textContent = s.p <= 0 ? "추가 매수 가격을 입력하세요." : "추가 매수 수량이 0입니다. 예산이나 수량을 늘려 보세요.";
+  }
+
+  // 결과
+  $("avgBig").textContent = priceF(r.avg1);
+  const d = s.avg0 > 0 ? (r.avg1 / s.avg0 - 1) * 100 : NaN;
+  $("avgSub").textContent = (s.avg0 > 0 ? "기존 " + priceF(s.avg0) + " → " + priceF(r.avg1) + " · " + pctF(d, 2) : "총 " + money(r.cost1) + " ÷ " + qtyF(r.qty1) + "주") + approxKRW(r.avg1);
+
+  $("qtyOut").textContent = qtyF(s.qty0) + "주 → " + qtyF(r.qty1) + "주 (+" + qtyF(r.addQty) + ")";
+  $("costOut").textContent = money(r.cost1) + approxKRW(r.cost1);
+  $("costNote").textContent = "기존 " + money(r.cost0) + " + 추가 " + money(r.addCost);
+  $("avgChg").textContent = s.avg0 > 0 ? moneyS(r.avg1 - s.avg0) + " (" + pctF(d, 2) + ")" : "—";
+  $("avgChg").className = d < 0 ? "good" : "";
+  $("nowOut").textContent = priceF(now);
+  $("evalOut").textContent = now > 0 ? money(r.qty1 * now) + approxKRW(r.qty1 * now) : "—";
+  const pl1 = r.qty1 * now - r.cost1;
+  $("plOut").textContent = now > 0 ? moneyS(pl1) : "—";
+  $("plOut").className = pl1 < 0 ? "cut" : "good";
+  const ret1 = r.avg1 > 0 && now > 0 ? (now / r.avg1 - 1) * 100 : NaN;
+  $("retOut").textContent = isFinite(ret1) ? pctF(ret1) : "—";
+  $("retOut").className = ret1 < 0 ? "cut" : "good";
+
+  // 본전 · 목표 · 손절
+  $("beNote").textContent = s.reflect ? "매수 수수료 반영 평단 " + priceF(r.basis) + "에서 매도 비용 차감" : "= 새 평단";
+  $("beOut").textContent = priceF(roundP(r.beP));
+  let bePct = NaN;
+  if (now > 0 && r.beP > 0) bePct = (r.beP / now - 1) * 100;
+  $("bePct").textContent = isFinite(bePct) ? pctF(bePct) + (bePct <= 0 ? " (이미 본전 위)" : "") : "—";
+  $("bePct").className = isFinite(bePct) && bePct <= 0 ? "good" : "";
+
+  $("tNote").textContent = "새 평단 × (1 + " + s.targetRate + "%)";
+  $("tOut").textContent = priceF(roundP(r.targetP));
+  const cost1Fee = r.cost0 + r.addCost * (1 + s.buyFee);
+  const tPl = s.reflect ? r.qty1 * r.targetP * (1 - s.sellFee) - cost1Fee : r.qty1 * (r.targetP - r.avg1);
+  $("tPl").textContent = r.qty1 > 0 && r.targetP > 0 ? moneyS(tPl) : "—";
+  $("tPl").className = tPl < 0 ? "cut" : "good";
+
+  $("sNote").textContent = "새 평단 × (1 − " + s.stopRate + "%)";
+  $("sOut").textContent = priceF(roundP(r.stopP));
+  const sLoss = r.qty1 * (roundP(r.stopP) - r.basis);
+  $("sLoss").textContent = r.qty1 > 0 ? moneyS(sLoss) + " (" + pctF(-s.stopRate) + ")" : "—";
+  const gap = now > 0 && r.stopP > 0 ? (r.stopP / now - 1) * 100 : NaN;
+  $("sGap").textContent = isFinite(gap) ? pctF(gap) + (gap >= 0 ? " (이미 손절가 아래)" : "") : "—";
+  $("sGap").className = isFinite(gap) && gap >= 0 ? "cut" : "";
+
+  // 해설
+  let msg = "";
+  if (s.qty0 > 0 && s.avg0 > 0 && r.addQty > 0) {
+    msg = "평단가가 " + priceF(s.avg0) + "에서 " + priceF(r.avg1) + "으로 " + Math.abs(d).toFixed(1) + "% 낮아집니다.";
+    if (now > 0) {
+      const beBefore = (s.avg0 / now - 1) * 100;
+      const beAfter = (r.beP / now - 1) * 100;
+      msg += " 본전 도달 상승률은 " + pctF(beBefore) + "에서 " + pctF(beAfter) + "로 " + Math.abs(beAfter - beBefore).toFixed(1) + "%p 줄어듭니다.";
+    }
+    if (s.p > 0) {
+      const cmpP = roundP(s.p * 0.8);
+      const lossBefore = s.qty0 * (cmpP - s.avg0);
+      const lossAfter = r.qty1 * (cmpP - r.basis);
+      msg += " 대신 보유 수량이 " + qtyF(s.qty0) + "주에서 " + qtyF(r.qty1) + "주로 늘어, 매수가 아래로 떨어질 때 1원 하락당 손실이 " + qtyF(s.qty0) + "원에서 " + qtyF(r.qty1) + "원씩 커집니다" +
+        (lossBefore < 0 && lossAfter < 0 ? " (예: " + priceF(cmpP) + "까지 하락하면 " + money(Math.abs(lossBefore)) + " → " + money(Math.abs(lossAfter)) + ")" : "") + ".";
+    }
+  } else if (s.qty0 <= 0) {
+    msg = "기존 보유 없이 추가 매수만 계산한 결과입니다. 보유 수량과 평단가를 넣으면 물타기 효과를 비교할 수 있습니다.";
+  }
+  $("insight").textContent = msg;
+
+  // 경고
+  const warns = [];
+  if (s.qty0 > 0 && s.avg0 <= 0) warns.push("평균 매수 단가를 입력해야 새 평단가와 수익률이 계산됩니다.");
+  if (mode === "budget" && s.p > 0 && r.addQty <= 0 && s.budget > 0) warns.push(s.lot
+    ? "예산 " + money(s.budget) + "으로는 1주(" + priceF(s.p) + ")도 살 수 없습니다. 예산을 늘리거나 1주 단위 옵션을 해제하세요."
+    : "예산이 매수가보다 작아 추가 매수 수량이 0입니다.");
+  if (mode === "qty" && r.addQty <= 0) warns.push("추가 매수 수량이 0이라 평단가가 그대로입니다.");
+  if (now <= 0) warns.push("현재가를 입력하면 수익률과 본전 도달 상승률이 계산됩니다.");
+  if (now > 0 && r.stopP > 0 && now < r.stopP) warns.push("현재가(" + priceF(now) + ")가 이미 손절 기준가(" + priceF(roundP(r.stopP)) + ") 아래입니다. 지금 물타기를 하면 손실 구간에서 평단을 낮추는 셈입니다.");
+  if (s.reflect && s.sellFee >= 1) warns.push("매도 세금·수수료율이 1% 이상이면 본전가가 비정상적으로 커집니다. 요율을 확인하세요.");
+  const wb = $("warnBox");
+  if (warns.length) { wb.classList.remove("hide"); wb.innerHTML = warns.join("<br>"); }
+  else { wb.classList.add("hide"); }
+
+  // 비교표
+  const rows = [
+    { n: "보유 수량", a: qtyF(s.qty0) + "주", b: qtyF(r.qty1) + "주" },
+    { n: "평균 단가", a: priceF(s.avg0), b: priceF(r.avg1) },
+    { n: "총 투자금", a: money(r.cost0), b: money(r.cost1) },
+    { n: "평가금액", a: now > 0 ? money(s.qty0 * now) : "—", b: now > 0 ? money(r.qty1 * now) : "—" },
+    { n: "평가손익", a: now > 0 ? moneyS(s.qty0 * now - r.cost0) : "—", b: now > 0 ? moneyS(pl1) : "—", v: now > 0 ? pl1 : NaN },
+    { n: "수익률", a: now > 0 && s.avg0 > 0 ? pctF(now / s.avg0 * 100 - 100) : "—", b: isFinite(ret1) ? pctF(ret1) : "—", v: ret1 },
+    { n: "본전 도달 상승률", a: now > 0 && s.avg0 > 0 ? pctF((s.avg0 / now - 1) * 100) : "—", b: isFinite(bePct) ? pctF(bePct) : "—" }
+  ];
+  $("cmpBody").innerHTML = rows.map(function (row) {
+    const cls = row.v === undefined || !isFinite(row.v) ? "" : (row.v < 0 ? " class='cut'" : " class='good'");
+    return "<tr><td>" + row.n + "</td><td>" + row.a + "</td><td" + cls + ">" + row.b + "</td></tr>";
+  }).join("");
+  $("cmpNote").textContent = now > 0 && s.avg0 > 0
+    ? "총 투자금이 " + money(r.cost1 - r.cost0) + " 늘어난 대신 본전 도달 상승률이 " + pctF((s.avg0 / now - 1) * 100) + " → " + pctF(bePct) + "로 바뀝니다."
+    : "현재가를 입력하면 물타기 전후 수익률과 본전 도달 상승률을 비교할 수 있습니다.";
+
+  // 가격대별 시뮬레이션
+  const simPrices = [];
+  if (now > 0) [0.95, 0.90, 0.85, 0.80, 0.70].forEach(function (m) { simPrices.push(roundP(now * m)); });
+  if (s.p > 0) simPrices.push(roundP(s.p));
+  const uniq = [];
+  simPrices.forEach(function (p) {
+    if (p <= 0) return;
+    if (!uniq.some(function (q) { return Math.abs(q - p) < (isKRW() ? 1 : 0.011); })) uniq.push(p);
+  });
+  uniq.sort(function (a, b) { return b - a; });
+  const simQty = function (p) {
+    if (p <= 0) return 0;
+    if (mode === "budget") { let q = s.budget / p; if (s.lot) q = Math.floor(q + 1e-9); return q; }
+    return s.qIn;
+  };
+  $("simQtyTh").innerHTML = mode === "budget" ? "수량<br>(같은 예산)" : "수량<br>(같은 수량)";
+  $("simBody").innerHTML = uniq.map(function (p) {
+    const q = simQty(p);
+    const c = q * p;
+    const a = s.qty0 + q > 0 ? (r.cost0 + c) / (s.qty0 + q) : 0;
+    const chg = s.avg0 > 0 ? (a / s.avg0 - 1) * 100 : NaN;
+    const beNow = now > 0 && a > 0 ? (a / now - 1) * 100 : NaN;
+    const mine = Math.abs(p - s.p) < (isKRW() ? 1 : 0.011);
+    return "<tr" + (mine ? " class='pick'" : "") + "><td>" + priceF(p) + (mine ? "<small>내 매수가</small>" : "") + "</td>" +
+      "<td>" + qtyF(q) + "</td><td>" + money(c) + "</td><td>" + priceF(a) + "</td>" +
+      "<td" + (chg < 0 ? " class='good'" : "") + ">" + (isFinite(chg) ? pctF(chg, 1) : "—") + "</td>" +
+      "<td>" + (isFinite(beNow) ? pctF(beNow, 1) : "—") + "</td></tr>";
+  }).join("");
+  $("simNote").textContent = now > 0
+    ? "현재가(" + priceF(now) + ") 대비 -5%·-10%·-15%·-20%·-30% 가격에서 " + (mode === "budget" ? "같은 예산(" + money(s.budget) + ")으로" : "같은 수량(" + qtyF(s.qIn) + "주)으로") + " 물타기했을 때입니다. 더 낮게 살수록 평단은 내려가지만, 그만큼 주가가 더 빠졌다는 뜻입니다."
+    : "현재가를 입력하면 가격대별 물타기 결과를 비교할 수 있습니다.";
+
+  // 투자 규모별
+  if (r.cost0 > 0 && s.p > 0) {
+    const ratios = [0.25, 0.5, 1, 2, 3];
+    $("scaleBody").innerHTML = ratios.map(function (ratio) {
+      const amt = r.cost0 * ratio;
+      let q = amt / s.p;
+      if (mode === "budget" && s.lot) q = Math.floor(q + 1e-9);
+      const c = q * s.p;
+      const a = s.qty0 + q > 0 ? (r.cost0 + c) / (s.qty0 + q) : 0;
+      const chg = s.avg0 > 0 ? (a / s.avg0 - 1) * 100 : NaN;
+      const beNow = now > 0 && a > 0 ? (a / now - 1) * 100 : NaN;
+      const near = Math.abs(c - r.addCost) < (isKRW() ? 1 : 0.011);
+      return "<tr" + (near ? " class='pick'" : "") + "><td>" + money(amt) + "<small>기존의 " + Math.round(ratio * 100) + "%</small></td>" +
+        "<td>" + qtyF(q) + "</td><td>" + priceF(a) + "</td>" +
+        "<td" + (chg < 0 ? " class='good'" : "") + ">" + (isFinite(chg) ? pctF(chg, 1) : "—") + "</td>" +
+        "<td>" + money(r.cost0 + c) + "</td>" +
+        "<td>" + (isFinite(beNow) ? pctF(beNow, 1) : "—") + "</td></tr>";
+    }).join("");
+    $("scaleNote").textContent = "내 매수가(" + priceF(s.p) + ") 기준으로 추가 투입 규모만 바꿨을 때입니다. 기존 투자금(" + money(r.cost0) + ")의 25%·50%·100%·200%·300%를 넣는 경우를 비교했습니다.";
+  } else {
+    $("scaleBody").innerHTML = "<tr><td colspan='6' style='text-align:left;color:var(--sub)'>기존 보유와 매수가를 입력하면 표시됩니다.</td></tr>";
+    $("scaleNote").textContent = "";
+  }
+
+  // 계산 과정
+  const steps = [
+    ["기존 매입금액 <small>" + qtyF(s.qty0) + "주 × " + priceF(s.avg0) + "</small>", money(r.cost0), ""],
+    ["추가 매입금액 <small>" + qtyF(r.addQty) + "주 × " + priceF(s.p) + "</small>", money(r.addCost), ""],
+    ["총 투자금 <small>기존 + 추가</small>", money(r.cost1), ""],
+    ["총 보유 수량 <small>" + qtyF(s.qty0) + "주 + " + qtyF(r.addQty) + "주</small>", qtyF(r.qty1) + "주", ""],
+    ["새 평균단가 <small>총 투자금 ÷ 총 보유 수량</small>", priceF(r.avg1), "good"]
+  ];
+  if (s.reflect) {
+    steps.push(["매수 수수료 반영 평단 <small>추가 매수분에 " + (s.buyFee * 100).toFixed(3) + "% 가산</small>", priceF(r.avgFee), ""]);
+    steps.push(["본전가 <small>평단 ÷ (1 − " + (s.sellFee * 100).toFixed(3) + "%)</small>", priceF(roundP(r.beP)), "good"]);
+  } else {
+    steps.push(["본전가 <small>세금·수수료 미반영</small>", priceF(r.avg1), ""]);
+  }
+  steps.push(["본전 도달 상승률 <small>(본전가 ÷ 현재가 − 1) × 100</small>", isFinite(bePct) ? pctF(bePct) : "—", ""]);
+  steps.push(["목표 수익률 매도가 <small>평단 × (1 + " + s.targetRate + "%)</small>", priceF(roundP(r.targetP)), "good"]);
+  steps.push(["손절가 <small>평단 × (1 − " + s.stopRate + "%)</small>", priceF(roundP(r.stopP)), "cut"]);
+  $("stepRows").innerHTML = steps.map(function (row, i) {
+    const sepBefore = (i === 4 || i === steps.length - 2) ? "<div class='sep'></div>" : "";
+    return sepBefore + "<div class='row'><span style='color:var(--sub)'>" + row[0] + "</span><strong class='" + row[2] + "'>" + row[1] + "</strong></div>";
+  }).join("");
+  $("stepNote").innerHTML = s.qty0 > 0 && s.avg0 > 0
+    ? "기존 매입금액 " + money(r.cost0) + "에 " + money(r.addCost) + "을 더해 총 " + money(r.cost1) + ", 수량은 " + qtyF(r.qty1) + "주입니다. 이때 새 평단가는 <b>" + priceF(r.avg1) + "</b>이고, 현재가 " + priceF(now) + " 기준 본전까지 <b>" + (isFinite(bePct) ? pctF(bePct) : "—") + "</b>가 필요합니다."
+    : "보유 수량과 평단가를 입력하면 계산 과정이 채워집니다.";
+}
+
+/* ---------- 이벤트 ---------- */
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll("#modeSeg button").forEach(function (b) { b.classList.toggle("on", b.dataset.mode === m); });
+  $("budgetWrap").classList.toggle("hide", m !== "budget");
+  $("qtyWrap").classList.toggle("hide", m !== "qty");
+  render();
+}
+
+function setCur(c) {
+  INPUT_IDS.forEach(function (id) { saved[cur][id] = $(id).value; });
+  cur = c;
+  INPUT_IDS.forEach(function (id) { $(id).value = saved[c][id]; });
+  document.querySelectorAll("#curSeg button").forEach(function (b) { b.classList.toggle("on", b.dataset.cur === c); });
+  $("fxWrap").classList.toggle("hide", c === "KRW");
+  $("lotOne").checked = c === "KRW";
+  render();
+}
+
+INPUT_IDS.forEach(function (id) { $(id).addEventListener("input", render); });
+["lotOne", "reflectCost"].forEach(function (id) { $(id).addEventListener("change", render); });
+$("priceChips").addEventListener("click", function (e) {
+  const b = e.target.closest("button[data-p]");
+  if (!b) return;
+  $("addPrice").value = b.dataset.p;
+  render();
+});
+$("targetChips").addEventListener("click", function (e) {
+  const b = e.target.closest("button[data-r]");
+  if (!b) return;
+  $("targetRate").value = b.dataset.r;
+  render();
+});
+document.querySelectorAll("#curSeg button").forEach(function (b) {
+  b.addEventListener("click", function () { setCur(b.dataset.cur); });
+});
+$("modeSeg").addEventListener("click", function (e) {
+  const b = e.target.closest("button[data-mode]");
+  if (b) setMode(b.dataset.mode);
+});
+$("budgetWrap").classList.remove("hide");
+$("qtyWrap").classList.add("hide");
+$("fxWrap").classList.add("hide");
+render();
+</script>
+</body>
+</html>
