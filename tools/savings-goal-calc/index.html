@@ -179,7 +179,7 @@
       <div class="row"><span>이자소득세 <small id="taxNote"></small></span><strong class="cut" id="taxOut">—</strong></div>
       <div class="row"><span>세후 이자</span><strong class="good" id="netIntOut">—</strong></div>
       <div class="sep"></div>
-      <div class="row"><span>달성 시점 예상 잔액 <small>세후</small></span><strong id="finalOut">—</strong></div>
+      <div class="row"><span>달성 시점 예상 잔액 <small id="finalNote">세후</small></span><strong id="finalOut">—</strong></div>
       <div class="row"><span>목표 대비</span><strong id="overOut">—</strong></div>
       <div class="row"><span>세후 실효 연 수익률 <small id="effNote"></small></span><strong id="effOut">—</strong></div>
     </div>
@@ -387,6 +387,7 @@ function render() {
   $("taxNote").textContent = s.taxOn ? "이자소득세 15.4%" : "비과세·세전 기준";
   $("netIntOut").textContent = cur ? won(cur.gross - cur.tax) : "—";
 
+  $("finalNote").textContent = s.taxOn ? "세후" : "세전";
   $("finalOut").textContent = cur ? won(cur.balance) : "—";
   $("overOut").textContent = cur ? wonSigned(cur.balance - s.target) : "—";
   $("overOut").className = cur ? (cur.balance - s.target >= 0 ? "good" : "cut") : "";
@@ -408,7 +409,7 @@ function render() {
       const plus = Math.round(s.monthly * 1.1);
       const mPlus = monthsTo(s.target, s.seed, plus, s.rate, method, tr);
       if (mPlus !== null && months - mPlus > 0) {
-        msg += " 월 저축액을 10% 늘려 " + won(plus) + "씩 넣으면 " + (months - mPlus) + "개월(" + periodText(months - mPlus) + ") 앞당겨 " + addMonths(mPlus) + "에 달성합니다.";
+        msg += " 월 저축액을 10% 늘려 " + won(plus) + "씩 넣으면 " + periodText(months - mPlus) + " 앞당겨 " + addMonths(mPlus) + "에 달성합니다.";
       }
     }
   }
@@ -448,7 +449,7 @@ function render() {
     return "<tr" + (isCur ? " class='pick'" : "") + "><td>" + label + "</td>" +
       "<td>" + (mm === null ? "달성 불가" : mm === 0 ? "이미 달성" : periodText(mm) + "<small>" + mm + "개월</small>") + "</td>" +
       "<td>" + dateText(mm) + "</td>" +
-      "<td" + (diff !== null && diff > 0 ? " class='good'" : "") + ">" + (diff !== null && diff > 0 ? diff + "개월<small>" + periodText(diff) + "</small>" : "—") + "</td>" +
+      "<td" + (diff !== null && diff > 0 ? " class='good'" : "") + ">" + (diff !== null && diff > 0 ? (diff >= 12 ? periodText(diff) + "<small>" + diff + "개월</small>" : diff + "개월") : "—") + "</td>" +
       "<td>" + (f ? won(f.principal) : "—") + "</td>" +
       "<td>" + (f ? won(f.gross - f.tax) : "—") + "</td></tr>";
   }).join("");
@@ -458,7 +459,7 @@ function render() {
     if (months !== null && months > 0 && levels.length > 1) {
       const m2 = monthsTo(s.target, s.seed, levels[1], s.rate, method, tr);
       if (m2 !== null && months - m2 > 0) {
-        bn = "월 저축액을 " + won(levels[1]) + "(+" + won(levels[1] - s.monthly) + ")으로 늘리면 " + (months - m2) + "개월(" + periodText(months - m2) + ") 단축됩니다. " + bn;
+        bn = "월 저축액을 " + won(levels[1]) + "(+" + won(levels[1] - s.monthly) + ")으로 늘리면 " + periodText(months - m2) + " 단축됩니다. " + bn;
       }
     }
     $("boostNote").textContent = bn;
@@ -520,7 +521,7 @@ function render() {
     if (method === "monthly") {
       const g = Math.pow(1 + iNet, months);
       seedFV = s.seed * g;
-      contribFV = iNet > 1e-12 ? s.monthly * g * (g - 1) / iNet : s.monthly * months;
+      contribFV = iNet > 1e-12 ? s.monthly * (1 + iNet) * (g - 1) / iNet : s.monthly * months;
     } else {
       seedFV = s.seed * (1 + iNet * months);
       contribFV = s.monthly * (months + iNet * months * (months + 1) / 2);
