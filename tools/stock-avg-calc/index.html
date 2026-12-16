@@ -477,7 +477,7 @@ function render() {
       const cmpP = roundP(s.p * 0.8);
       const lossBefore = s.qty0 * (cmpP - s.avg0);
       const lossAfter = r.qty1 * (cmpP - r.basis);
-      msg += " 대신 보유 수량이 " + qtyF(s.qty0) + "주에서 " + qtyF(r.qty1) + "주로 늘어, 매수가 아래로 떨어질 때 1" + (isKRW() ? "원" : "달러") + " 하락마다 손실이 " + money(s.qty0) + "에서 " + money(r.qty1) + "으로 커집니다" +
+      msg += " 대신 보유 수량이 " + qtyF(s.qty0) + "주 → " + qtyF(r.qty1) + "주로 늘어, 매수가 아래로 1" + (isKRW() ? "원" : "달러") + " 떨어질 때마다 손실 증가액은 " + money(s.qty0) + " → " + money(r.qty1) +
         (lossBefore < 0 && lossAfter < 0 ? ". 예를 들어 " + priceF(cmpP) + "까지 하락하면 손실은 " + money(Math.abs(lossBefore)) + " → " + money(Math.abs(lossAfter)) : "") + ".";
     }
   } else if (s.qty0 <= 0) {
