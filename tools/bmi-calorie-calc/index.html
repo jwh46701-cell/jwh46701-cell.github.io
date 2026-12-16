@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!-- 검색엔진 색인 허용 + 표준 URL + 소셜 공유 메타 -->
+<link rel="canonical" href="https://jwh46701-cell.github.io/tools/bmi-calorie-calc/">
+<meta name="language" content="Korean">
+<meta name="author" content="생활·재테크 미니 툴 모음">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활·재테크 미니 툴 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026 BMI · 기초대사량 · 하루 권장 칼로리 계산기">
+<meta property="og:description" content="키·체중·나이·활동량을 넣으면 BMI와 비만도 판정, 기초대사량(Mifflin-St Jeor), 하루 소비 칼로리(TDEE), 목표 체중까지 걸리는 기간과 단백질·수분 권장량을 한 번에 계산합니다.">
+<meta property="og:url" content="https://jwh46701-cell.github.io/tools/bmi-calorie-calc/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 BMI · 기초대사량 · 하루 권장 칼로리 계산기">
+<meta name="twitter:description" content="키·체중·나이·활동량을 넣으면 BMI와 비만도 판정, 기초대사량(Mifflin-St Jeor), 하루 소비 칼로리(TDEE), 목표 체중까지 걸리는 기간과 단백질·수분 권장량을 한 번에 계산합니다.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BMI·기초대사량·하루 권장 칼로리 계산기","url":"https://jwh46701-cell.github.io/tools/bmi-calorie-calc/","inLanguage":"ko","description":"키·체중·나이·활동량을 넣으면 BMI와 비만도 판정, 기초대사량(Mifflin-St Jeor), 하루 소비 칼로리(TDEE), 목표 체중까지 걸리는 기간과 단백질·수분 권장량을 한 번에 계산합니다.","applicationCategory":"HealthApplication","operatingSystem":"Any","browserRequirements":"JavaScript 지원 브라우저","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","url":"https://jwh46701-cell.github.io/","name":"생활·재테크 미니 툴 모음"},"provider":{"@type":"Organization","name":"생활·재테크 미니 툴 모음","url":"https://jwh46701-cell.github.io/"}}</script>
+<title>2026 BMI · 기초대사량 · 하루 권장 칼로리 계산기</title>
+<meta name="description" content="키·체중·나이·활동량을 넣으면 BMI와 비만도 판정, 기초대사량(Mifflin-St Jeor), 하루 소비 칼로리(TDEE), 목표 체중까지 걸리는 기간과 단백질·수분 권장량을 한 번에 계산합니다.">
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#14171a; --sub:#5c6470; --line:#e5e7eb; --accent:#15803d; --soft:#dcfce7; --warn:#b45309; --blue:#1d4ed8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111315; --card:#1a1d21; --ink:#f3f4f6; --sub:#9ca3af; --line:#2a2f36; --accent:#22c55e; --soft:rgba(34,197,94,.16); --warn:#fbbf24; --blue:#60a5fa; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif; background:var(--bg); color:var(--ink); padding:20px 16px 40px; }
+  .wrap { max-width:540px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+  h1 { font-size:20px; margin:0 0 6px; letter-spacing:-.01em; }
+  h2 { font-size:15px; margin:0 0 12px; }
+  p { font-size:13px; color:var(--sub); margin:0 0 16px; line-height:1.55; }
+  label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+  .hint { font-size:11.5px; color:var(--sub); font-weight:400; margin-left:4px; }
+  input, select { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font-size:15px; margin-bottom:14px; font-variant-numeric:tabular-nums; }
+  input:focus, select:focus { outline:2px solid var(--accent); outline-offset:-1px; }
+  .seg { display:flex; gap:8px; margin-bottom:14px; }
+  .seg label { flex:1; margin:0; font-weight:600; font-size:13.5px; border:1px solid var(--line); border-radius:10px; padding:10px 0; text-align:center; background:var(--bg); cursor:pointer; }
+  .seg input { position:absolute; opacity:0; width:1px; height:1px; margin:0; }
+  .seg input:checked + span { color:var(--accent); }
+  .seg label:has(input:checked) { border-color:var(--accent); background:var(--soft); }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:0 10px; }
+  .res { background:var(--soft); border-radius:14px; padding:16px; }
+  .big { text-align:center; padding:4px 0 14px; border-bottom:1px dashed rgba(21,128,61,.35); margin-bottom:12px; }
+  .big span { display:block; font-size:12.5px; color:var(--sub); margin-bottom:4px; }
+  .big strong { font-size:29px; color:var(--accent); letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .big b.judge { display:inline-block; margin-top:8px; font-size:12.5px; font-weight:700; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:2px 10px; }
+  .big b.judge.warn { color:var(--warn); border-color:var(--warn); }
+  .row { display:flex; justify-content:space-between; gap:10px; font-size:13.5px; padding:5px 0; }
+  .row span { color:var(--sub); }
+  .row strong { font-variant-numeric:tabular-nums; font-weight:600; text-align:right; }
+  .row.cut strong { color:var(--warn); }
+  .sep { border-top:1px solid rgba(0,0,0,.07); margin:8px 0; }
+  @media (prefers-color-scheme: dark) { .sep { border-top-color:rgba(255,255,255,.09); } }
+  .row.total { font-size:15px; font-weight:700; padding-top:8px; }
+  .row.total span { color:var(--ink); }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:4px; }
+  th, td { padding:8px 4px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--sub); font-weight:600; font-size:12px; }
+  tr:last-child td { border-bottom:none; }
+  tr.on td { font-weight:700; color:var(--accent); }
+  .bar { height:8px; border-radius:999px; background:linear-gradient(90deg,#60a5fa 0%,#22c55e 31%,#facc15 44%,#f97316 62%,#ef4444 100%); position:relative; margin:6px 0 20px; }
+  .bar i { position:absolute; top:-3px; width:3px; height:14px; border-radius:2px; background:var(--ink); transform:translateX(-50%); }
+  .bar span { position:absolute; top:12px; font-size:10.5px; color:var(--sub); transform:translateX(-50%); white-space:nowrap; font-style:normal; }
+  .note { font-size:11.5px; color:var(--sub); line-height:1.65; }
+  .note li { margin-bottom:5px; }
+  ul { padding-left:16px; margin:0; }
+  .flash { font-size:12px; color:var(--warn); margin:-6px 0 12px; min-height:0; }
+  .flash:empty { display:none; }
+  /* --- 공통 사이트 푸터 (SEO/정책 페이지 링크) --- */
+  .sitefoot { margin-top:26px; font-size:11.5px; color:var(--sub); line-height:1.7; border-top:1px solid var(--line); padding-top:14px; }
+  .sitefoot .fl { display:flex; flex-wrap:wrap; gap:2px 14px; margin-bottom:6px; }
+  .sitefoot a { color:var(--sub); text-decoration:none; border-bottom:1px solid transparent; }
+  .sitefoot a:hover, .sitefoot a:focus { color:var(--accent); border-bottom-color:var(--accent); }
+  .sitefoot .note { margin:0 0 4px; }
+  .sitefoot .cr { color:var(--sub); opacity:.85; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2395161342888959" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>⚖️ BMI · 칼로리 계산기</h1>
+    <p>키·체중·활동량으로 비만도(BMI), 기초대사량, 하루 소비 칼로리와 목표 칼로리를 계산합니다. 대한비만학회 기준과 Mifflin-St Jeor 공식을 씁니다.</p>
+
+    <label>성별</label>
+    <div class="seg">
+      <label><input type="radio" name="gender" value="m" checked><span>남성</span></label>
+      <label><input type="radio" name="gender" value="f"><span>여성</span></label>
+    </div>
+
+    <div class="two">
+      <div>
+        <label for="age">나이 <span class="hint">세</span></label>
+        <input id="age" type="number" value="30" min="10" max="100" step="1" inputmode="numeric">
+      </div>
+      <div>
+        <label for="height">키 <span class="hint">cm</span></label>
+        <input id="height" type="number" value="170" min="100" max="250" step="0.1" inputmode="decimal">
+      </div>
+    </div>
+
+    <label for="weight">체중 <span class="hint">kg</span></label>
+    <input id="weight" type="number" value="70" min="20" max="300" step="0.1" inputmode="decimal">
+
+    <label for="activity">활동량 <span class="hint">하루 평균</span></label>
+    <select id="activity">
+      <option value="1.2">거의 움직이지 않음 (사무직·재택, 운동 안 함)</option>
+      <option value="1.375" selected>가벼운 활동 (주 1~3회 운동, 걷기 많은 편)</option>
+      <option value="1.55">보통 활동 (주 3~5회 운동, 육체노동)</option>
+      <option value="1.725">활발함 (주 6~7회 강도 높은 운동)</option>
+      <option value="1.9">매우 활발 (하루 2회 훈련, 운동선수·중노동)</option>
+    </select>
+
+    <div class="two">
+      <div>
+        <label for="goal">목표</label>
+        <select id="goal">
+          <option value="lose" selected>감량</option>
+          <option value="keep">유지</option>
+          <option value="gain">증량</option>
+        </select>
+      </div>
+      <div>
+        <label for="speed">속도 <span class="hint">주당</span></label>
+        <select id="speed">
+          <option value="0.25">완만 · 0.25kg</option>
+          <option value="0.5" selected>표준 · 0.5kg</option>
+          <option value="0.75">빠르게 · 0.75kg</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="target">목표 체중 <span class="hint">kg · 비우면 계산 안 함</span></label>
+    <input id="target" type="number" value="66" min="20" max="300" step="0.1" inputmode="decimal">
+  </div>
+
+  <div class="card">
+    <h2>비만도 (BMI)</h2>
+    <div class="res">
+      <div class="big">
+        <span>체질량지수 BMI</span>
+        <strong id="bmi">0</strong>
+        <b class="judge" id="bmiJudge">-</b>
+      </div>
+      <div class="bar"><i id="bmiPin" style="left:0%"></i>
+        <span style="left:14%">18.5</span><span style="left:32%">23</span><span style="left:40%">25</span><span style="left:60%">30</span><span style="left:80%">35</span>
+      </div>
+      <div class="row"><span>정상 체중 범위</span><strong id="normalRange">-</strong></div>
+      <div class="row"><span>정상 범위까지</span><strong id="normalGap">-</strong></div>
+      <div class="row"><span>표준체중 (브로카)</span><strong id="broca">-</strong></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>하루 칼로리</h2>
+    <div class="res">
+      <div class="big">
+        <span id="goalLabel">하루 목표 섭취 칼로리</span>
+        <strong id="goalKcal">0 kcal</strong>
+        <b class="judge" id="goalDiff">-</b>
+      </div>
+      <div class="row"><span>기초대사량 (BMR)</span><strong id="bmr">-</strong></div>
+      <div class="row"><span>활동 대사량 (TDEE)</span><strong id="tdee">-</strong></div>
+      <div class="row"><span>활동계수</span><strong id="actF">-</strong></div>
+      <div class="sep"></div>
+      <div class="row"><span>단백질 권장</span><strong id="protein">-</strong></div>
+      <div class="row"><span>물 권장</span><strong id="water">-</strong></div>
+      <div class="row"><span>목표 체중까지</span><strong id="eta">-</strong></div>
+    </div>
+    <p class="flash" id="flash"></p>
+  </div>
+
+  <div class="card">
+    <h2>목표별 하루 칼로리 비교</h2>
+    <table>
+      <thead><tr><th>목표</th><th>하루 칼로리</th><th>목표까지</th></tr></thead>
+      <tbody id="tbl"></tbody>
+    </table>
+    <p class="note" style="margin-top:12px">지방 1kg ≈ 7,700kcal로 계산했습니다. 같은 적자라도 수면·스트레스·근육량에 따라 실제 변화 속도는 달라집니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>계산 기준</h2>
+    <div class="note">
+      <ul>
+        <li><b>BMI</b> = 체중(kg) ÷ 키(m)². 대한비만학회 기준으로 18.5 미만 저체중, 18.5~22.9 정상, 23~24.9 비만 전단계(과체중), 25~29.9 1단계 비만, 30~34.9 2단계 비만, 35 이상 3단계 비만입니다. 정상 범위 체중은 BMI 18.5~22.9에 해당하는 체중입니다.</li>
+        <li><b>기초대사량</b>은 Mifflin-St Jeor 공식(1990)입니다. 남성 10×체중 + 6.25×키 − 5×나이 + 5, 여성 같은 식에서 마지막을 −161로 계산합니다. 하루 아무것도 하지 않아도 쓰는 칼로리입니다.</li>
+        <li><b>활동 대사량(TDEE)</b> = 기초대사량 × 활동계수(1.2 / 1.375 / 1.55 / 1.725 / 1.9).</li>
+        <li><b>목표 칼로리</b>는 감량이면 활동 대사량에서, 증량이면 활동 대사량에 주당 변화량×7,700÷7 kcal를 더하거나 뺀 값입니다. 감량 목표는 남성 1,500kcal·여성 1,200kcal 아래로 내려가지 않게 막았습니다(그 아래로 떨어지면 표시가 바뀝니다).</li>
+        <li><b>단백질</b>은 체중 1kg당 1.2g(감량 시 근손실 방지 기준), <b>물</b>은 체중 1kg당 33ml로 계산했습니다. 신장 질환 등으로 단백질·수분을 제한해야 하는 경우에는 이 값을 쓰지 마세요.</li>
+        <li><b>BMI의 한계</b>: 근육량이 많은 사람은 BMI가 높아도 지방이 적을 수 있고, 나이 든 사람은 같은 BMI에서도 근감소가 있을 수 있습니다. 허리둘레(남 90cm·여 85cm 이상)와 함께 보는 것이 좋습니다.</li>
+        <li>참고용 추정치입니다. 질환이 있거나 임신 중이거나 약을 복용 중이라면 식단·운동을 바꾸기 전에 의사·영양사와 상담하세요.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const num = (n, d = 0) => Number(n).toLocaleString("ko-KR", { minimumFractionDigits: 0, maximumFractionDigits: d });
+const kcal = n => num(Math.round(n)) + " kcal";
+const kgTxt = n => num(n, 1) + " kg";
+
+const ACT = { "1.2": 1.2, "1.375": 1.375, "1.55": 1.55, "1.725": 1.725, "1.9": 1.9 };
+const SPEED = { "0.25": 0.25, "0.5": 0.5, "0.75": 0.75 };
+const KCAL_PER_KG = 7700;
+const DEFAULT_TARGET_BMI = 22.9;
+
+function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+function readNum(id, fallback) { const v = Number($(id).value); return isFinite(v) && v > 0 ? v : fallback; }
+function gender() { const el = document.querySelector('input[name="gender"]:checked'); return el ? el.value : "m"; }
+
+function judge(bmi) {
+  if (bmi < 18.5) return ["저체중", true];
+  if (bmi < 23) return ["정상", false];
+  if (bmi < 25) return ["비만 전단계", true];
+  if (bmi < 30) return ["1단계 비만", true];
+  if (bmi < 35) return ["2단계 비만", true];
+  return ["3단계 비만", true];
+}
+
+function durationText(diffKg, perWeek) {
+  if (diffKg <= 0.05) return "이미 목표";
+  const weeks = diffKg / perWeek;
+  const months = weeks / 4.345;
+  const w = Math.ceil(weeks);
+  if (weeks < 9) return num(weeks, 1) + "주";
+  return num(months, 1) + "개월 (약 " + w + "주)";
+}
+
+function calc() {
+  const g = gender();
+  const age = clamp(Math.round(readNum("age", 30)), 10, 100);
+  const h = clamp(readNum("height", 170), 100, 250);
+  const w = clamp(readNum("weight", 70), 20, 300);
+  const act = ACT[$("activity").value] || 1.375;
+  const goal = $("goal").value;
+  const perWeek = SPEED[$("speed").value] || 0.5;
+  const target = Number($("target").value) || 0;
+
+  const m = h / 100;
+  const bmi = w / (m * m);
+  const [label, warn] = judge(bmi);
+  const loW = 18.5 * m * m;
+  const hiW = DEFAULT_TARGET_BMI * m * m;
+
+  $("bmi").textContent = num(bmi, 1);
+  $("bmiJudge").textContent = label;
+  $("bmiJudge").className = "judge" + (warn ? " warn" : "");
+  $("bmiPin").style.left = clamp((bmi - 15) / 25 * 100, 0, 100) + "%";
+  $("normalRange").textContent = num(loW, 1) + " ~ " + num(hiW, 1) + " kg";
+  if (w > hiW) $("normalGap").textContent = "−" + num(w - hiW, 1) + " kg";
+  else if (w < loW) $("normalGap").textContent = "+" + num(loW - w, 1) + " kg";
+  else $("normalGap").textContent = "정상 범위";
+  $("broca").textContent = kgTxt((h - 100) * 0.9);
+
+  const bmr = 10 * w + 6.25 * h - 5 * age + (g === "m" ? 5 : -161);
+  const tdee = bmr * act;
+  const delta = perWeek * KCAL_PER_KG / 7;
+  const floorKcal = g === "m" ? 1500 : 1200;
+
+  let goalKcalVal, diffLabel;
+  if (goal === "lose") {
+    goalKcalVal = Math.max(tdee - delta, floorKcal);
+    diffLabel = "−" + kcal(delta) + " · 주 " + perWeek + "kg 감량";
+    $("goalLabel").textContent = "하루 목표 섭취 칼로리 (감량)";
+  } else if (goal === "gain") {
+    goalKcalVal = tdee + delta;
+    diffLabel = "+" + kcal(delta) + " · 주 " + perWeek + "kg 증량";
+    $("goalLabel").textContent = "하루 목표 섭취 칼로리 (증량)";
+  } else {
+    goalKcalVal = tdee;
+    diffLabel = "유지 · 체중 변화 없음";
+    $("goalLabel").textContent = "하루 유지 칼로리";
+  }
+
+  $("goalKcal").textContent = kcal(goalKcalVal);
+  $("goalDiff").textContent = diffLabel;
+  $("goalDiff").className = "judge";
+  $("bmr").textContent = kcal(bmr);
+  $("tdee").textContent = kcal(tdee);
+  $("actF").textContent = "× " + act;
+  $("protein").textContent = Math.round(w * 1.2) + " g (1kg당 1.2g)";
+  $("water").textContent = num(w * 33 / 1000, 1) + " L";
+
+  // 목표 체중까지 걸리는 기간
+  let eta = "—";
+  if (target > 0) {
+    if (goal === "keep") eta = "유지 중";
+    else if (Math.abs(w - target) < 0.1) eta = "이미 목표 체중";
+    else if (goal === "lose" && target < w) eta = durationText(w - target, perWeek);
+    else if (goal === "gain" && target > w) eta = durationText(target - w, perWeek);
+    else eta = goal === "lose" ? "목표 체중이 현재보다 높음" : "목표 체중이 현재보다 낮음";
+  }
+  $("eta").textContent = eta;
+
+  // 안내 문구
+  const notes = [];
+  if (goal === "lose" && tdee - delta < floorKcal) notes.push("적자가 커서 하루 최소 섭취선(" + kcal(floorKcal) + ")으로 제한했습니다. 속도를 낮추는 편이 안전합니다.");
+  if (target > 0 && goal === "lose" && target < loW) notes.push("목표 체중이 정상 범위 하한(" + num(loW, 1) + "kg)보다 낮습니다.");
+  if (target > 0 && goal === "gain" && target > hiW) notes.push("목표 체중이 정상 범위 상한(" + num(hiW, 1) + "kg)보다 높습니다.");
+  if (bmi >= 30) notes.push("BMI 30 이상이면 운동 강도를 올리기 전에 의사와 상담하는 것이 좋습니다.");
+  $("flash").textContent = notes.join(" ");
+
+  // 비교 표
+  const rows = [
+    ["완만 감량 (0.25kg/주)", 0.25, "lose"],
+    ["표준 감량 (0.5kg/주)", 0.5, "lose"],
+    ["빠른 감량 (0.75kg/주)", 0.75, "lose"],
+    ["유지", 0, "keep"],
+    ["증량 (0.25kg/주)", 0.25, "gain"],
+    ["증량 (0.5kg/주)", 0.5, "gain"]
+  ];
+  let html = "";
+  for (const [name, speed, kind] of rows) {
+    const d = speed * KCAL_PER_KG / 7;
+    let v;
+    if (kind === "lose") v = Math.max(tdee - d, floorKcal);
+    else if (kind === "gain") v = tdee + d;
+    else v = tdee;
+    let period = "—";
+    if (target > 0 && speed > 0) {
+      if (kind === "lose") period = target < w ? durationText(w - target, speed) : "—";
+      else period = target > w ? durationText(target - w, speed) : "—";
+    }
+    const on = (kind === goal && (speed === perWeek || kind === "keep")) ? ' class="on"' : "";
+    html += "<tr" + on + "><td>" + name + "</td><td>" + num(Math.round(v)) + "</td><td>" + period + "</td></tr>";
+  }
+  $("tbl").innerHTML = html;
+}
+
+let targetEdited = false;
+function setDefaultTarget() {
+  const h = clamp(readNum("height", 170), 100, 250);
+  $("target").value = Math.round(DEFAULT_TARGET_BMI * (h / 100) * (h / 100));
+}
+
+["age", "height", "weight", "target"].forEach(id => $(id).addEventListener("input", () => {
+  if (id === "target") targetEdited = true;
+  calc();
+}));
+["activity", "goal", "speed"].forEach(id => $(id).addEventListener("change", calc));
+document.querySelectorAll('input[name="gender"]').forEach(el => el.addEventListener("change", calc));
+$("height").addEventListener("input", () => { if (!targetEdited) setDefaultTarget(); calc(); });
+
+setDefaultTarget();
+calc();
+</script>
+
+<div class="wrap">
+  <footer class="sitefoot">
+    <div class="fl">
+      <a href="/">전체 계산기</a>
+      <a href="/about.html">서비스 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/contact.html">문의하기</a>
+    </div>
+    <p class="note">모든 계산 결과는 참고용 추정치이며 의학적 진단이 아닙니다. 질환이 있거나 임신 중이라면 의사·영양사와 상담하세요.</p>
+    <div class="cr">© 2026 생활·재테크 미니 툴 모음</div>
+  </footer>
+</div>
+</body>
+</html>
