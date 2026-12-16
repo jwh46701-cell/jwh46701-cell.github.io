@@ -251,7 +251,7 @@ function render() {
   const total = daily * days;
   const monthAmt = daily * 30;
 
-  $("periodLine").textContent = "총 " + totalMonths.toLocaleString("ko-KR") + "개월 (" + fmtM(totalMonths) + ") · " +
+  $("periodLine").textContent = "총 " + totalMonths.toLocaleString("ko-KR") + "개월" + (totalMonths >= 12 ? " (" + fmtM(totalMonths) + ")" : "") + " · " +
     (senior ? "50세 이상·장애인" : "50세 미만") + " · " + TIER_LABELS[tier] + " → 소정급여일수 " + days + "일";
 
   $("totalBig").textContent = won(total);
@@ -332,8 +332,10 @@ function render() {
   if (monthly > 0) {
     const lowT = Math.round(lower * days3m / 3 / RATE);
     const highT = Math.round(upper * days3m / 3 / RATE);
-    $("scaleNote").textContent = "2026년은 하한액(" + lower.toLocaleString("ko-KR") + "원)과 상한액(" + upper.toLocaleString("ko-KR") + "원)의 차이가 " +
-      (upper - lower).toLocaleString("ko-KR") + "원뿐입니다. 3개월 " + days3m + "일 기준 평균 월급이 약 " + man(lowT) + "원 미만이면 하한액, 약 " +
+    const diff = upper - lower;
+    $("scaleNote").textContent = "2026년은 하한액(" + lower.toLocaleString("ko-KR") + "원)과 상한액(" + upper.toLocaleString("ko-KR") + "원)" +
+      (hours === 8 ? "의 차이가 " + diff.toLocaleString("ko-KR") + "원뿐입니다" : "의 차이는 " + diff.toLocaleString("ko-KR") + "원입니다") +
+      ". 3개월 " + days3m + "일 기준 평균 월급이 약 " + man(lowT) + "원 미만이면 하한액, 약 " +
       man(highT) + "원을 넘으면 상한액이 적용되고, 그 사이에서만 60%가 그대로 반영됩니다.";
   } else {
     $("scaleNote").textContent = "";
