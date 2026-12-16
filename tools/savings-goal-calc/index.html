@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!-- 검색엔진 색인 허용 + 표준 URL + 소셜 공유 메타 -->
+<link rel="canonical" href="https://jwh46701-cell.github.io/tools/savings-goal-calc/">
+<meta name="language" content="Korean">
+<meta name="author" content="생활·재테크 미니 툴 모음">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활·재테크 미니 툴 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="목돈 만들기 · 목표 금액 달성 기간 계산기 (2026)">
+<meta property="og:description" content="목표 금액(1,000만~10억 원), 현재 보유 시드머니, 월 저축 가능액, 예상 연 수익률을 넣으면 단리·월복리와 이자소득세 15.4% 세후를 반영해 목표 금액까지 걸리는 개월·년수와 예상 달성 시점을 계산합니다. 월 적립액을 늘렸을 때 단축되는 기간 비교표와 연 수익률별 달성 기간도 함께 보여줍니다.">
+<meta property="og:url" content="https://jwh46701-cell.github.io/tools/savings-goal-calc/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="목돈 만들기 · 목표 금액 달성 기간 계산기 (2026)">
+<meta name="twitter:description" content="목표 금액(1,000만~10억 원), 현재 보유 시드머니, 월 저축 가능액, 예상 연 수익률을 넣으면 단리·월복리와 이자소득세 15.4% 세후를 반영해 목표 금액까지 걸리는 개월·년수와 예상 달성 시점을 계산합니다. 월 적립액을 늘렸을 때 단축되는 기간 비교표와 연 수익률별 달성 기간도 함께 보여줍니다.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"목돈 만들기 · 목표 금액 달성 기간 계산기","url":"https://jwh46701-cell.github.io/tools/savings-goal-calc/","inLanguage":"ko","description":"목표 금액(1,000만~10억 원), 현재 보유 시드머니, 월 저축 가능액, 예상 연 수익률을 넣으면 단리·월복리와 이자소득세 15.4% 세후를 반영해 목표 금액까지 걸리는 개월·년수와 예상 달성 시점을 계산합니다. 월 적립액을 늘렸을 때 단축되는 기간 비교표와 연 수익률별 달성 기간도 함께 보여줍니다.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"JavaScript 지원 브라우저","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","url":"https://jwh46701-cell.github.io/","name":"생활·재테크 미니 툴 모음"},"provider":{"@type":"Organization","name":"생활·재테크 미니 툴 모음","url":"https://jwh46701-cell.github.io/"}}</script>
+<meta name="description" content="목표 금액(1,000만~10억 원), 현재 보유 시드머니, 월 저축 가능액, 예상 연 수익률을 넣으면 단리·월복리와 이자소득세 15.4% 세후를 반영해 목표 금액까지 걸리는 개월·년수와 예상 달성 시점을 계산합니다. 월 적립액을 늘렸을 때 단축되는 기간 비교표와 연 수익률별 달성 기간도 함께 보여줍니다.">
+<title>목돈 만들기 · 목표 금액 달성 기간 계산기 (2026)</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#14171a; --sub:#5c6470; --line:#e5e7eb; --accent:#15803d; --soft:#dcfce7; --accent2:#1d4ed8; --soft2:rgba(29,78,216,.07); --warn:#b45309; --cut:#b91c1c; --softcut:rgba(185,28,28,.07); color-scheme:light dark; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111315; --card:#1a1d21; --ink:#f3f4f6; --sub:#9ca3af; --line:#2a2f36; --accent:#22c55e; --soft:rgba(34,197,94,.16); --accent2:#60a5fa; --soft2:rgba(96,165,250,.14); --warn:#fbbf24; --cut:#f87171; --softcut:rgba(248,113,113,.12); }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif; background:var(--bg); color:var(--ink); padding:20px 16px 40px; }
+  .wrap { max-width:540px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+  h1 { font-size:20px; margin:0 0 6px; letter-spacing:-.01em; line-height:1.35; }
+  h2 { font-size:15px; margin:0 0 12px; }
+  p { font-size:13px; color:var(--sub); margin:0 0 16px; line-height:1.55; }
+  label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+  .hint { font-size:11.5px; color:var(--sub); font-weight:400; margin-left:4px; }
+  input, select { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font-size:15px; margin-bottom:14px; font-variant-numeric:tabular-nums; font-family:inherit; }
+  input:focus, select:focus { outline:2px solid var(--accent); outline-offset:-1px; }
+  .two { display:flex; gap:10px; }
+  .two > div { flex:1; min-width:0; }
+  .mini { font-size:11.5px; color:var(--sub); margin:-6px 0 14px; line-height:1.5; }
+  .check { display:flex; align-items:flex-start; gap:10px; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); margin-bottom:14px; cursor:pointer; }
+  .check input[type=checkbox] { width:18px; height:18px; margin:2px 0 0; flex:none; accent-color:var(--accent); }
+  .check span { font-size:13px; font-weight:600; line-height:1.45; }
+  .check span small { display:block; font-size:11px; font-weight:400; color:var(--sub); margin-top:2px; line-height:1.45; }
+  .unit { position:relative; }
+  .unit input { padding-right:36px; margin-bottom:0; }
+  .unit span { position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:12.5px; color:var(--sub); pointer-events:none; }
+  .seg { display:flex; gap:8px; margin-bottom:16px; }
+  .seg button { flex:1; padding:10px 8px; border:1px solid var(--line); background:var(--bg); color:var(--sub); border-radius:10px; font-size:13px; font-weight:600; font-family:inherit; cursor:pointer; }
+  .seg button.on { border-color:var(--accent); color:var(--accent); background:var(--soft); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:-6px 0 14px; }
+  .chips button { padding:6px 10px; border:1px solid var(--line); background:var(--bg); color:var(--sub); border-radius:999px; font-size:11.5px; font-weight:600; font-family:inherit; cursor:pointer; font-variant-numeric:tabular-nums; }
+  .chips button.on { border-color:var(--accent); color:var(--accent); background:var(--soft); }
+  .res { background:var(--soft); border-radius:14px; padding:16px; }
+  .big { text-align:center; padding:4px 0 14px; border-bottom:1px dashed rgba(21,128,61,.35); margin-bottom:12px; }
+  .big span { display:block; font-size:12.5px; color:var(--sub); margin-bottom:4px; }
+  .big strong { font-size:27px; color:var(--accent); letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .big em { display:block; font-size:11.5px; color:var(--sub); font-style:normal; margin-top:5px; line-height:1.5; }
+  .row { display:flex; justify-content:space-between; gap:10px; font-size:13.5px; padding:5px 0; }
+  .row span { color:var(--sub); }
+  .row strong { font-variant-numeric:tabular-nums; font-weight:600; text-align:right; }
+  .row strong.cut { color:var(--cut); }
+  .row strong.good { color:var(--accent); }
+  .row small { display:block; font-size:10.5px; color:var(--sub); font-weight:400; margin-top:2px; }
+  .sep { border-top:1px solid rgba(0,0,0,.07); margin:8px 0; }
+  @media (prefers-color-scheme: dark) { .sep { border-top-color:rgba(255,255,255,.09); } }
+  .res.plain { background:var(--bg); }
+  .warn { margin-top:12px; font-size:12px; line-height:1.6; color:var(--warn); background:rgba(180,83,9,.08); border-radius:10px; padding:10px 12px; }
+  @media (prefers-color-scheme: dark) { .warn { background:rgba(251,191,36,.12); } }
+  table { width:100%; border-collapse:collapse; font-size:12px; margin-top:4px; }
+  th, td { padding:8px 3px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; vertical-align:bottom; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--sub); font-weight:600; font-size:11px; line-height:1.35; }
+  tr:last-child td { border-bottom:none; }
+  tr.pick td { color:var(--accent); font-weight:700; background:var(--soft2); }
+  td small { display:block; font-size:10px; color:var(--sub); font-weight:400; }
+  td.cut { color:var(--cut); }
+  td.good { color:var(--accent); }
+  .note { font-size:11.5px; color:var(--sub); line-height:1.65; }
+  ul { padding-left:16px; margin:0; }
+  .note li { margin-bottom:5px; }
+  details { margin-top:4px; }
+  details summary { font-size:13px; font-weight:600; color:var(--accent2); cursor:pointer; padding:4px 0; }
+  details[open] summary { margin-bottom:10px; }
+  .hide { display:none !important; }
+  /* --- 공통 사이트 푸터 (SEO/정책 페이지 링크) --- */
+  .sitefoot { margin-top:26px; font-size:11.5px; color:var(--sub); line-height:1.7; border-top:1px solid var(--line); padding-top:14px; }
+  .sitefoot .fl { display:flex; flex-wrap:wrap; gap:2px 14px; margin-bottom:6px; }
+  .sitefoot a { color:var(--sub); text-decoration:none; border-bottom:1px solid transparent; }
+  .sitefoot a:hover, .sitefoot a:focus { color:var(--accent); border-bottom-color:var(--accent); }
+  .sitefoot .note { margin:0 0 4px; }
+  .sitefoot .cr { color:var(--sub); opacity:.85; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2395161342888959" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>🎯 목돈 만들기 · 목표 금액 달성 기간 계산기</h1>
+    <p>목표 금액과 현재 보유 시드머니, 매월 저축할 수 있는 금액, 예상 연 수익률을 넣으면 목표 금액에 도달하기까지 걸리는 기간과 예상 달성 시점을 계산합니다. 단리·월복리와 이자소득세 15.4% 세후를 반영하고, 월 적립액을 늘렸을 때 단축되는 기간도 비교해 줍니다.</p>
+
+    <label for="target">목표 금액 <span class="hint">1,000만 ~ 10억 원</span></label>
+    <div class="unit">
+      <input id="target" type="number" value="100000000" min="10000000" max="1000000000" step="1000000" inputmode="numeric" aria-label="목표 금액">
+      <span>원</span>
+    </div>
+    <div class="chips" id="targetChips">
+      <button type="button" data-v="10000000">1천만</button>
+      <button type="button" data-v="30000000">3천만</button>
+      <button type="button" data-v="50000000">5천만</button>
+      <button type="button" data-v="100000000" class="on">1억</button>
+      <button type="button" data-v="300000000">3억</button>
+      <button type="button" data-v="500000000">5억</button>
+      <button type="button" data-v="1000000000">10억</button>
+    </div>
+
+    <label for="seed">현재 보유 시드머니 <span class="hint">지금 있는 목돈</span></label>
+    <div class="unit">
+      <input id="seed" type="number" value="10000000" min="0" max="1000000000" step="100000" inputmode="numeric" aria-label="현재 보유 시드머니">
+      <span>원</span>
+    </div>
+
+    <label for="monthly">월 저축 가능액 <span class="hint">매월 초 납입 기준</span></label>
+    <div class="unit">
+      <input id="monthly" type="number" value="1000000" min="0" max="100000000" step="10000" inputmode="numeric" aria-label="월 저축 가능액">
+      <span>원</span>
+    </div>
+    <div class="chips" id="monthlyChips">
+      <button type="button" data-v="500000">50만</button>
+      <button type="button" data-v="1000000" class="on">100만</button>
+      <button type="button" data-v="1500000">150만</button>
+      <button type="button" data-v="2000000">200만</button>
+      <button type="button" data-v="3000000">300만</button>
+      <button type="button" data-v="5000000">500만</button>
+    </div>
+
+    <label for="rate">예상 연 수익률 <span class="hint">세전, %</span></label>
+    <div class="unit">
+      <input id="rate" type="number" value="4" min="0" max="30" step="0.1" inputmode="decimal" aria-label="예상 연 수익률">
+      <span>%</span>
+    </div>
+    <div class="chips" id="rateChips">
+      <button type="button" data-v="0">0%</button>
+      <button type="button" data-v="2">2%</button>
+      <button type="button" data-v="3">3%</button>
+      <button type="button" data-v="4" class="on">4%</button>
+      <button type="button" data-v="5">5%</button>
+      <button type="button" data-v="7">7%</button>
+    </div>
+
+    <label>이자 계산 방식</label>
+    <div class="seg" id="methodSeg">
+      <button type="button" data-m="monthly" class="on">월복리 (매월 이자 재투자)</button>
+      <button type="button" data-m="simple">단리</button>
+    </div>
+
+    <label class="check" for="taxOn" style="margin-bottom:0">
+      <input id="taxOn" type="checkbox" checked>
+      <span>이자소득세 15.4% 반영 (세후) <small>일반과세 기준(이자소득세 14% + 지방소득세 1.4%)을 떼고 계산합니다. ISA·비과세 상품 등은 해제하면 세전 기준으로 볼 수 있습니다.</small></span>
+    </label>
+  </div>
+
+  <div class="card">
+    <h2>목표 달성 결과</h2>
+    <div class="res">
+      <div class="big">
+        <span>목표 금액까지 걸리는 기간</span>
+        <strong id="periodBig">—</strong>
+        <em id="periodSub"></em>
+      </div>
+      <div class="row"><span>예상 달성 시점</span><strong id="dateOut">—</strong></div>
+      <div class="row"><span>목표 금액</span><strong id="targetOut">—</strong></div>
+      <div class="row"><span>목표까지 남은 금액 <small>지금 기준</small></span><strong id="gapOut">—</strong></div>
+      <div class="sep"></div>
+      <div class="row"><span>총 납입 원금 <small id="principalNote"></small></span><strong id="principalOut">—</strong></div>
+      <div class="row"><span>세전 이자</span><strong id="grossOut">—</strong></div>
+      <div class="row"><span>이자소득세 <small id="taxNote"></small></span><strong class="cut" id="taxOut">—</strong></div>
+      <div class="row"><span>세후 이자</span><strong class="good" id="netIntOut">—</strong></div>
+      <div class="sep"></div>
+      <div class="row"><span>달성 시점 예상 잔액 <small>세후</small></span><strong id="finalOut">—</strong></div>
+      <div class="row"><span>목표 대비</span><strong id="overOut">—</strong></div>
+      <div class="row"><span>세후 실효 연 수익률 <small id="effNote"></small></span><strong id="effOut">—</strong></div>
+    </div>
+    <p class="note" id="insight" style="margin:12px 0 0"></p>
+    <div class="warn hide" id="warnBox"></div>
+  </div>
+
+  <div class="card">
+    <h2>월 적립액 증액 시 단축 기간</h2>
+    <table>
+      <thead><tr><th>월 적립액</th><th>달성 기간</th><th>달성 시점</th><th>단축</th><th>총 납입 원금</th><th>세후 이자</th></tr></thead>
+      <tbody id="boostBody"></tbody>
+    </table>
+    <p class="note" style="margin:10px 0 0" id="boostNote"></p>
+  </div>
+
+  <div class="card">
+    <h2>연 수익률별 달성 기간</h2>
+    <table>
+      <thead><tr><th>연 수익률</th><th>세후 실효</th><th>달성 기간</th><th>달성 시점</th><th>세후 이자</th></tr></thead>
+      <tbody id="rateBody"></tbody>
+    </table>
+    <p class="note" style="margin:10px 0 0" id="rateNote"></p>
+  </div>
+
+  <div class="card">
+    <h2>기간별 잔액 진행</h2>
+    <table>
+      <thead><tr><th>시점</th><th>예상 잔액</th><th>목표 달성률</th><th>누적 원금</th><th>누적 세후 이자</th></tr></thead>
+      <tbody id="pathBody"></tbody>
+    </table>
+    <p class="note" style="margin:10px 0 0" id="pathNote"></p>
+  </div>
+
+  <div class="card">
+    <h2>계산 과정</h2>
+    <div id="stepRows"></div>
+    <p class="note" id="stepNote" style="margin:12px 0 0"></p>
+  </div>
+
+  <div class="card">
+    <h2>계산 기준</h2>
+    <div class="note">
+      <ul>
+        <li><b>월복리</b>: 매월 초에 월 저축액을 납입한 뒤 잔액에 월 이자율(연 수익률 ÷ 12)을 곱해 이자를 계산하고, 이자소득세 15.4%를 뗀 세후 이자를 잔액에 더해 다음 달에 다시 굴립니다.</li>
+        <li><b>단리</b>: 시드머니는 전체 개월 수, 매월 납입액은 납입한 달부터 목표 달성까지 남은 개월 수만큼 단리 이자를 붙입니다. 세전 이자 = 연 수익률 ÷ 12 × {시드머니 × N + 월 저축액 × N(N+1) ÷ 2}.</li>
+        <li><b>이자소득세 15.4%</b> = 이자소득세 14% + 지방소득세 1.4%(소득세의 10%). 세금은 이자에만 붙고 원금(시드머니·월 저축액)에는 붙지 않습니다. ISA·비과세종합저축 등 비과세 상품은 "이자소득세 15.4% 반영"을 해제해 세전 기준으로 확인하세요.</li>
+        <li><b>과세 시점</b>: 이 계산기는 월복리에서 매월 이자에 세금을 떼고 재투자하는 방식으로 계산했습니다. 실제 예금·적금은 만기 일시과세, 펀드·주식은 환매 시 과세 등 세금 납부 시점이 달라 결과가 조금 다를 수 있습니다.</li>
+        <li><b>금융소득 종합과세</b>: 한 해 이자·배당 등 금융소득이 2,000만 원을 넘으면 초과분이 종합과세 대상이 되어 세율이 달라질 수 있습니다.</li>
+        <li><b>목표 금액</b>은 1,000만 ~ 10억 원 범위에서 계산하며, 최대 100년(1,200개월)까지 시뮬레이션합니다. 그 안에 목표에 도달하지 못하면 "달성 불가"로 표시합니다.</li>
+        <li><b>예상 달성 시점</b>은 이번 달(접속한 날짜 기준)을 1회차 납입월로 보고, 목표 금액을 처음 넘어서는 달을 표시합니다.</li>
+        <li><b>세후 실효 연 수익률</b>은 월복리일 때 (1 + 연 수익률 ÷ 12 × 0.846)<sup>12</sup> − 1, 단리일 때 연 수익률 × 0.846입니다.</li>
+        <li>수익률은 입력한 가정일 뿐이며 물가 상승률·수수료·세법 변경은 반영하지 않았습니다. 투자에는 원금 손실 위험이 있고, 이 계산기는 투자 권유가 아닙니다.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const MAX_MONTHS = 1200;
+const TAX_RATE = 0.154;
+const TODAY = new Date();
+let method = "monthly";
+
+/* ---------- 서식 ---------- */
+const won = v => (isFinite(v) ? Math.round(v).toLocaleString("ko-KR") + "원" : "—");
+function wonSigned(v) {
+  if (!isFinite(v)) return "—";
+  const r = Math.round(v);
+  if (r === 0) return "0원";
+  return (r > 0 ? "+" : "−") + Math.round(Math.abs(r)).toLocaleString("ko-KR") + "원";
+}
+const pct = (v, d) => (isFinite(v) ? v.toFixed(d === undefined ? 2 : d) + "%" : "—");
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+function periodText(n) {
+  if (n === null) return "달성 불가";
+  if (n === 0) return "이미 달성";
+  const y = Math.floor(n / 12), m = n % 12;
+  if (y === 0) return m + "개월";
+  if (m === 0) return y + "년";
+  return y + "년 " + m + "개월";
+}
+function addMonths(n) {
+  const d = new Date(TODAY.getFullYear(), TODAY.getMonth() + n, 1);
+  return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월";
+}
+function dateText(n) {
+  if (n === null) return "—";
+  if (n === 0) return "지금";
+  return addMonths(n);
+}
+
+/* ---------- 계산 ---------- */
+function fvAt(n, S, M, rPct, mode, tr) {
+  if (n <= 0) return { balance: S, gross: 0, tax: 0, principal: S };
+  const principal = S + M * n;
+  if (mode === "simple") {
+    const r = rPct / 100;
+    const gross = (r / 12) * (S * n + M * n * (n + 1) / 2);
+    const tax = gross * tr;
+    return { balance: principal + gross - tax, gross: gross, tax: tax, principal: principal };
+  }
+  const i = rPct / 100 / 12;
+  let bal = S, gross = 0, tax = 0;
+  for (let m = 1; m <= n; m++) {
+    bal += M;
+    const it = bal * i;
+    const tx = it * tr;
+    bal += it - tx;
+    gross += it;
+    tax += tx;
+  }
+  return { balance: bal, gross: gross, tax: tax, principal: principal };
+}
+
+function monthsTo(target, S, M, rPct, mode, tr) {
+  if (S >= target) return 0;
+  if (mode === "simple") {
+    for (let n = 1; n <= MAX_MONTHS; n++) {
+      if (fvAt(n, S, M, rPct, mode, tr).balance >= target - 1e-6) return n;
+    }
+    return null;
+  }
+  const i = rPct / 100 / 12;
+  let bal = S;
+  for (let m = 1; m <= MAX_MONTHS; m++) {
+    bal += M;
+    const it = bal * i;
+    bal += it * (1 - tr);
+    if (bal >= target - 1e-6) return m;
+  }
+  return null;
+}
+
+function effAnnual(rPct, mode, tr) {
+  const r = rPct / 100;
+  if (mode === "simple") return r * (1 - tr) * 100;
+  return (Math.pow(1 + (r / 12) * (1 - tr), 12) - 1) * 100;
+}
+
+/* ---------- 입력 ---------- */
+const rawNum = id => {
+  const s = $(id).value;
+  if (s === "") return NaN;
+  const v = Number(s);
+  return isFinite(v) ? v : NaN;
+};
+function read() {
+  const rt = rawNum("target"), rs = rawNum("seed"), rm = rawNum("monthly"), rr = rawNum("rate");
+  return {
+    rawTarget: rt,
+    target: clamp(isNaN(rt) ? 1e7 : rt, 1e7, 1e9),
+    seed: clamp(isNaN(rs) ? 0 : rs, 0, 1e9),
+    monthly: clamp(isNaN(rm) ? 0 : rm, 0, 1e8),
+    rate: clamp(isNaN(rr) ? 0 : rr, 0, 30),
+    taxOn: $("taxOn").checked
+  };
+}
+
+/* ---------- 렌더 ---------- */
+function render() {
+  const s = read();
+  const tr = s.taxOn ? TAX_RATE : 0;
+  const months = monthsTo(s.target, s.seed, s.monthly, s.rate, method, tr);
+  const cur = months === null ? null : fvAt(months, s.seed, s.monthly, s.rate, method, tr);
+  const eff = effAnnual(s.rate, method, tr);
+
+  // 칩 · 세그 강조
+  document.querySelectorAll("#targetChips button").forEach(function (b) {
+    b.classList.toggle("on", Math.abs(Number(b.dataset.v) - s.target) < 1);
+  });
+  document.querySelectorAll("#monthlyChips button").forEach(function (b) {
+    b.classList.toggle("on", Math.abs(Number(b.dataset.v) - s.monthly) < 1);
+  });
+  document.querySelectorAll("#rateChips button").forEach(function (b) {
+    b.classList.toggle("on", Math.abs(Number(b.dataset.v) - s.rate) < 1e-9);
+  });
+  document.querySelectorAll("#methodSeg button").forEach(function (b) {
+    b.classList.toggle("on", b.dataset.m === method);
+  });
+
+  // 대표 결과
+  if (months === 0) {
+    $("periodBig").textContent = "이미 달성";
+    $("periodSub").textContent = "현재 시드머니 " + won(s.seed) + " ≥ 목표 " + won(s.target);
+  } else if (months === null) {
+    $("periodBig").textContent = "달성 불가";
+    $("periodSub").textContent = "월 저축액이나 수익률을 올려야 목표에 도달합니다";
+  } else {
+    $("periodBig").textContent = periodText(months);
+    $("periodSub").textContent = "총 " + months + "개월 · " + addMonths(months) + " 예상 달성 (" + (s.taxOn ? "세후" : "세전") + " 기준)";
+  }
+
+  // 요약 행
+  $("dateOut").textContent = months === null ? "—" : months === 0 ? "이미 목표 달성" : addMonths(months);
+  $("targetOut").textContent = won(s.target);
+  $("gapOut").textContent = s.seed >= s.target ? "0원 (이미 달성)" : won(s.target - s.seed);
+
+  $("principalOut").textContent = cur ? won(cur.principal) : "—";
+  $("principalNote").textContent = cur && months > 0
+    ? "시드머니 " + won(s.seed) + " + " + months + "개월 × " + won(s.monthly) : "";
+  $("grossOut").textContent = cur ? won(cur.gross) : "—";
+  $("taxOut").textContent = cur ? (s.taxOn && cur.tax > 0 ? "−" + won(cur.tax) : "0원") : "—";
+  $("taxNote").textContent = s.taxOn ? "이자소득세 15.4%" : "비과세·세전 기준";
+  $("netIntOut").textContent = cur ? won(cur.gross - cur.tax) : "—";
+
+  $("finalOut").textContent = cur ? won(cur.balance) : "—";
+  $("overOut").textContent = cur ? wonSigned(cur.balance - s.target) : "—";
+  $("overOut").className = cur ? (cur.balance - s.target >= 0 ? "good" : "cut") : "";
+  $("effOut").textContent = pct(eff);
+  $("effNote").textContent = method === "monthly" ? "월복리 기준" : "단리 기준";
+
+  // 해설
+  let msg = "";
+  if (months === 0) {
+    msg = "현재 시드머니 " + won(s.seed) + "가 이미 목표 금액 " + won(s.target) + "을 넘어섰습니다 (" + wonSigned(s.seed - s.target) + "). 목표 금액을 높이거나, 남는 금액의 운용 계획을 세워 보세요.";
+  } else if (months === null) {
+    msg = "현재 조건(월 저축액 " + won(s.monthly) + ", 연 수익률 " + s.rate + "%)으로는 100년이 지나도 목표 금액 " + won(s.target) + "에 도달하지 못합니다. 월 저축액이나 수익률을 올려 보세요.";
+  } else {
+    msg = "현재 시드머니 " + won(s.seed) + "에 매월 " + won(s.monthly) + "씩, 연 " + s.rate + "% " + (method === "monthly" ? "월복리" : "단리") +
+      (s.taxOn ? "(이자소득세 15.4% 반영)" : "(세전)") + "로 모으면 " +
+      months + "개월(" + periodText(months) + ") 뒤인 " + addMonths(months) + "에 목표 " + won(s.target) + "을 넘어섭니다. " +
+      "그동안 원금 " + won(cur.principal) + "이 들어가고 세후 이자 " + won(cur.gross - cur.tax) + "이 더해져 예상 잔액은 " + won(cur.balance) + "입니다.";
+    if (s.monthly > 0) {
+      const plus = Math.round(s.monthly * 1.1);
+      const mPlus = monthsTo(s.target, s.seed, plus, s.rate, method, tr);
+      if (mPlus !== null && months - mPlus > 0) {
+        msg += " 월 저축액을 10% 늘려 " + won(plus) + "씩 넣으면 " + (months - mPlus) + "개월(" + periodText(months - mPlus) + ") 앞당겨 " + addMonths(mPlus) + "에 달성합니다.";
+      }
+    }
+  }
+  $("insight").textContent = msg;
+
+  // 경고
+  const warns = [];
+  if (isNaN(s.rawTarget)) warns.push("목표 금액을 입력하세요 (1,000만 ~ 10억 원).");
+  else if (s.rawTarget < 1e7 || s.rawTarget > 1e9) warns.push("목표 금액은 1,000만 ~ 10억 원 범위에서 계산됩니다. 입력한 값(" + won(s.rawTarget) + ")은 " + won(s.target) + "으로 조정했습니다.");
+  if (s.seed >= s.target) warns.push("현재 시드머니가 이미 목표 금액 이상입니다. 목표 금액을 높여 보세요.");
+  if (months === null) warns.push("현재 조건으로는 목표 금액에 도달하지 못합니다(최대 100년 시뮬레이션). 월 저축액이나 연 수익률을 올려 보세요.");
+  else if (months >= 480) warns.push("목표 달성까지 " + periodText(months) + "이 걸립니다. 40년 이상의 장기 계획이라 물가 상승을 고려하면 목표 금액의 실질 가치가 줄어들 수 있습니다.");
+  if (s.rate === 0 && s.monthly === 0 && s.seed < s.target) warns.push("연 수익률이 0%이고 월 저축액도 0원이면 잔액이 늘지 않습니다.");
+  if (s.monthly === 0 && s.rate > 0 && s.seed < s.target) warns.push("월 저축액이 0원이라 현재 시드머니의 수익만으로 계산했습니다.");
+  const wb = $("warnBox");
+  if (warns.length) { wb.classList.remove("hide"); wb.innerHTML = warns.join("<br>"); }
+  else { wb.classList.add("hide"); }
+
+  // 월 적립액 증액 비교표
+  let levels;
+  if (s.monthly > 0) {
+    const mults = [1, 1.1, 1.2, 1.3, 1.5, 2];
+    levels = [];
+    mults.forEach(function (mu) {
+      const v = Math.round(s.monthly * mu);
+      if (!levels.some(function (x) { return Math.abs(x - v) < 1; })) levels.push(v);
+    });
+  } else {
+    levels = [0, 100000, 300000, 500000, 1000000];
+  }
+  $("boostBody").innerHTML = levels.map(function (v) {
+    const mm = monthsTo(s.target, s.seed, v, s.rate, method, tr);
+    const f = mm === null ? null : fvAt(mm, s.seed, v, s.rate, method, tr);
+    const isCur = Math.abs(v - s.monthly) < 1;
+    const diff = (months !== null && months > 0 && mm !== null) ? months - mm : null;
+    const label = won(v) + (isCur ? "<small>현재</small>" : (v > s.monthly ? "<small>+" + won(v - s.monthly) + "</small>" : "<small>감액</small>"));
+    return "<tr" + (isCur ? " class='pick'" : "") + "><td>" + label + "</td>" +
+      "<td>" + (mm === null ? "달성 불가" : mm === 0 ? "이미 달성" : periodText(mm) + "<small>" + mm + "개월</small>") + "</td>" +
+      "<td>" + dateText(mm) + "</td>" +
+      "<td" + (diff !== null && diff > 0 ? " class='good'" : "") + ">" + (diff !== null && diff > 0 ? diff + "개월<small>" + periodText(diff) + "</small>" : "—") + "</td>" +
+      "<td>" + (f ? won(f.principal) : "—") + "</td>" +
+      "<td>" + (f ? won(f.gross - f.tax) : "—") + "</td></tr>";
+  }).join("");
+
+  if (s.monthly > 0) {
+    let bn = "현재 월 저축액(" + won(s.monthly) + ")을 기준으로 10%·20%·30%·50%·2배 늘렸을 때의 달성 기간입니다. 월 적립액을 늘린 만큼 납입 원금 부담도 커집니다.";
+    if (months !== null && months > 0 && levels.length > 1) {
+      const m2 = monthsTo(s.target, s.seed, levels[1], s.rate, method, tr);
+      if (m2 !== null && months - m2 > 0) {
+        bn = "월 저축액을 " + won(levels[1]) + "(+" + won(levels[1] - s.monthly) + ")으로 늘리면 " + (months - m2) + "개월(" + periodText(months - m2) + ") 단축됩니다. " + bn;
+      }
+    }
+    $("boostNote").textContent = bn;
+  } else {
+    $("boostNote").textContent = "월 저축액이 0원이라 월 10만·30만·50만·100만 원을 넣는 경우를 비교했습니다.";
+  }
+
+  // 연 수익률별 달성 기간
+  const rates = [0, 1, 2, 3, 4, 5, 7];
+  if (!rates.some(function (r) { return Math.abs(r - s.rate) < 1e-9; })) rates.push(s.rate);
+  rates.sort(function (a, b) { return a - b; });
+  $("rateBody").innerHTML = rates.map(function (r) {
+    const mm = monthsTo(s.target, s.seed, s.monthly, r, method, tr);
+    const f = mm === null ? null : fvAt(mm, s.seed, s.monthly, r, method, tr);
+    const isCur = Math.abs(r - s.rate) < 1e-9;
+    return "<tr" + (isCur ? " class='pick'" : "") + "><td>" + r + "%" + (isCur ? "<small>현재</small>" : "") + "</td>" +
+      "<td>" + pct(effAnnual(r, method, tr)) + "</td>" +
+      "<td>" + (mm === null ? "달성 불가" : mm === 0 ? "이미 달성" : periodText(mm) + "<small>" + mm + "개월</small>") + "</td>" +
+      "<td>" + dateText(mm) + "</td>" +
+      "<td>" + (f ? won(f.gross - f.tax) : "—") + "</td></tr>";
+  }).join("");
+  $("rateNote").textContent = "같은 시드머니·월 저축액에서 연 수익률만 바꿨을 때입니다. 수익률이 높을수록 기간이 짧아지지만, 실제 수익률은 시장 상황에 따라 달라지고 원금 손실 위험도 함께 커집니다.";
+
+  // 기간별 잔액 진행
+  if (months === null || months === 0) {
+    $("pathBody").innerHTML = "<tr><td colspan='5' style='text-align:left;color:var(--sub)'>" +
+      (months === 0 ? "이미 목표 금액을 달성한 상태입니다." : "목표에 도달하지 못해 진행 표를 표시할 수 없습니다.") + "</td></tr>";
+    $("pathNote").textContent = "";
+  } else {
+    const step = months <= 24 ? 6 : months <= 120 ? 12 : months <= 480 ? 60 : 120;
+    const pts = [];
+    for (let m = step; m < months; m += step) pts.push(m);
+    pts.push(months);
+    $("pathBody").innerHTML = pts.map(function (m) {
+      const f = fvAt(m, s.seed, s.monthly, s.rate, method, tr);
+      const isFinal = m === months;
+      const label = isFinal
+        ? periodText(m) + "<small>" + m + "개월 · 목표 달성</small>"
+        : (m % 12 === 0 ? (m / 12) + "년" : m + "개월") + "<small>" + m + "개월</small>";
+      return "<tr" + (isFinal ? " class='pick'" : "") + "><td>" + label + "</td>" +
+        "<td>" + won(f.balance) + "</td>" +
+        "<td>" + (f.balance / s.target * 100).toFixed(1) + "%</td>" +
+        "<td>" + won(f.principal) + "</td>" +
+        "<td>" + won(f.gross - f.tax) + "</td></tr>";
+    }).join("");
+    $("pathNote").textContent = "매월 초 납입·" + (method === "monthly" ? "월복리" : "단리") +
+      (s.taxOn ? "·세후 15.4% 반영" : "·세전") + " 기준의 중간 잔액입니다. 마지막 줄은 목표 금액을 처음 넘어선 달의 잔액입니다.";
+  }
+
+  // 계산 과정
+  const stepRows = $("stepRows");
+  if (months === null || months === 0 || !cur) {
+    stepRows.innerHTML = "<div class='row'><span style='color:var(--sub)'>" +
+      (months === 0 ? "현재 시드머니가 이미 목표 금액 이상이라 추가 계산이 필요하지 않습니다." : "목표에 도달하지 못해 계산 과정을 표시할 수 없습니다.") + "</span><strong>—</strong></div>";
+    $("stepNote").textContent = "";
+  } else {
+    const iNet = (s.rate / 100 / 12) * (1 - tr);
+    let seedFV, contribFV;
+    if (method === "monthly") {
+      const g = Math.pow(1 + iNet, months);
+      seedFV = s.seed * g;
+      contribFV = iNet > 1e-12 ? s.monthly * g * (g - 1) / iNet : s.monthly * months;
+    } else {
+      seedFV = s.seed * (1 + iNet * months);
+      contribFV = s.monthly * (months + iNet * months * (months + 1) / 2);
+    }
+    const steps = [
+      ["목표까지 남은 금액 <small>목표 " + won(s.target) + " − 시드머니 " + won(s.seed) + "</small>", won(s.target - s.seed), ""],
+      ["세후 월 이자율 <small>연 " + s.rate + "% ÷ 12 × (1 − " + (s.taxOn ? "15.4%" : "0%") + ")</small>", (iNet * 100).toFixed(4) + "%", ""],
+      ["시드머니만 " + months + "개월 굴린 금액 <small>" + (method === "monthly" ? "월복리" : "단리") + "·" + (s.taxOn ? "세후" : "세전") + "</small>", won(seedFV), ""],
+      ["매월 " + won(s.monthly) + " 적립분만 굴린 금액 <small>" + months + "개월</small>", won(contribFV), ""],
+      ["목표 달성 시점 예상 잔액 <small>합계</small>", won(cur.balance), "good"],
+      ["총 납입 원금 <small>시드머니 + " + months + "개월 × " + won(s.monthly) + "</small>", won(cur.principal), ""],
+      ["세전 이자", won(cur.gross), ""],
+      ["이자소득세 <small>" + (s.taxOn ? "15.4%" : "비과세·세전") + "</small>", (s.taxOn ? "−" + won(cur.tax) : "0원"), "cut"],
+      ["세후 이자 <small>예상 잔액 − 납입 원금</small>", won(cur.balance - cur.principal), "good"]
+    ];
+    stepRows.innerHTML = steps.map(function (row, i) {
+      const sepBefore = (i === 5) ? "<div class='sep'></div>" : "";
+      return sepBefore + "<div class='row'><span style='color:var(--sub)'>" + row[0] + "</span><strong class='" + row[2] + "'>" + row[1] + "</strong></div>";
+    }).join("");
+    $("stepNote").textContent = method === "monthly"
+      ? "매월 초에 월 저축액을 넣은 뒤 한 달치 이자를 붙이고, 이자의 " + (s.taxOn ? "15.4%" : "0%") + "를 세금으로 뗀 세후 이자를 다시 잔액에 더하는 방식입니다. 목표 금액을 처음 넘어서는 달을 달성 시점으로 계산했습니다."
+      : "시드머니는 전체 기간, 매월 납입액은 납입한 달부터 목표 달성까지 남은 개월 수만큼 단리 이자를 붙이고, 이자 합계에서 " + (s.taxOn ? "15.4%" : "0%") + "를 세금으로 뗐습니다. 목표 금액을 처음 넘어서는 달을 달성 시점으로 계산했습니다.";
+  }
+}
+
+/* ---------- 이벤트 ---------- */
+["target", "seed", "monthly", "rate"].forEach(function (id) { $(id).addEventListener("input", render); });
+$("taxOn").addEventListener("change", render);
+
+$("targetChips").addEventListener("click", function (e) {
+  const b = e.target.closest("button[data-v]");
+  if (!b) return;
+  $("target").value = b.dataset.v;
+  render();
+});
+$("monthlyChips").addEventListener("click", function (e) {
+  const b = e.target.closest("button[data-v]");
+  if (!b) return;
+  $("monthly").value = b.dataset.v;
+  render();
+});
+$("rateChips").addEventListener("click", function (e) {
+  const b = e.target.closest("button[data-v]");
+  if (!b) return;
+  $("rate").value = b.dataset.v;
+  render();
+});
+$("methodSeg").addEventListener("click", function (e) {
+  const b = e.target.closest("button[data-m]");
+  if (!b) return;
+  method = b.dataset.m;
+  render();
+});
+render();
+</script>
+
+<div class="wrap">
+  <footer class="sitefoot">
+    <div class="fl">
+      <a href="/index.html">전체 계산기</a>
+      <a href="/about.html">서비스 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/contact.html">문의하기</a>
+    </div>
+    <p class="note">모든 계산 결과는 참고용 추정치이며 투자 권유가 아닙니다. 실제 수익률·세금은 상품과 시장 상황에 따라 달라질 수 있습니다.</p>
+    <div class="cr">© 2026 생활·재테크 미니 툴 모음</div>
+  </footer>
+</div>
+</body>
+</html>
