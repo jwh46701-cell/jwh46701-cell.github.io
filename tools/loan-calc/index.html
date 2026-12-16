@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="대출 원금·금리·기간을 넣으면 원리금균등·원금균등·만기일시 상환액과 총 이자, 상환 스케줄을 계산합니다.">
+<title>2026 대출 이자·상환액 계산기 · 원리금균등 원금균등 만기일시</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#14171a; --sub:#5c6470; --line:#e5e7eb; --accent:#15803d; --soft:#dcfce7; --accent2:#1d4ed8; --soft2:rgba(29,78,216,.07); --warn:#b45309; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111315; --card:#1a1d21; --ink:#f3f4f6; --sub:#9ca3af; --line:#2a2f36; --accent:#22c55e; --soft:rgba(34,197,94,.16); --accent2:#60a5fa; --soft2:rgba(96,165,250,.14); --warn:#fbbf24; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif; background:var(--bg); color:var(--ink); padding:20px 16px 40px; }
+  .wrap { max-width:540px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+  h1 { font-size:20px; margin:0 0 6px; letter-spacing:-.01em; }
+  h2 { font-size:15px; margin:0 0 12px; }
+  p { font-size:13px; color:var(--sub); margin:0 0 16px; line-height:1.55; }
+  label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+  .hint { font-size:11.5px; color:var(--sub); font-weight:400; margin-left:4px; }
+  input { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font-size:15px; margin-bottom:14px; font-variant-numeric:tabular-nums; }
+  input:focus { outline:2px solid var(--accent); outline-offset:-1px; }
+  .seg { display:flex; gap:6px; background:var(--bg); border:1px solid var(--line); border-radius:11px; padding:4px; margin-bottom:16px; }
+  .seg button { flex:1; border:0; background:transparent; color:var(--sub); font-size:13.5px; font-weight:600; padding:9px 6px; border-radius:8px; cursor:pointer; font-family:inherit; }
+  .seg button.on { background:var(--card); color:var(--accent); box-shadow:0 1px 3px rgba(0,0,0,.08); border:1px solid var(--line); }
+  .seg.tight button { font-size:12.5px; padding:8px 4px; }
+  .pair { display:flex; gap:8px; align-items:flex-start; }
+  .pair input { flex:1; }
+  .pair .seg { width:132px; flex:0 0 132px; margin-bottom:14px; }
+  .res { background:var(--soft); border-radius:14px; padding:16px; }
+  .big { text-align:center; padding:4px 0 14px; border-bottom:1px dashed rgba(21,128,61,.35); margin-bottom:12px; }
+  .big span { display:block; font-size:12.5px; color:var(--sub); margin-bottom:4px; }
+  .big strong { font-size:28px; color:var(--accent); letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .big em { display:block; font-size:11.5px; color:var(--sub); font-style:normal; margin-top:5px; }
+  .row { display:flex; justify-content:space-between; gap:10px; font-size:13.5px; padding:5px 0; }
+  .row span { color:var(--sub); }
+  .row strong { font-variant-numeric:tabular-nums; font-weight:600; text-align:right; }
+  .row strong.cut { color:var(--warn); }
+  .sep { border-top:1px solid rgba(0,0,0,.07); margin:8px 0; }
+  @media (prefers-color-scheme: dark) { .sep { border-top-color:rgba(255,255,255,.09); } }
+  .row.total { font-size:15px; font-weight:700; padding-top:8px; }
+  .row.total span { color:var(--ink); }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:4px; }
+  th, td { padding:8px 3px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--sub); font-weight:600; font-size:11.5px; }
+  tr:last-child td { border-bottom:none; }
+  tr.pick td { color:var(--accent); font-weight:700; background:var(--soft2); }
+  tr.now td { font-weight:700; }
+  .scroll { max-height:360px; overflow:auto; border:1px solid var(--line); border-radius:12px; padding:0 10px; margin-top:6px; }
+  .scroll table { font-size:12px; }
+  .scroll thead th { position:sticky; top:0; background:var(--card); padding-top:9px; padding-bottom:7px; }
+  .note { font-size:11.5px; color:var(--sub); line-height:1.65; }
+  ul { padding-left:16px; margin:0; }
+  .note li { margin-bottom:5px; }
+  details summary { font-size:13px; font-weight:600; color:var(--accent2); cursor:pointer; padding:4px 0; }
+  .hide { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>🏠 2026 대출 이자·상환액 계산기</h1>
+    <p>대출 원금과 금리, 기간을 넣으면 상환 방식별 월 상환액과 총 이자를 비교하고 상환 스케줄까지 보여줍니다.</p>
+
+    <label for="amount">대출 원금 (원)</label>
+    <input id="amount" type="number" value="100000000" min="0" step="1000000" inputmode="numeric">
+
+    <label for="rate">연 이자율 <span class="hint">% · 변동금리는 현재 금리로 계산</span></label>
+    <input id="rate" type="number" value="4.5" min="0" max="30" step="0.01" inputmode="decimal">
+
+    <label for="term">대출 기간</label>
+    <div class="pair">
+      <input id="term" type="number" value="30" min="1" max="600" step="1" inputmode="numeric">
+      <div class="seg tight" id="unitSeg">
+        <button type="button" data-val="year" class="on">년</button>
+        <button type="button" data-val="month">개월</button>
+      </div>
+    </div>
+
+    <label for="grace">거치기간 <span class="hint">이자만 내는 기간 · 개월</span></label>
+    <input id="grace" type="number" value="0" min="0" max="599" step="1" inputmode="numeric">
+
+    <label>상환 방식</label>
+    <div class="seg tight" id="methodSeg">
+      <button type="button" data-val="annuity" class="on">원리금균등</button>
+      <button type="button" data-val="principal">원금균등</button>
+      <button type="button" data-val="bullet">만기일시</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>상환 결과</h2>
+    <div class="res">
+      <div class="big">
+        <span id="bigLabel">매월 상환액</span>
+        <strong id="monthly">0원</strong>
+        <em id="bigSub"></em>
+      </div>
+      <div id="payRows"></div>
+      <div class="sep"></div>
+      <div class="row"><span>대출 원금</span><strong id="principal">0원</strong></div>
+      <div class="row"><span>기간</span><strong id="termText">-</strong></div>
+      <div class="row" id="graceRow"><span>거치기간</span><strong id="graceText">-</strong></div>
+      <div class="sep"></div>
+      <div class="row"><span>총 이자</span><strong class="cut" id="interest">0원</strong></div>
+      <div class="row total"><span>총 상환액</span><strong id="total">0원</strong></div>
+      <div class="row"><span>원금 대비 이자</span><strong id="interestRatio">0%</strong></div>
+      <div class="row"><span>총 상환액 중 이자 비중</span><strong id="interestShare">0%</strong></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>상환 방식 3종 비교</h2>
+    <table>
+      <thead>
+        <tr><th>방식</th><th>첫 달 납입</th><th>총 이자</th><th>총 상환액</th></tr>
+      </thead>
+      <tbody id="compareBody"></tbody>
+    </table>
+    <p class="note" id="compareNote" style="margin:10px 0 0"></p>
+  </div>
+
+  <div class="card">
+    <h2>금리 ±1%p 민감도</h2>
+    <table>
+      <thead>
+        <tr><th>연 이자율</th><th>월 납입</th><th>총 이자</th></tr>
+      </thead>
+      <tbody id="rateBody"></tbody>
+    </table>
+    <p class="note" id="rateNote" style="margin:10px 0 0"></p>
+  </div>
+
+  <div class="card">
+    <h2>연도별 상환 스케줄</h2>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>기간</th><th>연간 납입</th><th>원금</th><th>이자</th><th>연말 잔액</th></tr>
+        </thead>
+        <tbody id="yearBody"></tbody>
+      </table>
+    </div>
+    <p class="note" style="margin:10px 0 0" id="yearNote"></p>
+    <details>
+      <summary>월별 상환 내역 전체 보기</summary>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th>회차</th><th>납입액</th><th>원금</th><th>이자</th><th>잔액</th></tr>
+          </thead>
+          <tbody id="monthBody"></tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>계산 기준</h2>
+    <div class="note">
+      <ul>
+        <li><b>원리금균등</b>은 매월 같은 금액을 내는 방식입니다. 월 상환액 = 원금 × 월이자율 ÷ {1 − (1 + 월이자율)<sup>−개월</sup>} 로 계산하고, 회차별 이자는 남은 잔액에 월이자율을 곱해 구합니다. 초기에는 이자 비중이 크고 뒤로 갈수록 원금이 빨리 줄어듭니다.</li>
+        <li><b>원금균등</b>은 매월 원금을 똑같이 나눠 내고 이자는 남은 잔액에만 붙습니다. 첫 달 납입액이 가장 많고 매달 조금씩 줄어듭니다.</li>
+        <li><b>만기일시</b>는 만기까지 이자만 내다가 만기에 원금을 한꺼번에 갚는 방식입니다. 총 이자가 가장 많고 만기 부담이 큽니다.</li>
+        <li><b>거치기간</b>을 넣으면 그동안은 이자만 내고, 거치가 끝난 뒤 남은 기간에 남은 원금을 나눠 갚습니다.</li>
+        <li>원 단위 미만은 회차별로 반올림하고 마지막 회차에서 잔액을 정리해 표의 합계와 총액이 맞도록 했습니다.</li>
+        <li>실제 금융기관은 1년을 365일로 두고 일수 단위로 이자를 계산하며, 변동금리·우대금리·중도상환수수료·인지세·근저당 설정비용은 반영하지 않습니다. 참고용 추정치이며 법적 효력은 없습니다.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const won = n => (n < 0 ? "−" : "") + Math.abs(Math.round(n)).toLocaleString("ko-KR") + "원";
+const pct = n => (Math.round(n * 100) / 100).toFixed(2) + "%";
+const num = (id, min, max) => {
+  let v = Number($(id).value);
+  if (!isFinite(v)) v = 0;
+  return Math.max(min, Math.min(max, v));
+};
+
+const state = { unit: "year", method: "annuity" };
+const METHOD = { annuity: "원리금균등", principal: "원금균등", bullet: "만기일시" };
+
+function bindSeg(segId, key, after) {
+  $(segId).querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state[key] = btn.dataset.val;
+      $(segId).querySelectorAll("button").forEach(b => b.classList.toggle("on", b === btn));
+      if (after) after(btn.dataset.val);
+      render();
+    });
+  });
+}
+
+// 회차별 상환 스케줄 (원 단위, 마지막 회차에서 잔액 정리)
+function buildSchedule(P, annualPct, n, g, method) {
+  const i = annualPct / 100 / 12;
+  const amort = Math.max(1, n - g);
+  const pay0 = method === "annuity"
+    ? (i === 0 ? Math.round(P / amort) : Math.round(P * i / (1 - Math.pow(1 + i, -amort))))
+    : 0;
+  const perP = P / amort;
+  const rows = [];
+  let bal = P;
+  for (let m = 1; m <= n; m++) {
+    const interest = Math.round(bal * i);
+    let principal = 0;
+    if (m > g) {
+      if (method === "annuity") principal = pay0 - interest;
+      else if (method === "principal") principal = Math.round(perP);
+    }
+    if (m === n) principal = bal;
+    if (principal < 0) principal = 0;
+    if (principal > bal) principal = bal;
+    bal -= principal;
+    rows.push({ m: m, pay: interest + principal, interest: interest, principal: principal, bal: bal });
+  }
+  return rows;
+}
+
+function totals(rows) {
+  return rows.reduce((a, r) => ({ pay: a.pay + r.pay, interest: a.interest + r.interest, principal: a.principal + r.principal }), { pay: 0, interest: 0, principal: 0 });
+}
+
+function monthsText(m) {
+  const y = Math.floor(m / 12), mm = m % 12;
+  if (y === 0) return m + "개월";
+  return y + "년" + (mm ? " " + mm + "개월" : "") + " (" + m + "개월)";
+}
+
+function render() {
+  const P = num("amount", 0, 10000000000);
+  const rate = num("rate", 0, 30);
+  const termVal = num("term", 1, state.unit === "year" ? 50 : 600);
+  const n = Math.max(1, Math.min(600, Math.floor(state.unit === "year" ? termVal * 12 : termVal)));
+  let g = Math.floor(num("grace", 0, 599));
+  if (g >= n) g = Math.max(0, n - 1);
+
+  const method = state.method;
+  const rows = buildSchedule(P, rate, n, g, method);
+  const t = totals(rows);
+  const firstPayRow = rows[Math.min(g, n - 1)];
+
+  // 큰 숫자
+  const bigLabel = { annuity: g > 0 ? "거치 후 매월 상환액" : "매월 상환액", principal: (g > 0 ? "거치 후 첫 달 상환액" : "첫 달 상환액"), bullet: "매월 이자" }[method];
+  const bigVal = method === "bullet" ? rows[0].interest : firstPayRow.pay;
+  $("bigLabel").textContent = bigLabel;
+  $("monthly").textContent = P === 0 ? "0원" : won(bigVal);
+
+  // 방식별 보조 줄
+  let payRows = "";
+  if (method === "annuity") {
+    payRows = "<div class='row'><span>마지막 회차 납입</span><strong>" + won(rows[rows.length - 1].pay) + "</strong></div>"
+      + "<div class='row'><span>12개월 후 남은 원금</span><strong>" + won(rows[Math.min(12, n) - 1].bal) + "</strong></div>";
+    $("bigSub").textContent = g > 0 ? "거치 " + g + "개월 동안은 이자만 냅니다" : "매월 같은 금액 · 이자 비중은 점점 줄어듭니다";
+  } else if (method === "principal") {
+    payRows = "<div class='row'><span>마지막 회차 납입</span><strong>" + won(rows[rows.length - 1].pay) + "</strong></div>"
+      + "<div class='row'><span>첫 달 − 마지막 달</span><strong>" + won(rows[Math.min(g, n - 1)].pay - rows[rows.length - 1].pay) + "</strong></div>";
+    $("bigSub").textContent = "매월 원금을 같은 금액으로 나눠 냅니다";
+  } else {
+    payRows = "<div class='row'><span>만기 상환액 <span style='font-weight:400'>원금 + 마지막 이자</span></span><strong>" + won(rows[rows.length - 1].pay) + "</strong></div>";
+    $("bigSub").textContent = "만기까지 이자만 내고 원금은 만기에 일시 상환";
+  }
+  $("payRows").innerHTML = payRows;
+
+  $("principal").textContent = won(P);
+  $("termText").textContent = monthsText(n);
+  $("graceText").textContent = g > 0 ? g + "개월" : "없음";
+  $("interest").textContent = won(t.interest);
+  $("total").textContent = won(t.pay);
+  $("interestRatio").textContent = P > 0 ? pct(t.interest / P * 100) : "0.00%";
+  $("interestShare").textContent = t.pay > 0 ? pct(t.interest / t.pay * 100) : "0.00%";
+
+  // 3종 비교
+  const list = ["annuity", "principal", "bullet"].map(m => {
+    const r = buildSchedule(P, rate, n, g, m);
+    const tt = totals(r);
+    return { m: m, first: m === "bullet" ? r[0].interest : r[Math.min(g, n - 1)].pay, interest: tt.interest, total: tt.pay };
+  });
+  $("compareBody").innerHTML = list.map(r =>
+    "<tr class='" + (r.m === method ? "pick" : "") + "'><td>" + METHOD[r.m] + "</td><td>" + won(r.first) + "</td><td>" + won(r.interest) + "</td><td>" + won(r.total) + "</td></tr>"
+  ).join("");
+
+  const sorted = list.slice().sort((a, b) => a.interest - b.interest);
+  const low = sorted[0], high = sorted[sorted.length - 1];
+  $("compareNote").textContent = low.interest === high.interest
+    ? "이 조건에서는 세 방식의 총 이자가 같습니다."
+    : METHOD[low.m] + "이 총 이자가 가장 적고(" + won(low.interest) + "), " + METHOD[high.m] + "이 가장 많습니다(" + won(high.interest) + "). 차이는 " + won(high.interest - low.interest) + "입니다.";
+
+  // 금리 민감도
+  const ratePoints = [rate - 1, rate - 0.5, rate, rate + 0.5, rate + 1].map(r => Math.max(0, Math.min(30, Math.round(r * 100) / 100)));
+  const uniq = ratePoints.filter((v, idx) => ratePoints.indexOf(v) === idx);
+  let rowsHtml = "";
+  uniq.forEach(r => {
+    const rr = buildSchedule(P, r, n, g, method);
+    const tt = totals(rr);
+    const mp = method === "bullet" ? rr[0].interest : rr[Math.min(g, n - 1)].pay;
+    rowsHtml += "<tr class='" + (Math.abs(r - rate) < 0.001 ? "now" : "") + "'><td>연 " + r.toFixed(2) + "%</td><td>" + won(mp) + "</td><td>" + won(tt.interest) + "</td></tr>";
+  });
+  $("rateBody").innerHTML = rowsHtml;
+
+  const hi = buildSchedule(P, Math.max(0, Math.min(30, rate + 1)), n, g, method);
+  const lo = buildSchedule(P, Math.max(0, Math.min(30, rate - 1)), n, g, method);
+  const diff = totals(hi).interest - totals(lo).interest;
+  $("rateNote").textContent = "금리가 1%p 오르내릴 때 " + METHOD[method] + " 기준 총 이자는 " + won(Math.abs(diff)) + (diff >= 0 ? " 늘어납니다." : " 차이가 납니다.") + " 변동금리 대출이라면 금리 상승 폭을 넉넉히 잡아보세요.";
+
+  // 연도별 스케줄
+  const years = [];
+  for (let idx = 0; idx < rows.length; idx += 12) {
+    const chunk = rows.slice(idx, idx + 12);
+    years.push({
+      label: (idx / 12 + 1) + "년차",
+      pay: chunk.reduce((a, r) => a + r.pay, 0),
+      principal: chunk.reduce((a, r) => a + r.principal, 0),
+      interest: chunk.reduce((a, r) => a + r.interest, 0),
+      bal: chunk[chunk.length - 1].bal
+    });
+  }
+  let yHtml = years.map((y, idx) => "<tr><td>" + y.label + (idx === 0 && g > 0 ? " (거치 " + Math.min(g, 12) + "개월 포함)" : "") + "</td><td>" + won(y.pay) + "</td><td>" + won(y.principal) + "</td><td>" + won(y.interest) + "</td><td>" + won(y.bal) + "</td></tr>").join("");
+  $("yearBody").innerHTML = yHtml;
+  $("yearNote").textContent = "첫 해 이자는 " + won(years[0].interest) + ", 마지막 해 이자는 " + won(years[years.length - 1].interest) + "입니다. 총 " + n + "회차 중 " + years.length + "개 연도로 묶었습니다.";
+
+  // 월별 상세
+  $("monthBody").innerHTML = rows.map(r =>
+    "<tr><td>" + r.m + "회</td><td>" + won(r.pay) + "</td><td>" + won(r.principal) + "</td><td>" + won(r.interest) + "</td><td>" + won(r.bal) + "</td></tr>"
+  ).join("");
+}
+
+bindSeg("unitSeg", "unit", val => {
+  const cur = Number($("term").value) || 0;
+  if (val === "month") $("term").value = Math.min(600, Math.round(cur * 12));
+  else $("term").value = Math.max(1, Math.round(cur / 12));
+  $("term").max = val === "year" ? 50 : 600;
+});
+bindSeg("methodSeg", "method");
+
+["amount", "rate", "term", "grace"].forEach(id => $(id).addEventListener("input", render));
+render();
+</script>
+</body>
+</html>
