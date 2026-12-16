@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>2026 주휴수당 · 알바 실수령액 계산기</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#14171a; --sub:#5c6470; --line:#e5e7eb; --accent:#15803d; --soft:#dcfce7; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111315; --card:#1a1d21; --ink:#f3f4f6; --sub:#9ca3af; --line:#2a2f36; --accent:#22c55e; --soft:rgba(34,197,94,.16); }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif; background:var(--bg); color:var(--ink); padding:20px 16px; }
+  .wrap { max-width:520px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  p { font-size:13px; color:var(--sub); margin:0 0 16px; }
+  label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+  input { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font-size:15px; margin-bottom:12px; }
+  .res { background:var(--soft); border-radius:12px; padding:14px; }
+  .row { display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px; }
+  .row.total { font-size:17px; font-weight:700; color:var(--accent); border-top:1px dashed var(--line); padding-top:8px; margin-top:8px; margin-bottom:0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>💰 주휴수당 · 알바 급여 계산기</h1>
+    <p>주 15시간 이상 근무 시 발생하는 주휴수당과 4대보험/3.3% 공제 후 예상 실수령액을 계산합니다.</p>
+    <label for="wage">시급 (원)</label>
+    <input id="wage" type="number" value="10320" min="0" step="10">
+    <label for="hours">주간 근무시간 (시간)</label>
+    <input id="hours" type="number" value="20" min="1" max="52" step="0.5">
+    <div class="res">
+      <div class="row"><span>주 기본급</span><strong id="base">0원</strong></div>
+      <div class="row"><span>주휴수당 (주 15시간↑)</span><strong id="juhyu">0원</strong></div>
+      <div class="row"><span>월 환산 (×4.345주)</span><strong id="month">0원</strong></div>
+      <div class="row total"><span>예상 실수령 (3.3% 공제)</span><strong id="net">0원</strong></div>
+    </div>
+  </div>
+</div>
+<script>
+const wageEl = document.getElementById("wage");
+const hoursEl = document.getElementById("hours");
+const fmt = n => Math.round(n).toLocaleString("ko-KR") + "원";
+function calc() {
+  const w = Math.max(0, Number(wageEl.value) || 0);
+  const h = Math.max(0, Number(hoursEl.value) || 0);
+  const base = w * h;
+  const juhyu = h >= 15 ? (Math.min(h, 40) / 40) * 8 * w : 0;
+  const month = (base + juhyu) * 4.345;
+  const net = month * 0.967;
+  document.getElementById("base").textContent = fmt(base);
+  document.getElementById("juhyu").textContent = fmt(juhyu);
+  document.getElementById("month").textContent = fmt(month);
+  document.getElementById("net").textContent = fmt(net);
+}
+wageEl.addEventListener("input", calc);
+hoursEl.addEventListener("input", calc);
+calc();
+</script>
+</body>
+</html>
