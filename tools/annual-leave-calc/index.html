@@ -305,7 +305,7 @@ function render() {
 
   $("serviceOut").textContent = serviceText;
   $("periodOut").innerHTML = fmtDate(cur.start) + " ~ " + fmtDate(cur.expiry) +
-    "<small>" + cur.label + " · " + (mode === "hire" ? "입사기념일 발생" : "1월 1일 발생") + "</small>";
+    "<small>" + cur.label + " · " + (mode === "hire" ? (cur.first ? "입사일부터 월차 발생" : "입사기념일 발생") : "1월 1일 발생") + "</small>";
   const dday = Math.round((cur.expiry - base) / DAY) + 1;
   const ddayEl = $("ddayOut");
   ddayEl.textContent = dday <= 0 ? "지남" : (dday === 1 ? "오늘까지" : dday + "일 남음");
@@ -328,7 +328,7 @@ function render() {
   $("stepNote").innerHTML = normal > 0
     ? "1일 통상임금 " + won(dayWage) + " × " + unused + "일 = <b>" + won(pay) + "</b>. " +
       "이번 연차연도 발생 " + cur.days + "일 중 " + unused + "일을 쓰지 않았다면 이 금액이 수당으로 정산됩니다." +
-      (cur.days > 0 ? " 이번 연차연도 발생 " + cur.days + "일을 모두 쓰지 않으면 " + won(dayWage * cur.days) + "입니다." : "")
+      (cur.days > unused ? " 이번 연차연도 발생 " + cur.days + "일을 모두 쓰지 않으면 " + won(dayWage * cur.days) + "입니다." : "")
     : "월 통상임금을 입력하면 1일 통상임금과 연차수당이 계산됩니다.";
 
   // 경고
