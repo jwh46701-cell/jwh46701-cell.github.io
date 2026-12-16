@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="입사일·퇴사일과 최근 3개월 급여·상여금·연차수당으로 1일 평균임금과 2026년 법정 퇴직금을 계산하고, 근속연수공제·환산급여공제로 퇴직소득세와 실수령액을 간이 계산합니다.">
+<title>2026 퇴직금 · 퇴직소득세(간이) 예상 수령액 계산기</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#14171a; --sub:#5c6470; --line:#e5e7eb; --accent:#15803d; --soft:#dcfce7; --accent2:#1d4ed8; --soft2:rgba(29,78,216,.07); --warn:#b45309; color-scheme:light dark; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111315; --card:#1a1d21; --ink:#f3f4f6; --sub:#9ca3af; --line:#2a2f36; --accent:#22c55e; --soft:rgba(34,197,94,.16); --accent2:#60a5fa; --soft2:rgba(96,165,250,.14); --warn:#fbbf24; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif; background:var(--bg); color:var(--ink); padding:20px 16px 40px; }
+  .wrap { max-width:540px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+  h1 { font-size:20px; margin:0 0 6px; letter-spacing:-.01em; line-height:1.35; }
+  h2 { font-size:15px; margin:0 0 12px; }
+  p { font-size:13px; color:var(--sub); margin:0 0 16px; line-height:1.55; }
+  label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+  .hint { font-size:11.5px; color:var(--sub); font-weight:400; margin-left:4px; }
+  input { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font-size:15px; margin-bottom:14px; font-variant-numeric:tabular-nums; font-family:inherit; }
+  input:focus { outline:2px solid var(--accent); outline-offset:-1px; }
+  .two { display:flex; gap:10px; }
+  .two > div { flex:1; min-width:0; }
+  .mini { font-size:11.5px; color:var(--sub); margin:-6px 0 14px; line-height:1.5; }
+  .res { background:var(--soft); border-radius:14px; padding:16px; }
+  .big { text-align:center; padding:4px 0 14px; border-bottom:1px dashed rgba(21,128,61,.35); margin-bottom:12px; }
+  .big span { display:block; font-size:12.5px; color:var(--sub); margin-bottom:4px; }
+  .big strong { font-size:28px; color:var(--accent); letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .big em { display:block; font-size:11.5px; color:var(--sub); font-style:normal; margin-top:5px; line-height:1.5; }
+  .row { display:flex; justify-content:space-between; gap:10px; font-size:13.5px; padding:5px 0; }
+  .row span { color:var(--sub); }
+  .row strong { font-variant-numeric:tabular-nums; font-weight:600; text-align:right; }
+  .row strong.cut { color:var(--warn); }
+  .row strong.good { color:var(--accent); }
+  .row small { display:block; font-size:10.5px; color:var(--sub); font-weight:400; margin-top:2px; }
+  .sep { border-top:1px solid rgba(0,0,0,.07); margin:8px 0; }
+  @media (prefers-color-scheme: dark) { .sep { border-top-color:rgba(255,255,255,.09); } }
+  .row.total { font-size:15px; font-weight:700; padding-top:8px; }
+  .row.total span { color:var(--ink); }
+  .warn { margin-top:12px; font-size:12px; line-height:1.6; color:var(--warn); background:rgba(180,83,9,.08); border-radius:10px; padding:10px 12px; }
+  @media (prefers-color-scheme: dark) { .warn { background:rgba(251,191,36,.12); } }
+  table { width:100%; border-collapse:collapse; font-size:12px; margin-top:4px; }
+  th, td { padding:8px 3px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; vertical-align:bottom; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--sub); font-weight:600; font-size:11px; line-height:1.35; }
+  tr:last-child td { border-bottom:none; }
+  tr.pick td { color:var(--accent); font-weight:700; background:var(--soft2); }
+  td small { display:block; font-size:10px; color:var(--sub); font-weight:400; }
+  .note { font-size:11.5px; color:var(--sub); line-height:1.65; }
+  ul { padding-left:16px; margin:0; }
+  .note li { margin-bottom:5px; }
+  details { margin-top:4px; }
+  details summary { font-size:13px; font-weight:600; color:var(--accent2); cursor:pointer; padding:4px 0; }
+  details[open] summary { margin-bottom:10px; }
+  .hide { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>💼 2026 퇴직금 · 퇴직소득세(간이) 계산기</h1>
+    <p>입사일·퇴사일과 최근 3개월 급여, 상여금·연차수당을 넣으면 1일 평균임금과 법정 퇴직금을 계산하고, 근속연수공제·환산급여공제로 퇴직소득세와 예상 실수령액까지 보여줍니다.</p>
+
+    <div class="two">
+      <div>
+        <label for="hire">입사일</label>
+        <input id="hire" type="date" value="2019-01-02">
+      </div>
+      <div>
+        <label for="resign">퇴사일</label>
+        <input id="resign" type="date" value="2026-12-31">
+      </div>
+    </div>
+    <p class="mini" id="periodLine">—</p>
+
+    <label for="salary3">최근 3개월 급여 총액 <span class="hint">세전 · 기본급+제수당 합계</span></label>
+    <input id="salary3" type="number" value="24000000" min="0" step="100000" inputmode="numeric">
+
+    <div class="two">
+      <div>
+        <label for="bonus">최근 1년 상여금 <span class="hint">연간 합계</span></label>
+        <input id="bonus" type="number" value="12000000" min="0" step="100000" inputmode="numeric">
+      </div>
+      <div>
+        <label for="leave">최근 1년 연차수당 <span class="hint">연간 합계</span></label>
+        <input id="leave" type="number" value="2400000" min="0" step="100000" inputmode="numeric">
+      </div>
+    </div>
+
+    <details>
+      <summary>통상임금 하한 적용 (선택)</summary>
+      <p class="mini" style="margin-bottom:12px">1일 평균임금이 통상임금보다 낮으면 통상임금을 기준으로 계산해야 합니다(근로기준법 시행령 제2조). 월 통상임금을 넣으면 자동으로 더 큰 쪽을 씁니다.</p>
+      <div class="two">
+        <div>
+          <label for="normal">월 통상임금 <span class="hint">세전</span></label>
+          <input id="normal" type="number" value="" placeholder="예: 3200000" min="0" step="100000" inputmode="numeric">
+        </div>
+        <div>
+          <label for="hours">월 소정근로시간 <span class="hint">주40h=209</span></label>
+          <input id="hours" type="number" value="209" min="1" max="400" step="1" inputmode="numeric">
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>예상 퇴직금</h2>
+    <div class="res">
+      <div class="big">
+        <span>법정 퇴직금 (세전)</span>
+        <strong id="sevBig">0원</strong>
+        <em id="sevSub"></em>
+      </div>
+      <div class="row"><span>1일 평균임금</span><strong id="avgDaily">0원</strong></div>
+      <div class="row"><span>3개월 임금 총액 <small id="wageBreak"></small></span><strong id="wageTotal">0원</strong></div>
+      <div class="row"><span>3개월 일수</span><strong id="periodDays">0일</strong></div>
+      <div class="row"><span>재직일수 · 근속연수</span><strong id="daysYears">—</strong></div>
+      <div class="sep"></div>
+      <div class="row"><span>퇴직소득세</span><strong class="cut" id="taxOut">0원</strong></div>
+      <div class="row"><span>지방소득세 (10%)</span><strong class="cut" id="localOut">0원</strong></div>
+      <div class="sep"></div>
+      <div class="row total"><span>예상 실수령액</span><strong class="good" id="netOut">0원</strong></div>
+    </div>
+    <div class="warn hide" id="sevWarn"></div>
+  </div>
+
+  <div class="card">
+    <h2>퇴직소득세 계산 과정</h2>
+    <div id="taxSteps"></div>
+    <p class="note" id="taxNote" style="margin:12px 0 0"></p>
+  </div>
+
+  <div class="card">
+    <h2>퇴직금 규모별 세금</h2>
+    <table>
+      <thead>
+        <tr><th>퇴직금</th><th>과세표준<br>(환산)</th><th>퇴직소득세<br>+지방세</th><th>실수령액</th><th>실효<br>세율</th></tr>
+      </thead>
+      <tbody id="scaleBody"></tbody>
+    </table>
+    <p class="note" style="margin:10px 0 0" id="scaleNote"></p>
+  </div>
+
+  <div class="card">
+    <h2>계산 기준</h2>
+    <div class="note">
+      <ul>
+        <li><b>퇴직금</b> = 1일 평균임금 × 30일 × 재직일수 ÷ 365. 근로자퇴직급여 보장법 제8조에 따라 계속근로기간 1년 이상이어야 발생하며, 1년 미만이면 법정 퇴직금이 없습니다.</li>
+        <li><b>1일 평균임금</b> = 퇴직일 이전 3개월 임금 총액 ÷ 그 3개월의 총일수(89~92일). 여기에 <b>상여금은 연간 지급액의 3/12</b>, <b>연차수당도 연간 지급액의 3/12</b>을 더해 넣습니다. 위 기간 표시가 실제 산정 구간(퇴사일 3개월 전 ~ 퇴사일 전날)입니다.</li>
+        <li><b>통상임금 하한</b>: 1일 통상임금 = 월 통상임금 ÷ 월 소정근로시간 × 8. 평균임금이 이보다 낮으면 통상임금으로 계산합니다(근로기준법 시행령 제2조 제2항).</li>
+        <li><b>근속연수공제</b>(소득세법 제48조, 2023년 이후 퇴직분): 5년 이하 연 100만원 / 5~10년 500만 + 연 200만 / 10~20년 1,500만 + 연 250만 / 20년 초과 4,000만 + 연 300만. <b>1년 미만은 버림</b>으로 계산합니다.</li>
+        <li><b>환산급여</b> = (퇴직금 − 근속연수공제) × 12 ÷ 근속연수. 근속 1년 치 월급처럼 환산해 누진세율이 한 번에 받은 돈 전체에 붙지 않게 하는 장치입니다.</li>
+        <li><b>환산급여공제</b>: 800만원 이하 전액 / 7,000만원 이하 800만 + 초과분 60% / 1억 이하 4,520만 + 55% / 3억 이하 6,170만 + 45% / 3억 초과 1억 5,170만 + 35%.</li>
+        <li><b>기본세율</b>(소득세법 제55조, 2026년): 1,400만원 이하 6% / 5,000만 15% / 8,800만 24% / 1.5억 35% / 3억 38% / 5억 40% / 10억 42% / 초과 45% (누진공제 방식).</li>
+        <li><b>퇴직소득세</b> = 환산산출세액 ÷ 12 × 근속연수. 여기에 <b>지방소득세 10%</b>가 붙어 회사가 원천징수합니다(지방세법 제103조의13).</li>
+        <li><b>연금계좌(IRP)로 이체</b>하면 퇴직소득세가 과세이연되어 당장은 0원이고, 연금으로 받을 때 연금소득세(3.3~5.5%)로 과세됩니다.</li>
+        <li>반영하지 않는 것: DC형 운용손익, 중간정산 이력(정산일부터 재산정), 임원 퇴직소득 한도 초과분의 근로소득 전환, 비과세 소득(장해보상금 등), 회사 규정이 법정보다 많은 경우의 추가 지급액. 참고용 추정치이며 실제 세액은 홈택스 모의계산이나 회사 원천징수로 확인하세요.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const DAY = 86400000;
+const won = n => (n < 0 ? "−" : "") + Math.round(Math.abs(n)).toLocaleString("ko-KR") + "원";
+const man = n => (n < 0 ? "−" : "") + (Math.abs(n) / 10000).toLocaleString("ko-KR", { maximumFractionDigits: 1 }) + "만";
+const pct = n => (Math.round(n * 100) / 100).toFixed(2) + "%";
+const num = (id, min, max) => {
+  const el = $(id);
+  let v = el.value === "" ? 0 : Number(el.value);
+  if (!isFinite(v)) v = 0;
+  return Math.max(min, Math.min(max, v));
+};
+
+const BRACKETS = [
+  { limit: 14000000, rate: 0.06, prog: 0 },
+  { limit: 50000000, rate: 0.15, prog: 1260000 },
+  { limit: 88000000, rate: 0.24, prog: 5760000 },
+  { limit: 150000000, rate: 0.35, prog: 15440000 },
+  { limit: 300000000, rate: 0.38, prog: 19940000 },
+  { limit: 500000000, rate: 0.40, prog: 25940000 },
+  { limit: 1000000000, rate: 0.42, prog: 35940000 },
+  { limit: Infinity, rate: 0.45, prog: 65940000 }
+];
+
+function basicTax(base) {
+  if (base <= 0) return 0;
+  for (const b of BRACKETS) {
+    if (base <= b.limit) return Math.max(0, Math.floor(base * b.rate - b.prog));
+  }
+  return 0;
+}
+function bracketRate(base) {
+  for (const b of BRACKETS) if (base <= b.limit) return b.rate;
+  return 0.45;
+}
+// 근속연수공제
+function yearsDeduction(y) {
+  if (y <= 0) return 0;
+  if (y <= 5) return y * 1000000;
+  if (y <= 10) return 5000000 + (y - 5) * 2000000;
+  if (y <= 20) return 15000000 + (y - 10) * 2500000;
+  return 40000000 + (y - 20) * 3000000;
+}
+// 환산급여공제
+function convDeduction(c) {
+  if (c <= 8000000) return c;
+  if (c <= 70000000) return 8000000 + (c - 8000000) * 0.6;
+  if (c <= 100000000) return 45200000 + (c - 70000000) * 0.55;
+  if (c <= 300000000) return 61700000 + (c - 100000000) * 0.45;
+  return 151700000 + (c - 300000000) * 0.35;
+}
+
+function toDate(s) {
+  const p = String(s || "").split("-");
+  if (p.length !== 3) return null;
+  const d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+  return isNaN(d.getTime()) ? null : d;
+}
+const fmtDate = d => d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
+const shiftDays = (d, n) => new Date(d.getTime() + n * DAY);
+function minusMonths(d, n) {
+  const y = d.getUTCFullYear(), m = d.getUTCMonth(), day = d.getUTCDate();
+  const first = new Date(Date.UTC(y, m - n, 1));
+  const lastLength = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), Math.min(day, lastLength)));
+}
+
+function render() {
+  const hire = toDate($("hire").value);
+  const resign = toDate($("resign").value);
+  const salary3 = num("salary3", 0, 3000000000);
+  const bonus = num("bonus", 0, 3000000000);
+  const leave = num("leave", 0, 3000000000);
+  const normal = num("normal", 0, 1000000000);
+  const hours = num("hours", 1, 400) || 209;
+
+  // 기간
+  let days = 0, periodDays = 0, periodStart = null, periodEnd = null;
+  const valid = !!(hire && resign && resign > hire);
+  if (valid) {
+    days = Math.round((resign - hire) / DAY);
+    periodStart = minusMonths(resign, 3);
+    periodEnd = shiftDays(resign, -1);
+    periodDays = Math.max(1, Math.round((periodEnd - periodStart) / DAY) + 1);
+  }
+  $("periodLine").textContent = valid
+    ? "재직 " + days.toLocaleString("ko-KR") + "일 · 3개월 산정기간 " + fmtDate(periodStart) + " ~ " + fmtDate(periodEnd) + " (" + periodDays + "일)"
+    : "입사일과 퇴사일을 확인해 주세요. 퇴사일이 입사일보다 뒤여야 합니다.";
+
+  // 평균임금
+  const bonusIn = bonus * 3 / 12;
+  const leaveIn = leave * 3 / 12;
+  const wageTotal = salary3 + bonusIn + leaveIn;
+  const avgDaily = periodDays > 0 ? wageTotal / periodDays : 0;
+  const normalDaily = normal > 0 ? normal / hours * 8 : 0;
+  const useNormal = normalDaily > avgDaily;
+  const daily = useNormal ? normalDaily : avgDaily;
+
+  const severance = valid ? daily * 30 * days / 365 : 0;
+  const yearsExact = days / 365;
+  const yearsFloor = Math.floor(yearsExact);
+  const months = Math.max(1, Math.floor(days * 12 / 365));
+  const yearsForConv = months / 12;
+
+  const yearsDed = yearsDeduction(yearsFloor);
+  const afterYears = Math.max(0, severance - yearsDed);
+  const conv = afterYears * 12 / yearsForConv; // = ×144 ÷ 근속월수
+  const convDed = convDeduction(conv);
+  const taxBase = Math.max(0, conv - convDed);
+  const convTax = basicTax(taxBase);
+  const tax = Math.floor(convTax * yearsForConv / 12);
+  const localTax = Math.floor(tax * 0.1);
+  const net = severance - tax - localTax;
+
+  // 표시: 퇴직금
+  $("sevBig").textContent = won(severance);
+  $("sevSub").textContent = valid
+    ? "1일 " + won(daily) + " × 30일 × " + days.toLocaleString("ko-KR") + "일 ÷ 365" + (useNormal ? " · 통상임금 기준" : "")
+    : "—";
+  const avgEl = $("avgDaily");
+  avgEl.textContent = won(daily);
+  avgEl.className = useNormal ? "good" : "";
+  $("wageBreak").textContent = "급여 " + man(salary3) + " + 상여 " + man(bonusIn) + " + 연차 " + man(leaveIn);
+  $("wageTotal").textContent = won(wageTotal);
+  $("periodDays").textContent = periodDays > 0 ? periodDays + "일" : "—";
+  $("daysYears").textContent = valid
+    ? days.toLocaleString("ko-KR") + "일 · " + Math.floor(months / 12) + "년 " + (months % 12) + "개월"
+    : "—";
+  $("taxOut").textContent = won(tax);
+  $("localOut").textContent = won(localTax);
+  $("netOut").textContent = won(net);
+
+  // 경고
+  const warnEl = $("sevWarn");
+  const warns = [];
+  if (!valid) warns.push("퇴사일이 입사일보다 뒤여야 계산할 수 있습니다.");
+  else if (days < 365) warns.push("재직 1년 미만(" + days + "일)이라 법정 퇴직금이 발생하지 않습니다. 위 금액은 참고용 산식 값입니다(사규로 지급하는 경우 별도).");
+  if (useNormal) warns.push("1일 평균임금(" + won(avgDaily) + ")이 1일 통상임금(" + won(normalDaily) + ")보다 낮아 통상임금을 기준으로 계산했습니다.");
+  if (valid && tax === 0) warns.push("근속연수공제·환산급여공제로 퇴직소득세가 0원입니다. 환산급여 " + won(conv) + "가 800만원 이하면 전액 공제됩니다.");
+  if (warns.length) {
+    warnEl.classList.remove("hide");
+    warnEl.innerHTML = warns.join("<br>");
+  } else {
+    warnEl.classList.add("hide");
+  }
+
+  // 계산 과정
+  const rows = [
+    ["과세대상 퇴직소득 (퇴직금)", won(severance), ""],
+    ["근속연수 공제 <small>근속 " + yearsFloor + "년 기준 (1년 미만 버림)</small>", "−" + won(yearsDed), ""],
+    ["환산급여 <small>(퇴직금 − 공제) × 12 ÷ 근속 " + pct(yearsForConv).replace("%", "년") + "</small>", won(conv), ""],
+    ["환산급여 공제", "−" + won(convDed), ""],
+    ["과세표준", won(taxBase), ""],
+    ["환산산출세액 <small>과세표준 × " + (bracketRate(taxBase) * 100) + "% 누진세율</small>", won(convTax), ""],
+    ["퇴직소득세 <small>환산산출세액 ÷ 12 × 근속 " + pct(yearsForConv).replace("%", "년") + "</small>", won(tax), "cut"],
+    ["지방소득세 <small>퇴직소득세의 10%</small>", won(localTax), "cut"]
+  ];
+  $("taxSteps").innerHTML = rows.map(([label, value, cls], i) => {
+    const isSep = i === 4;
+    return (isSep ? "<div class='sep'></div>" : "") +
+      "<div class='row'><span style='color:var(--sub)'>" + label + "</span><strong class='" + cls + "'>" + value + "</strong></div>";
+  }).join("") +
+    "<div class='sep'></div><div class='row total'><span>원천징수 예상 합계</span><strong class='cut'>" + won(tax + localTax) + "</strong></div>";
+
+  $("taxNote").innerHTML = valid
+    ? "퇴직금 " + won(severance) + " 중 " + won(tax + localTax) + "(" + pct(severance > 0 ? (tax + localTax) / severance * 100 : 0) + ")이 세금으로 빠져 <b>" + won(net) + "</b>이 입금됩니다. 소수점·10원 단위 절사 방식에 따라 실제 금액은 1~10원 차이가 날 수 있습니다."
+    : "—";
+
+  // 규모별
+  const scales = [0.6, 0.8, 1, 1.2, 1.5];
+  const calcAt = sev => {
+    const after = Math.max(0, sev - yearsDed);
+    const c = after * 12 / yearsForConv;
+    const base = Math.max(0, c - convDeduction(c));
+    const ct = basicTax(base);
+    const t = Math.floor(ct * yearsForConv / 12);
+    const lt = Math.floor(t * 0.1);
+    return { conv: c, base: base, tax: t + lt, net: sev - t - lt };
+  };
+  $("scaleBody").innerHTML = valid ? scales.map(s => {
+    const sev = severance * s;
+    const r = calcAt(sev);
+    const now = Math.abs(s - 1) < 1e-9;
+    return "<tr class='" + (now ? "pick" : "") + "'><td>" + man(sev) + (now ? "<small>지금 조건</small>" : "") + "</td><td>" + man(r.base) + "</td><td>" + man(r.tax) + "</td><td>" + man(r.net) + "</td><td>" + pct(sev > 0 ? r.tax / sev * 100 : 0) + "</td></tr>";
+  }).join("") : "<tr><td colspan='5'>—</td></tr>";
+
+  if (valid) {
+    const twice = calcAt(severance * 2);
+    $("scaleNote").textContent = "퇴직금이 2배가 되면 세금은 " + (tax + localTax > 0 ? (twice.tax / (tax + localTax)).toFixed(1) + "배(" + man(twice.tax) + ")" : man(twice.tax)) + "가 됩니다. 환산급여가 커질수록 공제율이 낮아지고 누진세율이 올라가기 때문입니다. 퇴직금을 연금계좌로 이체하면 이 세금을 나중으로 미룰 수 있습니다.";
+  } else {
+    $("scaleNote").textContent = "";
+  }
+}
+
+["hire", "resign", "salary3", "bonus", "leave", "normal", "hours"].forEach(id => $(id).addEventListener("input", render));
+render();
+</script>
+</body>
+</html>
