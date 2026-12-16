@@ -167,6 +167,7 @@ const $ = id => document.getElementById(id);
 const DAY = 86400000;
 const won = n => (n < 0 ? "−" : "") + Math.round(Math.abs(n)).toLocaleString("ko-KR") + "원";
 const man = n => (n < 0 ? "−" : "") + (Math.abs(n) / 10000).toLocaleString("ko-KR", { maximumFractionDigits: 1 }) + "만";
+const minus = n => (n > 0 ? "−" + won(n) : "0원");
 const pct = n => (Math.round(n * 100) / 100).toFixed(2) + "%";
 const num = (id, min, max) => {
   const el = $(id);
@@ -299,7 +300,7 @@ function render() {
   const warns = [];
   if (!valid) warns.push("퇴사일이 입사일보다 뒤여야 계산할 수 있습니다.");
   else if (days < 365) warns.push("재직 1년 미만(" + days + "일)이라 법정 퇴직금이 발생하지 않습니다. 위 금액은 참고용 산식 값입니다(사규로 지급하는 경우 별도).");
-  if (useNormal) warns.push("1일 평균임금(" + won(avgDaily) + ")이 1일 통상임금(" + won(normalDaily) + ")보다 낮아 통상임금을 기준으로 계산했습니다.");
+  if (useNormal && valid) warns.push("1일 평균임금(" + won(avgDaily) + ")이 1일 통상임금(" + won(normalDaily) + ")보다 낮아 통상임금을 기준으로 계산했습니다.");
   if (valid && tax === 0) warns.push("근속연수공제·환산급여공제로 퇴직소득세가 0원입니다. 환산급여 " + won(conv) + "가 800만원 이하면 전액 공제됩니다.");
   if (warns.length) {
     warnEl.classList.remove("hide");
@@ -311,9 +312,9 @@ function render() {
   // 계산 과정
   const rows = [
     ["과세대상 퇴직소득 (퇴직금)", won(severance), ""],
-    ["근속연수 공제 <small>근속 " + yearsFloor + "년 기준 (1년 미만 버림)</small>", "−" + won(yearsDed), ""],
+    ["근속연수 공제 <small>근속 " + yearsFloor + "년 기준 (1년 미만 버림)</small>", minus(yearsDed), ""],
     ["환산급여 <small>(퇴직금 − 공제) × 12 ÷ 근속 " + pct(yearsForConv).replace("%", "년") + "</small>", won(conv), ""],
-    ["환산급여 공제", "−" + won(convDed), ""],
+    ["환산급여 공제", minus(convDed), ""],
     ["과세표준", won(taxBase), ""],
     ["환산산출세액 <small>과세표준 × " + (bracketRate(taxBase) * 100) + "% 누진세율</small>", won(convTax), ""],
     ["퇴직소득세 <small>환산산출세액 ÷ 12 × 근속 " + pct(yearsForConv).replace("%", "년") + "</small>", won(tax), "cut"],
