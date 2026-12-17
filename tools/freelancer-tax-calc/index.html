@@ -106,7 +106,7 @@
     <p>월 지급액을 넣으면 3.3% 원천징수를 뺀 실수령액을 바로 보여주고, 연간 수입과 업종을 넣으면 5월 종합소득세 신고 때 돌려받을(또는 더 낼) 금액을 계산합니다. 3.3%는 미리 낸 세금이라, 정산하면 환급되는 경우가 많습니다.</p>
 
     <label for="monthly">월 지급액 <span class="hint">세전 · 3.3% 떼기 전 금액</span></label>
-    <input id="monthly" class="money" type="text" inputmode="numeric" value="3,000,000" placeholder="예: 3,000,000">
+    <input id="monthly" class="money" type="text" inputmode="numeric" value="2,500,000" placeholder="예: 3,000,000">
     <p class="note" style="margin:-6px 0 14px">월마다 금액이 다르면 1년 평균 월 지급액을 넣으세요. 연간 수입은 월 지급액 × 12로 계산합니다.</p>
 
     <div class="check">
@@ -563,7 +563,8 @@ function render() {
     $("simNote").textContent = "지금 계산으로는 결정세액이 0원이라 연금계좌를 더 넣어도 5월에 돌려받을 세금은 늘지 않습니다.";
   } else {
     const extra = remaining * r.pensionRate;
-    $("simNote").textContent = "남은 한도 " + won(remaining) + "을 채우면 세액공제 " + won(extra) + "(지방소득세 포함 " + won(Math.round(extra * 1.1)) + ")이 늘어납니다. 다만 실제 환급액은 결정세액 " + won(r.decided) + " 범위에서만 늘어납니다.";
+    const usable = Math.min(extra, r.decided);
+    $("simNote").textContent = "남은 한도 " + won(remaining) + "을 채우면 세액공제가 최대 " + won(extra) + " 늘어납니다. 다만 결정세액이 " + won(r.decided) + "이라 지금 조건에서 5월 환급액은 최대 " + won(Math.round(usable * 1.1)) + "(지방소득세 포함)까지 늘어납니다.";
   }
 }
 
