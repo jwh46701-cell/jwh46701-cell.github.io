@@ -448,9 +448,9 @@ function render() {
   $("netJudge").textContent = input.withhold ? "96.7% 수령" : "세금계산서 발행분";
   $("netJudge").className = "judge";
   $("rMonthly").textContent = won(input.monthly);
-  $("rIncomeTax").textContent = "−" + won(Math.round(input.monthly * 0.03));
-  $("rLocalTax").textContent = "−" + won(Math.round(input.monthly * 0.003));
-  $("rWithheld").textContent = won(monthWithheld);
+  $("rIncomeTax").textContent = input.withhold ? "−" + won(Math.round(input.monthly * 0.03)) : "−0원 (해당 없음)";
+  $("rLocalTax").textContent = input.withhold ? "−" + won(Math.round(input.monthly * 0.003)) : "−0원 (해당 없음)";
+  $("rWithheld").textContent = input.withhold ? won(monthWithheld) : "0원";
   $("rAnnual").textContent = won(r.revenue);
   $("rAnnualWithheld").textContent = won(r.paid);
 
