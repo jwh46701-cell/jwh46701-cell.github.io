@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!-- 검색엔진 색인 허용 + 표준 URL + 소셜 공유 메타 -->
+<link rel="canonical" href="https://jwh46701-cell.github.io/tools/brokerage-fee-calc/">
+<meta name="language" content="Korean">
+<meta name="author" content="생활·재테크 미니 툴 모음">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활·재테크 미니 툴 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026 부동산 중개수수료(복비) 계산기 — 매매·전세·월세 법정 상한요율">
+<meta property="og:description" content="매매가나 보증금·월세만 넣으면 공인중개사법 시행규칙 별표1의 법정 상한요율과 한도액으로 중개보수 상한액, 부가세 별도 금액, 매도인·매수인 각각 부담액을 계산합니다. 월세는 보증금+월세×100으로 환산합니다.">
+<meta property="og:url" content="https://jwh46701-cell.github.io/tools/brokerage-fee-calc/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 부동산 중개수수료(복비) 계산기 — 매매·전세·월세 법정 상한요율">
+<meta name="twitter:description" content="매매·전세·월세 거래금액으로 법정 상한요율과 한도액을 적용한 중개보수 상한액, 부가세 별도 금액, 쌍방 각각 부담액을 계산합니다.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"2026 부동산 중개수수료(복비) 계산기","url":"https://jwh46701-cell.github.io/tools/brokerage-fee-calc/","inLanguage":"ko","description":"매매가 또는 보증금·월세를 넣으면 공인중개사법 시행규칙 별표1의 상한요율과 한도액으로 부동산 중개보수 상한액과 부가세를 계산합니다.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"JavaScript 지원 브라우저","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","url":"https://jwh46701-cell.github.io/","name":"생활·재테크 미니 툴 모음"},"provider":{"@type":"Organization","name":"생활·재테크 미니 툴 모음","url":"https://jwh46701-cell.github.io/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"부동산 중개수수료는 협의로 깎을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 법에서 정한 것은 '법정 수수료'가 아니라 '상한요율'입니다. 공인중개사는 상한요율을 넘겨 받을 수 없고, 그 안에서 중개의뢰인과 협의해 정합니다. 이 계산기의 '협의 요율'에 상한보다 낮은 요율을 넣으면 실제 부담액을 계산할 수 있습니다."}},{"@type":"Question","name":"월세 계약의 거래금액은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"공인중개사법 시행규칙 제20조제5항에 따라 월세가 있는 경우 거래금액은 '보증금 + (월 단위 차임 × 100)'입니다. 이렇게 계산한 금액이 5천만원 미만이면 '보증금 + (월세 × 70)'으로 다시 계산합니다. 예를 들어 보증금 1,000만원·월세 50만원이면 1,000만원 + 5,000만원 = 6,000만원입니다."}},{"@type":"Question","name":"중개수수료에 부가가치세가 붙나요?","acceptedAnswer":{"@type":"Answer","text":"네. 중개보수에 대한 부가가치세는 별도입니다. 상한요율로 계산한 중개보수에 부가세 10%가 더해지며, 계약서에 부가세 포함 여부를 확인해야 합니다. 이 계산기는 공급가액과 부가세, 부가세 포함 총액을 나눠 보여줍니다."}},{"@type":"Question","name":"중개수수료는 매도인과 매수인이 각각 내나요?","acceptedAnswer":{"@type":"Answer","text":"중개보수는 중개의뢰인 쌍방으로부터 각각 받을 수 있습니다. 실제로는 계약 시 누가 얼마를 부담할지 정하는 경우가 많고, 정한 바가 없으면 매도인·매수인(임대인·임차인)이 각각 지급합니다. 한도액은 한 사람이 내는 금액에 적용됩니다."}},{"@type":"Question","name":"한도액이 적용되는 경우는 언제인가요?","acceptedAnswer":{"@type":"Answer","text":"주택 매매·교환은 5천만원 미만일 때 25만원, 5천만원 이상 2억원 미만일 때 80만원이 한도입니다. 주택 임대차는 5천만원 미만 20만원, 5천만원 이상 1억원 미만 30만원이 한도입니다. 거래금액에 상한요율을 곱한 금액이 한도액을 넘으면 한도액까지만 받을 수 있습니다."}}]}</script>
+<title>2026 부동산 중개수수료(복비) 계산기 — 매매·전세·월세 법정 상한요율</title>
+<meta name="description" content="매매가나 보증금·월세만 넣으면 법정 상한요율과 한도액으로 중개보수 상한액, 부가세 별도 금액, 매도인·매수인 각각 부담액을 계산합니다. 월세는 보증금+월세×100으로 환산하고, 협의 요율별 비교표도 보여줍니다.">
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#14171a; --sub:#5c6470; --line:#e5e7eb; --accent:#15803d; --soft:#dcfce7; --warn:#b45309; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111315; --card:#1a1d21; --ink:#f3f4f6; --sub:#9ca3af; --line:#2a2f36; --accent:#22c55e; --soft:rgba(34,197,94,.16); --warn:#fbbf24; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif; background:var(--bg); color:var(--ink); padding:20px 16px 40px; }
+  .wrap { max-width:540px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+  h1 { font-size:20px; margin:0 0 6px; letter-spacing:-.01em; }
+  h2 { font-size:15px; margin:0 0 12px; }
+  p { font-size:13px; color:var(--sub); margin:0 0 16px; line-height:1.55; }
+  label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+  .hint { font-size:11.5px; color:var(--sub); font-weight:400; margin-left:4px; }
+  input, select { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font-size:15px; margin-bottom:14px; font-variant-numeric:tabular-nums; }
+  input:focus, select:focus { outline:2px solid var(--accent); outline-offset:-1px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:0 10px; }
+  details.more { border-top:1px dashed var(--line); padding-top:12px; margin-bottom:2px; }
+  details.more summary { font-size:12.5px; font-weight:600; color:var(--sub); cursor:pointer; margin-bottom:10px; }
+  details.more[open] summary { color:var(--accent); }
+  .res { background:var(--soft); border-radius:14px; padding:16px; }
+  .big { text-align:center; padding:4px 0 14px; border-bottom:1px dashed rgba(21,128,61,.35); margin-bottom:12px; }
+  .big span { display:block; font-size:12.5px; color:var(--sub); margin-bottom:4px; }
+  .big strong { font-size:29px; color:var(--accent); letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .big strong.warn { color:var(--warn); }
+  .big b.judge { display:inline-block; margin-top:8px; font-size:12.5px; font-weight:700; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:2px 10px; }
+  .big b.judge.warn { color:var(--warn); border-color:var(--warn); }
+  .row { display:flex; justify-content:space-between; gap:10px; font-size:13.5px; padding:5px 0; }
+  .row span { color:var(--sub); }
+  .row strong { font-variant-numeric:tabular-nums; font-weight:600; text-align:right; }
+  .row.plus strong { color:var(--accent); }
+  .row.minus strong { color:var(--warn); }
+  .sep { border-top:1px solid rgba(0,0,0,.07); margin:8px 0; }
+  @media (prefers-color-scheme: dark) { .sep { border-top-color:rgba(255,255,255,.09); } }
+  .row.total { font-size:15px; font-weight:700; padding-top:8px; }
+  .row.total span { color:var(--ink); }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:4px; }
+  th, td { padding:8px 4px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--sub); font-weight:600; font-size:12px; }
+  tr:last-child td { border-bottom:none; }
+  tr.on td { font-weight:700; color:var(--accent); }
+  .note { font-size:11.5px; color:var(--sub); line-height:1.65; }
+  .note li { margin-bottom:5px; }
+  ul { padding-left:16px; margin:0; }
+  .flash { font-size:12px; color:var(--warn); margin:-6px 0 12px; min-height:0; line-height:1.6; }
+  .flash:empty { display:none; }
+  .tip { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:12.5px; line-height:1.6; margin-top:10px; }
+  .tip:empty { display:none; }
+  .faq { border-top:1px solid var(--line); padding:12px 0; }
+  .faq:first-of-type { border-top:none; padding-top:0; }
+  .faq:last-of-type { padding-bottom:0; }
+  .faq summary { font-size:13.5px; font-weight:600; cursor:pointer; }
+  .faq p { margin:8px 0 0; font-size:12.5px; }
+  /* --- 제휴·템플릿 안내 (공통) --- */
+  .picks { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin:0 0 14px; }
+  .picks h2 { margin-bottom:6px; }
+  .picks .lead { font-size:12.5px; color:var(--sub); margin:0 0 12px; line-height:1.6; }
+  .picks .list { display:grid; gap:8px; }
+  .picks a.pick { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:12px; padding:11px 13px; transition:border-color .15s; }
+  .picks a.pick:hover, .picks a.pick:focus { border-color:var(--accent); }
+  .picks a.pick strong { display:block; font-size:13px; margin-bottom:3px; letter-spacing:-.01em; }
+  .picks a.pick span { display:block; font-size:11.5px; color:var(--sub); line-height:1.5; }
+  .picks .coupang { font-size:11.5px; color:var(--sub); line-height:1.6; margin:12px 0 0; padding-top:10px; border-top:1px solid var(--line); }
+  .picks .coupang a { color:var(--accent); text-decoration:none; }
+  /* --- 공통 사이트 푸터 (SEO/정책 페이지 링크) --- */
+  .sitefoot { margin-top:26px; font-size:11.5px; color:var(--sub); line-height:1.7; border-top:1px solid var(--line); padding-top:14px; }
+  .sitefoot .fl { display:flex; flex-wrap:wrap; gap:2px 14px; margin-bottom:6px; }
+  .sitefoot a { color:var(--sub); text-decoration:none; border-bottom:1px solid transparent; }
+  .sitefoot a:hover, .sitefoot a:focus { color:var(--accent); border-bottom-color:var(--accent); }
+  .sitefoot .note { margin:0 0 4px; }
+  .sitefoot .cr { color:var(--sub); opacity:.85; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2395161342888959" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>🏷️ 부동산 중개수수료(복비) 계산기</h1>
+    <p>매매가나 보증금·월세를 넣으면 공인중개사법 시행규칙 별표1의 법정 상한요율과 한도액으로 중개보수 상한액을 계산합니다. 부가세 별도 금액과 매도인·매수인이 각각 부담하는 금액까지 함께 보여줍니다.</p>
+
+    <label for="dealType">거래 종류</label>
+    <select id="dealType">
+      <option value="sale">매매 · 교환</option>
+      <option value="lease">임대차 (전세 · 월세)</option>
+    </select>
+
+    <label for="assetType">중개대상</label>
+    <select id="assetType">
+      <option value="house">주택 (아파트 · 연립 · 다세대 · 단독 등)</option>
+      <option value="nonhouse">주택 외 (상가 · 토지 · 오피스텔 등)</option>
+    </select>
+    <p class="note" style="margin:-6px 0 14px">주거용 오피스텔과 100세대 미만 공동주택은 지자체 조례에 따라 주택 요율을 적용하는 경우가 있습니다. 계약 전에 관할 시·도 조례를 확인하세요.</p>
+
+    <div id="saleBox">
+      <label for="price">매매가 <span class="hint">교환은 두 물건 중 비싼 쪽</span></label>
+      <input id="price" class="money" type="text" inputmode="numeric" value="600,000,000" placeholder="예: 600,000,000">
+    </div>
+
+    <div id="leaseBox" style="display:none">
+      <div class="two">
+        <div>
+          <label for="deposit">보증금 <span class="hint">전세는 전세금</span></label>
+          <input id="deposit" class="money" type="text" inputmode="numeric" value="300,000,000" placeholder="예: 300,000,000">
+        </div>
+        <div>
+          <label for="monthly">월세 <span class="hint">전세면 0</span></label>
+          <input id="monthly" class="money" type="text" inputmode="numeric" value="" placeholder="예: 500,000">
+        </div>
+      </div>
+      <p class="note" style="margin:-6px 0 0">월세는 <b>보증금 + (월세 × 100)</b>으로 환산하고, 그 금액이 5천만원 미만이면 <b>보증금 + (월세 × 70)</b>으로 다시 계산합니다(공인중개사법 시행규칙 제20조제5항).</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>협의 요율</h2>
+    <label for="agreeRate">실제로 협의한 요율 <span class="hint">% · 비우면 상한요율</span></label>
+    <input id="agreeRate" type="text" inputmode="decimal" value="" placeholder="예: 0.4 (비우면 상한요율 적용)">
+    <p class="note" style="margin:-4px 0 0">법정 요율은 상한선입니다. 상한요율보다 낮게 협의했다면 그 요율을 넣어 보세요. 상한을 넘는 값은 상한요율로 자동 조정됩니다.</p>
+    <p class="flash" id="flash"></p>
+  </div>
+
+  <div class="card">
+    <h2>중개보수 계산 결과</h2>
+    <div class="res">
+      <div class="big">
+        <span id="resLabel">부가세 포함 합계</span>
+        <strong id="resAmount">0원</strong>
+        <b class="judge" id="resJudge">-</b>
+      </div>
+      <div class="row"><span>거래금액</span><strong id="rDeal">-</strong></div>
+      <div class="row"><span>적용 요율</span><strong id="rRate">-</strong></div>
+      <div class="row"><span>요율 × 거래금액</span><strong id="rRaw">-</strong></div>
+      <div class="row"><span>한도액</span><strong id="rCap">-</strong></div>
+      <div class="sep"></div>
+      <div class="row"><span>중개보수 (공급가액)</span><strong id="rFee">-</strong></div>
+      <div class="row"><span>부가세 (10%)</span><strong id="rVat">-</strong></div>
+      <div class="row total"><span>부가세 포함 합계</span><strong id="rTotal">-</strong></div>
+      <div class="sep"></div>
+      <div class="row"><span>매도인 · 매수인 각각</span><strong id="rEach">-</strong></div>
+      <div class="row"><span>쌍방 합계 (2명 부담 시)</span><strong id="rBoth">-</strong></div>
+    </div>
+    <div class="tip" id="feeTip"></div>
+  </div>
+
+  <div class="card">
+    <h2>계산 과정</h2>
+    <div class="res">
+      <div class="row"><span>거래금액 산정</span><strong id="b0">-</strong></div>
+      <div class="row"><span>상한요율 구간</span><strong id="b1">-</strong></div>
+      <div class="row"><span>상한요율 × 거래금액</span><strong id="b2">-</strong></div>
+      <div class="row"><span>− 한도액 적용</span><strong id="b3">-</strong></div>
+      <div class="row total"><span>중개보수 상한액</span><strong id="b4">-</strong></div>
+      <div class="row"><span>+ 부가세 10%</span><strong id="b5">-</strong></div>
+      <div class="row"><span>협의 요율 반영 보수</span><strong id="b6">-</strong></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>요율표 (공인중개사법 시행규칙 별표1)</h2>
+    <table>
+      <thead><tr><th>거래금액</th><th>상한요율</th><th>한도액</th></tr></thead>
+      <tbody id="rateTbl"></tbody>
+    </table>
+    <p class="note" style="margin-top:10px" id="rateNote"></p>
+  </div>
+
+  <div class="card">
+    <h2>협의 요율별 비교</h2>
+    <table>
+      <thead><tr><th>요율</th><th>중개보수</th><th>부가세 포함</th></tr></thead>
+      <tbody id="simTbl"></tbody>
+    </table>
+    <p class="note" style="margin-top:12px" id="simNote"></p>
+  </div>
+
+  <div class="card">
+    <h2>계산 기준</h2>
+    <div class="note">
+      <ul>
+        <li><b>법정 근거</b>: 공인중개사법 제32조, 같은 법 시행규칙 제20조 및 별표1(2021. 10. 19. 시행). 주택 요율은 국토교통부령 범위에서 시·도 조례로 정합니다.</li>
+        <li><b>주택 매매·교환</b>: 5천만원 미만 0.6%(한도 25만원), 5천만원 이상~2억원 미만 0.5%(한도 80만원), 2억원 이상~9억원 미만 0.4%, 9억원 이상~12억원 미만 0.5%, 12억원 이상~15억원 미만 0.6%, 15억원 이상 0.7%.</li>
+        <li><b>주택 임대차 등</b>: 5천만원 미만 0.5%(한도 20만원), 5천만원 이상~1억원 미만 0.4%(한도 30만원), 1억원 이상~6억원 미만 0.3%, 6억원 이상~12억원 미만 0.4%, 12억원 이상~15억원 미만 0.5%, 15억원 이상 0.6%.</li>
+        <li><b>주택 외(상가·토지 등)</b>: 거래금액의 0.9% 이내에서 중개의뢰인과 개업공인중개사가 협의해 정합니다. 한도액은 없습니다.</li>
+        <li><b>월세 거래금액</b>: 보증금 + (월세 × 100). 이 값이 5천만원 미만이면 보증금 + (월세 × 70)으로 재산정합니다.</li>
+        <li><b>한도액</b>: 거래금액에 상한요율을 곱한 금액이 한도액을 넘으면 한도액까지만 받을 수 있습니다. 한도액은 한 사람이 내는 금액에 적용됩니다.</li>
+        <li><b>부가가치세</b>: 중개보수에 대한 부가세는 별도입니다. 계약서에 부가세 포함 여부를 적어 두는 것이 좋습니다.</li>
+        <li><b>지급 시기</b>: 개업공인중개사와 중개의뢰인 간 약정에 따르고, 약정이 없으면 중개대상물의 거래대금 지급이 완료된 날로 합니다.</li>
+      </ul>
+    </div>
+    <div class="tip">이 계산기는 중개보수 상한액을 알려 주는 참고용 도구입니다. 실제 부담액은 협의 결과, 지자체 조례, 계약서에 정한 부담 비율에 따라 달라집니다.</div>
+  </div>
+
+  <div class="card">
+    <h2>자주 묻는 질문</h2>
+    <details class="faq"><summary>중개수수료는 협의로 깎을 수 있나요?</summary><p>네. 법에 정한 것은 '법정 수수료'가 아니라 '상한요율'입니다. 공인중개사는 상한요율을 넘겨 받을 수 없고, 그 안에서 의뢰인과 협의해 정합니다. 위의 '협의 요율'에 상한보다 낮은 값을 넣으면 실제 부담액을 확인할 수 있습니다.</p></details>
+    <details class="faq"><summary>월세 계약의 거래금액은 어떻게 계산하나요?</summary><p>보증금 + (월세 × 100)입니다. 이렇게 계산한 금액이 5천만원 미만이면 보증금 + (월세 × 70)으로 다시 계산합니다. 예를 들어 보증금 1,000만원·월세 50만원이면 1,000만원 + 5,000만원 = 6,000만원이고, 보증금 500만원·월세 40만원이면 1차 계산이 4,500만원으로 5천만원 미만이라 500만원 + 2,800만원 = 3,300만원이 됩니다.</p></details>
+    <details class="faq"><summary>중개수수료에 부가가치세가 붙나요?</summary><p>네. 중개보수에 대한 부가세는 별도입니다. 상한요율로 계산한 중개보수에 부가세 10%가 더해지며, 계약서에 부가세 포함 여부를 확인해야 합니다. 이 계산기는 공급가액, 부가세, 부가세 포함 합계를 나눠 보여줍니다.</p></details>
+    <details class="faq"><summary>중개수수료는 매도인과 매수인이 각각 내나요?</summary><p>중개보수는 중개의뢰인 쌍방으로부터 각각 받을 수 있습니다. 실제로는 계약할 때 누가 얼마를 부담할지 정하는 경우가 많고, 정한 바가 없으면 매도인·매수인(임대인·임차인)이 각각 지급합니다. 한도액은 한 사람이 내는 금액에 적용됩니다.</p></details>
+    <details class="faq"><summary>한도액이 적용되는 경우는 언제인가요?</summary><p>주택 매매·교환은 5천만원 미만 25만원, 5천만원 이상 2억원 미만 80만원이 한도입니다. 주택 임대차는 5천만원 미만 20만원, 5천만원 이상 1억원 미만 30만원이 한도입니다. 거래금액에 상한요율을 곱한 금액이 한도액을 넘으면 한도액까지만 받을 수 있습니다.</p></details>
+    <details class="faq"><summary>주거용 오피스텔도 주택 요율이 적용되나요?</summary><p>지자체 조례로 정합니다. 서울시는 전용면적 85㎡ 이하 주거용 오피스텔에 주택 요율(매매 0.5% 이내, 임대 0.4% 이내)을 적용하고, 85㎡를 넘으면 주택 외 요율(0.9% 이내 협의)을 적용합니다. 계약 전에 관할 시·도 조례를 확인하세요.</p></details>
+  </div>
+
+  <section class="picks" aria-labelledby="picks-h">
+    <h2 id="picks-h">함께 쓰면 좋은 도구·템플릿</h2>
+    <p class="lead">중개보수까지 계산했다면, 계약 전에 확인할 서류와 이사 비용을 한 번에 정리해 두면 좋습니다. 직접 만든 엑셀·PDF 템플릿으로 검로드에서 내려받습니다(영문판).</p>
+    <div class="list">
+      <a class="pick" href="https://jwhisper83.gumroad.com/l/2027-rent-lease-workbook" target="_blank" rel="sponsored noopener">
+        <strong>2027 전월세 · 매수 체크리스트 워크북 (엑셀·PDF)</strong>
+        <span>보증금·권리관계 확인 10개 조항, 이사 체크리스트, 대출 상환 계산 시트 · 영문판 Lite $9부터</span>
+      </a>
+      <a class="pick" href="https://jwhisper83.gumroad.com/l/2027-budget-planner-savings-challenge" target="_blank" rel="sponsored noopener">
+        <strong>2027 가계부 · 저축 챌린지 (PDF·엑셀)</strong>
+        <span>이사·보증금 같은 큰 지출을 연간 예산에 넣고 12번 점검하는 가계부 · 영문판 Lite $7부터</span>
+      </a>
+    </div>
+    <p class="coupang">이사·생활용품 추천 목록은 <a href="/links/">꿀템 링크 모음</a>에서 봅니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+
+  <footer class="sitefoot">
+    <div class="fl">
+      <a href="/">전체 계산기</a>
+      <a href="/about.html">서비스 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/contact.html">문의하기</a>
+    </div>
+    <p class="note">모든 계산 결과는 참고용 추정치이며 법적 효력이 없습니다. 실제 중개보수는 협의 결과, 지자체 조례, 계약서에 정한 부담 비율에 따라 달라질 수 있습니다.</p>
+    <div class="cr">© 2026 생활·재테크 미니 툴 모음</div>
+  </footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+function group(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+const won = n => group(n) + "원";
+const num = (n, d = 0) => {
+  const v = Number(n);
+  if (Math.abs(v - Math.round(v)) > 1e-9) return v.toFixed(d);
+  return group(v);
+};
+
+function moneyVal(id) {
+  const digits = String($(id).value).replace(/[^\d]/g, "");
+  return digits ? Number(digits) : 0;
+}
+function rateVal(id) {
+  const raw = String($(id).value).replace(/[^\d.]/g, "");
+  const v = Number(raw);
+  return raw !== "" && Number.isFinite(v) ? v : null;
+}
+
+/*CALC-CORE-START*/
+const SALE_TABLE = [
+  { max: 50000000,   rate: 0.006, cap: 250000, label: "5천만원 미만" },
+  { max: 200000000,  rate: 0.005, cap: 800000, label: "5천만원 이상 ~ 2억원 미만" },
+  { max: 900000000,  rate: 0.004, cap: Infinity, label: "2억원 이상 ~ 9억원 미만" },
+  { max: 1200000000, rate: 0.005, cap: Infinity, label: "9억원 이상 ~ 12억원 미만" },
+  { max: 1500000000, rate: 0.006, cap: Infinity, label: "12억원 이상 ~ 15억원 미만" },
+  { max: Infinity,   rate: 0.007, cap: Infinity, label: "15억원 이상" }
+];
+const LEASE_TABLE = [
+  { max: 50000000,   rate: 0.005, cap: 200000, label: "5천만원 미만" },
+  { max: 100000000,  rate: 0.004, cap: 300000, label: "5천만원 이상 ~ 1억원 미만" },
+  { max: 600000000,  rate: 0.003, cap: Infinity, label: "1억원 이상 ~ 6억원 미만" },
+  { max: 1200000000, rate: 0.004, cap: Infinity, label: "6억원 이상 ~ 12억원 미만" },
+  { max: 1500000000, rate: 0.005, cap: Infinity, label: "12억원 이상 ~ 15억원 미만" },
+  { max: Infinity,   rate: 0.006, cap: Infinity, label: "15억원 이상" }
+];
+const NONHOUSE_RATE = 0.009;
+
+// 월세 환산: 보증금 + 월세×100, 5천만원 미만이면 보증금 + 월세×70
+function leaseDealAmount(deposit, monthly) {
+  const d = Math.max(0, deposit || 0);
+  const m = Math.max(0, monthly || 0);
+  if (m <= 0) return { amount: d, multiplied: 0, recalculated: false };
+  const first = d + m * 100;
+  if (first < 50000000) return { amount: d + m * 70, multiplied: 70, recalculated: true };
+  return { amount: first, multiplied: 100, recalculated: false };
+}
+
+function rateTier(table, amount) {
+  for (let k = 0; k < table.length; k++) if (amount < table[k].max) return k;
+  return table.length - 1;
+}
+
+function feeFor(dealAmount, ratePct, cap) {
+  const raw = dealAmount * (ratePct / 100);
+  const fee = Math.min(raw, cap);
+  const vat = Math.round(fee * 0.1);
+  return { raw: Math.round(raw), fee: Math.round(fee), vat: vat, total: Math.round(fee) + vat, capped: raw > cap };
+}
+
+function computeBrokerage(i) {
+  const isLease = i.dealType === "lease";
+  const isHouse = i.assetType === "house";
+  const price = Math.max(0, i.price || 0);
+  const deposit = Math.max(0, i.deposit || 0);
+  const monthly = Math.max(0, i.monthly || 0);
+
+  const lease = leaseDealAmount(deposit, monthly);
+  const dealAmount = isLease ? lease.amount : price;
+
+  let table, tier, upperRate, cap, baseLabel;
+  if (!isHouse) {
+    table = null;
+    tier = -1;
+    upperRate = NONHOUSE_RATE;
+    cap = Infinity;
+    baseLabel = "주택 외 0.9% 이내 협의";
+  } else {
+    table = isLease ? LEASE_TABLE : SALE_TABLE;
+    tier = rateTier(table, dealAmount);
+    upperRate = table[tier].rate;
+    cap = table[tier].cap;
+    baseLabel = table[tier].label;
+  }
+
+  const upperPct = upperRate * 100;
+  const requested = (i.agreeRate === null || i.agreeRate === undefined || i.agreeRate === "") ? null : Number(i.agreeRate);
+  const overUpper = requested !== null && requested > upperPct + 1e-9;
+  const appliedPct = (requested !== null && requested > 0) ? Math.min(requested, upperPct) : upperPct;
+
+  const upperFee = feeFor(dealAmount, upperPct, cap);
+  const applied = feeFor(dealAmount, appliedPct, cap);
+
+  const simRates = [];
+  const steps = [1, 0.9, 0.8, 0.7];
+  for (let k = 0; k < steps.length; k++) {
+    const pct = Math.round(upperPct * steps[k] * 1000) / 1000;
+    if (simRates.some(x => Math.abs(x - pct) < 1e-9)) continue;
+    simRates.push(pct);
+  }
+  if (!simRates.some(x => Math.abs(x - appliedPct) < 1e-9)) simRates.push(Math.round(appliedPct * 1000) / 1000);
+  simRates.sort((a, b) => b - a);
+
+  return {
+    isLease: isLease, isHouse: isHouse,
+    price: price, deposit: deposit, monthly: monthly,
+    leaseMultiplied: lease.multiplied, leaseRecalculated: lease.recalculated,
+    leaseFirst: monthly > 0 ? deposit + monthly * 100 : deposit,
+    dealAmount: dealAmount,
+    baseLabel: baseLabel, tier: tier, table: table,
+    upperPct: upperPct, appliedPct: appliedPct, overUpper: overUpper, requested: requested,
+    cap: cap, upperFee: upperFee, applied: applied,
+    simRates: simRates,
+    simRows: simRates.map(pct => ({ pct: pct, fee: feeFor(dealAmount, pct, cap) })),
+    eachPays: applied.total,
+    bothPays: applied.total * 2
+  };
+}
+/*CALC-CORE-END*/
+
+function readInputs() {
+  return {
+    dealType: $("dealType").value,
+    assetType: $("assetType").value,
+    price: moneyVal("price"),
+    deposit: moneyVal("deposit"),
+    monthly: moneyVal("monthly"),
+    agreeRate: rateVal("agreeRate")
+  };
+}
+
+function render() {
+  const input = readInputs();
+  const r = computeBrokerage(input);
+
+  const isLease = r.isLease;
+  $("saleBox").style.display = isLease ? "none" : "";
+  $("leaseBox").style.display = isLease ? "" : "none";
+
+  // 결과
+  $("resAmount").textContent = won(r.applied.total);
+  $("resLabel").textContent = "부가세 포함 중개보수";
+  $("resJudge").textContent = r.overUpper ? "상한요율로 조정됨" : "협의 요율 적용";
+  $("resJudge").className = r.overUpper ? "judge warn" : "judge";
+
+  $("rDeal").textContent = won(r.dealAmount) + (isLease && r.monthly > 0 ? " (환산)" : "");
+  $("rRate").textContent = num(r.appliedPct, 3) + "%";
+  $("rRaw").textContent = won(r.dealAmount * (r.appliedPct / 100));
+  $("rCap").textContent = r.cap === Infinity ? (r.isHouse ? "없음 (해당 구간 한도 없음)" : "없음 (주택 외)") : won(r.cap);
+  $("rFee").textContent = won(r.applied.fee);
+  $("rVat").textContent = won(r.applied.vat);
+  $("rTotal").textContent = won(r.applied.total);
+  $("rEach").textContent = won(r.eachPays);
+  $("rBoth").textContent = won(r.bothPays);
+
+  // 계산 과정
+  let dealText = won(r.dealAmount);
+  if (isLease && r.monthly > 0) {
+    dealText = won(r.deposit) + " + " + won(r.monthly) + " × " + r.leaseMultiplied + " = " + won(r.dealAmount);
+  }
+  $("b0").textContent = r.dealAmount > 0 ? dealText : "-";
+  $("b1").textContent = r.dealAmount > 0 ? r.baseLabel + " · " + num(r.upperPct, 3) + "%" : "-";
+  $("b2").textContent = won(r.dealAmount * (r.upperPct / 100));
+  $("b3").textContent = r.cap === Infinity ? "해당 없음" : (r.upperFee.capped ? "−" + won(r.dealAmount * (r.upperPct / 100) - r.cap) : "0원");
+  $("b4").textContent = won(r.upperFee.fee);
+  $("b5").textContent = "+" + won(r.upperFee.vat);
+  $("b6").textContent = won(r.applied.fee) + (Math.abs(r.appliedPct - r.upperPct) > 1e-9 ? " (" + num(r.appliedPct, 3) + "%)" : "");
+
+  // 요율표
+  let rows = "";
+  if (r.table) {
+    for (let k = 0; k < r.table.length; k++) {
+      const t = r.table[k];
+      rows += "<tr" + (k === r.tier ? ' class="on"' : "") + "><td>" + t.label + "</td><td>" + num(t.rate * 100, 1) + "%</td><td>" + (t.cap === Infinity ? "-" : group(t.cap)) + "</td></tr>";
+    }
+    $("rateNote").textContent = (isLease ? "주택 임대차" : "주택 매매·교환") + " 상한요율입니다. 지금 거래금액 " + won(r.dealAmount) + "은 '" + r.baseLabel + "' 구간에 들어갑니다.";
+  } else {
+    rows = '<tr class="on"><td>주택 외 거래금액 전체</td><td>0.9% 이내</td><td>-</td></tr>';
+    $("rateNote").textContent = "주택 외 중개대상물은 0.9% 이내에서 협의해 정하며, 법정 한도액은 없습니다.";
+  }
+  $("rateTbl").innerHTML = rows;
+
+  // 협의 비교
+  let sim = "";
+  for (let k = 0; k < r.simRows.length; k++) {
+    const s = r.simRows[k];
+    const on = Math.abs(s.pct - r.appliedPct) < 1e-9 ? ' class="on"' : "";
+    sim += "<tr" + on + "><td>" + num(s.pct, 3) + "%" + (k === 0 ? " (상한)" : "") + "</td><td>" + won(s.fee.fee) + "</td><td>" + won(s.fee.total) + "</td></tr>";
+  }
+  $("simTbl").innerHTML = sim;
+  $("simNote").textContent = r.dealAmount > 0
+    ? "상한요율 " + num(r.upperPct, 3) + "%를 기준으로 10%씩 낮춰 협의했을 때의 금액입니다. 가장 낮은 요율(" + num(r.simRows[r.simRows.length - 1].pct, 3) + "%)로 협의하면 부가세 포함 총액이 " + won(Math.abs(r.simRows[r.simRows.length - 1].fee.total - r.simRows[0].fee.total)) + " 줄어듭니다."
+    : "거래금액을 입력하면 요율별 비교가 표시됩니다.";
+
+  // 안내 문구
+  const tips = [];
+  if (r.dealAmount > 0) {
+    if (r.upperFee.capped) {
+      tips.push("요율을 곱한 금액이 한도액 " + won(r.cap) + "을 넘어 한도액까지만 받을 수 있습니다.");
+    }
+    if (isLease && r.monthly > 0) {
+      tips.push("월세는 보증금 + (월세 × " + r.leaseMultiplied + ")로 환산했습니다" + (r.leaseRecalculated ? " (1차 환산액 " + won(r.leaseFirst) + "이 5천만원 미만이라 70배로 재산정)." : "."));
+    }
+    if (!r.isHouse) tips.push("주택 외 중개대상물은 한도액이 없고 0.9% 이내에서 협의합니다. 오피스텔은 관할 조례를 확인하세요.");
+    tips.push("부가세는 별도이며 계약서에 포함 여부를 적어 두는 것이 좋습니다." + (r.cap === Infinity ? "" : " 한도액은 한 사람이 내는 금액에 적용됩니다."));
+  } else {
+    tips.push("매매가는 물론 보증금·월세만 넣어도 바로 계산됩니다.");
+  }
+  $("feeTip").textContent = tips.join(" ");
+  $("feeTip").style.display = tips.length ? "" : "none";
+
+  const flash = [];
+  if (r.overUpper) flash.push("입력한 " + num(r.requested, 3) + "%는 상한요율 " + num(r.upperPct, 3) + "%를 넘어 상한요율로 계산했습니다. 상한을 넘는 중개보수는 받을 수 없습니다.");
+  if (r.dealAmount === 0) flash.push("거래 금액을 입력하면 계산이 시작됩니다.");
+  $("flash").textContent = flash.join(" ");
+}
+
+document.querySelectorAll("input.money").forEach(el => {
+  el.addEventListener("input", () => {
+    const digits = el.value.replace(/[^\d]/g, "");
+    el.value = digits ? group(Number(digits)) : "";
+    render();
+  });
+});
+["dealType", "assetType"].forEach(id => $(id).addEventListener("change", render));
+["agreeRate"].forEach(id => $(id).addEventListener("input", render));
+render();
+</script>
+</body>
+</html>
