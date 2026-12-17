@@ -496,7 +496,7 @@ function render() {
   $("surchargeRow").style.display = r.surcharge > 0 ? "" : "none";
   $("rPrevCredit").textContent = "−" + won(r.prevCredit);
   $("prevCreditRow").style.display = r.prevCredit > 0 ? "" : "none";
-  $("rFiling").textContent = "−" + won(r.filingCredit);
+  $("rFiling").textContent = r.filingCredit > 0 ? "−" + won(r.filingCredit) : "0원";
   $("filingRow").style.display = (r.filingCredit > 0 || (input.onTime === false && r.finalTax > 0)) ? "" : "none";
   $("rFinal").textContent = won(r.finalTax);
   $("rNet").textContent = won(r.net);
