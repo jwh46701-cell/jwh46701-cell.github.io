@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://jwh46701-cell.github.io/podcast/">
+<meta name="language" content="Korean">
+<meta name="author" content="머니도파민">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="AI &amp; 머니 데일리 RSS" href="https://jwh46701-cell.github.io/podcast/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI &amp; 머니 데일리">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AI &amp; 머니 데일리 — 매일 아침 3분 AI·미국주식·생활 혜택 팟캐스트">
+<meta property="og:description" content="간밤 미국 증시와 반도체·AI 테크, 바로 써먹는 자동화 팁, 한파·지원금 같은 생활 혜택까지 3분으로 정리하는 한국어 데일리 브리핑. 팟캐스트 앱에서 RSS URL로 바로 구독하세요.">
+<meta property="og:url" content="https://jwh46701-cell.github.io/podcast/">
+<meta property="og:image" content="https://jwh46701-cell.github.io/podcast/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI &amp; 머니 데일리 — 매일 아침 3분 AI·미국주식·생활 혜택 팟캐스트">
+<meta name="twitter:description" content="간밤 미국 증시와 반도체·AI 테크, 자동화 팁, 생활 혜택까지 3분으로 정리하는 한국어 데일리 브리핑.">
+<meta name="twitter:image" content="https://jwh46701-cell.github.io/podcast/cover.jpg">
+<title>AI &amp; 머니 데일리 — 매일 아침 3분 AI·미국주식·생활 혜택 팟캐스트</title>
+<meta name="description" content="매일 아침 3분, 간밤 미국 증시·반도체·AI 테크 신제품·자동화 팁·생활 혜택을 정리하는 한국어 AI·머니 데일리 팟캐스트. EP.01(2026-12-17) 바로 듣기, RSS 주소로 Apple Podcasts·Spotify 구독하기.">
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#14171a; --sub:#5c6470; --line:#e5e7eb; --accent:#15803d; --soft:#dcfce7; --dark:#0a1220; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111315; --card:#1a1d21; --ink:#f3f4f6; --sub:#9ca3af; --line:#2a2f36; --accent:#22c55e; --soft:rgba(34,197,94,.16); }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif; background:var(--bg); color:var(--ink); padding:28px 16px 40px; line-height:1.7; }
+  .wrap { max-width:640px; margin:0 auto; }
+  .top { font-size:12.5px; margin-bottom:14px; color:var(--sub); }
+  .top a { color:var(--sub); text-decoration:none; }
+  .top a:hover { color:var(--accent); }
+  .hero { display:flex; gap:16px; align-items:center; margin-bottom:18px; }
+  .hero img { width:104px; height:104px; border-radius:16px; flex:0 0 auto; box-shadow:0 6px 18px rgba(10,18,32,.22); }
+  .hero h1 { font-size:22px; margin:0 0 4px; letter-spacing:-.02em; }
+  .hero .tag { font-size:12.5px; color:var(--sub); margin:0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; margin-bottom:14px; }
+  h2 { font-size:15px; margin:0 0 10px; letter-spacing:-.01em; }
+  h3 { font-size:13.5px; margin:12px 0 6px; }
+  p, li { font-size:13px; }
+  p { margin:0 0 10px; }
+  ul { margin:0 0 10px; padding-left:18px; }
+  li { margin-bottom:4px; }
+  a { color:var(--accent); }
+  .meta { font-size:12px; color:var(--sub); margin:0 0 10px; }
+  .ep-title { font-size:16px; font-weight:700; margin:0 0 4px; letter-spacing:-.01em; line-height:1.45; }
+  audio { width:100%; margin:8px 0 6px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:6px; }
+  .btn { display:inline-block; background:var(--accent); color:#fff !important; font-weight:700; font-size:12.5px; text-decoration:none; border-radius:9px; padding:8px 13px; border:0; cursor:pointer; font-family:inherit; }
+  .btn.ghost { background:transparent; color:var(--accent) !important; border:1px solid var(--line); font-weight:600; }
+  .btn:hover { opacity:.9; }
+  .rssbox { display:flex; gap:8px; margin:6px 0 10px; }
+  .rssbox input { flex:1; min-width:0; font-size:12.5px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; padding:9px 10px; border:1px solid var(--line); border-radius:9px; background:var(--bg); color:var(--ink); }
+  .hint { font-size:12px; color:var(--sub); margin:0 0 8px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 10px; }
+  .chip { font-size:11.5px; font-weight:600; color:var(--accent); background:var(--soft); border-radius:999px; padding:3px 10px; }
+  details { border-top:1px solid var(--line); padding-top:10px; margin-top:10px; }
+  summary { cursor:pointer; font-size:13px; font-weight:700; }
+  details p { margin:10px 0 0; color:var(--sub); font-size:12.5px; line-height:1.8; white-space:pre-line; }
+  .src li { font-size:12px; color:var(--sub); }
+  footer { margin-top:26px; font-size:11.5px; color:var(--sub); line-height:1.7; border-top:1px solid var(--line); padding-top:14px; }
+  footer .fl { display:flex; flex-wrap:wrap; gap:2px 14px; margin:10px 0 6px; }
+  footer a { color:var(--sub); text-decoration:none; }
+  footer a:hover { color:var(--accent); }
+  footer .cr { opacity:.85; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2395161342888959" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"PodcastSeries","@id":"https://jwh46701-cell.github.io/podcast/#series","name":"AI & 머니 데일리","url":"https://jwh46701-cell.github.io/podcast/","image":"https://jwh46701-cell.github.io/podcast/cover.jpg","description":"매일 아침 3분, 간밤 미국 증시·반도체·AI 테크·자동화 팁·생활 혜택을 정리하는 한국어 AI·머니 데일리 브리핑.","inLanguage":"ko","webFeed":"https://jwh46701-cell.github.io/podcast/feed.xml","author":{"@type":"Organization","name":"머니도파민"},"publisher":{"@type":"Organization","name":"머니도파민"}},{"@type":"PodcastEpisode","@id":"https://jwh46701-cell.github.io/podcast/#ep001","url":"https://jwh46701-cell.github.io/podcast/#ep001","name":"EP.01 반도체 랠리·결정 모델·주말 한파와 난방비 지원 (2026-12-17)","datePublished":"2026-12-17T09:45:00+09:00","episodeNumber":1,"partOfSeason":{"@type":"PodcastSeason","seasonNumber":1},"partOfSeries":{"@id":"https://jwh46701-cell.github.io/podcast/#series"},"associatedMedia":{"@type":"MediaObject","contentUrl":"https://jwh46701-cell.github.io/podcast/episodes/ep001-2026-12-17.mp3","encodingFormat":"audio/mpeg","contentSize":"2634226","duration":"PT2M45S"},"inLanguage":"ko"}]}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a href="/">← 생활·재테크 계산기 12종</a> · AI &amp; 머니 데일리</nav>
+
+  <div class="hero">
+    <img src="cover.jpg" width="1400" height="1400" alt="AI &amp; 머니 데일리 커버">
+    <div>
+      <h1>AI &amp; 머니 데일리</h1>
+      <p class="tag">매일 아침 3분 · AI·미국주식·반도체·생활 혜택 브리핑<br>오늘도 간밤 시장과 돈이 되는 정보만 골라 드립니다.</p>
+    </div>
+  </div>
+
+  <div class="card" id="ep001">
+    <h2>🎙️ 최신 회차 · EP.01</h2>
+    <p class="ep-title">EP.01 반도체 랠리·결정 모델·주말 한파와 난방비 지원 (2026-12-17)</p>
+    <p class="meta">2026년 12월 17일 목요일 · 2분 45초 · 2.6MB · 한국어</p>
+    <audio controls preload="metadata" src="https://jwh46701-cell.github.io/podcast/episodes/ep001-2026-12-17.mp3">
+      브라우저가 오디오 재생을 지원하지 않습니다. <a href="episodes/ep001-2026-12-17.mp3">MP3 다운로드</a>
+    </audio>
+    <div class="row">
+      <a class="btn" href="episodes/ep001-2026-12-17.mp3" download>MP3 다운로드</a>
+      <a class="btn ghost" href="feed.xml">RSS 피드 열기</a>
+    </div>
+    <div class="chips">
+      <span class="chip">#미국증시</span><span class="chip">#반도체</span><span class="chip">#제미나이</span><span class="chip">#결정모델</span><span class="chip">#한파</span><span class="chip">#에너지바우처</span>
+    </div>
+    <p style="margin-top:8px"><strong>이번 회차 요약</strong> — 간밤 미국 증시는 반도체가 이끌며 반등했습니다. S&amp;P 500 +1.17%, 나스닥 +1.48%, 다우 +0.43%. 마이크론은 애플과 약 85억 달러 메모리 공급 계약 소식에 7.9% 급등했습니다. 같은 날 공개된 구글 &lsquo;제미나이 디시전 2&rsquo;와 엔비디아 &lsquo;네모트론 3.5 디시전&rsquo; 결정 모델, 1월 연준 금리 인상 확률 82.7%, 주말 한파와 12월 31일 마감인 에너지바우처까지 3분으로 정리합니다.</p>
+
+    <h3>핵심 정리</h3>
+    <ul>
+      <li><strong>미국 증시</strong>: S&amp;P 500 6,974.08 (+1.17%) · 나스닥 23,448.50 (+1.48%) · 다우 47,916.42 (+0.43%). 필라델피아 반도체지수 +6%. 마이크론 +7.9%(애플과 약 85억 달러 메모리 계약, 버지니아 공장 2028년부터 LPDDR5X 생산), 엔비디아 +3.4%(미·중 칩 수출 확대 기대, 10월 고점 대비 약 &minus;50%).</li>
+      <li><strong>제미나이 디시전 2</strong>: Artificial Analysis 결정 지수 79 공동 1위, 응답 120~170ms. 구글 AI 스튜디오 무료 체험, 입력 100만 토큰당 $0.10·출력 $0. 계약서 PDF 100건에서 서명 97건·미서명 3건을 1초 안에 분류하는 공식 데모 공개.</li>
+      <li><strong>네모트론 3.5 디시전</strong>: 오픈 가중치 8B 모델(OpenMDW 1.1, 상업 이용 허용). NVIDIA 빌드·Hugging Face 무료 엔드포인트, RTX PRO 6000에서 결정당 약 18ms.</li>
+      <li><strong>오늘의 팁</strong>: 반복되는 선택지 판단(영수증 경비 분류, 메일 긴급도, 계약서 서명 검사)은 결정 모델에 맡기고, 확률 0.8 미만만 사람이 확인하도록 기준을 정해 두세요.</li>
+      <li><strong>매크로</strong>: 11월 미국 소매판매 보합, CME 페드워치 기준 1월 FOMC 25bp 이상 금리 인상 확률 82.7%(일주일 전 74.1%).</li>
+      <li><strong>주말 한파</strong>: 18일(금)부터 기온 급강하, 주말이 올겨울 가장 추움. 서울 19일(토) 아침 영하 5℃, 낮 1℃ 안팎. 12월 1~15일 한랭질환자 28명·추정 사망자 1명.</li>
+      <li><strong>에너지바우처</strong>: 신청 마감 12월 31일. 1인 세대 295,200원 ~ 4인 이상 701,300원. 주민등록 거주지 읍·면·동 행정복지센터 또는 복지로, 문의 1600-3190.</li>
+    </ul>
+
+    <h3>출처</h3>
+    <ul class="src">
+      <li><a href="https://www.cnbc.com/2026/12/15/stock-market-today-live-updates.html">CNBC 마감 시황</a> · <a href="https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-rise-ai-110731765.html">로이터/Yahoo Finance</a></li>
+      <li><a href="https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/">Apple Newsroom — Micron and Apple expand partnership</a></li>
+      <li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">Google 블로그 — Gemini Decision 2</a> · <a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/">NVIDIA 개발자 블로그 — Nemotron 3.5 Decision</a></li>
+      <li><a href="https://www.kdca.go.kr/bbs/kdca/259/313844/artclView.do">질병관리청 한랭질환 응급실감시체계</a> · <a href="https://www.energy.or.kr/front/board/View3.do?boardMngNo=3&amp;boardNo=10025025">한국에너지공단 에너지바우처 안내</a></li>
+    </ul>
+
+    <details>
+      <summary>대본 전문 보기 (Transcript)</summary>
+      <p>안녕하세요. AI와 돈이 되는 소식을 3분으로 정리하는 &lsquo;AI 앤 머니 데일리&rsquo;, 12월 17일 1회차입니다.
+
+간밤 미국 증시는 반도체가 이끌며 반등했습니다. 다우는 5거래일 만에 올랐고, 에스앤피 500은 1.17%, 나스닥은 1.48% 상승해 11월 27일 이후 가장 큰 상승 폭을 기록했습니다. 필라델피아 반도체지수는 6% 뛰었습니다. 마이크론은 애플과 약 85억 달러 메모리 공급 계약을 맺었다는 소식에 7.9% 급등했고, 엔비디아도 미중 칩 수출 확대 기대에 3.4% 올랐습니다. 다만 엔비디아는 10월 고점 대비 아직 절반 수준입니다.
+
+AI 신제품 소식입니다. 구글의 &lsquo;제미나이 디시전 2&rsquo;와 엔비디아의 &lsquo;네모트론 3.5 디시전&rsquo;이 같은 날 공개됐습니다. 문장 대신 선택지별 확률을 바로 돌려주는 결정 모델입니다. 제미나이는 결정 지수 79로 공동 1위이고 응답 시간은 0.1초 남짓, 구글 AI 스튜디오에서 무료로 쓸 수 있습니다. 입력 100만 토큰당 0.1달러에 출력은 무료입니다. 계약서 100건에서 서명 여부를 1초 만에 가려내는 시연도 공개됐습니다. 네모트론은 상업적 이용이 가능한 오픈 가중치 80억 파라미터 모델입니다.
+
+오늘의 팁. 영수증 경비 분류나 메일 긴급도 분류, 계약서 서명 검사처럼 선택지 판단이 반복되는 일은 챗봇보다 결정 모델이 빠르고 쌉니다. 확률이 0.8 미만인 건만 사람이 확인하도록 기준을 정해 두세요. 한편 11월 미국 소매판매는 보합이었고, 1월 연준 회의의 0.25%포인트 이상 금리 인상 확률은 82.7%로 일주일 전보다 올랐습니다. 환율과 성장주 변동성을 챙겨야 할 때입니다.
+
+생활 정보입니다. 기상청은 18일부터 기온이 크게 떨어져 주말이 올겨울 가장 춥겠다고 예보했습니다. 서울은 토요일 아침 영하 5도, 낮 1도 안팎입니다. 이달 1일부터 15일까지 한랭질환자는 28명, 추정 사망자는 1명이었습니다. 어르신 가구에 하루 두세 번 안부를 묻고, 저체온증이 의심되면 젖은 옷을 벗기고 담요로 감싸 겨드랑이와 배를 따뜻하게 하세요. 술과 카페인은 피해야 합니다.
+
+난방비 지원도 잊지 마세요. 에너지바우처 신청 마감이 12월 31일입니다. 1인 세대 29만 5,200원부터 4인 이상 70만 1,300원까지 지원하고, 주소지 읍면동 행정복지센터나 복지로에서 신청할 수 있습니다.
+
+오늘 브리핑은 여기까지입니다. 내일도 찾아뵙겠습니다. 더 많은 생활 재테크 계산기는 설명란 링크에서 만나보세요.</p>
+    </details>
+  </div>
+
+  <div class="card" id="subscribe">
+    <h2>📡 구독하기 — RSS 주소를 팟캐스트 앱에 붙여넣으세요</h2>
+    <p class="hint">Apple Podcasts, Spotify, Pocket Casts, Overcast 등 어떤 팟캐스트 앱에서도 이 RSS 주소 하나로 구독할 수 있습니다. 새 회차는 매일 이 피드에 자동으로 추가됩니다.</p>
+    <div class="rssbox">
+      <input id="rss-url" type="text" readonly value="https://jwh46701-cell.github.io/podcast/feed.xml" aria-label="팟캐스트 RSS 주소" onclick="this.select()">
+      <button class="btn" id="copy-rss" type="button">복사</button>
+    </div>
+    <div class="row">
+      <a class="btn ghost" href="feed.xml">RSS XML 보기</a>
+      <a class="btn ghost" href="https://podcastsconnect.apple.com/" target="_blank" rel="noopener">Apple Podcasts에 제출</a>
+      <a class="btn ghost" href="https://creators.spotify.com/" target="_blank" rel="noopener">Spotify에 제출</a>
+    </div>
+    <h3>앱별 구독 방법</h3>
+    <ul>
+      <li><strong>Apple Podcasts (iPhone·Mac)</strong>: 보관함 → 우측 상단 &lsquo;…&rsquo; 또는 &lsquo;+&rsquo; → &lsquo;URL로 팟캐스트 추가&rsquo; → 위 RSS 주소 붙여넣기</li>
+      <li><strong>Spotify</strong>: Spotify for Creators에서 &lsquo;RSS로 쇼 추가&rsquo;에 주소를 넣으면 자동 배포됩니다. 청취자는 검색으로 구독합니다.</li>
+      <li><strong>기타 앱</strong>: &lsquo;URL / RSS로 추가&rsquo; 메뉴에 위 주소를 붙여넣기</li>
+    </ul>
+    <p class="hint" id="copy-status" aria-live="polite"></p>
+  </div>
+
+  <div class="card">
+    <h2>ℹ️ 이 팟캐스트는</h2>
+    <p>매일 아침 3분, 간밤 미국 증시와 반도체·AI 테크 신제품, 바로 써먹는 자동화 팁, 그리고 한파·지원금 같은 생활 혜택을 정리하는 한국어 데일리 브리핑입니다. 계산기는 <a href="/">생활·재테크 미니 툴 모음</a>에서 무료로 쓸 수 있습니다.</p>
+  </div>
+
+  <footer>
+    <div>본 방송의 수치와 일정은 공개 보도·공공기관 발표를 바탕으로 한 참고 정보이며, 투자 권유나 법률·의료 조언이 아닙니다. 실제 조건은 해당 기관 안내를 확인하세요.</div>
+    <div class="fl">
+      <a href="/about.html">서비스 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/contact.html">문의하기</a>
+      <a href="/">계산기 홈</a>
+    </div>
+    <div class="cr">© 2026 머니도파민 · AI &amp; 머니 데일리</div>
+  </footer>
+</div>
+<script>
+(function(){
+  var btn = document.getElementById('copy-rss');
+  var input = document.getElementById('rss-url');
+  var status = document.getElementById('copy-status');
+  if (!btn || !input) return;
+  btn.addEventListener('click', function(){
+    var url = input.value;
+    function done(msg){ if(status) status.textContent = msg; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){ done('RSS 주소를 복사했습니다. 팟캐스트 앱의 URL 추가 메뉴에 붙여넣으세요.'); })
+      .catch(function(){ input.select(); document.execCommand('copy'); done('RSS 주소를 복사했습니다.'); });
+    } else {
+      input.select(); document.execCommand('copy'); done('RSS 주소를 복사했습니다.');
+    }
+  });
+})();
+</script>
+</body>
+</html>
