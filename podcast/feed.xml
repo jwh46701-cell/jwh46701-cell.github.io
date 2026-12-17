@@ -23,9 +23,7 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
     <itunes:keywords>AI, 미국주식, 반도체, 나스닥, 자동화, 부업, 생활정보, 지원금, 머니도파민</itunes:keywords>
-    <itunes:category text="Technology">
-      <itunes:category text="Tech News"/>
-    </itunes:category>
+    <itunes:category text="Technology"/>
     <itunes:category text="Business">
       <itunes:category text="Investing"/>
     </itunes:category>

@@ -17,7 +17,7 @@
     "generator": "AI & 머니 데일리 feed builder",
     "keywords": "AI, 미국주식, 반도체, 나스닥, 자동화, 부업, 생활정보, 지원금, 머니도파민",
     "categories": [
-      { "text": "Technology", "sub": "Tech News" },
+      { "text": "Technology" },
       { "text": "Business", "sub": "Investing" }
     ]
   },
