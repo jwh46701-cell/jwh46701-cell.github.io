@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!-- 검색엔진 색인 허용 + 표준 URL + 소셜 공유 메타 -->
+<link rel="canonical" href="https://jwh46701-cell.github.io/tools/inheritance-tax-calc/">
+<meta name="language" content="Korean">
+<meta name="author" content="생활·재테크 미니 툴 모음">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활·재테크 미니 툴 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026 상속세 계산기 — 일괄공제 5억·배우자공제 5~30억·세율 10~50%·신고세액공제 3%">
+<meta property="og:description" content="상속재산, 채무·공과금, 장례비, 배우자·자녀 수, 금융재산을 넣으면 과세가액에서 일괄공제 5억(또는 기초공제 2억+자녀 1명당 5천만원)·배우자 상속공제(5억~30억)·금융재산공제를 빼고 10~50% 누진세율로 상속세와 신고세액공제 3% 반영 납부세액을 계산합니다.">
+<meta property="og:url" content="https://jwh46701-cell.github.io/tools/inheritance-tax-calc/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 상속세 계산기 — 일괄공제 5억·배우자공제 5~30억·세율 10~50%·신고세액공제 3%">
+<meta name="twitter:description" content="상속재산과 배우자·자녀 수, 채무·장례비, 금융재산으로 상속세 과세표준·산출세액·신고세액공제 후 납부세액을 계산합니다.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"2026 상속세 계산기","url":"https://jwh46701-cell.github.io/tools/inheritance-tax-calc/","inLanguage":"ko","description":"상속재산 가액에서 채무·공과금·장례비용을 빼고 일괄공제 5억원(또는 기초공제 2억원+자녀 1명당 5천만원), 배우자 상속공제(최소 5억~최대 30억), 금융재산 상속공제를 적용한 과세표준에 10~50% 누진세율을 곱해 상속세 산출세액과 신고세액공제 3%를 반영한 납부세액을 계산합니다.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"JavaScript 지원 브라우저","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","url":"https://jwh46701-cell.github.io/","name":"생활·재테크 미니 툴 모음"},"provider":{"@type":"Organization","name":"생활·재테크 미니 툴 모음","url":"https://jwh46701-cell.github.io/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"상속세는 얼마부터 내나요?","acceptedAnswer":{"@type":"Answer","text":"상속세 및 증여세법 제18조부터 제21조까지의 공제를 적용한 과세표준이 50만원 미만이면 상속세를 부과하지 않습니다(제25조제2항). 배우자와 자녀가 함께 상속받으면 일괄공제 5억원에 배우자 상속공제 최소 5억원이 더해져 과세가액 10억원까지는 대개 세금이 없고, 자녀만 상속받으면 일괄공제 5억원까지 세금이 없습니다. 다만 배우자가 단독으로 상속받으면 일괄공제를 쓸 수 없어 기초공제 2억원에 배우자 상속공제 5억원이 적용됩니다."}},{"@type":"Question","name":"일괄공제 5억원과 기초공제+인적공제 중 어느 것을 받나요?","acceptedAnswer":{"@type":"Answer","text":"기초공제 2억원과 그 밖의 인적공제(자녀 1명당 5천만원, 미성년자·65세 이상·장애인 공제)를 합친 금액과 일괄공제 5억원 중 큰 금액을 공제합니다(상속세 및 증여세법 제21조). 자녀가 2명이면 기초공제 2억원과 자녀공제 1억원을 합쳐 3억원이므로 일괄공제 5억원이 유리합니다. 다만 피상속인의 배우자가 단독으로 상속받는 경우에는 일괄공제를 쓸 수 없고 기초공제와 인적공제만 적용합니다."}},{"@type":"Question","name":"배우자 상속공제는 얼마까지 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"배우자가 실제로 상속받은 금액을 공제하되, 배우자의 법정상속분 상당액과 30억원 중 작은 금액을 한도로 합니다(상속세 및 증여세법 제19조). 배우자의 법정상속분은 자녀 몫의 1.5배여서 자녀가 2명이면 1.5 ÷ 3.5(약 42.9%), 자녀가 1명이면 60%입니다. 배우자가 실제로 받은 금액이 없거나 5억원 미만이면 5억원을 공제합니다. 실제 상속액을 5억원 넘게 공제받으려면 신고기한 다음 날부터 9개월이 되는 날까지 배우자 몫을 실제로 분할하고 신고해야 합니다."}},{"@type":"Question","name":"상속세율은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"과세표준 1억원 이하 10%, 5억원 이하 20%(누진공제 1천만원), 10억원 이하 30%(누진공제 6천만원), 30억원 이하 40%(누진공제 1억 6천만원), 30억원 초과 50%(누진공제 4억 6천만원)의 5단계 누진세율입니다(상속세 및 증여세법 제26조). 세액은 과세표준 × 세율 − 누진공제로 구합니다."}},{"@type":"Question","name":"금융재산 상속공제는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"예금·적금·주식·채권 같은 금융재산에서 금융채무를 뺀 순금융재산이 2천만원 이하면 전액, 2천만원을 넘으면 20%와 2천만원 중 큰 금액을 한도 2억원까지 공제합니다(상속세 및 증여세법 제22조). 순금융재산 3억원이면 6천만원, 10억원 이상이면 2억원입니다."}},{"@type":"Question","name":"상속세 신고 기한과 신고세액공제는 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"상속개시일이 속하는 달의 말일부터 6개월 이내에 신고·납부해야 하며, 피상속인이나 상속인이 외국에 주소를 두면 9개월입니다(상속세 및 증여세법 제67조). 기한 안에 신고하면 산출세액의 3%를 신고세액공제로 빼 줍니다(제69조). 기한을 넘기면 신고세액공제 3%를 받지 못하고 무신고·납부지연 가산세가 붙습니다."}},{"@type":"Question","name":"10년 안에 미리 받은 증여도 상속세에 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"상속개시일 전 10년 이내에 상속인에게 증여한 재산과 5년 이내에 상속인이 아닌 사람에게 증여한 재산은 상속세 과세가액에 더합니다(상속세 및 증여세법 제13조). 이미 낸 증여세는 산출세액에서 공제하거나 필요경비로 처리합니다(제28조). 이 계산기는 사전증여 합산과 증여세액공제를 반영하지 않으므로, 사전증여가 있으면 해당 금액을 상속재산에 더해 참고용으로만 확인하세요."}},{"@type":"Question","name":"분납과 연부연납은 어떻게 신청하나요?","acceptedAnswer":{"@type":"Answer","text":"낼 세액이 1천만원을 넘으면 신고납부기한이 지난 뒤 2개월 안에 나눠 낼 수 있습니다(2천만원 이하 1천만원 초과분, 2천만원 초과 50% 이하). 낼 세액이 2천만원을 넘으면 담보를 제공하고 연부연납을 신청해 10년까지 나눠 낼 수 있습니다(상속세 및 증여세법 제71조·제72조)."}}]}</script>
+<title>2026 상속세 계산기 — 일괄공제 5억·배우자공제 5~30억·세율 10~50%·신고세액공제 3%</title>
+<meta name="description" content="상속재산, 채무·공과금, 장례비, 배우자·자녀 수, 금융재산을 넣으면 과세가액에서 일괄공제 5억(또는 기초공제 2억+자녀 1명당 5천만원)·배우자 상속공제(5억~30억)·금융재산공제를 빼고 10~50% 누진세율로 상속세와 신고세액공제 3% 반영 납부세액을 계산합니다.">
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#14171a; --sub:#5c6470; --line:#e5e7eb; --accent:#15803d; --soft:#dcfce7; --warn:#b45309; --bar:rgba(21,128,61,.16); }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111315; --card:#1a1d21; --ink:#f3f4f6; --sub:#9ca3af; --line:#2a2f36; --accent:#22c55e; --soft:rgba(34,197,94,.16); --warn:#fbbf24; --bar:rgba(34,197,94,.22); }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif; background:var(--bg); color:var(--ink); padding:20px 16px 40px; }
+  .wrap { max-width:540px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+  h1 { font-size:20px; margin:0 0 6px; letter-spacing:-.01em; }
+  h2 { font-size:15px; margin:0 0 12px; }
+  p { font-size:13px; color:var(--sub); margin:0 0 16px; line-height:1.55; }
+  label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+  .hint { font-size:11.5px; color:var(--sub); font-weight:400; margin-left:4px; }
+  input, select { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font-size:15px; margin-bottom:14px; font-variant-numeric:tabular-nums; }
+  input:focus, select:focus { outline:2px solid var(--accent); outline-offset:-1px; }
+  .check { display:flex; align-items:flex-start; gap:9px; font-size:13px; font-weight:600; margin:0 0 14px; line-height:1.45; cursor:pointer; }
+  .check input { width:18px; height:18px; flex:0 0 18px; margin:1px 0 0; padding:0; }
+  .check small { display:block; font-size:11.5px; color:var(--sub); font-weight:400; margin-top:3px; line-height:1.5; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:0 10px; }
+  .res { background:var(--soft); border-radius:14px; padding:16px; }
+  .big { text-align:center; padding:4px 0 14px; border-bottom:1px dashed rgba(21,128,61,.35); margin-bottom:12px; }
+  .big span { display:block; font-size:12.5px; color:var(--sub); margin-bottom:4px; }
+  .big strong { font-size:29px; color:var(--accent); letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .big strong.warn { color:var(--warn); }
+  .big b.judge { display:inline-block; margin-top:8px; font-size:12.5px; font-weight:700; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:2px 10px; }
+  .big b.judge.warn { color:var(--warn); border-color:var(--warn); }
+  .row { display:flex; justify-content:space-between; gap:10px; font-size:13.5px; padding:5px 0; }
+  .row span { color:var(--sub); }
+  .row strong { font-variant-numeric:tabular-nums; font-weight:600; text-align:right; }
+  .row.plus strong { color:var(--accent); }
+  .row.minus strong { color:var(--warn); }
+  .sep { border-top:1px solid rgba(0,0,0,.07); margin:8px 0; }
+  @media (prefers-color-scheme: dark) { .sep { border-top-color:rgba(255,255,255,.09); } }
+  .row.total { font-size:15px; font-weight:700; padding-top:8px; }
+  .row.total span { color:var(--ink); }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:4px; }
+  th, td { padding:8px 4px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--sub); font-weight:600; font-size:12px; }
+  tr:last-child td { border-bottom:none; }
+  tr.on td { font-weight:700; color:var(--accent); }
+  td.sm, th.sm { font-size:11.5px; }
+  td.l { text-align:left; }
+  .note { font-size:11.5px; color:var(--sub); line-height:1.65; }
+  .note li { margin-bottom:5px; }
+  ul { padding-left:16px; margin:0; }
+  .flash { font-size:12px; color:var(--warn); margin:-6px 0 12px; min-height:0; line-height:1.6; }
+  .flash:empty { display:none; }
+  .tip { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:12.5px; line-height:1.6; margin-top:10px; }
+  .tip:empty { display:none; }
+  .faq { border-top:1px solid var(--line); padding:12px 0; }
+  .faq:first-of-type { border-top:none; padding-top:0; }
+  .faq:last-of-type { padding-bottom:0; }
+  .faq summary { font-size:13.5px; font-weight:600; cursor:pointer; }
+  .faq p { margin:8px 0 0; font-size:12.5px; }
+  .req { list-style:none; padding-left:0; }
+  .req li { font-size:12.5px; color:var(--ink); line-height:1.6; padding-left:18px; position:relative; margin-bottom:7px; }
+  .req li::before { content:"✓"; position:absolute; left:0; color:var(--accent); font-weight:700; }
+  .req li b { font-weight:600; }
+  .more { display:grid; gap:8px; }
+  .more a { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:13px; font-weight:600; }
+  .more a:hover, .more a:focus { border-color:var(--accent); }
+  .more a span { display:block; font-size:11.5px; color:var(--sub); font-weight:400; margin-top:3px; }
+  /* --- 제휴·템플릿 안내 (공통) --- */
+  .picks { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin:0 0 14px; }
+  .picks h2 { margin-bottom:6px; }
+  .picks .lead { font-size:12.5px; color:var(--sub); margin:0 0 12px; line-height:1.6; }
+  .picks .list { display:grid; gap:8px; }
+  .picks a.pick { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:12px; padding:11px 13px; transition:border-color .15s; }
+  .picks a.pick:hover, .picks a.pick:focus { border-color:var(--accent); }
+  .picks a.pick strong { display:block; font-size:13px; margin-bottom:3px; letter-spacing:-.01em; }
+  .picks a.pick span { display:block; font-size:11.5px; color:var(--sub); line-height:1.5; }
+  .picks .coupang { font-size:11.5px; color:var(--sub); line-height:1.6; margin:12px 0 0; padding-top:10px; border-top:1px solid var(--line); }
+  .picks .coupang a { color:var(--accent); text-decoration:none; }
+  /* --- 공통 사이트 푸터 (SEO/정책 페이지 링크) --- */
+  .sitefoot { margin-top:26px; font-size:11.5px; color:var(--sub); line-height:1.7; border-top:1px solid var(--line); padding-top:14px; }
+  .sitefoot .fl { display:flex; flex-wrap:wrap; gap:2px 14px; margin-bottom:6px; }
+  .sitefoot a { color:var(--sub); text-decoration:none; border-bottom:1px solid transparent; }
+  .sitefoot a:hover, .sitefoot a:focus { color:var(--accent); border-bottom-color:var(--accent); }
+  .sitefoot .note { margin:0 0 4px; }
+  .sitefoot .cr { color:var(--sub); opacity:.85; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2395161342888959" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>🏛️ 상속세 계산기</h1>
+    <p>상속재산 가액에서 채무·공과금·장례비용을 빼고 일괄공제 5억원(또는 기초공제 2억원+자녀 1명당 5천만원), 배우자 상속공제(5억~30억), 금융재산 상속공제를 적용한 과세표준에 10~50% 누진세율을 곱해 상속세와 신고세액공제 3%를 반영한 납부세액을 계산합니다. 근거는 상속세 및 증여세법 제18조~제26조·제69조입니다.</p>
+
+    <label for="assets">상속재산 가액 <span class="hint">시가 · 원</span></label>
+    <input id="assets" class="money" type="text" inputmode="numeric" value="1,000,000,000" placeholder="예: 1,000,000,000">
+    <p class="note" style="margin:-6px 0 14px">부동산·예금·주식 등 상속재산을 상속개시일 현재 시가로 평가한 합계입니다.</p>
+
+    <div class="two">
+      <div>
+        <label for="debts">채무·공과금 <span class="hint">원</span></label>
+        <input id="debts" class="money" type="text" inputmode="numeric" value="0" placeholder="0">
+      </div>
+      <div>
+        <label for="funeral">장례비용 <span class="hint">원</span></label>
+        <input id="funeral" class="money" type="text" inputmode="numeric" value="5,000,000" placeholder="5,000,000">
+      </div>
+    </div>
+    <p class="note" style="margin:-6px 0 14px">장례비용은 증빙과 관계없이 최소 500만원, 최대 1,000만원으로 반영합니다(시행령 제9조제2항).</p>
+
+    <div class="two">
+      <div>
+        <label for="children">자녀 수 <span class="hint">1명당 5천만원</span></label>
+        <select id="children">
+          <option value="0">없음</option>
+          <option value="1">1명</option>
+          <option value="2" selected>2명</option>
+          <option value="3">3명</option>
+          <option value="4">4명</option>
+          <option value="5">5명</option>
+          <option value="6">6명 이상</option>
+        </select>
+      </div>
+      <div>
+        <label for="netFin">순금융재산 <span class="hint">원</span></label>
+        <input id="netFin" class="money" type="text" inputmode="numeric" value="0" placeholder="0">
+      </div>
+    </div>
+    <p class="note" style="margin:-6px 0 14px">순금융재산 = 예금·적금·주식·채권 등 금융재산 − 금융채무. 2천만원 이하면 전액, 넘으면 20%와 2천만원 중 큰 금액(한도 2억원)을 공제합니다. 자녀가 6명 이상이면 6명으로 계산합니다.</p>
+
+    <label class="check" for="spouse">
+      <input type="checkbox" id="spouse" checked>
+      <span>배우자가 상속인
+        <small>배우자가 실제로 상속받은 금액이 없거나 5억원 미만이면 5억원을 공제합니다. 자녀가 없으면 배우자 단독상속으로 보아 일괄공제 5억원을 쓰지 못합니다.</small>
+      </span>
+    </label>
+
+    <label for="spouseActual">배우자가 실제 상속받는 금액 <span class="hint">모르면 0</span></label>
+    <input id="spouseActual" class="money" type="text" inputmode="numeric" value="0" placeholder="0">
+    <p class="note" style="margin:-6px 0 14px">법정상속분 한도(자녀가 2명이면 약 42.9%)와 30억원 중 작은 금액까지만 공제됩니다.</p>
+
+    <label class="check" for="filed">
+      <input type="checkbox" id="filed" checked>
+      <span>신고기한 내 신고 (신고세액공제 3%)
+        <small>상속개시일이 속하는 달의 말일부터 6개월 이내(외국에 주소를 두면 9개월)에 신고하면 산출세액의 3%를 빼 줍니다.</small>
+      </span>
+    </label>
+    <p class="flash" id="flash"></p>
+  </div>
+
+  <div class="card">
+    <h2>계산 결과</h2>
+    <div class="res">
+      <div class="big">
+        <span id="resLabel">납부할 상속세 (신고세액공제 반영)</span>
+        <strong id="resAmount">0원</strong>
+        <b class="judge" id="resJudge">-</b>
+      </div>
+      <div class="row"><span>상속재산 가액</span><strong id="rAssets">-</strong></div>
+      <div class="row minus"><span>− 채무·공과금</span><strong id="rDebts">-</strong></div>
+      <div class="row minus"><span>− 장례비용</span><strong id="rFuneral">-</strong></div>
+      <div class="row"><span>상속세 과세가액</span><strong id="rEstate">-</strong></div>
+      <div class="row minus"><span id="rBasicLabel">− 일괄공제</span><strong id="rBasic">-</strong></div>
+      <div class="row minus" id="rSpouseRow"><span>− 배우자 상속공제</span><strong id="rSpouse">-</strong></div>
+      <div class="row minus" id="rFinRow"><span>− 금융재산 상속공제</span><strong id="rFin">-</strong></div>
+      <div class="sep"></div>
+      <div class="row"><span>과세표준</span><strong id="rBase">-</strong></div>
+      <div class="row"><span>적용 세율</span><strong id="rRate">-</strong></div>
+      <div class="row"><span>산출세액</span><strong id="rGross">-</strong></div>
+      <div class="row plus" id="rCreditRow"><span>− 신고세액공제 (3%)</span><strong id="rCredit">-</strong></div>
+      <div class="row total"><span>납부할 상속세</span><strong id="rPayable">-</strong></div>
+      <div class="row"><span>과세가액 대비 실효세율</span><strong id="rEff">-</strong></div>
+    </div>
+    <div class="tip" id="payTip"></div>
+  </div>
+
+  <div class="card">
+    <h2>상속공제 한눈에 보기 (2026년 현행)</h2>
+    <table>
+      <thead><tr><th>공제</th><th>금액</th><th class="sm">근거</th></tr></thead>
+      <tbody>
+        <tr><td>기초공제</td><td>2억원</td><td class="sm">제18조</td></tr>
+        <tr><td>자녀공제</td><td>1명당 5,000만원</td><td class="sm">제20조</td></tr>
+        <tr><td>미성년자·65세 이상·장애인</td><td class="l">미성년 1천만원×19세까지 연수, 65세 이상 5천만원, 장애인 1천만원×기대여명</td><td class="sm">제20조</td></tr>
+        <tr><td>일괄공제</td><td class="l">기초+인적공제 합계와 5억원 중 큰 금액<br><span class="note">배우자 단독상속이면 불가</span></td><td class="sm">제21조</td></tr>
+        <tr><td>배우자 상속공제</td><td class="l">실제 상속액(법정상속분 한도·30억원 중 작은 금액)<br><span class="note">5억원 미만이면 5억원</span></td><td class="sm">제19조</td></tr>
+        <tr><td>금융재산 상속공제</td><td class="l">순금융재산 2천만원 이하 전액, 초과 시 max(20%, 2천만원), 한도 2억원</td><td class="sm">제22조</td></tr>
+        <tr><td>동거주택 상속공제</td><td class="l">10년 이상 동거·1세대 1주택 등 요건 시 주택가액, 한도 6억원<br><span class="note">이 계산기에는 미반영</span></td><td class="sm">제23조의2</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:10px">공제 합계는 과세가액을 넘을 수 없습니다(제24조). 배우자 상속공제를 5억원 넘게 받으려면 신고기한 다음 날부터 9개월이 되는 날까지 배우자 몫을 실제로 분할하고 신고해야 합니다(제19조제2항).</p>
+  </div>
+
+  <div class="card">
+    <h2>상속세 세율 (제26조)</h2>
+    <table>
+      <thead><tr><th>과세표준</th><th class="sm">세율</th><th class="sm">누진공제</th></tr></thead>
+      <tbody>
+        <tr><td>1억원 이하</td><td class="sm">10%</td><td class="sm">—</td></tr>
+        <tr><td>1억원 초과 5억원 이하</td><td class="sm">20%</td><td class="sm">1,000만원</td></tr>
+        <tr><td>5억원 초과 10억원 이하</td><td class="sm">30%</td><td class="sm">6,000만원</td></tr>
+        <tr><td>10억원 초과 30억원 이하</td><td class="sm">40%</td><td class="sm">1억 6,000만원</td></tr>
+        <tr><td>30억원 초과</td><td class="sm">50%</td><td class="sm">4억 6,000만원</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:10px">세액 = 과세표준 × 세율 − 누진공제. 과세표준이 50만원 미만이면 상속세를 부과하지 않습니다(제25조제2항). 손자녀처럼 자녀가 아닌 직계비속이 상속받으면 그 몫에 해당하는 세액이 30% 할증됩니다(미성년자가 20억원 넘게 받으면 40%, 제27조).</p>
+  </div>
+
+  <div class="card">
+    <h2>계산 예시 세 가지</h2>
+    <table>
+      <thead><tr><th>사례</th><th class="sm">과세가액</th><th class="sm">과세표준</th><th>납부할 상속세</th></tr></thead>
+      <tbody>
+        <tr><td class="l">배우자+자녀 2명, 상속재산 10억원, 장례비 1천만원</td><td class="sm">9억 9,000만원</td><td class="sm">0원</td><td>0원</td></tr>
+        <tr><td class="l">자녀 2명만, 상속재산 10억원, 장례비 500만원</td><td class="sm">9억 9,500만원</td><td class="sm">4억 9,500만원</td><td>8,633만원</td></tr>
+        <tr><td class="l">배우자 10억원 상속+자녀 2명, 상속재산 30억원, 장례비 1천만원</td><td class="sm">29억 9,000만원</td><td class="sm">14억 9,000만원</td><td>4억 2,292만원</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:10px">모두 신고기한 내 신고(신고세액공제 3%)를 가정했습니다. 첫 사례는 일괄공제 5억원과 배우자 상속공제 5억원을 합친 10억원이 과세가액보다 커서 과세표준이 0원이 됩니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>상속세 계산 순서</h2>
+    <ul class="req">
+      <li><b>과세가액</b> — 상속재산 − 채무·공과금 − 장례비용(500만~1,000만원) + 사전증여재산(10년 내 상속인, 5년 내 그 밖의 자)</li>
+      <li><b>상속공제</b> — 일괄공제 5억원(또는 기초공제 2억원+인적공제) + 배우자 상속공제 + 금융재산 상속공제 (+ 동거주택 상속공제 등). 공제 합계는 과세가액을 넘을 수 없습니다.</li>
+      <li><b>과세표준</b> — 과세가액 − 상속공제. 50만원 미만이면 상속세를 부과하지 않습니다.</li>
+      <li><b>산출세액</b> — 과세표준 × 세율(10~50%) − 누진공제</li>
+      <li><b>납부할 세액</b> — 산출세액 − 신고세액공제 3% (기한 내 신고)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>신고 기한과 납부 제도</h2>
+    <div class="note">
+      <ul>
+        <li><b>신고·납부 기한</b>: 상속개시일이 속하는 달의 말일부터 <b>6개월</b> 이내(피상속인·상속인이 외국에 주소를 두면 9개월). 예: 3월 10일 사망 → 3월 31일부터 6개월, 9월 30일까지.</li>
+        <li><b>신고세액공제</b>: 기한 안에 신고하면 산출세액의 <b>3%</b>를 공제합니다(제69조). 세금도 기한 안에 내는 것이 원칙이고, 기한을 넘기면 신고세액공제 3%를 받지 못하고 무신고·납부지연 가산세가 붙습니다.</li>
+        <li><b>분납</b>: 낼 세액이 1천만원을 넘으면 신고납부기한이 지난 뒤 2개월 안에 나눠 낼 수 있습니다(2천만원 이하는 1천만원 초과분, 2천만원 초과는 50% 이하).</li>
+        <li><b>연부연납</b>: 낼 세액이 2천만원을 넘으면 담보를 제공하고 10년까지 나눠 낼 수 있습니다(제71조·제72조).</li>
+        <li><b>서류</b>: 상속세 신고서와 함께 상속재산 평가명세서, 채무·공과금·장례비용 및 상속공제명세서, 배우자 상속공제 명세서 등. 홈택스(홈택스 국세청) 또는 관할 세무서에서 신고합니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2027년에는 달라지나요</h2>
+    <div class="note">
+      <ul>
+        <li>2026년 12월 기준, 2027년 1월부터 상속세공제 한도나 세율을 바꾸는 개정은 공포되지 않았습니다. 이 계산기는 2026년 현행 상속세 및 증여세법(시행 2026. 1. 2.) 기준입니다.</li>
+        <li>자녀공제를 1명당 5억원으로 늘리는 안과 유산취득세 전환(상속인별 취득분 과세)은 국회 논의 단계로, 현행 법령에는 반영되지 않았습니다.</li>
+        <li>개정이 공포되면 국가법령정보센터나 국세청 홈택스 안내를 확인하세요.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>계산 기준</h2>
+    <div class="note">
+      <ul>
+        <li><b>법정 근거</b>: 「상속세 및 증여세법」(시행 2026. 1. 2.) 제13조(사전증여 합산)·제18조(기초공제)·제19조(배우자 상속공제)·제20조(그 밖의 인적공제)·제21조(일괄공제)·제22조(금융재산 상속공제)·제23조의2(동거주택 상속공제)·제24조(상속공제 한도)·제25조(과세표준)·제26조(세율)·제27조(세대생략 할증)·제28조(증여세액공제)·제67조(신고)·제69조(신고세액공제)·제71조·제72조(연부연납), 같은 법 시행령 제9조(장례비용).</li>
+        <li><b>과세가액</b>: 상속재산 − 채무·공과금 − 장례비용. 장례비용은 실제 금액이 500만원 미만이면 500만원, 1,000만원을 넘으면 1,000만원으로 봅니다.</li>
+        <li><b>일괄공제</b>: 기초공제 2억원 + 자녀 1명당 5천만원과 일괄공제 5억원 중 큰 금액. 배우자 단독상속(자녀 0명)이면 일괄공제를 쓰지 못합니다.</li>
+        <li><b>배우자 상속공제</b>: 배우자 법정상속분 = 1.5 ÷ (1.5 + 자녀 수), 한도 = 과세가액 × 배우자 법정상속분(최대 30억원). 실제 상속액이 5억원 미만이거나 없으면 5억원 공제. 유언·사전증여가 있으면 한도가 달라질 수 있습니다.</li>
+        <li><b>금융재산 상속공제</b>: 순금융재산 2천만원 이하 전액, 초과 시 20%와 2천만원 중 큰 금액, 한도 2억원.</li>
+        <li><b>반영하지 않은 것</b>: 사전증여 합산과 증여세액공제, 미성년자·65세 이상·장애인 공제, 동거주택 상속공제, 가업·영농상속공제, 세대생략 할증, 비과세·과세가액 불산입 재산, 상속포기·유증, 가산세, 개별 심사 결과.</li>
+      </ul>
+    </div>
+    <div class="tip">참고용 추정치입니다. 실제 세액은 상속재산 평가액, 상속인 구성, 공제 요건과 관할 세무서의 결정에 따라 달라지므로 신고 전 홈택스나 세무사·세무서에서 확인하세요.</div>
+  </div>
+
+  <div class="card">
+    <h2>자주 묻는 질문</h2>
+    <details class="faq"><summary>상속세는 얼마부터 내나요?</summary><p>공제를 적용한 과세표준이 50만원 미만이면 상속세를 부과하지 않습니다(상속세 및 증여세법 제25조제2항). 배우자와 자녀가 함께 상속받으면 일괄공제 5억원에 배우자 상속공제 최소 5억원이 더해져 과세가액 10억원까지는 대개 세금이 없고, 자녀만 상속받으면 일괄공제 5억원까지 세금이 없습니다. 배우자가 단독으로 상속받으면 일괄공제를 쓸 수 없어 기초공제 2억원 + 배우자 상속공제 5억원이 적용됩니다.</p></details>
+    <details class="faq"><summary>일괄공제 5억원과 기초공제+인적공제 중 어느 것을 받나요?</summary><p>기초공제 2억원과 그 밖의 인적공제(자녀 1명당 5천만원, 미성년자·65세 이상·장애인 공제)를 합친 금액과 일괄공제 5억원 중 큰 금액을 공제합니다(제21조). 자녀가 2명이면 기초공제 2억원 + 자녀공제 1억원 = 3억원이라 일괄공제 5억원이 유리합니다. 다만 배우자가 단독으로 상속받는 경우에는 일괄공제를 쓸 수 없습니다.</p></details>
+    <details class="faq"><summary>배우자 상속공제는 얼마까지 받을 수 있나요?</summary><p>배우자가 실제로 상속받은 금액을 공제하되 법정상속분 상당액과 30억원 중 작은 금액을 한도로 합니다(제19조). 배우자 법정상속분은 자녀 몫의 1.5배로, 자녀가 2명이면 1.5 ÷ 3.5(약 42.9%), 1명이면 60%입니다. 실제 상속액이 없거나 5억원 미만이면 5억원을 공제합니다. 5억원 넘게 공제받으려면 신고기한 다음 날부터 9개월까지 배우자 몫을 실제로 분할·신고해야 합니다.</p></details>
+    <details class="faq"><summary>상속세율은 얼마인가요?</summary><p>과세표준 1억원 이하 10%, 5억원 이하 20%(누진공제 1천만원), 10억원 이하 30%(6천만원), 30억원 이하 40%(1억 6천만원), 30억원 초과 50%(4억 6천만원)입니다(제26조). 세액은 과세표준 × 세율 − 누진공제입니다.</p></details>
+    <details class="faq"><summary>금융재산 상속공제는 얼마인가요?</summary><p>예금·적금·주식·채권 등 금융재산에서 금융채무를 뺀 순금융재산이 2천만원 이하면 전액, 2천만원을 넘으면 20%와 2천만원 중 큰 금액을 한도 2억원까지 공제합니다(제22조). 순금융재산 3억원이면 6천만원, 10억원 이상이면 2억원입니다.</p></details>
+    <details class="faq"><summary>신고 기한과 신고세액공제는 어떻게 되나요?</summary><p>상속개시일이 속하는 달의 말일부터 6개월 이내(외국에 주소를 두면 9개월)에 신고·납부해야 합니다(제67조). 기한 안에 신고하면 산출세액의 3%를 신고세액공제로 빼 줍니다(제69조). 기한을 넘기면 신고세액공제를 받지 못하고 가산세가 붙습니다.</p></details>
+    <details class="faq"><summary>10년 안에 미리 받은 증여도 상속세에 들어가나요?</summary><p>상속개시일 전 10년 이내에 상속인에게 증여한 재산, 5년 이내에 상속인이 아닌 사람에게 증여한 재산은 과세가액에 더합니다(제13조). 이미 낸 증여세는 산출세액에서 공제합니다(제28조). 이 계산기는 사전증여 합산과 증여세액공제를 반영하지 않으므로, 해당 금액을 상속재산에 더해 참고용으로만 확인하세요.</p></details>
+    <details class="faq"><summary>분납과 연부연납은 어떻게 신청하나요?</summary><p>낼 세액이 1천만원을 넘으면 신고납부기한이 지난 뒤 2개월 안에 분납할 수 있고(2천만원 이하 1천만원 초과분, 2천만원 초과 50% 이하), 2천만원을 넘으면 담보를 제공하고 10년까지 연부연납을 신청할 수 있습니다(제71조·제72조).</p></details>
+    <details class="faq"><summary>세대생략 할증은 무엇인가요?</summary><p>자녀가 아니라 손자녀 등 자녀가 아닌 직계비속이 상속받으면 그 상속분에 해당하는 세액을 30% 더합니다(미성년자가 20억원 넘게 받으면 40%, 제27조). 자녀가 먼저 사망해 손자녀가 대신 상속하는 대습상속은 할증하지 않습니다. 이 계산기에는 반영하지 않았습니다.</p></details>
+  </div>
+
+  <div class="card">
+    <h2>함께 보면 좋은 계산기</h2>
+    <div class="more">
+      <a href="/tools/gift-tax-calc/">증여세 계산기<span>10년 공제 한도와 혼인·출산 1억 공제로 증여세를 계산합니다.</span></a>
+      <a href="/tools/acquisition-tax-calc/">부동산 취득세 계산기<span>매매·증여·상속 취득세와 지방교육세·농어촌특별세를 계산합니다.</span></a>
+      <a href="/tools/year-end-tax-calc/">연말정산 환급액 계산기<span>소득공제·세액공제로 예상 환급액을 계산합니다.</span></a>
+      <a href="/tools/compound-calc/">예금·적금 이자 계산기<span>이자소득세 15.4%를 뺀 세후 이자를 계산합니다.</span></a>
+      <a href="/tools/loan-calc/">대출 이자·상환액 계산기<span>상속 주택의 담보대출 상환액을 계산합니다.</span></a>
+    </div>
+  </div>
+
+  <section class="picks" aria-labelledby="picks-h">
+    <h2 id="picks-h">함께 쓰면 좋은 도구·템플릿</h2>
+    <p class="lead">상속·증여 자산과 이후 가계 예산을 정리할 때 쓸 수 있는 엑셀·PDF 템플릿입니다. 직접 만든 상품으로 검로드에서 내려받습니다(영문판).</p>
+    <div class="list">
+      <a class="pick" href="https://jwhisper83.gumroad.com/l/2027-budget-planner-savings-challenge" target="_blank" rel="sponsored noopener">
+        <strong>2027 가계부 · 저축 챌린지 (PDF·엑셀)</strong>
+        <span>연간 예산을 한 번 정하고 12번 점검하는 가계부와 저축 챌린지 표 · 영문판 Lite $7부터</span>
+      </a>
+      <a class="pick" href="https://jwhisper83.gumroad.com/l/2027-rent-lease-workbook" target="_blank" rel="sponsored noopener">
+        <strong>2027 전월세 · 매수 체크리스트 워크북 (엑셀·PDF)</strong>
+        <span>보증금·권리관계 확인 10개 조항, 이사 체크리스트, 대출 상환 계산 시트 · 영문판 Lite $9부터</span>
+      </a>
+    </div>
+    <p class="coupang">생활용품 추천 목록은 <a href="/links.html">꿀템 링크 모음</a>에서 봅니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+
+  <footer class="sitefoot">
+    <div class="fl">
+      <a href="/">전체 계산기</a>
+      <a href="/about.html">서비스 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/contact.html">문의하기</a>
+    </div>
+    <p class="note">모든 계산 결과는 참고용 추정치이며 법적 효력이 없습니다. 실제 세액은 상속재산 평가액, 상속인 구성, 공제 요건과 관할 세무서의 결정에 따라 달라집니다. 신고 전 홈택스나 세무사·세무서에서 확인하세요.</p>
+    <div class="cr">© 2026 생활·재테크 미니 툴 모음</div>
+  </footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+function group(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+const won = n => group(n) + "원";
+function moneyVal(id) {
+  const digits = String($(id).value).replace(/[^\d]/g, "");
+  return digits ? Number(digits) : 0;
+}
+
+/*CALC-CORE-START*/
+// 상속세 및 증여세법(시행 2026. 1. 2.) 제18조~제26조·제69조, 같은 법 시행령 제9조
+const BASIC_DEDUCTION = 200000000;   // 제18조 기초공제 2억원
+const CHILD_DEDUCTION = 50000000;    // 제20조 자녀 1명당 5천만원
+const LUMP_DEDUCTION = 500000000;    // 제21조 일괄공제 5억원
+const SPOUSE_MIN = 500000000;        // 제19조제4항 배우자 상속공제 최소 5억원
+const SPOUSE_MAX = 3000000000;       // 제19조 배우자 상속공제 최대 30억원
+const FIN_DEDUCTION_CAP = 200000000; // 제22조 금융재산 상속공제 한도 2억원
+const FUNERAL_MIN = 5000000;         // 시행령 제9조제2항 장례비용 최소 500만원
+const FUNERAL_MAX = 10000000;        // 시행령 제9조제2항 장례비용 최대 1,000만원
+const TAX_FREE_BASE = 500000;        // 제25조제2항 과세표준 50만원 미만 부과 안 함
+const TAX_BRACKETS = [
+  { limit: 100000000, rate: 0.10, progressive: 0 },
+  { limit: 500000000, rate: 0.20, progressive: 10000000 },
+  { limit: 1000000000, rate: 0.30, progressive: 60000000 },
+  { limit: 3000000000, rate: 0.40, progressive: 160000000 },
+  { limit: Infinity, rate: 0.50, progressive: 460000000 }
+];
+
+function clampFuneral(v) {
+  if (!(v > 0)) return FUNERAL_MIN;
+  if (v < FUNERAL_MIN) return FUNERAL_MIN;
+  if (v > FUNERAL_MAX) return FUNERAL_MAX;
+  return v;
+}
+
+function computeInheritanceTax(input) {
+  const assets = Math.max(0, Math.round(Number(input.assets) || 0));
+  const debts = Math.min(assets, Math.max(0, Math.round(Number(input.debts) || 0)));
+  const funeral = clampFuneral(Math.round(Number(input.funeral) || 0));
+  const children = Math.max(0, Math.min(6, Math.round(Number(input.children) || 0)));
+  const hasSpouse = !!input.hasSpouse;
+  const spouseActual = Math.max(0, Math.round(Number(input.spouseActual) || 0));
+  const netFin = Math.max(0, Math.round(Number(input.netFin) || 0));
+  const filed = !!input.filed;
+
+  // 1) 과세가액
+  const estate = Math.max(0, assets - debts - funeral);
+
+  // 2) 기본공제: 일괄공제 5억 vs 기초공제 2억 + 자녀공제(1명당 5천만)
+  const basicPlus = BASIC_DEDUCTION + children * CHILD_DEDUCTION;
+  const spouseOnly = hasSpouse && children === 0; // 배우자 단독상속(직계존속 없음으로 단순화)
+  const lumpAllowed = !spouseOnly;
+  const usedLump = lumpAllowed && LUMP_DEDUCTION >= basicPlus;
+  const basicDeduction = lumpAllowed ? Math.max(basicPlus, LUMP_DEDUCTION) : basicPlus;
+
+  // 3) 배우자 상속공제
+  let spouseShare = 0, spouseLimit = 0, spouseDeduction = 0;
+  if (hasSpouse) {
+    spouseShare = children === 0 ? 1 : 1.5 / (1.5 + children);
+    spouseLimit = Math.min(Math.floor(estate * spouseShare), SPOUSE_MAX);
+    if (spouseActual < SPOUSE_MIN) spouseDeduction = SPOUSE_MIN;
+    else spouseDeduction = Math.min(spouseActual, spouseLimit);
+  }
+
+  // 4) 금융재산 상속공제
+  let finDeduction = 0;
+  if (netFin > 0) {
+    if (netFin <= 20000000) finDeduction = netFin;
+    else finDeduction = Math.min(FIN_DEDUCTION_CAP, Math.max(20000000, Math.floor(netFin * 0.2)));
+  }
+
+  // 5) 공제 한도(제24조: 과세가액)와 과세표준
+  const rawDeductions = basicDeduction + spouseDeduction + finDeduction;
+  const deductionTotal = Math.min(rawDeductions, estate);
+  const baseBeforeFloor = Math.max(0, estate - deductionTotal);
+  const taxBase = baseBeforeFloor < TAX_FREE_BASE ? 0 : baseBeforeFloor;
+
+  // 6) 세율
+  let bracket = TAX_BRACKETS[0];
+  for (let i = 0; i < TAX_BRACKETS.length; i++) {
+    if (taxBase <= TAX_BRACKETS[i].limit) { bracket = TAX_BRACKETS[i]; break; }
+  }
+  const grossTax = taxBase > 0 ? Math.max(0, Math.floor(taxBase * bracket.rate - bracket.progressive)) : 0;
+  const filingCredit = filed ? Math.floor(grossTax * 0.03) : 0;
+  const payable = Math.max(0, grossTax - filingCredit);
+
+  return {
+    assets: assets, debts: debts, funeral: funeral, funeralClamped: Math.round(Number(input.funeral) || 0) !== funeral,
+    children: children, hasSpouse: hasSpouse, spouseActual: spouseActual, netFin: netFin, filed: filed,
+    estate: estate, basicPlus: basicPlus, spouseOnly: spouseOnly, usedLump: usedLump, basicDeduction: basicDeduction,
+    spouseShare: spouseShare, spouseLimit: spouseLimit, spouseDeduction: spouseDeduction,
+    finDeduction: finDeduction, rawDeductions: rawDeductions, deductionCapped: rawDeductions > estate,
+    deductionTotal: deductionTotal, baseBeforeFloor: baseBeforeFloor, taxBase: taxBase,
+    bracket: bracket, grossTax: grossTax, filingCredit: filingCredit, payable: payable
+  };
+}
+/*CALC-CORE-END*/
+
+function rateText(b) {
+  const pct = Math.round(b.rate * 100);
+  return b.progressive === 0 ? pct + "%" : pct + "% (누진공제 " + group(b.progressive) + "원)";
+}
+
+function readInputs() {
+  return {
+    assets: moneyVal("assets"),
+    debts: moneyVal("debts"),
+    funeral: moneyVal("funeral"),
+    children: Number($("children").value) || 0,
+    hasSpouse: $("spouse").checked,
+    spouseActual: moneyVal("spouseActual"),
+    netFin: moneyVal("netFin"),
+    filed: $("filed").checked
+  };
+}
+
+function render() {
+  const input = readInputs();
+  const r = computeInheritanceTax(input);
+
+  // 배우자 실제 상속액 입력은 배우자가 있을 때만 보인다
+  const spouseOn = r.hasSpouse;
+  $("spouseActual").disabled = !spouseOn;
+  $("spouseActual").style.opacity = spouseOn ? "1" : ".45";
+
+  $("resAmount").textContent = won(r.payable);
+  $("resAmount").className = r.assets > 0 ? "" : "warn";
+  if (r.assets <= 0) {
+    $("resJudge").textContent = "상속재산 가액을 입력하세요";
+    $("resJudge").className = "judge warn";
+  } else if (r.taxBase <= 0) {
+    $("resJudge").textContent = "과세표준 0원 · 낼 상속세 없음";
+    $("resJudge").className = "judge";
+  } else {
+    $("resJudge").textContent = "과세표준 " + group(r.taxBase) + "원 · 세율 " + Math.round(r.bracket.rate * 100) + "%";
+    $("resJudge").className = "judge";
+  }
+
+  $("rAssets").textContent = won(r.assets);
+  $("rDebts").textContent = "-" + won(r.debts);
+  $("rFuneral").textContent = "-" + won(r.funeral);
+  $("rEstate").textContent = won(r.estate);
+
+  $("rBasicLabel").textContent = r.usedLump ? "− 일괄공제" : (r.spouseOnly ? "− 기초공제 (배우자 단독상속)" : "− 기초공제 + 자녀공제");
+  $("rBasic").textContent = "-" + won(r.basicDeduction);
+
+  if (r.hasSpouse) {
+    $("rSpouseRow").style.display = "";
+    $("rSpouse").textContent = "-" + won(r.spouseDeduction);
+  } else {
+    $("rSpouseRow").style.display = "none";
+  }
+
+  if (r.finDeduction > 0) {
+    $("rFinRow").style.display = "";
+    $("rFin").textContent = "-" + won(r.finDeduction);
+  } else {
+    $("rFinRow").style.display = "none";
+  }
+
+  $("rBase").textContent = won(r.taxBase);
+  $("rRate").textContent = r.taxBase > 0 ? rateText(r.bracket) : "-";
+  $("rGross").textContent = won(r.grossTax);
+
+  if (r.filed && r.filingCredit > 0) {
+    $("rCreditRow").style.display = "";
+    $("rCredit").textContent = "-" + won(r.filingCredit);
+  } else {
+    $("rCreditRow").style.display = "none";
+  }
+
+  $("rPayable").textContent = won(r.payable);
+  $("rEff").textContent = r.estate > 0 ? (r.payable / r.estate * 100).toFixed(2) + "%" : "-";
+
+  // 안내 문구
+  const tips = [];
+  if (r.assets <= 0) {
+    tips.push("상속재산 가액을 입력하면 상속세 과세표준과 납부할 세액이 바로 계산됩니다.");
+  } else {
+    if (r.taxBase <= 0) {
+      tips.push("공제만으로 과세표준이 0원이라 낼 상속세가 없습니다. 다만 과세가액이 있는 상속은 공제 요건(배우자 상속공제 등)을 위해 신고가 필요한 경우가 있으니 관할 세무서에 확인하세요.");
+    }
+    if (r.spouseOnly) {
+      tips.push("배우자가 단독으로 상속(자녀 없음)하면 일괄공제 5억원을 쓸 수 없어 기초공제 2억원 + 배우자 상속공제(최소 5억원)만 적용했습니다.");
+    } else if (r.usedLump && r.hasSpouse) {
+      tips.push("기초공제 2억원 + 자녀공제 " + group(r.children * CHILD_DEDUCTION) + "원보다 일괄공제 5억원이 커서 일괄공제를 적용했습니다.");
+    } else if (!r.usedLump) {
+      tips.push("기초공제 2억원 + 자녀공제 " + group(r.children * CHILD_DEDUCTION) + "원이 일괄공제 5억원보다 커서 기초·인적공제를 적용했습니다.");
+    }
+    if (r.hasSpouse && r.spouseActual >= SPOUSE_MIN && r.spouseDeduction < r.spouseActual) {
+      tips.push("배우자 상속공제가 법정상속분 한도(" + group(r.spouseLimit) + "원)에 걸려 실제 상속액 전부를 공제하지 못했습니다.");
+    }
+    if (r.hasSpouse && r.spouseActual < SPOUSE_MIN) {
+      tips.push("배우자가 실제로 상속받은 금액이 없거나 5억원 미만이라 배우자 상속공제 5억원을 적용했습니다.");
+    }
+    if (r.hasSpouse) {
+      tips.push("배우자 상속공제를 5억원 넘게 받으려면 신고기한 다음 날부터 9개월이 되는 날까지 배우자 몫을 실제로 분할하고 신고해야 합니다(제19조제2항).");
+    }
+    if (r.finDeduction > 0) {
+      tips.push("금융재산 상속공제는 순금융재산 2천만원 이하면 전액, 넘으면 20%와 2천만원 중 큰 금액(한도 2억원)입니다.");
+    }
+    if (r.deductionCapped) {
+      tips.push("상속공제 합계가 과세가액을 넘어 과세가액까지만 공제했습니다(제24조).");
+    }
+    if (!r.filed) {
+      tips.push("기한 내 신고하지 않으면 신고세액공제 3%를 받지 못하고 무신고·납부지연 가산세가 붙습니다.");
+    }
+  }
+  $("payTip").textContent = tips.join(" ");
+
+  const flash = [];
+  if (r.assets <= 0) flash.push("상속재산 가액(시가)을 입력하면 계산이 시작됩니다.");
+  if (r.funeralClamped) flash.push("장례비용은 증빙과 관계없이 최소 500만원, 최대 1,000만원으로 반영했습니다(입력값 " + group(Math.round(Number(input.funeral) || 0)) + "원).");
+  $("flash").textContent = flash.join(" ");
+}
+
+document.querySelectorAll("input.money").forEach(el => {
+  el.addEventListener("input", () => {
+    const digits = el.value.replace(/[^\d]/g, "");
+    el.value = digits ? group(Number(digits)) : "";
+    render();
+  });
+});
+["children", "spouse", "filed"].forEach(id => $(id).addEventListener("change", render));
+render();
+</script>
+</body>
+</html>
