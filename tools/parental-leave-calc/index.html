@@ -524,7 +524,7 @@ function render() {
     const row = me.rows[k];
     const width = maxAmount > 0 ? Math.round((row.amount / maxAmount) * 100) : 0;
     const tags = [];
-    if (row.capApplied) tags.push("상한적용");
+    if (row.capApplied) tags.push("상한");
     if (row.floorApplied) tags.push("하한");
     html += '<tr><td>' + row.month + "개월</td><td class=\"sm\">" + Math.round(row.rate * 100) + '%</td><td class="sm">' + group(row.cap) + '</td><td class="amt"><div class="bar" style="width:' + width + '%"></div><span>' + group(row.amount) + "</span>" + (tags.length ? '<i class="tg">' + tags.join("·") + "</i>" : "") + "</td></tr>";
   }
