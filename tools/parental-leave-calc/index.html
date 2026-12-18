@@ -65,6 +65,7 @@
   td.amt { position:relative; }
   td.amt .bar { position:absolute; left:0; top:3px; bottom:3px; background:var(--bar); border-radius:4px; z-index:0; }
   td.amt span { position:relative; z-index:1; }
+  td.amt .tg { display:inline-block; position:relative; z-index:1; font-size:10.5px; font-style:normal; color:var(--sub); margin-left:3px; }
   .note { font-size:11.5px; color:var(--sub); line-height:1.65; }
   .note li { margin-bottom:5px; }
   ul { padding-left:16px; margin:0; }
@@ -176,7 +177,7 @@
       <thead><tr><th>개월</th><th class="sm">지급률</th><th>적용 상한</th><th>예상 급여</th></tr></thead>
       <tbody id="monthTbl"></tbody>
     </table>
-    <p class="note" style="margin-top:10px">‘상한적용’은 통상임금이 상한을 넘어 상한액으로 계산한 달, ‘하한’은 계산액이 70만원보다 적어 70만원으로 올린 달입니다. 월 통상임금이 상한을 넘으면 상한까지만 지급하고, 1개월을 채우지 못하고 휴직이 끝나면 그 달은 휴직 일수에 비례해 일할 계산합니다(시행령 제95조제3항).</p>
+    <p class="note" style="margin-top:10px">급여 옆의 ‘상한’은 통상임금이 상한을 넘어 상한액으로 계산한 달, ‘하한’은 계산액이 70만원보다 적어 70만원으로 올린 달입니다. 월 통상임금이 상한을 넘으면 상한까지만 지급하고, 1개월을 채우지 못하고 휴직이 끝나면 그 달은 휴직 일수에 비례해 일할 계산합니다(시행령 제95조제3항).</p>
   </div>
 
   <div class="card">
@@ -490,7 +491,9 @@ function render() {
     $("resJudge").className = "judge warn";
   } else {
     const pct = me.wage > 0 ? (me.avg / me.wage) * 100 : 0;
-    $("resJudge").textContent = "월 평균 " + won(me.avg) + " · 통상임금의 " + pct.toFixed(0) + "%";
+    $("resJudge").textContent = me.floorCount > 0 && me.avg >= me.wage
+      ? "월 평균 " + won(me.avg) + " · 하한 70만원 적용"
+      : "월 평균 " + won(me.avg) + " · 통상임금의 " + pct.toFixed(0) + "%";
     $("resJudge").className = "judge";
   }
 
@@ -523,7 +526,7 @@ function render() {
     const tags = [];
     if (row.capApplied) tags.push("상한적용");
     if (row.floorApplied) tags.push("하한");
-    html += '<tr><td>' + row.month + "개월</td><td class=\"sm\">" + Math.round(row.rate * 100) + '%</td><td class="sm">' + group(row.cap) + (tags.length ? " · " + tags.join("·") : "") + '</td><td class="amt"><div class="bar" style="width:' + width + '%"></div><span>' + group(row.amount) + "</span></td></tr>";
+    html += '<tr><td>' + row.month + "개월</td><td class=\"sm\">" + Math.round(row.rate * 100) + '%</td><td class="sm">' + group(row.cap) + '</td><td class="amt"><div class="bar" style="width:' + width + '%"></div><span>' + group(row.amount) + "</span>" + (tags.length ? '<i class="tg">' + tags.join("·") + "</i>" : "") + "</td></tr>";
   }
   $("monthTbl").innerHTML = html;
 
