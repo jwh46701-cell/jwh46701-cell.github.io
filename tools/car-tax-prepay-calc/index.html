@@ -559,7 +559,7 @@ function render() {
   $("rAnnual").textContent = won(r.annualTax);
   $("rEduAnnual").textContent = r.hasEdu ? won(r.normalEdu) : "해당 없음";
   $("rNormal").textContent = won(r.normalTotal);
-  $("rDiscount").textContent = slot ? "−" + won(slot.discount) : "0원";
+  $("rDiscount").textContent = slot ? (slot.discount > 0 ? "−" + won(slot.discount) : "0원") : "0원";
   $("rTaxPaid").textContent = won(slot ? slot.taxPaid : r.normalTax);
   $("rEduPaid").textContent = r.hasEdu ? won(slot ? slot.eduPaid : r.normalEdu) : "해당 없음";
   $("rTotal").textContent = won(r.chosenTotal);
@@ -608,7 +608,7 @@ function render() {
       $("b4Label").textContent = "연납 공제 계산식";
       $("b4").textContent = group(slot.baseTax) + " × " + slot.days + "/" + slot.denom + " × 5%";
     }
-    $("b5").textContent = "−" + won(slot.discount);
+    $("b5").textContent = slot.discount > 0 ? "−" + won(slot.discount) : "0원";
     $("b6").textContent = r.hasEdu ? won(slot.eduPaid) + " (자동차세 " + group(slot.taxPaid) + " × 30%)" : "해당 없음";
     $("b7").textContent = won(slot.total);
   } else {
@@ -646,7 +646,7 @@ function render() {
     ccRows += "<tr" + on + "><td>" + b.label + "</td><td>" + group(b.personal) + "원</td><td>" + group(b.business) + "원</td></tr>";
   }
   $("ccTbl").innerHTML = ccRows;
-  $("ccNote").textContent = (r.type === "personal" || r.type === "bizPassenger")
+  $("ccNote").textContent = ((r.type === "personal" || r.type === "bizPassenger") && r.cc > 0)
     ? "지금 입력한 " + group(r.cc) + "cc는 '" + r.bracket + "' 구간이라 cc당 " + group(r.rate) + "원이 적용됩니다."
     : "배기량 기준 승용차에 적용되는 표준세율입니다.";
 
