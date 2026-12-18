@@ -209,6 +209,7 @@
 
   <div class="card">
     <h2>내 청약가점</h2>
+    <p class="flash" id="flash"></p>
     <div class="res">
       <div class="big">
         <span>청약가점 총점</span>
@@ -553,6 +554,19 @@ function render() {
   const input = readInputs();
   const refKey = $("ref").value || todayKey();
   const r = computeScore(input, refKey);
+
+  const warns = [];
+  const di = $("disposeDate").value, si = $("spouseJoin").value;
+  if (!input.birth) warns.push("생년월일을 입력하면 무주택기간 점수가 계산됩니다.");
+  else if (!parseDate(input.birth)) warns.push("생년월일을 다시 선택해 주세요(예: 1990-03-15).");
+  if (input.married && !input.marriageDate) warns.push("혼인신고일을 넣으면 30세 이전 혼인 여부가 반영됩니다.");
+  else if (input.married && !parseDate(input.marriageDate)) warns.push("혼인신고일을 다시 선택해 주세요.");
+  if (input.owned && !di) warns.push("무주택이 된 날(처분일)을 넣어야 무주택기간이 계산됩니다.");
+  else if (input.owned && !parseDate(di)) warns.push("처분일을 다시 선택해 주세요.");
+  if (!input.accountJoin) warns.push("청약통장 가입일을 입력하면 통장 점수가 계산됩니다.");
+  else if (!parseDate(input.accountJoin)) warns.push("청약통장 가입일을 다시 선택해 주세요.");
+  if (input.spouseAccount && si && !parseDate(si)) warns.push("배우자 통장 가입일을 다시 선택해 주세요.");
+  $("flash").textContent = warns.join(" ");
 
   $("resTotal").innerHTML = r.total + "<small> / 84점</small>";
   $("resBar").style.width = Math.round(r.total / CAP_TOTAL * 100) + "%";
