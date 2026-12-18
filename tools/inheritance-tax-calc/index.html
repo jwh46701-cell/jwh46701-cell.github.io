@@ -480,7 +480,7 @@ function render() {
   }
 
   $("rAssets").textContent = won(r.assets);
-  $("rDebts").textContent = "-" + won(r.debts);
+  $("rDebts").textContent = r.debts > 0 ? "-" + won(r.debts) : "0원";
   $("rFuneral").textContent = "-" + won(r.funeral);
   $("rEstate").textContent = won(r.estate);
 
