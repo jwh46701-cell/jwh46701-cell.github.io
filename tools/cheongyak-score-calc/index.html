@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!-- 검색엔진 색인 허용 + 표준 URL + 소셜 공유 메타 -->
+<link rel="canonical" href="https://jwh46701-cell.github.io/tools/cheongyak-score-calc/">
+<meta name="language" content="Korean">
+<meta name="author" content="생활·재테크 미니 툴 모음">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활·재테크 미니 툴 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026 청약가점 계산기 (84점 만점) — 무주택기간·부양가족·청약통장 점수">
+<meta property="og:description" content="생년월일·혼인신고일·주택 처분일과 부양가족 수, 청약통장 가입일을 넣으면 「주택공급에 관한 규칙」 별표1 배점대로 무주택기간 32점·부양가족 35점·청약통장 17점을 계산해 84점 만점 청약가점과 1·2·3년 후 예상 점수를 보여줍니다. 2026.11.24. 개정 기준.">
+<meta property="og:url" content="https://jwh46701-cell.github.io/tools/cheongyak-score-calc/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 청약가점 계산기 (84점 만점) — 무주택기간·부양가족·청약통장 점수">
+<meta name="twitter:description" content="무주택기간 32점·부양가족 35점·청약통장 17점을 합한 84점 만점 청약가점을 계산하고, 배우자 통장 합산과 미성년 가입기간 인정까지 반영합니다.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"2026 청약가점 계산기 (84점 만점)","url":"https://jwh46701-cell.github.io/tools/cheongyak-score-calc/","inLanguage":"ko","description":"무주택기간·부양가족 수·청약통장 가입기간을 넣으면 주택공급에 관한 규칙 별표1 배점대로 84점 만점 청약가점을 계산합니다.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"JavaScript 지원 브라우저","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","url":"https://jwh46701-cell.github.io/","name":"생활·재테크 미니 툴 모음"},"provider":{"@type":"Organization","name":"생활·재테크 미니 툴 모음","url":"https://jwh46701-cell.github.io/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"청약가점 만점은 몇 점인가요?","acceptedAnswer":{"@type":"Answer","text":"무주택기간 32점, 부양가족 수 35점, 청약통장 가입기간 17점을 합한 84점이 만점입니다. 근거는 「주택공급에 관한 규칙」 별표1(가점제 적용기준, 2026.11.24. 개정)입니다."}},{"@type":"Question","name":"무주택기간은 언제부터 세나요?","acceptedAnswer":{"@type":"Answer","text":"원칙적으로 만 30세가 되는 날부터 계속 무주택인 기간입니다. 만 30세 이전에 혼인신고를 했다면 혼인신고일부터 세고, 주택을 소유한 적이 있으면 그 주택을 처분해 무주택자가 된 날부터 다시 셉니다. 두 번 이상 소유했다면 가장 최근에 무주택이 된 날부터입니다."}},{"@type":"Question","name":"만 30세 미만이면 무주택기간 점수가 0점인가요?","acceptedAnswer":{"@type":"Answer","text":"만 30세 미만이면서 미혼인 무주택자는 0점입니다. 다만 만 30세 이전에 혼인신고를 했다면 혼인신고일부터 기간이 쌓여 1년 미만 2점부터 점수가 붙습니다."}},{"@type":"Question","name":"부양가족은 누구까지 인정되나요?","acceptedAnswer":{"@type":"Answer","text":"배우자, 미혼 직계비속(자녀), 직계존속입니다. 직계존속은 신청자가 세대주이면서 최근 3년 이상 같은 주민등록표에 등재되어 같이 거주해야 하고, 30세 이상인 자녀는 최근 3년 이상 계속 등재되어야 인정됩니다(2026.11.24. 개정). 손자녀는 부모가 모두 사망한 경우에만 인정됩니다."}},{"@type":"Question","name":"배우자 청약통장도 점수에 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"네. 배우자 가입기간의 50퍼센트를 점수표로 환산해 최대 3점까지 더할 수 있고, 본인과 합산한 통장 점수는 17점을 넘지 않습니다. 2024년 3월 25일부터 적용됩니다."}},{"@type":"Question","name":"가점이 같으면 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"민영주택 일반공급 가점제에서 총점이 같으면 주택청약종합저축 가입기간이 긴 사람이 당첨되고, 가입기간까지 같으면 추첨합니다(규칙 제28조제7항). 예비입주자 순번은 가점이 같으면 추첨으로 정합니다."}}]}</script>
+<title>2026 청약가점 계산기 (84점 만점) — 무주택기간·부양가족·청약통장 점수</title>
+<meta name="description" content="생년월일·혼인신고일·주택 처분일과 부양가족 수, 청약통장 가입일만 넣으면 「주택공급에 관한 규칙」 별표1 배점대로 무주택기간 32점·부양가족 35점·청약통장 17점을 계산해 84점 만점 청약가점과 1·2·3년 후 예상 점수를 보여줍니다. 배우자 통장 합산·미성년 가입기간 인정도 반영(2026.11.24. 개정).">
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#14171a; --sub:#5c6470; --line:#e5e7eb; --accent:#15803d; --soft:#dcfce7; --warn:#b45309; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111315; --card:#1a1d21; --ink:#f3f4f6; --sub:#9ca3af; --line:#2a2f36; --accent:#22c55e; --soft:rgba(34,197,94,.16); --warn:#fbbf24; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif; background:var(--bg); color:var(--ink); padding:20px 16px 40px; }
+  .wrap { max-width:540px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+  h1 { font-size:20px; margin:0 0 6px; letter-spacing:-.01em; }
+  h2 { font-size:15px; margin:0 0 12px; }
+  p { font-size:13px; color:var(--sub); margin:0 0 16px; line-height:1.55; }
+  label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+  .hint { font-size:11.5px; color:var(--sub); font-weight:400; margin-left:4px; }
+  input, select { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font-size:15px; margin-bottom:14px; font-variant-numeric:tabular-nums; }
+  input:focus, select:focus { outline:2px solid var(--accent); outline-offset:-1px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:0 10px; }
+  .three { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0 8px; }
+  details.more { border-top:1px dashed var(--line); padding-top:12px; margin-bottom:2px; }
+  details.more summary { font-size:12.5px; font-weight:600; color:var(--sub); cursor:pointer; margin-bottom:10px; }
+  details.more[open] summary { color:var(--accent); }
+  .res { background:var(--soft); border-radius:14px; padding:16px; }
+  .big { text-align:center; padding:4px 0 14px; border-bottom:1px dashed rgba(21,128,61,.35); margin-bottom:12px; }
+  .big span { display:block; font-size:12.5px; color:var(--sub); margin-bottom:4px; }
+  .big strong { font-size:36px; color:var(--accent); letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .big strong small { font-size:16px; font-weight:600; color:var(--sub); }
+  .big b.judge { display:inline-block; margin-top:8px; font-size:12.5px; font-weight:700; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:2px 10px; }
+  .big b.judge.warn { color:var(--warn); border-color:var(--warn); }
+  .row { display:flex; justify-content:space-between; gap:10px; font-size:13.5px; padding:5px 0; }
+  .row span { color:var(--sub); }
+  .row strong { font-variant-numeric:tabular-nums; font-weight:600; text-align:right; }
+  .row.plus strong { color:var(--accent); }
+  .row.minus strong { color:var(--warn); }
+  .sep { border-top:1px solid rgba(0,0,0,.07); margin:8px 0; }
+  @media (prefers-color-scheme: dark) { .sep { border-top-color:rgba(255,255,255,.09); } }
+  .row.total { font-size:15px; font-weight:700; padding-top:8px; }
+  .row.total span { color:var(--ink); }
+  .bar { height:10px; border-radius:999px; background:rgba(0,0,0,.08); overflow:hidden; margin:8px 0 6px; }
+  @media (prefers-color-scheme: dark) { .bar { background:rgba(255,255,255,.12); } }
+  .bar i { display:block; height:100%; background:var(--accent); border-radius:999px; width:0; transition:width .25s; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:4px; }
+  th, td { padding:8px 4px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--sub); font-weight:600; font-size:12px; }
+  tr:last-child td { border-bottom:none; }
+  tr.on td { font-weight:700; color:var(--accent); }
+  table.pair th:nth-child(3), table.pair td:nth-child(3) { text-align:left; }
+  .note { font-size:11.5px; color:var(--sub); line-height:1.65; }
+  .note li { margin-bottom:5px; }
+  ul { padding-left:16px; margin:0; }
+  .flash { font-size:12px; color:var(--warn); margin:-6px 0 12px; min-height:0; line-height:1.6; }
+  .flash:empty { display:none; }
+  .tip { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:12.5px; line-height:1.6; margin-top:10px; }
+  .tip:empty { display:none; }
+  .faq { border-top:1px solid var(--line); padding:12px 0; }
+  .faq:first-of-type { border-top:none; padding-top:0; }
+  .faq:last-of-type { padding-bottom:0; }
+  .faq summary { font-size:13.5px; font-weight:600; cursor:pointer; }
+  .faq p { margin:8px 0 0; font-size:12.5px; }
+  /* --- 제휴·템플릿 안내 (공통) --- */
+  .picks { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin:0 0 14px; }
+  .picks h2 { margin-bottom:6px; }
+  .picks .lead { font-size:12.5px; color:var(--sub); margin:0 0 12px; line-height:1.6; }
+  .picks .list { display:grid; gap:8px; }
+  .picks a.pick { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:12px; padding:11px 13px; transition:border-color .15s; }
+  .picks a.pick:hover, .picks a.pick:focus { border-color:var(--accent); }
+  .picks a.pick strong { display:block; font-size:13px; margin-bottom:3px; letter-spacing:-.01em; }
+  .picks a.pick span { display:block; font-size:11.5px; color:var(--sub); line-height:1.5; }
+  .picks .coupang { font-size:11.5px; color:var(--sub); line-height:1.6; margin:12px 0 0; padding-top:10px; border-top:1px solid var(--line); }
+  .picks .coupang a { color:var(--accent); text-decoration:none; }
+  /* --- 공통 사이트 푸터 (SEO/정책 페이지 링크) --- */
+  .sitefoot { margin-top:26px; font-size:11.5px; color:var(--sub); line-height:1.7; border-top:1px solid var(--line); padding-top:14px; }
+  .sitefoot .fl { display:flex; flex-wrap:wrap; gap:2px 14px; margin-bottom:6px; }
+  .sitefoot a { color:var(--sub); text-decoration:none; border-bottom:1px solid transparent; }
+  .sitefoot a:hover, .sitefoot a:focus { color:var(--accent); border-bottom-color:var(--accent); }
+  .sitefoot .note { margin:0 0 4px; }
+  .sitefoot .cr { color:var(--sub); opacity:.85; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2395161342888959" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>🏠 청약가점 계산기 (84점 만점)</h1>
+    <p>무주택기간 32점 · 부양가족 35점 · 청약통장 가입기간 17점을 더해 <b>84점 만점</b> 청약가점을 계산합니다. 날짜를 넣으면 만 나이와 기간을 개월 단위로 따져 <b>「주택공급에 관한 규칙」 별표1</b>(2026.11.24. 개정) 배점표에 그대로 적용하고, 배우자 통장 합산과 미성년 가입기간 인정까지 반영합니다.</p>
+
+    <label for="ref">입주자모집공고일 <span class="hint">기준일 · 모르면 비워 두세요</span></label>
+    <input id="ref" type="date">
+    <p class="note" style="margin:-6px 0 0">가점은 모두 <b>입주자모집공고일</b> 현재 상태로 판정합니다. 지금 점수라면 오늘 날짜로 두면 됩니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>① 무주택기간 <span class="hint">최고 32점</span></h2>
+    <label for="birth">생년월일</label>
+    <input id="birth" type="date" value="1990-03-15">
+
+    <label for="married">혼인 상태 <span class="hint">혼인신고 기준</span></label>
+    <select id="married">
+      <option value="no">미혼 (혼인신고 안 함)</option>
+      <option value="yes" selected>기혼 (혼인신고 함)</option>
+    </select>
+
+    <div id="marryBox">
+      <label for="marriageDate">혼인신고일 <span class="hint">혼인관계증명서 기준</span></label>
+      <input id="marriageDate" type="date" value="2019-10-05">
+    </div>
+
+    <label for="owned">주택을 소유한 적이 있나요?</label>
+    <select id="owned">
+      <option value="no" selected>없음</option>
+      <option value="yes">있음 (처분해서 지금은 무주택)</option>
+    </select>
+
+    <div id="disposeBox" style="display:none">
+      <label for="disposeDate">무주택이 된 날 <span class="hint">주택 처분일</span></label>
+      <input id="disposeDate" type="date">
+    </div>
+    <p class="note" style="margin:-4px 0 0">만 30세가 되는 날부터 세되, <b>30세 이전에 혼인했다면 혼인신고일</b>부터, <b>주택을 처분했다면 처분 후 무주택이 된 날</b>부터 다시 셉니다. 만 30세 미만 미혼 무주택자는 0점입니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>② 부양가족 수 <span class="hint">최고 35점 · 본인 제외</span></h2>
+    <div class="two">
+      <div>
+        <label for="spouse">배우자</label>
+        <select id="spouse">
+          <option value="0">없음</option>
+          <option value="1" selected>1명</option>
+        </select>
+      </div>
+      <div>
+        <label for="children">미혼 자녀 <span class="hint">직계비속</span></label>
+        <select id="children">
+          <option value="0">0명</option>
+          <option value="1" selected>1명</option>
+          <option value="2">2명</option>
+          <option value="3">3명</option>
+          <option value="4">4명 이상</option>
+        </select>
+      </div>
+    </div>
+    <div class="two">
+      <div>
+        <label for="parentsOwn">본인 직계존속 <span class="hint">부모·조부모</span></label>
+        <select id="parentsOwn">
+          <option value="0" selected>0명</option>
+          <option value="1">1명</option>
+          <option value="2">2명</option>
+        </select>
+      </div>
+      <div>
+        <label for="parentsSpouse">배우자 직계존속</label>
+        <select id="parentsSpouse">
+          <option value="0" selected>0명</option>
+          <option value="1">1명</option>
+          <option value="2">2명</option>
+        </select>
+      </div>
+    </div>
+    <label for="grand">손자녀 <span class="hint">부모가 모두 사망한 경우만</span></label>
+    <select id="grand">
+      <option value="0" selected>0명</option>
+      <option value="1">1명</option>
+      <option value="2">2명 이상</option>
+    </select>
+    <p class="note" style="margin:-4px 0 0">같은 주민등록표에 등재되어 <b>같이 거주</b>해야 하고, 직계존속은 <b>신청자가 세대주로서 최근 3년 이상 계속 등재</b>, 30세 이상 자녀는 <b>최근 3년 이상 계속 등재</b>가 필요합니다. 인정되지 않는 가족은 빼고 넣으세요.</p>
+  </div>
+
+  <div class="card">
+    <h2>③ 청약통장 가입기간 <span class="hint">최고 17점</span></h2>
+    <label for="accountJoin">내 청약통장 최초 가입일 <span class="hint">순위기산일</span></label>
+    <input id="accountJoin" type="date" value="2012-04-20">
+
+    <label for="spouseAccount">배우자 청약통장 <span class="hint">가입기간의 50% · 최대 3점</span></label>
+    <select id="spouseAccount">
+      <option value="no">없음 (배우자 없음·미가입)</option>
+      <option value="yes" selected>있음</option>
+    </select>
+    <div id="spouseJoinBox">
+      <label for="spouseJoin">배우자 통장 가입일</label>
+      <input id="spouseJoin" type="date" value="2016-06-01">
+    </div>
+    <p class="note" style="margin:-4px 0 0">명의변경·종류 변경을 해도 <b>최초 가입일</b> 기준입니다. 미성년자로 가입한 기간은 최대 5년까지만 인정됩니다(2023.12.31. 이전 2년 + 2024.1.1. 이후, 합산 5년).</p>
+  </div>
+
+  <div class="card">
+    <h2>내 청약가점</h2>
+    <div class="res">
+      <div class="big">
+        <span>청약가점 총점</span>
+        <strong id="resTotal">0<small> / 84점</small></strong>
+        <b class="judge" id="resJudge">-</b>
+      </div>
+      <div class="bar"><i id="resBar"></i></div>
+      <div class="row"><span>① 무주택기간</span><strong id="rH">-</strong></div>
+      <div class="row"><span>② 부양가족 수</span><strong id="rF">-</strong></div>
+      <div class="row"><span>③ 청약통장 가입기간</span><strong id="rA">-</strong></div>
+      <div class="sep"></div>
+      <div class="row total"><span>합계</span><strong id="rSum">-</strong></div>
+    </div>
+    <div class="tip" id="tip"></div>
+  </div>
+
+  <div class="card">
+    <h2>계산 과정</h2>
+    <div class="res">
+      <div class="row"><span>기준일 (입주자모집공고일)</span><strong id="b0">-</strong></div>
+      <div class="row"><span>무주택기간 기산일</span><strong id="b1">-</strong></div>
+      <div class="row"><span>무주택기간</span><strong id="b2">-</strong></div>
+      <div class="row"><span>무주택기간 점수</span><strong id="b3">-</strong></div>
+      <div class="row"><span>부양가족 수 (본인 제외)</span><strong id="b4">-</strong></div>
+      <div class="row"><span>청약통장 인정 가입기간</span><strong id="b5">-</strong></div>
+      <div class="row"><span>미성년 가입기간 조정</span><strong id="b6">-</strong></div>
+      <div class="row"><span>배우자 통장 합산</span><strong id="b7">-</strong></div>
+      <div class="row total"><span>청약가점</span><strong id="b8">-</strong></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>앞으로 점수는 (같은 조건 기준)</h2>
+    <table>
+      <thead><tr><th>기준 시점</th><th>무주택</th><th>부양가족</th><th>통장</th><th>총점</th></tr></thead>
+      <tbody id="simTbl"></tbody>
+    </table>
+    <p class="note" style="margin-top:12px" id="simNote"></p>
+  </div>
+
+  <div class="card">
+    <h2>무주택기간 점수표 <span class="hint">최고 32점</span></h2>
+    <table class="pair">
+      <thead><tr><th>기간</th><th>점수</th><th>기간</th><th>점수</th></tr></thead>
+      <tbody>
+        <tr><td>1년 미만</td><td>2</td><td>8년 이상~9년 미만</td><td>18</td></tr>
+        <tr><td>1년 이상~2년 미만</td><td>4</td><td>9년 이상~10년 미만</td><td>20</td></tr>
+        <tr><td>2년 이상~3년 미만</td><td>6</td><td>10년 이상~11년 미만</td><td>22</td></tr>
+        <tr><td>3년 이상~4년 미만</td><td>8</td><td>11년 이상~12년 미만</td><td>24</td></tr>
+        <tr><td>4년 이상~5년 미만</td><td>10</td><td>12년 이상~13년 미만</td><td>26</td></tr>
+        <tr><td>5년 이상~6년 미만</td><td>12</td><td>13년 이상~14년 미만</td><td>28</td></tr>
+        <tr><td>6년 이상~7년 미만</td><td>14</td><td>14년 이상~15년 미만</td><td>30</td></tr>
+        <tr><td>7년 이상~8년 미만</td><td>16</td><td>15년 이상</td><td>32</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:10px">만 30세 미만 미혼 무주택자는 0점입니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>부양가족 수 점수표 <span class="hint">최고 35점</span></h2>
+    <table>
+      <thead><tr><th>부양가족 수 (본인 제외)</th><th>점수</th></tr></thead>
+      <tbody>
+        <tr><td>0명</td><td>5</td></tr>
+        <tr><td>1명</td><td>10</td></tr>
+        <tr><td>2명</td><td>15</td></tr>
+        <tr><td>3명</td><td>20</td></tr>
+        <tr><td>4명</td><td>25</td></tr>
+        <tr><td>5명</td><td>30</td></tr>
+        <tr><td>6명 이상</td><td>35</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>청약통장 가입기간 점수표 <span class="hint">최고 17점</span></h2>
+    <table class="pair">
+      <thead><tr><th>가입기간</th><th>점수</th><th>가입기간</th><th>점수</th></tr></thead>
+      <tbody>
+        <tr><td>6개월 미만</td><td>1</td><td>8년 이상~9년 미만</td><td>10</td></tr>
+        <tr><td>6개월 이상~1년 미만</td><td>2</td><td>9년 이상~10년 미만</td><td>11</td></tr>
+        <tr><td>1년 이상~2년 미만</td><td>3</td><td>10년 이상~11년 미만</td><td>12</td></tr>
+        <tr><td>2년 이상~3년 미만</td><td>4</td><td>11년 이상~12년 미만</td><td>13</td></tr>
+        <tr><td>3년 이상~4년 미만</td><td>5</td><td>12년 이상~13년 미만</td><td>14</td></tr>
+        <tr><td>4년 이상~5년 미만</td><td>6</td><td>13년 이상~14년 미만</td><td>15</td></tr>
+        <tr><td>5년 이상~6년 미만</td><td>7</td><td>14년 이상~15년 미만</td><td>16</td></tr>
+        <tr><td>6년 이상~7년 미만</td><td>8</td><td>15년 이상</td><td>17</td></tr>
+        <tr><td>7년 이상~8년 미만</td><td>9</td><td>배우자 통장 (50%·최대)</td><td>3</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:10px">배우자 점수를 더해도 통장 항목은 17점을 넘지 않습니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>가점제 적용 비율 (민영주택 일반공급)</h2>
+    <table>
+      <thead><tr><th>전용면적</th><th>투기과열·청약과열·공공택지구</th><th>그 밖의 지역</th></tr></thead>
+      <tbody>
+        <tr><td>60㎡ 이하</td><td>40%</td><td>40% 이하 (지자체 공고)</td></tr>
+        <tr><td>60㎡ 초과~85㎡ 이하</td><td>70%</td><td>40% 이하 (지자체 공고)</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:10px">85㎡를 넘는 주택은 가점제가 적용되지 않고 추첨으로 공급되는 경우가 많습니다. 단지별 비율은 입주자모집공고문을 확인하세요.</p>
+  </div>
+
+  <div class="card">
+    <h2>계산 기준</h2>
+    <div class="note">
+      <ul>
+        <li><b>근거</b>: 「주택공급에 관한 규칙」 별표1(가점제 적용기준, 2026.11.24. 개정) 및 제10조제6항·제28조. 무주택기간 32점 + 부양가족 35점 + 청약통장 17점 = 84점.</li>
+        <li><b>무주택기간</b>: 신청자와 배우자 기준. 만 30세가 되는 날부터 계속 무주택인 기간, 30세 이전 혼인 시 혼인신고일부터, 주택 소유 이력이 있으면 처분 후 무주택이 된 날(2회 이상이면 최근)부터.</li>
+        <li><b>부양가족</b>: 입주자모집공고일 현재 같은 주민등록표에 등재되어 같이 거주하는 배우자·미혼 직계비속·직계존속. 직계존속은 신청자가 세대주이면서 최근 3년 이상 계속 등재, 30세 이상 자녀는 최근 3년 이상 계속 등재(2026.11.24. 개정으로 1년에서 3년으로 강화), 손자녀는 부모가 모두 사망한 경우만. 최근 3년 내 90일 초과 해외 체류 시 제외.</li>
+        <li><b>청약통장</b>: 최초 가입일(순위기산일)부터 공고일까지. 종류·금액 변경, 명의변경을 해도 최초 가입일 기준. 미성년 가입기간은 최대 5년까지만 인정(2023.12.31. 이전 최대 2년 + 2024.1.1. 이후, 합산 5년).</li>
+        <li><b>배우자 통장</b>: 가입기간의 50%를 점수로 환산해 최대 3점, 본인과 합산 17점 상한(2024.3.25. 시행). 노부모부양 특별공급에는 합산하지 않습니다.</li>
+        <li><b>동점</b>: 총점이 같으면 청약통장 가입기간이 긴 사람 우선, 가입기간까지 같으면 추첨(제28조제7항). 예비입주자 순번은 추첨.</li>
+        <li><b>가점제 제외</b>: 1호 또는 1세대 주택을 소유한 세대, 과거 2년 이내 가점제로 다른 주택 당첨자가 된 세대.</li>
+        <li><b>소형·저가주택 특례</b>(제53조제9호): 아파트는 전용 60㎡ 이하·공시가격 수도권 1억6천만원(그 밖 1억원) 이하, 아파트 외 주택(연립·다세대·단독·도시형)은 전용 85㎡ 이하·수도권 5억원(그 밖 3억원) 이하 1호만 소유하면 무주택으로 봅니다. 보유기간도 무주택기간에 들어갑니다.</li>
+      </ul>
+    </div>
+    <div class="tip">이 계산기는 개월 단위로 단순화한 <b>참고용 추정치</b>입니다. 실제 점수는 입주자모집공고일 기준 등본·주택 보유 이력·통장 가입일로 확정되며, 청약 신청 화면에서 본인이 직접 선택합니다. 실제보다 높게 입력해 당첨되면 부적격으로 당첨이 취소될 수 있습니다.</div>
+  </div>
+
+  <div class="card">
+    <h2>자주 묻는 질문</h2>
+    <details class="faq"><summary>청약가점 만점은 몇 점인가요?</summary><p>무주택기간 32점, 부양가족 수 35점, 청약통장 가입기간 17점을 합한 <b>84점</b>이 만점입니다. 근거는 「주택공급에 관한 규칙」 별표1(2026.11.24. 개정)입니다.</p></details>
+    <details class="faq"><summary>무주택기간은 언제부터 세나요?</summary><p>원칙적으로 만 30세가 되는 날부터입니다. 만 30세 이전에 혼인신고를 했다면 혼인신고일부터 세고, 주택을 소유한 적이 있으면 그 주택을 처분해 무주택자가 된 날부터 다시 셉니다. 두 번 이상 소유했다면 가장 최근에 무주택이 된 날부터입니다.</p></details>
+    <details class="faq"><summary>만 30세 미만인데 무주택기간 점수는 0점인가요?</summary><p>만 30세 미만이면서 미혼인 무주택자는 0점입니다. 다만 30세 이전에 혼인신고를 했다면 혼인신고일부터 기간이 쌓여 1년 미만 2점부터 점수가 붙습니다.</p></details>
+    <details class="faq"><summary>부양가족은 누구까지 인정되나요?</summary><p>배우자, 미혼 자녀, 직계존속입니다. 배우자는 주민등록이 분리되어 있어도 포함되지만, 직계존속은 신청자가 세대주이면서 최근 3년 이상 계속 같은 주민등록표에 등재되어 같이 거주해야 합니다. 30세 이상 자녀는 최근 3년 이상 계속 등재되어야 인정되고(2026.11.24. 개정), 손자녀는 부모가 모두 사망한 경우에만 인정됩니다.</p></details>
+    <details class="faq"><summary>배우자 청약통장도 점수에 들어가나요?</summary><p>네. 배우자 가입기간의 50%를 점수표로 환산해 최대 3점까지 더할 수 있습니다. 본인과 합산한 통장 점수는 17점을 넘지 않습니다. 배우자 통장이 공고일 현재 유효해야 하고, 노부모부양 특별공급에는 적용되지 않습니다.</p></details>
+    <details class="faq"><summary>미성년 때 만든 통장은 얼마나 인정되나요?</summary><p>미성년자로 가입한 기간은 최대 5년까지 인정됩니다. 2023년 12월 31일 이전 기간은 최대 2년, 2024년 1월 1일 이후 기간과 합산해 최대 5년입니다(규칙 제10조제6항). 그래서 자녀 명의 통장을 일찍 만들어 두면 유리합니다.</p></details>
+    <details class="faq"><summary>가점이 같으면 어떻게 되나요?</summary><p>민영주택 일반공급 가점제에서 총점이 같으면 청약통장 가입기간이 긴 사람이 당첨되고, 가입기간까지 같으면 추첨합니다. 부양가족이 많거나 나이가 많다고 자동으로 앞서는 것은 아닙니다. 예비입주자 순번은 가점이 같으면 추첨으로 정합니다.</p></details>
+    <details class="faq"><summary>청약홈 점수와 숫자가 다른데요?</summary><p>이 계산기는 날짜를 개월 단위로 단순화해 계산한 추정치입니다. 실제 점수는 입주자모집공고일 기준 등본, 주택 보유 이력, 통장 가입일로 확정되고 청약 신청 화면에서 본인이 선택합니다. 경계에 걸린 기간이라면 청약홈 가점계산과 순위확인서로 확인하세요.</p></details>
+  </div>
+
+  <section class="picks" aria-labelledby="picks-h">
+    <h2 id="picks-h">함께 쓰면 좋은 도구·템플릿</h2>
+    <p class="lead">청약을 준비한다면 통장 가입일·무주택기간·부양가족 등본 변동을 한 표에 정리해 두면 점수 관리가 쉬워집니다. 직접 만든 엑셀·PDF 템플릿으로 검로드에서 내려받습니다(영문판).</p>
+    <div class="list">
+      <a class="pick" href="https://jwhisper83.gumroad.com/l/2027-rent-lease-workbook" target="_blank" rel="sponsored noopener">
+        <strong>2027 전월세 · 매수 체크리스트 워크북 (엑셀·PDF)</strong>
+        <span>권리관계 확인 항목, 이사 체크리스트, 대출 상환 계산 시트 · 영문판 Lite $9부터</span>
+      </a>
+      <a class="pick" href="https://jwhisper83.gumroad.com/l/2027-budget-planner-savings-challenge" target="_blank" rel="sponsored noopener">
+        <strong>2027 가계부 · 저축 챌린지 (PDF·엑셀)</strong>
+        <span>청약·보증금 같은 목표 자금을 연간 예산에 넣고 12번 점검하는 가계부 · 영문판 Lite $7부터</span>
+      </a>
+    </div>
+    <p class="coupang">이사·생활용품 추천 목록은 <a href="/links/">꿀템 링크 모음</a>에서 봅니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+
+  <footer class="sitefoot">
+    <div class="fl">
+      <a href="/">전체 계산기</a>
+      <a href="/about.html">서비스 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/contact.html">문의하기</a>
+    </div>
+    <p class="note">모든 계산 결과는 참고용 추정치이며 법적 효력이 없습니다. 실제 가점은 입주자모집공고일 기준 서류로 확정되며, 단지별 공고문이 우선합니다.</p>
+    <div class="cr">© 2026 생활·재테크 미니 툴 모음</div>
+  </footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const pad = n => (n < 10 ? "0" : "") + n;
+
+/*CALC-CORE-START*/
+const CAP_HOMELESS = 32, CAP_FAMILY = 35, CAP_ACCOUNT = 17, CAP_TOTAL = 84;
+
+function parseDate(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "").trim());
+  if (!m) return null;
+  const y = +m[1], mo = +m[2], d = +m[3];
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  return { y: y, m: mo, d: d };
+}
+function keyOf(o) { return o ? o.y + "-" + pad(o.m) + "-" + pad(o.d) : ""; }
+function cmpDate(a, b) {
+  if (!a || !b) return 0;
+  if (a.y !== b.y) return a.y - b.y;
+  if (a.m !== b.m) return a.m - b.m;
+  return a.d - b.d;
+}
+function addYearsDate(o, n) {
+  const y = o.y + n;
+  const last = new Date(Date.UTC(y, o.m, 0)).getUTCDate();
+  return { y: y, m: o.m, d: Math.min(o.d, last) };
+}
+function addMonthsDate(o, n) {
+  const total = o.y * 12 + (o.m - 1) + n;
+  const y = Math.floor(total / 12), m = (total % 12) + 1;
+  const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  return { y: y, m: m, d: Math.min(o.d, last) };
+}
+// 완전한 개월 수 (from -> to). 음수 가능.
+function fullMonths(from, to) {
+  let m = (to.y - from.y) * 12 + (to.m - from.m);
+  if (to.d < from.d) m -= 1;
+  return m;
+}
+function periodText(months) {
+  if (months === null || months === undefined) return "-";
+  if (months < 0) return "0개월";
+  const y = Math.floor(months / 12), m = months % 12;
+  if (y <= 0) return m + "개월";
+  return y + "년 " + m + "개월";
+}
+
+// ① 무주택기간 점수: 개월 -> 점수/구간
+function homelessPoints(months) {
+  if (months === null) return { score: 0, label: "기산일 없음" };
+  if (months < 0) return { score: 0, label: "만 30세 미만 미혼 등 0점" };
+  const years = Math.floor(months / 12);
+  if (years < 1) return { score: 2, label: "1년 미만" };
+  if (years >= 15) return { score: CAP_HOMELESS, label: "15년 이상" };
+  return { score: 2 + 2 * years, label: years + "년 이상~" + (years + 1) + "년 미만" };
+}
+// ② 부양가족 점수
+function familyPoints(n) {
+  const c = Math.max(0, Math.floor(n));
+  if (c >= 6) return { score: CAP_FAMILY, label: "6명 이상" };
+  return { score: 5 + 5 * c, label: c + "명" };
+}
+// ③ 청약통장 점수: 개월 -> 점수/구간
+function accountPoints(months) {
+  const m = Math.max(0, Math.round(months));
+  if (m < 6) return { score: 1, label: "6개월 미만" };
+  if (m < 12) return { score: 2, label: "6개월 이상~1년 미만" };
+  const years = Math.floor(m / 12);
+  if (years >= 15) return { score: CAP_ACCOUNT, label: "15년 이상" };
+  return { score: 2 + years, label: years + "년 이상~" + (years + 1) + "년 미만" };
+}
+// 미성년 가입기간 조정 (규칙 제10조제6항: 2023.12.31. 이전 최대 2년 + 2024.1.1. 이후, 합산 5년)
+function adjustedAccountMonths(join, ref, birth) {
+  const total = Math.max(0, fullMonths(join, ref));
+  if (!birth) return { total: total, admitted: total, minor: 0, admittedMinor: 0 };
+  const adult = addYearsDate(birth, 19);
+  if (cmpDate(join, adult) >= 0) return { total: total, admitted: total, minor: 0, admittedMinor: 0 };
+  const end = cmpDate(adult, ref) < 0 ? adult : ref;
+  const minor = Math.max(0, fullMonths(join, end));
+  if (minor === 0) return { total: total, admitted: total, minor: 0, admittedMinor: 0 };
+  const cut = { y: 2023, m: 12, d: 31 };
+  let pre = 0, post = 0;
+  const preEnd = cmpDate(end, cut) < 0 ? end : cut;
+  if (cmpDate(join, preEnd) < 0) pre = Math.max(0, fullMonths(join, preEnd));
+  const newYear = { y: 2024, m: 1, d: 1 };
+  const postStart = cmpDate(join, newYear) > 0 ? join : newYear;
+  if (cmpDate(postStart, end) < 0) post = Math.max(0, fullMonths(postStart, end));
+  const admittedMinor = Math.min(60, Math.min(24, pre) + post);
+  return { total: total, admitted: total - (minor - admittedMinor), minor: minor, admittedMinor: admittedMinor };
+}
+// 무주택기간 기산일
+function homelessStart(birth, married, marriageDate, owned, disposeDate) {
+  if (!birth) return null;
+  let base = addYearsDate(birth, 30);
+  if (married && marriageDate && cmpDate(marriageDate, base) < 0) base = marriageDate;
+  if (owned && disposeDate && (!base || cmpDate(disposeDate, base) > 0)) base = disposeDate;
+  return base;
+}
+
+function computeScore(input, refKey) {
+  const ref = parseDate(refKey);
+  const birth = parseDate(input.birth);
+  const out = {
+    ref: ref, birth: birth, base: null, homeless: null, family: null, account: null,
+    total: 0, warnings: []
+  };
+  if (!ref) out.warnings.push("기준일을 확인하세요.");
+
+  /* ① 무주택 */
+  out.base = homelessStart(birth, input.married, parseDate(input.marriageDate), input.owned, parseDate(input.disposeDate));
+  let hMonths = null;
+  if (out.base && ref) hMonths = fullMonths(out.base, ref);
+  const hp = homelessPoints(hMonths);
+  out.homeless = { months: hMonths, score: hp.score, label: hp.label };
+
+  /* ② 부양가족 */
+  const famCount = (Number(input.spouse) || 0) + (Number(input.parentsOwn) || 0)
+    + (Number(input.parentsSpouse) || 0) + (Number(input.children) || 0) + (Number(input.grand) || 0);
+  const fp = familyPoints(famCount);
+  out.family = { count: famCount, score: fp.score, label: fp.label };
+
+  /* ③ 청약통장 */
+  const join = parseDate(input.accountJoin);
+  let adj = { total: 0, admitted: 0, minor: 0, admittedMinor: 0 };
+  if (join && ref) adj = adjustedAccountMonths(join, ref, birth);
+  const ap = accountPoints(adj.admitted);
+  let spouseScore = 0, spouseHalf = null, spouseMonths = null;
+  const sJoin = parseDate(input.spouseJoin);
+  if (input.spouseAccount && sJoin && ref) {
+    spouseMonths = Math.max(0, fullMonths(sJoin, ref));
+    spouseHalf = Math.floor(spouseMonths / 2);
+    spouseScore = Math.min(3, accountPoints(spouseHalf).score);
+  }
+  const accScore = Math.min(CAP_ACCOUNT, ap.score + spouseScore);
+  out.account = {
+    joinOk: !!(join && ref), months: adj.admitted, rawMonths: adj.total,
+    minorMonths: adj.minor, admittedMinor: adj.admittedMinor,
+    score: ap.score, label: ap.label, spouseScore: spouseScore,
+    spouseMonths: spouseMonths, spouseHalf: spouseHalf, summed: accScore,
+    capped: ap.score + spouseScore > CAP_ACCOUNT
+  };
+
+  out.total = out.homeless.score + out.family.score + out.account.summed;
+  if (out.total > CAP_TOTAL) out.total = CAP_TOTAL;
+  return out;
+}
+/*CALC-CORE-END*/
+
+function readInputs() {
+  return {
+    birth: $("birth").value,
+    married: $("married").value === "yes",
+    marriageDate: $("marriageDate").value,
+    owned: $("owned").value === "yes",
+    disposeDate: $("disposeDate").value,
+    spouse: $("spouse").value,
+    children: $("children").value,
+    parentsOwn: $("parentsOwn").value,
+    parentsSpouse: $("parentsSpouse").value,
+    grand: $("grand").value,
+    accountJoin: $("accountJoin").value,
+    spouseAccount: $("spouseAccount").value === "yes",
+    spouseJoin: $("spouseJoin").value
+  };
+}
+
+function todayKey() {
+  const d = new Date();
+  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+}
+
+function syncVisibility() {
+  $("marryBox").style.display = $("married").value === "yes" ? "" : "none";
+  $("disposeBox").style.display = $("owned").value === "yes" ? "" : "none";
+  $("spouseJoinBox").style.display = $("spouseAccount").value === "yes" ? "" : "none";
+}
+
+function render() {
+  syncVisibility();
+  const input = readInputs();
+  const refKey = $("ref").value || todayKey();
+  const r = computeScore(input, refKey);
+
+  $("resTotal").innerHTML = r.total + "<small> / 84점</small>";
+  $("resBar").style.width = Math.round(r.total / CAP_TOTAL * 100) + "%";
+  const judge = $("resJudge");
+  if (r.total >= 70) { judge.textContent = "최상위권"; judge.className = "judge"; }
+  else if (r.total >= 55) { judge.textContent = "상위권"; judge.className = "judge"; }
+  else if (r.total >= 40) { judge.textContent = "중위권"; judge.className = "judge"; }
+  else { judge.textContent = "점수 보완 필요"; judge.className = "judge warn"; }
+
+  $("rH").textContent = r.homeless.score + "점";
+  $("rF").textContent = r.family.score + "점";
+  $("rA").textContent = r.account.summed + "점";
+  $("rSum").textContent = r.total + " / 84점";
+
+  $("b0").textContent = r.ref ? keyOf(r.ref) : "-";
+  $("b1").textContent = r.base ? keyOf(r.base) : "-";
+  $("b2").textContent = periodText(r.homeless.months);
+  $("b3").textContent = r.homeless.score + "점 (" + r.homeless.label + ")";
+  $("b4").textContent = r.family.count + "명 → " + r.family.score + "점";
+  $("b5").textContent = r.account.joinOk ? periodText(r.account.months) + " (" + r.account.label + ")" : "통장 가입일 없음";
+  $("b6").textContent = r.account.minorMonths > 0
+    ? "미성년 " + periodText(r.account.minorMonths) + " 중 " + periodText(r.account.admittedMinor) + " 인정"
+    : "해당 없음";
+  $("b7").textContent = r.account.spouseScore > 0
+    ? "배우자 " + periodText(r.account.spouseMonths) + "의 50% → " + r.account.spouseScore + "점"
+    : "없음";
+  $("b8").textContent = r.homeless.score + " + " + r.family.score + " + " + r.account.summed + " = " + r.total + "점";
+
+  const tips = [];
+  if (r.homeless.months !== null && r.homeless.months < 180) {
+    const need = Math.max(0, 180 - r.homeless.months);
+    tips.push("무주택기간이 15년 이상이 되면 32점 만점입니다. 지금 점수 기준으로 약 " + periodText(need) + " 뒤에 만점이 됩니다.");
+  }
+  if (r.account.summed < CAP_ACCOUNT) {
+    tips.push("청약통장 점수는 " + r.account.summed + "점으로, 만점(17점)까지 " + (CAP_ACCOUNT - r.account.summed) + "점 남았습니다. 통장을 해지하지 말고 유지하는 것이 유리합니다.");
+  }
+  if (r.account.capped) tips.push("본인·배우자 통장 점수를 더하면 17점을 넘지만, 상한 17점까지만 인정됩니다.");
+  if (r.family.count === 0) tips.push("부양가족 0명은 5점입니다. 등재 요건을 갖춘 가족이 있다면 빠짐없이 포함하세요.");
+  if (r.total >= CAP_TOTAL) tips.push("만점(84점)입니다.");
+  $("tip").innerHTML = tips.length ? tips.map(t => "· " + t).join("<br>") : "";
+  if (!tips.length) $("tip").style.display = "none"; else $("tip").style.display = "";
+
+  renderSim(input, r);
+}
+
+function renderSim(input, r) {
+  const rows = [];
+  const points = [0, 1, 2, 3, 5];
+  if (!r.ref) { $("simTbl").innerHTML = ""; $("simNote").textContent = "기준일을 먼저 선택하세요."; return; }
+  const baseTotal = r.total;
+  points.forEach(n => {
+    const d = addYearsDate(r.ref, n);
+    const rr = computeScore(input, keyOf(d));
+    const label = n === 0 ? "현재 (" + keyOf(d) + ")" : n + "년 후 (" + d.y + "년)";
+    const diff = rr.total - baseTotal;
+    const diffTxt = n === 0 ? "" : (diff > 0 ? " +" + diff : diff < 0 ? " " + diff : "");
+    rows.push("<tr" + (n === 0 ? ' class="on"' : "") + "><td>" + label + "</td><td>" + rr.homeless.score + "</td><td>"
+      + rr.family.score + "</td><td>" + rr.account.summed + "</td><td>" + rr.total + diffTxt + "</td></tr>");
+  });
+  $("simTbl").innerHTML = rows.join("");
+  $("simNote").textContent = "부양가족·통장 가입일이 그대로이고 무주택 상태가 계속된다고 가정한 값입니다. 실제 점수는 공고일 기준으로 다시 계산됩니다.";
+}
+
+document.querySelectorAll("input, select").forEach(el => {
+  el.addEventListener("input", render);
+  el.addEventListener("change", render);
+});
+$("ref").value = todayKey();
+render();
+</script>
+</body>
+</html>
