@@ -116,8 +116,8 @@
       <div>
         <label for="subType">가입자 구분</label>
         <select id="subType">
-          <option value="local" selected>지역가입자 (프리랜서·자영업자·퇴직자)</option>
-          <option value="employee">직장가입자 (근로자 본인 부담)</option>
+          <option value="local" selected>지역가입자 (프리랜서)</option>
+          <option value="employee">직장가입자 (근로자)</option>
         </select>
       </div>
       <div>
@@ -179,7 +179,7 @@
         <div class="row"><span>반영 연 소득</span><strong id="rIncomeYear">-</strong></div>
         <div class="row"><span>소득월액 (연 소득 ÷ 12)</span><strong id="rIncomeMonth">-</strong></div>
         <div class="row"><span>소득보험료 (7.19%)</span><strong id="rIncomePremium">-</strong></div>
-        <div class="row" id="rRentRow"><span>전월세 평가액 (× 30%)</span><strong id="rRent">-</strong></div>
+        <div class="row" id="rRentRow"><span>전월세 평가액 ((보증금 + 월세×40) × 30%)</span><strong id="rRent">-</strong></div>
         <div class="row"><span>재산 평가액 합계</span><strong id="rPropTotal">-</strong></div>
         <div class="row"><span>1억원 공제 후 재산</span><strong id="rPropBase">-</strong></div>
         <div class="row"><span>재산등급 · 점수</span><strong id="rPropGrade">-</strong></div>
@@ -612,7 +612,7 @@ function render() {
   $("rIncomePremium").textContent = won(r.incomePremium) + " (" + r.healthPct + "%)";
   if (r.rentEval > 0) {
     $("rRentRow").style.display = "";
-    $("rRent").textContent = won(r.rentEval) + " ((보증금 + 월세×40) × 30%)";
+    $("rRent").textContent = won(r.rentEval);
   } else {
     $("rRentRow").style.display = "none";
   }
