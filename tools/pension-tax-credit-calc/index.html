@@ -465,7 +465,7 @@ function render() {
 
   const lowText = r.baseRatePct === 15 ? "16.5%" : "13.2%";
   if (r.isYouth && !r.lowIncome) {
-    $("rRate").textContent = "IRP·DC 15% (청년) / 연금저축·ISA 12% · 지방세 포함 16.5% / 13.2%";
+    $("rRate").textContent = "IRP 15%(청년) · 연금저축·ISA 12% · 지방세 포함 16.5%·13.2%";
   } else {
     $("rRate").textContent = r.baseRatePct + "% (지방소득세 포함 " + lowText + ")";
   }
