@@ -305,10 +305,10 @@
         <tr><td>45</td><td>17억 6,000만원 초과 ~ 19억 6,000만원 이하</td><td>1,341</td><td class="sm">283,620원</td></tr>
         <tr><td>46</td><td>19억 6,000만원 초과 ~ 21억 8,000만원 이하</td><td>1,391</td><td class="sm">294,190원</td></tr>
         <tr><td>47</td><td>21억 8,000만원 초과 ~ 24억 2,000만원 이하</td><td>1,451</td><td class="sm">306,880원</td></tr>
-        <tr><td>48</td><td>24억 2,000만원 초과 ~ 27억만원 이하</td><td>1,511</td><td class="sm">319,570원</td></tr>
-        <tr><td>49</td><td>27억만원 초과 ~ 30억만원 이하</td><td>1,571</td><td class="sm">332,260원</td></tr>
-        <tr><td>50</td><td>30억만원 초과 ~ 33억만원 이하</td><td>1,641</td><td class="sm">347,070원</td></tr>
-        <tr><td>51</td><td>33억만원 초과 ~ 36억 3,000만원 이하</td><td>1,711</td><td class="sm">361,870원</td></tr>
+        <tr><td>48</td><td>24억 2,000만원 초과 ~ 27억원 이하</td><td>1,511</td><td class="sm">319,570원</td></tr>
+        <tr><td>49</td><td>27억원 초과 ~ 30억원 이하</td><td>1,571</td><td class="sm">332,260원</td></tr>
+        <tr><td>50</td><td>30억원 초과 ~ 33억원 이하</td><td>1,641</td><td class="sm">347,070원</td></tr>
+        <tr><td>51</td><td>33억원 초과 ~ 36억 3,000만원 이하</td><td>1,711</td><td class="sm">361,870원</td></tr>
         <tr><td>52</td><td>36억 3,000만원 초과 ~ 39억 9,300만원 이하</td><td>1,781</td><td class="sm">376,680원</td></tr>
         <tr><td>53</td><td>39억 9,300만원 초과 ~ 43억 9,230만원 이하</td><td>1,851</td><td class="sm">391,480원</td></tr>
         <tr><td>54</td><td>43억 9,230만원 초과 ~ 48억 3,153만원 이하</td><td>1,921</td><td class="sm">406,290원</td></tr>
@@ -618,7 +618,7 @@ function render() {
   }
   $("rPropTotal").textContent = won(r.propertyTotal);
   $("rPropBase").textContent = won(r.propertyBase);
-  $("rPropGrade").textContent = r.propertyPoints > 0 ? r.propertyGrade + "등급 · " + group(r.propertyPoints) + "점" : "0점 (공제로 소멸)";
+  $("rPropGrade").textContent = r.propertyPoints > 0 ? r.propertyGrade + "등급 · " + group(r.propertyPoints) + "점" : "0점 (공제 후 0원)";
   $("rPropPremium").textContent = won(r.propertyPremium);
   $("rHealth").textContent = won(r.localHealth);
   $("ltcLabel").textContent = "+ 장기요양보험료 (" + r.ltcRatioPct.toFixed(2) + "%)";
