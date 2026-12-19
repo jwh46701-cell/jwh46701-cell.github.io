@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!-- 검색엔진 색인 허용 + 표준 URL + 소셜 공유 메타 -->
+<link rel="canonical" href="https://jwh46701-cell.github.io/tools/pension-tax-credit-calc/">
+<meta name="language" content="Korean">
+<meta name="author" content="생활·재테크 미니 툴 모음">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활·재테크 미니 툴 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026 연금저축·IRP 세액공제 계산기 — 연 900만원 한도·15%/12%·ISA 만기 전환 최대 1,200만원·2027 청년 15%">
+<meta property="og:description" content="총급여(또는 종합소득금액)와 연금저축·IRP·DC 추가납입액, ISA 만기 전환금액을 넣으면 2026년 소득세법 기준 연금계좌 세액공제(연금저축 연 600만원, 합산 연 900만원 한도, 총급여 5,500만원 이하 15%·초과 12%, 지방소득세 포함 16.5%·13.2%)와 예상 절세액, 한도까지 더 넣을 금액을 계산합니다. ISA 만기자금을 60일 이내 옮길 때 전환금액의 10%(최대 300만원) 추가 한도와 2027년 청년 퇴직연금 15% 특례도 반영합니다.">
+<meta property="og:url" content="https://jwh46701-cell.github.io/tools/pension-tax-credit-calc/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 연금저축·IRP 세액공제 계산기 — 연 900만원 한도·15%/12%·ISA 만기 전환 최대 1,200만원·2027 청년 15%">
+<meta name="twitter:description" content="총급여와 연금저축·IRP 납입액으로 900만원 한도·15%/12% 세액공제액과 한도까지 더 넣을 금액을 계산합니다. ISA 만기 전환 10%(최대 300만원) 추가 한도, 2027년 청년 퇴직연금 15% 반영.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"2026 연금저축·IRP 세액공제 계산기","url":"https://jwh46701-cell.github.io/tools/pension-tax-credit-calc/","inLanguage":"ko","description":"총급여(또는 종합소득금액)와 연금저축·IRP·DC 추가납입액, ISA 만기 전환금액을 넣으면 소득세법 제59조의3(연금계좌세액공제)·제61조(세액공제의 한도), 같은 법 시행령 제40조의2·제118조의2·제118조의3에 따라 연금저축 연 600만원·합산 연 900만원 한도, 총급여 5,500만원(종합소득금액 4,500만원) 이하 15%·초과 12%, 지방소득세 10%를 반영한 세액공제액과 절세액, 한도까지 더 넣을 금액을 계산합니다. ISA 만기 전환금액 10%(최대 300만원) 추가 한도와 2027년 청년 퇴직연금 15% 특례도 반영합니다.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"JavaScript 지원 브라우저","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","url":"https://jwh46701-cell.github.io/","name":"생활·재테크 미니 툴 모음"},"provider":{"@type":"Organization","name":"생활·재테크 미니 툴 모음","url":"https://jwh46701-cell.github.io/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"연금저축·IRP 세액공제 한도는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"연금저축계좌는 연 600만원, 연금저축계좌와 퇴직연금계좌(IRP·DC형 본인 추가납입)를 합하면 연 900만원까지 세액공제 대상입니다(소득세법 제59조의3제1항). ISA 계약이 만기된 뒤 60일 이내에 잔액을 연금계좌로 옮기면 옮긴 금액의 10%(최대 300만원)를 기본 한도와 별도로 더 인정받아 그해 최대 1,200만원까지 공제 대상이 됩니다. 연금계좌 자체의 연간 납입한도는 1,800만원(+ISA 전환금액)입니다(같은 법 시행령 제40조의2)."}},{"@type":"Question","name":"연금저축·IRP 세액공제율은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"근로소득만 있으면 총급여액 5,500만원 이하 15%, 초과 12%이고, 근로 외 종합소득이 있으면 종합소득금액 4,500만원 이하 15%, 초과 12%입니다(소득세법 제59조의3제1항). 지방소득세 10%까지 반영하면 실제 절세율은 16.5%와 13.2%입니다. 900만원을 채우면 최대 135만원(지방세 포함 148만 5,000원) 또는 108만원(지방세 포함 118만 8,000원)이 줄어듭니다."}},{"@type":"Question","name":"연금저축에만 900만원을 넣으면 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"연금저축계좌는 연 600만원까지만 공제 대상입니다. 900만원을 넣으면 300만원은 공제 대상에서 빠지고 600만원만 인정됩니다. 900만원 전부를 공제받으려면 300만원 이상을 IRP나 DC형 퇴직연금에 추가 납입해야 하고, IRP만으로 900만원을 넣어도 전액 인정됩니다."}},{"@type":"Question","name":"ISA 만기 자금을 연금계좌로 옮기면 추가 공제되나요?","acceptedAnswer":{"@type":"Answer","text":"ISA 계약기간이 만료된 날부터 60일 이내에 잔액의 전부 또는 일부를 연금계좌로 납입하면 전환금액의 10%와 300만원 중 적은 금액을 기본 한도에 더해 줍니다(소득세법 제59조의3제3항·제4항, 시행령 제118조의2제3항). 예를 들어 3,000만원을 옮기면 300만원이 추가 한도가 되어 그해 최대 1,200만원까지 공제 대상이 됩니다. 추가 한도는 옮긴 해에만 적용되고, 두 과세기간에 걸쳐 나눠 옮기면 합쳐서 300만원이 한도입니다."}},{"@type":"Question","name":"2027년부터 청년은 세액공제율이 달라지나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 2일 국회 본회의를 통과한 소득세법 개정안(2026년 12월 19일 기준 공포 전)에 따라 2027년 1월 1일 이후 퇴직연금계좌(IRP·DC)에 납입하는 금액은 소득 수준과 관계없이 15%를 적용합니다. 대상은 대통령령으로 정하는 청년으로, 정부안은 만 15~34세에 군복무기간(최대 6년)을 더한 범위입니다. 연금저축계좌 납입액은 청년이라도 종전 공제율(15% 또는 12%) 그대로이고, 2026년 귀속분에는 적용되지 않습니다."}},{"@type":"Question","name":"세액공제를 모두 받지 못하는 경우가 있나요?","acceptedAnswer":{"@type":"Answer","text":"세액공제는 산출세액에서 빼는 방식이라 세액공제액이 산출세액을 넘으면 초과분은 공제되지 않습니다(소득세법 제61조). 이 계산기의 이 공제 전 낼 소득세 칸에 남은 산출세액을 넣으면 한도가 반영됩니다. 한도 초과로 공제받지 못한 납입금은 연금계좌취급자에게 납입연도 전환을 신청해 다음 과세기간 납입액으로 돌릴 수 있는 특례가 있습니다(시행령 제118조의3)."}},{"@type":"Question","name":"연금을 받을 때 세금은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"만 55세 이후이고 가입일로부터 5년이 지난 뒤 연금수령한도(연금계좌 평가액 ÷ (11 − 연금수령연차) × 120%) 안에서 받으면 연금소득세율(지방소득세 포함, 70세 미만 5.5%·70~79세 4.4%·80세 이상 3.3%)이 적용됩니다. 공적연금을 뺀 사적연금소득이 연 1,500만원을 넘으면 16.5% 분리과세와 종합과세 중 유리한 쪽을 고를 수 있습니다. 요건을 갖추지 않고 중도에 빼면 세액공제 받은 납입액과 운용수익에 기타소득세 16.5%가 붙습니다."}},{"@type":"Question","name":"12월 31일까지 넣어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 귀속 세액공제는 2026년 12월 31일까지 납입한 금액이 대상이고, 2027년 1월 1일 이후 납입분은 2027년 귀속으로 넘어갑니다. 연말정산 때는 금융회사가 국세청에 제출한 연금납입확인서로 공제를 신청합니다."}},{"@type":"Question","name":"이 계산기에 반영하지 않은 것은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"납입연도 전환 특례(시행령 제118조의3), 60세 이상 1주택 가구의 주택 다운사이징 차액·기초연금수급자의 부동산 양도차액 추가 납입, 2027년 생산적금융 ISA 전환금액(10% 추가 한도), ISA 전환금액에 대한 2027년 청년 15% 적용 여부(시행령 확인 필요), 다른 세액공제·감면과의 상호 한도, 중도해지와 연금 수령 시점별 과세는 반영하지 않았습니다. 실제 금액은 국세청 홈택스나 금융회사·세무사에서 확인하세요."}}]}</script>
+<title>2026 연금저축·IRP 세액공제 계산기 — 연 900만원 한도·15%/12%·ISA 만기 전환 최대 1,200만원·2027 청년 15%</title>
+<meta name="description" content="총급여(또는 종합소득금액)와 연금저축·IRP·DC 추가납입액, ISA 만기 전환금액을 넣으면 2026년 소득세법 기준 연금계좌 세액공제(연금저축 연 600만원, 합산 연 900만원 한도, 총급여 5,500만원 이하 15%·초과 12%, 지방소득세 포함 16.5%·13.2%)와 예상 절세액, 한도까지 더 넣을 금액을 계산합니다. ISA 만기자금을 60일 이내 옮길 때 전환금액의 10%(최대 300만원) 추가 한도와 2027년 청년 퇴직연금 15% 특례도 반영합니다.">
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#14171a; --sub:#5c6470; --line:#e5e7eb; --accent:#15803d; --soft:#dcfce7; --warn:#b45309; --bar:rgba(21,128,61,.16); }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111315; --card:#1a1d21; --ink:#f3f4f6; --sub:#9ca3af; --line:#2a2f36; --accent:#22c55e; --soft:rgba(34,197,94,.16); --warn:#fbbf24; --bar:rgba(34,197,94,.22); }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif; background:var(--bg); color:var(--ink); padding:20px 16px 40px; }
+  .wrap { max-width:540px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+  h1 { font-size:20px; margin:0 0 6px; letter-spacing:-.01em; }
+  h2 { font-size:15px; margin:0 0 12px; }
+  p { font-size:13px; color:var(--sub); margin:0 0 16px; line-height:1.55; }
+  label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+  .hint { font-size:11.5px; color:var(--sub); font-weight:400; margin-left:4px; }
+  input, select { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font-size:15px; margin-bottom:14px; font-variant-numeric:tabular-nums; }
+  input:focus, select:focus { outline:2px solid var(--accent); outline-offset:-1px; }
+  .check { display:flex; align-items:flex-start; gap:9px; font-size:13px; font-weight:600; margin:0 0 14px; line-height:1.45; cursor:pointer; }
+  .check input { width:18px; height:18px; flex:0 0 18px; margin:1px 0 0; padding:0; }
+  .check small { display:block; font-size:11.5px; color:var(--sub); font-weight:400; margin-top:3px; line-height:1.5; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:0 10px; }
+  .res { background:var(--soft); border-radius:14px; padding:16px; }
+  .big { text-align:center; padding:4px 0 14px; border-bottom:1px dashed rgba(21,128,61,.35); margin-bottom:12px; }
+  .big span { display:block; font-size:12.5px; color:var(--sub); margin-bottom:4px; }
+  .big strong { font-size:29px; color:var(--accent); letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .big strong.warn { color:var(--warn); }
+  .big b.judge { display:inline-block; margin-top:8px; font-size:12.5px; font-weight:700; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:2px 10px; }
+  .big b.judge.warn { color:var(--warn); border-color:var(--warn); }
+  .row { display:flex; justify-content:space-between; gap:10px; font-size:13.5px; padding:5px 0; }
+  .row span { color:var(--sub); }
+  .row strong { font-variant-numeric:tabular-nums; font-weight:600; text-align:right; }
+  .row.plus strong { color:var(--accent); }
+  .row.minus strong { color:var(--warn); }
+  .sep { border-top:1px solid rgba(0,0,0,.07); margin:8px 0; }
+  @media (prefers-color-scheme: dark) { .sep { border-top-color:rgba(255,255,255,.09); } }
+  .row.total { font-size:15px; font-weight:700; padding-top:8px; }
+  .row.total span { color:var(--ink); }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:4px; }
+  th, td { padding:8px 4px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--sub); font-weight:600; font-size:12px; }
+  tr:last-child td { border-bottom:none; }
+  tr.on td { font-weight:700; color:var(--accent); }
+  td.sm, th.sm { font-size:11.5px; }
+  td.l { text-align:left; }
+  .note { font-size:11.5px; color:var(--sub); line-height:1.65; }
+  .note li { margin-bottom:5px; }
+  ul { padding-left:16px; margin:0; }
+  .flash { font-size:12px; color:var(--warn); margin:-6px 0 12px; min-height:0; line-height:1.6; }
+  .flash:empty { display:none; }
+  .tip { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:12.5px; line-height:1.6; margin-top:10px; }
+  .tip:empty { display:none; }
+  .faq { border-top:1px solid var(--line); padding:12px 0; }
+  .faq:first-of-type { border-top:none; padding-top:0; }
+  .faq:last-of-type { padding-bottom:0; }
+  .faq summary { font-size:13.5px; font-weight:600; cursor:pointer; }
+  .faq p { margin:8px 0 0; font-size:12.5px; }
+  .req { list-style:none; padding-left:0; }
+  .req li { font-size:12.5px; color:var(--ink); line-height:1.6; padding-left:18px; position:relative; margin-bottom:7px; }
+  .req li::before { content:"✓"; position:absolute; left:0; color:var(--accent); font-weight:700; }
+  .req li b { font-weight:600; }
+  .more { display:grid; gap:8px; }
+  .more a { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:13px; font-weight:600; }
+  .more a:hover, .more a:focus { border-color:var(--accent); }
+  .more a span { display:block; font-size:11.5px; color:var(--sub); font-weight:400; margin-top:3px; }
+  /* --- 제휴·템플릿 안내 (공통) --- */
+  .picks { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin:0 0 14px; }
+  .picks h2 { margin-bottom:6px; }
+  .picks .lead { font-size:12.5px; color:var(--sub); margin:0 0 12px; line-height:1.6; }
+  .picks .list { display:grid; gap:8px; }
+  .picks a.pick { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:12px; padding:11px 13px; transition:border-color .15s; }
+  .picks a.pick:hover, .picks a.pick:focus { border-color:var(--accent); }
+  .picks a.pick strong { display:block; font-size:13px; margin-bottom:3px; letter-spacing:-.01em; }
+  .picks a.pick span { display:block; font-size:11.5px; color:var(--sub); line-height:1.5; }
+  .picks .coupang { font-size:11.5px; color:var(--sub); line-height:1.6; margin:12px 0 0; padding-top:10px; border-top:1px solid var(--line); }
+  .picks .coupang a { color:var(--accent); text-decoration:none; }
+  /* --- 공통 사이트 푸터 (SEO/정책 페이지 링크) --- */
+  .sitefoot { margin-top:26px; font-size:11.5px; color:var(--sub); line-height:1.7; border-top:1px solid var(--line); padding-top:14px; }
+  .sitefoot .fl { display:flex; flex-wrap:wrap; gap:2px 14px; margin-bottom:6px; }
+  .sitefoot a { color:var(--sub); text-decoration:none; border-bottom:1px solid transparent; }
+  .sitefoot a:hover, .sitefoot a:focus { color:var(--accent); border-bottom-color:var(--accent); }
+  .sitefoot .note { margin:0 0 4px; }
+  .sitefoot .cr { color:var(--sub); opacity:.85; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2395161342888959" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>🏦 연금저축·IRP 세액공제 계산기</h1>
+    <p>총급여(또는 종합소득금액)와 연금저축·IRP·DC 추가납입액, ISA 만기 전환금액을 넣으면 2026년 현행 소득세법 기준으로 연금계좌 세액공제액과 절세액을 계산합니다. 연금저축 연 600만원·합산 연 900만원 한도, 총급여 5,500만원(종합소득금액 4,500만원) 이하 15%·초과 12%(지방소득세 포함 16.5%·13.2%), ISA 만기 전환금액 10%(최대 300만원) 추가 한도, 2027년 청년 퇴직연금 15% 특례를 반영합니다. 근거는 소득세법 제59조의3·제61조, 시행령 제40조의2·제118조의2·제118조의3입니다.</p>
+
+    <div class="two">
+      <div>
+        <label for="incomeType">소득 구분</label>
+        <select id="incomeType">
+          <option value="worker" selected>근로소득만 (총급여 5,500만원 기준)</option>
+          <option value="other">근로 외 종합소득 (종합소득금액 4,500만원 기준)</option>
+        </select>
+      </div>
+      <div>
+        <label for="taxYear">귀속 연도</label>
+        <select id="taxYear">
+          <option value="2026" selected>2026년 귀속 (현행)</option>
+          <option value="2027">2027년 귀속 (개정 반영)</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="income"><span id="incomeLabel">총급여액</span> <span class="hint">비과세 소득 제외 · 원</span></label>
+    <input id="income" class="money" type="text" inputmode="numeric" value="50,000,000" placeholder="예: 50,000,000">
+    <p class="note" style="margin:-6px 0 14px" id="incomeNote">근로소득만 있으면 비과세 근로소득을 뺀 총급여액 5,500만원 이하가 15%, 초과가 12%입니다.</p>
+
+    <label class="check" for="isYouth" id="youthWrap" style="display:none">
+      <input type="checkbox" id="isYouth">
+      <span>청년 (만 15~34세, 군복무 최대 6년 가산) <small>2026년 12월 2일 국회를 통과한 소득세법 개정안(2026년 12월 19일 기준 공포 전)에 따라 2027년 1월 1일 이후 퇴직연금계좌(IRP·DC)에 납입하는 금액은 소득 수준과 관계없이 15%를 공제합니다. 연금저축계좌는 종전 공제율 그대로입니다.</small></span>
+    </label>
+
+    <label for="pension">연금저축 납입액 <span class="hint">연간 · 원</span></label>
+    <input id="pension" class="money" type="text" inputmode="numeric" value="4,000,000" placeholder="예: 4,000,000">
+    <p class="note" style="margin:-6px 0 14px">연금저축보험·펀드·신탁에 본인이 납입한 금액입니다. 세액공제 대상은 연 600만원까지입니다.</p>
+
+    <label for="irp">IRP·DC 퇴직연금 본인 추가납입액 <span class="hint">연간 · 원</span></label>
+    <input id="irp" class="money" type="text" inputmode="numeric" value="3,000,000" placeholder="예: 3,000,000">
+    <p class="note" style="margin:-6px 0 14px">IRP와 DC형 퇴직연금에 본인이 직접 넣은 금액입니다. 회사가 넣어 주는 DC형 사용자부담금, 퇴직금으로 IRP에 옮긴 과세이연 퇴직소득, 연금계좌 간 이전금액은 제외합니다.</p>
+
+    <label for="isaConversion">ISA 만기 전환금액 <span class="hint">만기일부터 60일 이내 연금계좌 납입 · 원</span></label>
+    <input id="isaConversion" class="money" type="text" inputmode="numeric" value="0" placeholder="없으면 0">
+    <p class="note" style="margin:-6px 0 14px">ISA 계약기간이 만료된 날부터 60일 이내에 잔액을 연금계좌로 옮기면 옮긴 금액의 10%(최대 300만원)가 기본 한도와 별도로 추가 인정됩니다. 옮긴 해에만 적용됩니다.</p>
+
+    <label for="remainingTax">이 공제 전 낼 소득세 (선택) <span class="hint">산출세액 · 원</span></label>
+    <input id="remainingTax" class="money" type="text" inputmode="numeric" value="" placeholder="비우면 한도 미적용">
+    <p class="note" style="margin:-6px 0 14px">다른 세액공제까지 적용하고 남은 산출세액을 넣으면 그 금액까지만 공제합니다(소득세법 제61조). 비워 두면 계산상 공제액 전액을 반영합니다.</p>
+    <p class="flash" id="flash"></p>
+  </div>
+
+  <div class="card">
+    <h2>계산 결과</h2>
+    <div class="res">
+      <div class="big">
+        <span id="resLabel">총 절세액 (소득세 + 지방소득세)</span>
+        <strong id="resSaving">0원</strong>
+        <b class="judge" id="resJudge">-</b>
+      </div>
+      <div class="row"><span>적용 공제율</span><strong id="rRate">-</strong></div>
+      <div class="row"><span>연금저축 공제 대상</span><strong id="rPension">-</strong></div>
+      <div class="row"><span>IRP·DC 공제 대상</span><strong id="rIrp">-</strong></div>
+      <div class="row" id="rIsaRow"><span>ISA 전환 추가 인정</span><strong id="rIsa">-</strong></div>
+      <div class="row total"><span>공제 대상 납입액 합계</span><strong id="rTotal">-</strong></div>
+      <div class="sep"></div>
+      <div class="row plus"><span>소득세 세액공제</span><strong id="rCredit">-</strong></div>
+      <div class="row plus"><span>+ 지방소득세 감소 (10%)</span><strong id="rLocal">-</strong></div>
+      <div class="row total"><span>총 절세액</span><strong id="rSaving">-</strong></div>
+      <div class="sep"></div>
+      <div class="row" id="rRoomRow"><span>합산 한도까지 더 넣을 금액</span><strong id="rRoom">-</strong></div>
+      <div class="row minus" id="rExcessRow"><span>공제에서 빠지는 납입액</span><strong id="rExcess">-</strong></div>
+    </div>
+    <div class="tip" id="saveTip"></div>
+  </div>
+
+  <div class="card">
+    <h2>세액공제 계산 순서</h2>
+    <ul class="req">
+      <li><b>공제율 정하기</b> — 근로소득만 있으면 총급여액 5,500만원 이하 15%·초과 12%, 근로 외 종합소득이 있으면 종합소득금액 4,500만원 이하 15%·초과 12%. 지방소득세 10%를 더하면 16.5%·13.2%입니다.</li>
+      <li><b>기본 한도 적용</b> — 연금저축계좌 납입액은 연 600만원까지, 연금저축 600만원 이내 금액과 퇴직연금계좌(IRP·DC 본인 추가납입) 납입액을 합쳐 연 900만원까지 인정합니다.</li>
+      <li><b>ISA 만기 전환 추가 한도</b> — ISA 만기일부터 60일 이내에 옮긴 전환금액의 10%(최대 300만원)를 기본 한도와 별도로 더합니다. 그해 최대 1,200만원까지 공제 대상입니다.</li>
+      <li><b>세액공제액</b> — 공제 대상 납입액 × 공제율. 산출세액을 넘으면 초과분은 공제되지 않습니다(제61조).</li>
+      <li><b>총 절세액</b> — 소득세 세액공제 + 그 10%에 해당하는 지방소득세 감소분</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>연금저축·IRP 세액공제 한도와 공제율</h2>
+    <table>
+      <thead><tr><th>구분</th><th class="sm">한도 · 세율</th></tr></thead>
+      <tbody>
+        <tr><td>연금저축계좌 공제 대상</td><td class="sm">연 600만원</td></tr>
+        <tr><td>연금저축 + 퇴직연금계좌 합산</td><td class="sm">연 900만원</td></tr>
+        <tr><td>ISA 만기 전환 추가 한도</td><td class="sm">전환금액의 10% · 최대 300만원</td></tr>
+        <tr><td>연금계좌 연간 납입한도</td><td class="sm">1,800만원 + ISA 전환금액</td></tr>
+        <tr><td>공제율 · 총급여 5,500만원 이하<br>(종합소득금액 4,500만원 이하)</td><td class="sm">15% (지방세 포함 16.5%)</td></tr>
+        <tr><td>공제율 · 기준 초과</td><td class="sm">12% (지방세 포함 13.2%)</td></tr>
+        <tr><td>900만원 채울 때 최대 절세</td><td class="sm">135만원(16.5% → 148만 5,000원)<br>108만원(13.2% → 118만 8,000원)</td></tr>
+        <tr><td>ISA 전환 300만원 추가 시</td><td class="sm">+45만원(16.5% → +49만 5,000원)<br>+36만원(13.2% → +39만 6,000원)</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:10px">소득세법(시행 2026. 1. 1., 법률 제21221호) 제59조의3, 시행령(시행 2026. 12. 3.) 제40조의2. 세액공제액은 산출세액을 한도로 합니다(제61조).</p>
+  </div>
+
+  <div class="card">
+    <h2>납입 조합별 세액공제 (기본 한도 900만원 기준)</h2>
+    <table>
+      <thead><tr><th>연금저축</th><th>IRP·DC</th><th>공제 대상</th><th class="sm">15%</th><th class="sm">12%</th></tr></thead>
+      <tbody>
+        <tr><td>300만원</td><td>0원</td><td>300만원</td><td class="sm">45만원</td><td class="sm">36만원</td></tr>
+        <tr><td>600만원</td><td>0원</td><td>600만원</td><td class="sm">90만원</td><td class="sm">72만원</td></tr>
+        <tr><td>900만원</td><td>0원</td><td>600만원 <span class="hint">300만원 초과</span></td><td class="sm">90만원</td><td class="sm">72만원</td></tr>
+        <tr><td>600만원</td><td>300만원</td><td>900만원</td><td class="sm">135만원</td><td class="sm">108만원</td></tr>
+        <tr><td>300만원</td><td>600만원</td><td>900만원</td><td class="sm">135만원</td><td class="sm">108만원</td></tr>
+        <tr><td>0원</td><td>900만원</td><td>900만원</td><td class="sm">135만원</td><td class="sm">108만원</td></tr>
+        <tr><td>600만원</td><td>600만원</td><td>900만원 <span class="hint">300만원 초과</span></td><td class="sm">135만원</td><td class="sm">108만원</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:10px">표의 세액공제액은 소득세만 표시했고, 지방소득세 10%를 더하면 1.1배(135만원 → 148만 5,000원, 108만원 → 118만 8,000원)가 됩니다. 연금저축에만 넣으면 600만원을 넘는 금액은 공제 대상에서 빠지므로, 900만원을 채우려면 300만원 이상을 IRP·DC로 나눠 넣어야 합니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>ISA 만기 전환 추가 세액공제</h2>
+    <table>
+      <thead><tr><th>옮긴 금액</th><th>추가 한도</th><th class="sm">16.5% 절세</th><th class="sm">13.2% 절세</th></tr></thead>
+      <tbody>
+        <tr><td>1,000만원</td><td>100만원</td><td class="sm">16만 5,000원</td><td class="sm">13만 2,000원</td></tr>
+        <tr><td>2,000만원</td><td>200만원</td><td class="sm">33만원</td><td class="sm">26만 4,000원</td></tr>
+        <tr><td>3,000만원</td><td>300만원</td><td class="sm">49만 5,000원</td><td class="sm">39만 6,000원</td></tr>
+        <tr><td>5,000만원</td><td>300만원</td><td class="sm">49만 5,000원</td><td class="sm">39만 6,000원</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:10px">기본 한도 900만원을 이미 채운 사람이 추가 한도를 모두 쓸 때의 계산입니다. ISA 의무가입기간 <b>3년</b>을 채워 계약이 만료된 날부터 <b>60일 이내</b>(시행령 제118조의2제3항)에 잔액의 전부 또는 일부를 연금저축·IRP로 옮겨야 합니다. 추가 한도는 옮긴 해에만 적용되고, 두 과세기간에 걸쳐 나눠 옮기면 합산 300만원까지입니다. 3년 전 중도해지는 대상이 아닙니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>2027년 청년 퇴직연금 세액공제 15%</h2>
+    <div class="note">
+      <ul>
+        <li>2026년 12월 2일 국회 본회의를 통과한 소득세법 일부개정법률안(대안, 의안 2223414)은 2027년 1월 1일 이후 <b>퇴직연금계좌(IRP·DC형)에 납입하는 금액</b>의 세액공제율을 소득 수준과 관계없이 <b>15%</b>로 올립니다(제59조의3제1항, 부칙 제10조제1항). 2026년 12월 19일 기준 <b>공포 전</b>입니다.</li>
+        <li>대상은 대통령령으로 정하는 청년이며, 정부안은 만 15~34세에 군복무기간(최대 6년)을 더한 범위를 제시했습니다. 시행령에서 확정됩니다.</li>
+        <li>15%가 오르는 칸은 <b>퇴직연금계좌 납입액</b>뿐입니다. <b>연금저축계좌</b>는 청년이라도 종전 공제율(15% 또는 12%) 그대로이고, 한도(연금저축 600만원·합산 900만원)도 그대로입니다.</li>
+        <li>예: 총급여 6,000만원 청년이 IRP에 300만원을 넣으면 36만원(12%)이 아니라 45만원(15%)이 공제됩니다. 2027년 귀속분부터 적용합니다.</li>
+        <li>같은 개정으로 2027년 1월 1일 이후 연금계좌에 납입하는 분부터는 생산적금융 ISA의 연금계좌 전환금액도 추가 한도(전환금액의 10%, 최대 300만원) 산정에 포함됩니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>연금을 받을 때 세금</h2>
+    <div class="note">
+      <ul>
+        <li><b>연금수령 요건</b>: 만 55세 이후에 연금수령 개시를 신청하고, 가입일부터 5년이 지난 뒤 <b>연금수령한도</b> 안에서 인출해야 합니다(시행령 제40조의2제3항).</li>
+        <li><b>연금수령한도</b> = 연금계좌 평가액 ÷ (11 − 연금수령연차) × 120%. 연금수령연차가 11년 이상이면 한도 없이 연금으로 인정됩니다.</li>
+        <li><b>연금소득세율</b>(지방소득세 포함): 70세 미만 5.5% · 70~79세 4.4% · 80세 이상 3.3%.</li>
+        <li><b>연 1,500만원 초과</b>: 공적연금을 뺀 사적연금소득 합계가 연 1,500만원을 넘으면 16.5% 분리과세와 종합과세 중 유리한 쪽을 고릅니다(2024. 1. 1. 이후 수령분부터).</li>
+        <li><b>연금 외 수령(중도해지)</b>: 세액공제 받은 납입액과 운용수익에 기타소득세 16.5%가 부과됩니다. 다만 질병·요양, 천재지변 등 부득이한 사유로 인출하면 연금소득세율(3.3~5.5%)이 적용되고, 사유가 확인된 날부터 6개월 이내에 증빙을 금융회사에 제출해야 합니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2026년 12월 31일 전에 낼까요?</h2>
+    <div class="note">
+      <ul>
+        <li>2026년 귀속 세액공제는 <b>2026년 12월 31일까지 납입한 금액</b>이 대상입니다. 2027년 1월 1일 이후 납입분은 2027년 귀속으로 넘어갑니다.</li>
+        <li>2027년부터 청년의 퇴직연금 세액공제율이 15%로 오르므로, 총급여 5,500만원을 넘는 청년이라면 2026년 IRP 납입분은 12%, 2027년 납입분은 15%입니다. 한도를 채울 돈이 있다면 12월에 2026년 몫을, 1월에 2027년 몫을 넣으면 두 해 한도를 모두 쓸 수 있습니다.</li>
+        <li>연금저축은 청년 특례 대상이 아니므로 납입 시점에 따른 공제율 차이가 없습니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>계산 기준</h2>
+    <div class="note">
+      <ul>
+        <li><b>법정 근거</b>: 「소득세법」(시행 2026. 1. 1., 법률 제21221호) 제59조의3(연금계좌세액공제), 제61조(세액공제의 한도), 같은 법 시행령(시행 2026. 12. 3., 대통령령 제36878호) 제40조의2(연금계좌 등 — 연간 1,800만원 납입한도, 연금수령 요건), 제118조의2(ISA 만기 후 60일 이내 전환), 제118조의3(한도 초과 납입금의 납입연도 전환), 「조세특례제한법」 제91조의18(ISA), 「지방세법」 제103조의3(개인지방소득세 10%).</li>
+        <li><b>공제 한도</b>: 연금저축계좌 납입액 연 600만원, 연금저축(600만원 이내)과 퇴직연금계좌 납입액 합산 연 900만원(제59조의3제1항 단서).</li>
+        <li><b>공제율</b>: 종합소득금액 4,500만원 이하(근로소득만 있으면 총급여액 5,500만원 이하) 15%, 그 밖 12%(같은 항).</li>
+        <li><b>ISA 전환</b>: 전환금액의 10%와 300만원 중 적은 금액을 기본 한도와 별도로 추가(제59조의3제4항). ISA 계약기간 만료일부터 60일 이내 납입분(시행령 제118조의2제3항).</li>
+        <li><b>2027년 개정(공포 전)</b>: 청년 퇴직연금계좌 납입액 소득 무관 15%(2027. 1. 1. 이후 납입분), 생산적금융 ISA 전환금액 추가 한도 포함. 2026년 12월 2일 국회 통과.</li>
+        <li><b>반영하지 않은 것</b>: 납입연도 전환 특례(시행령 제118조의3), 주택 다운사이징 차액·부동산 양도차액 추가 납입(시행령 제40조의2제2항1호다·라목), 생산적금융 ISA 전환금액 추가 한도(2027년), ISA 전환금액에 대한 2027년 청년 15% 적용 여부(시행령 확인 필요), 다른 세액공제·감면과의 상호 한도, 중도해지·수령 시점별 과세.</li>
+      </ul>
+    </div>
+    <div class="tip">참고용 추정치입니다. 실제 세액공제액은 산출세액, 다른 세액공제, 비과세 소득 포함 여부, 계좌 유형과 납입 시점에 따라 달라지므로 연말정산 전에 국세청 홈택스나 금융회사·세무사에서 확인하세요.</div>
+  </div>
+
+  <div class="card">
+    <h2>자주 묻는 질문</h2>
+    <details class="faq"><summary>연금저축·IRP 세액공제 한도는 얼마인가요?</summary><p>연금저축계좌는 연 600만원, 연금저축계좌와 퇴직연금계좌(IRP·DC형 본인 추가납입)를 합하면 연 900만원까지 세액공제 대상입니다(소득세법 제59조의3제1항). ISA 계약이 만기된 뒤 60일 이내에 잔액을 연금계좌로 옮기면 옮긴 금액의 10%(최대 300만원)를 기본 한도와 별도로 더 인정받아 그해 최대 1,200만원까지 공제 대상이 됩니다. 연금계좌 자체의 연간 납입한도는 1,800만원(+ISA 전환금액)입니다(같은 법 시행령 제40조의2).</p></details>
+    <details class="faq"><summary>연금저축·IRP 세액공제율은 어떻게 되나요?</summary><p>근로소득만 있으면 총급여액 5,500만원 이하 15%, 초과 12%이고, 근로 외 종합소득이 있으면 종합소득금액 4,500만원 이하 15%, 초과 12%입니다(소득세법 제59조의3제1항). 지방소득세 10%까지 반영하면 실제 절세율은 16.5%와 13.2%입니다. 900만원을 채우면 최대 135만원(지방세 포함 148만 5,000원) 또는 108만원(지방세 포함 118만 8,000원)이 줄어듭니다.</p></details>
+    <details class="faq"><summary>연금저축에만 900만원을 넣으면 어떻게 되나요?</summary><p>연금저축계좌는 연 600만원까지만 공제 대상입니다. 900만원을 넣으면 300만원은 공제 대상에서 빠지고 600만원만 인정됩니다. 900만원 전부를 공제받으려면 300만원 이상을 IRP나 DC형 퇴직연금에 추가 납입해야 하고, IRP만으로 900만원을 넣어도 전액 인정됩니다.</p></details>
+    <details class="faq"><summary>ISA 만기 자금을 연금계좌로 옮기면 추가 공제되나요?</summary><p>ISA 계약기간이 만료된 날부터 60일 이내에 잔액의 전부 또는 일부를 연금계좌로 납입하면 전환금액의 10%와 300만원 중 적은 금액을 기본 한도에 더해 줍니다(소득세법 제59조의3제3항·제4항, 시행령 제118조의2제3항). 예를 들어 3,000만원을 옮기면 300만원이 추가 한도가 되어 그해 최대 1,200만원까지 공제 대상이 됩니다. 추가 한도는 옮긴 해에만 적용되고, 두 과세기간에 걸쳐 나눠 옮기면 합쳐서 300만원이 한도입니다.</p></details>
+    <details class="faq"><summary>2027년부터 청년은 세액공제율이 달라지나요?</summary><p>2026년 12월 2일 국회 본회의를 통과한 소득세법 개정안(2026년 12월 19일 기준 공포 전)에 따라 2027년 1월 1일 이후 퇴직연금계좌(IRP·DC)에 납입하는 금액은 소득 수준과 관계없이 15%를 적용합니다. 대상은 대통령령으로 정하는 청년으로, 정부안은 만 15~34세에 군복무기간(최대 6년)을 더한 범위입니다. 연금저축계좌 납입액은 청년이라도 종전 공제율(15% 또는 12%) 그대로이고, 2026년 귀속분에는 적용되지 않습니다.</p></details>
+    <details class="faq"><summary>세액공제를 모두 받지 못하는 경우가 있나요?</summary><p>세액공제는 산출세액에서 빼는 방식이라 세액공제액이 산출세액을 넘으면 초과분은 공제되지 않습니다(소득세법 제61조). 이 계산기의 이 공제 전 낼 소득세 칸에 남은 산출세액을 넣으면 한도가 반영됩니다. 한도 초과로 공제받지 못한 납입금은 연금계좌취급자에게 납입연도 전환을 신청해 다음 과세기간 납입액으로 돌릴 수 있는 특례가 있습니다(시행령 제118조의3).</p></details>
+    <details class="faq"><summary>연금을 받을 때 세금은 얼마인가요?</summary><p>만 55세 이후이고 가입일로부터 5년이 지난 뒤 연금수령한도(연금계좌 평가액 ÷ (11 − 연금수령연차) × 120%) 안에서 받으면 연금소득세율(지방소득세 포함, 70세 미만 5.5%·70~79세 4.4%·80세 이상 3.3%)이 적용됩니다. 공적연금을 뺀 사적연금소득이 연 1,500만원을 넘으면 16.5% 분리과세와 종합과세 중 유리한 쪽을 고를 수 있습니다. 요건을 갖추지 않고 중도에 빼면 세액공제 받은 납입액과 운용수익에 기타소득세 16.5%가 붙습니다.</p></details>
+    <details class="faq"><summary>12월 31일까지 넣어야 하나요?</summary><p>2026년 귀속 세액공제는 2026년 12월 31일까지 납입한 금액이 대상이고, 2027년 1월 1일 이후 납입분은 2027년 귀속으로 넘어갑니다. 연말정산 때는 금융회사가 국세청에 제출한 연금납입확인서로 공제를 신청합니다.</p></details>
+    <details class="faq"><summary>이 계산기에 반영하지 않은 것은 무엇인가요?</summary><p>납입연도 전환 특례(시행령 제118조의3), 60세 이상 1주택 가구의 주택 다운사이징 차액·기초연금수급자의 부동산 양도차액 추가 납입, 2027년 생산적금융 ISA 전환금액(10% 추가 한도), ISA 전환금액에 대한 2027년 청년 15% 적용 여부(시행령 확인 필요), 다른 세액공제·감면과의 상호 한도, 중도해지와 연금 수령 시점별 과세는 반영하지 않았습니다. 실제 금액은 국세청 홈택스나 금융회사·세무사에서 확인하세요.</p></details>
+  </div>
+
+  <div class="card">
+    <h2>함께 보면 좋은 계산기</h2>
+    <div class="more">
+      <a href="/tools/year-end-tax-calc/">연말정산 환급액 · 세액공제 계산기<span>총급여와 카드·월세·의료비·교육비까지 반영한 예상 환급액을 계산합니다.</span></a>
+      <a href="/tools/salary-calc/">연봉 실수령액 계산기<span>4대보험과 근로소득세를 뺀 월·연 실수령액을 계산합니다.</span></a>
+      <a href="/tools/yellow-umbrella-calc/">노란우산 소득공제 계산기<span>사업소득금액 구간별 한도 600·500·400·200만원으로 절세액을 계산합니다.</span></a>
+      <a href="/tools/freelancer-tax-calc/">프리랜서 3.3% 실수령액 · 종합소득세 계산기<span>종합소득금액 4,500만원 기준 공제율을 확인할 때 함께 봅니다.</span></a>
+      <a href="/tools/savings-goal-calc/">목돈 만들기 · 목표 금액 달성 기간 계산기<span>목표 금액과 월 저축액으로 달성 기간을 계산합니다.</span></a>
+    </div>
+  </div>
+
+  <section class="picks" aria-labelledby="picks-h">
+    <h2 id="picks-h">함께 쓰면 좋은 도구·템플릿</h2>
+    <p class="lead">연말정산·저축 계획을 기록할 때 쓸 수 있는 엑셀·PDF 템플릿입니다. 직접 만든 상품으로 검로드에서 내려받습니다(영문판).</p>
+    <div class="list">
+      <a class="pick" href="https://jwhisper83.gumroad.com/l/2027-budget-planner-savings-challenge" target="_blank" rel="sponsored noopener">
+        <strong>2027 가계부 · 저축 챌린지 (PDF·엑셀)</strong>
+        <span>연간 예산을 한 번 정하고 12번 점검하는 가계부와 저축 챌린지 표 · 영문판 Lite $7부터</span>
+      </a>
+      <a class="pick" href="https://jwhisper83.gumroad.com/l/edgebook-trading-journal" target="_blank" rel="sponsored noopener">
+        <strong>EdgeBook 매매일지 · 성과 대시보드 (엑셀·구글시트)</strong>
+        <span>매매 기록에서 승률·손익비·기대값을 자동 집계하는 트레이딩 저널 · 영문판 $15부터</span>
+      </a>
+    </div>
+    <p class="coupang">생활용품 추천 목록은 <a href="/links.html">꿀템 링크 모음</a>에서 봅니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+
+  <footer class="sitefoot">
+    <div class="fl">
+      <a href="/">전체 계산기</a>
+      <a href="/about.html">서비스 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/contact.html">문의하기</a>
+    </div>
+    <p class="note">모든 계산 결과는 참고용 추정치이며 법적 효력이 없습니다. 실제 세액공제액은 산출세액, 다른 세액공제, 계좌 유형과 납입 시점에 따라 달라집니다. 연말정산 전 국세청 홈택스나 금융회사·세무사에서 확인하세요.</p>
+    <div class="cr">© 2026 생활·재테크 미니 툴 모음</div>
+  </footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+function group(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+const won = n => group(n) + "원";
+function moneyVal(id) {
+  const digits = String($(id).value).replace(/[^\d]/g, "");
+  return digits ? Number(digits) : 0;
+}
+
+/*CALC-CORE-START*/
+// 소득세법(시행 2026. 1. 1., 법률 제21221호) 제59조의3·제61조, 같은 법 시행령(시행 2026. 12. 3.) 제40조의2·제118조의2·제118조의3, 조세특례제한법 제91조의18
+const PENSION_CAP = 6000000;      // 연금저축계좌 공제 대상 한도 연 600만원 (제59조의3① 단서)
+const TOTAL_CAP = 9000000;        // 연금저축 + 퇴직연금계좌 합산 한도 연 900만원 (같은 조 단서)
+const ISA_CONVERT_RATE = 10;      // ISA 만기 전환금액의 10% (제59조의3④)
+const ISA_ADD_CAP = 3000000;      // ISA 전환 추가 한도 최대 300만원
+const ANNUAL_PAY_CAP = 18000000;  // 연금계좌 연간 납입한도 1,800만원 (시행령 제40조의2②1가)
+const RATE_LOW_PCT = 15;          // 종합소득금액 4,500만원(근로만 있으면 총급여 5,500만원) 이하
+const RATE_HIGH_PCT = 12;
+const YOUTH_RATE_PCT = 15;        // 2027. 1. 1. 이후 청년 퇴직연금계좌 납입분 (2026. 12. 2. 국회 통과, 공포 전)
+const LOCAL_TAX_PCT = 10;         // 소득세의 10% (지방세법 제103조의3)
+
+function computePensionCredit(input) {
+  const income = Math.max(0, Math.round(Number(input.income) || 0));
+  const incomeType = input.incomeType === "other" ? "other" : "worker";
+  const taxYear = Number(input.taxYear) === 2027 ? 2027 : 2026;
+  const isYouth = taxYear === 2027 && !!input.isYouth;
+  const pension = Math.max(0, Math.round(Number(input.pension) || 0));
+  const irp = Math.max(0, Math.round(Number(input.irp) || 0));
+  const conversion = Math.max(0, Math.round(Number(input.isaConversion) || 0));
+  const remainingTaxInput = Math.round(Number(input.remainingTax) || 0);
+  const remainingTax = remainingTaxInput > 0 ? remainingTaxInput : 0;
+
+  const threshold = incomeType === "worker" ? 55000000 : 45000000;
+  const lowIncome = income <= threshold;                  // income 0은 15% 구간으로 안내 (flash 경고)
+  const baseRatePct = lowIncome ? RATE_LOW_PCT : RATE_HIGH_PCT;
+  const youthRatePct = isYouth ? YOUTH_RATE_PCT : baseRatePct;   // 2027년 청년 퇴직연금계좌에만 15%
+
+  // 1) 기본 한도: 연금저축 600만원, 연금저축 + 퇴직연금 합산 900만원 (제59조의3① 단서)
+  const pensionRecognized = Math.min(pension, PENSION_CAP);
+  const irpRecognized = Math.min(irp, Math.max(0, TOTAL_CAP - pensionRecognized));
+  const baseRecognized = pensionRecognized + irpRecognized;
+  const pensionExcess = Math.max(0, pension - PENSION_CAP);
+  const totalExcess = Math.max(0, pensionRecognized + irp - TOTAL_CAP);
+
+  // 2) ISA 만기 전환 추가 한도: 전환금액의 10%, 최대 300만원 (제59조의3③④, 기본 한도와 별도)
+  const isaAddCap = Math.min(Math.floor(conversion * ISA_CONVERT_RATE / 100), ISA_ADD_CAP);
+  const isaRecognized = Math.min(conversion, isaAddCap);
+  const isaUnused = conversion - isaRecognized;
+  const recognizedTotal = baseRecognized + isaRecognized;
+
+  // 3) 세액공제액: 소득세 = 납입액 × 공제율, 지방소득세 감소 = 소득세의 10%
+  const pensionCredit = Math.floor(pensionRecognized * baseRatePct / 100);
+  const irpCredit = Math.floor(irpRecognized * youthRatePct / 100);
+  const isaCredit = Math.floor(isaRecognized * baseRatePct / 100);
+  const creditBeforeCap = pensionCredit + irpCredit + isaCredit;
+  const creditApplied = remainingTax > 0 ? Math.min(creditBeforeCap, remainingTax) : creditBeforeCap;
+  const creditCapped = remainingTax > 0 && creditBeforeCap > remainingTax;
+  const localTax = Math.floor(creditApplied * LOCAL_TAX_PCT / 100);
+  const totalSaving = creditApplied + localTax;
+
+  // 4) 합산 한도 900만원까지 더 넣을 금액과 추가 절세액
+  const baseRemaining = Math.max(0, TOTAL_CAP - baseRecognized);
+  const pensionRoom = Math.min(Math.max(0, PENSION_CAP - pensionRecognized), baseRemaining);
+  const irpRoom = baseRemaining - pensionRoom;
+  const roomCreditRaw = Math.floor(pensionRoom * baseRatePct / 100) + Math.floor(irpRoom * youthRatePct / 100);
+  const roomCredit = remainingTax > 0 ? Math.min(roomCreditRaw, Math.max(0, remainingTax - creditApplied)) : roomCreditRaw;
+  const roomLocal = Math.floor(roomCredit * LOCAL_TAX_PCT / 100);
+  const roomSaving = roomCredit + roomLocal;
+
+  // 5) 공제에서 빠지는 납입액과 연간 납입한도 초과분
+  const excessTotal = pensionExcess + totalExcess + isaUnused;
+  const annualExcess = Math.max(0, pension + irp - ANNUAL_PAY_CAP);
+
+  return {
+    income: income, incomeType: incomeType, taxYear: taxYear, isYouth: isYouth,
+    threshold: threshold, lowIncome: lowIncome, baseRatePct: baseRatePct, youthRatePct: youthRatePct,
+    pension: pension, irp: irp, conversion: conversion, remainingTax: remainingTax,
+    pensionRecognized: pensionRecognized, irpRecognized: irpRecognized, baseRecognized: baseRecognized,
+    pensionExcess: pensionExcess, totalExcess: totalExcess,
+    isaAddCap: isaAddCap, isaRecognized: isaRecognized, isaUnused: isaUnused,
+    recognizedTotal: recognizedTotal,
+    pensionCredit: pensionCredit, irpCredit: irpCredit, isaCredit: isaCredit,
+    creditBeforeCap: creditBeforeCap, creditApplied: creditApplied, creditCapped: creditCapped,
+    localTax: localTax, totalSaving: totalSaving,
+    baseRemaining: baseRemaining, pensionRoom: pensionRoom, irpRoom: irpRoom,
+    roomCreditRaw: roomCreditRaw, roomCredit: roomCredit, roomLocal: roomLocal, roomSaving: roomSaving,
+    excessTotal: excessTotal, annualExcess: annualExcess
+  };
+}
+/*CALC-CORE-END*/
+
+function readInputs() {
+  return {
+    incomeType: $("incomeType").value,
+    income: moneyVal("income"),
+    taxYear: $("taxYear").value,
+    isYouth: $("isYouth").checked,
+    pension: moneyVal("pension"),
+    irp: moneyVal("irp"),
+    isaConversion: moneyVal("isaConversion"),
+    remainingTax: moneyVal("remainingTax")
+  };
+}
+
+function render() {
+  const input = readInputs();
+  const r = computePensionCredit(input);
+
+  // 소득 구분·귀속 연도에 따른 입력 화면 전환
+  const isWorker = r.incomeType === "worker";
+  $("incomeLabel").textContent = isWorker ? "총급여액" : "종합소득금액";
+  $("incomeNote").textContent = isWorker
+    ? "근로소득만 있으면 비과세 근로소득을 뺀 총급여액 5,500만원 이하가 15%, 초과가 12%입니다."
+    : "근로 외 종합소득이 있으면 합산하는 종합소득금액 4,500만원 이하가 15%, 초과가 12%입니다.";
+  $("youthWrap").style.display = r.taxYear === 2027 ? "" : "none";
+
+  $("resSaving").textContent = won(r.totalSaving);
+  $("resSaving").className = r.recognizedTotal <= 0 ? "warn" : "";
+
+  const lowText = r.baseRatePct === 15 ? "16.5%" : "13.2%";
+  if (r.isYouth && !r.lowIncome) {
+    $("rRate").textContent = "IRP·DC 15% (청년) / 연금저축·ISA 12% · 지방세 포함 16.5% / 13.2%";
+  } else {
+    $("rRate").textContent = r.baseRatePct + "% (지방소득세 포함 " + lowText + ")";
+  }
+
+  $("rPension").textContent = won(r.pensionRecognized);
+  $("rIrp").textContent = won(r.irpRecognized);
+  if (r.conversion > 0) {
+    $("rIsaRow").style.display = "";
+    $("rIsa").textContent = won(r.isaRecognized) + " (전환 " + group(r.conversion) + "원의 10% · 한도 300만원)";
+  } else {
+    $("rIsaRow").style.display = "none";
+  }
+  $("rTotal").textContent = won(r.recognizedTotal);
+  $("rCredit").textContent = won(r.creditApplied);
+  $("rLocal").textContent = won(r.localTax);
+  $("rSaving").textContent = won(r.totalSaving);
+
+  if (r.baseRemaining > 0) {
+    $("rRoomRow").style.display = "";
+    const roomParts = [];
+    if (r.pensionRoom > 0) roomParts.push("연금저축 " + group(r.pensionRoom));
+    if (r.irpRoom > 0) roomParts.push("IRP " + group(r.irpRoom));
+    $("rRoom").textContent = won(r.baseRemaining) + " (" + roomParts.join(" · ") + ")";
+  } else {
+    $("rRoomRow").style.display = "";
+    $("rRoom").textContent = "0원 (한도 충족)";
+  }
+  if (r.excessTotal > 0) {
+    $("rExcessRow").style.display = "";
+    $("rExcess").textContent = "- " + won(r.excessTotal);
+  } else {
+    $("rExcessRow").style.display = "none";
+  }
+
+  let judge = "-", judgeWarn = false;
+  if (r.recognizedTotal <= 0) {
+    judge = "납입액을 입력하세요"; judgeWarn = true;
+  } else if (r.creditCapped) {
+    judge = "산출세액 한도 적용 · 공제대상 " + group(r.recognizedTotal) + "원";
+    judgeWarn = true;
+  } else {
+    judge = (r.isYouth && !r.lowIncome ? "청년 IRP 15%·연금저축 12%" : "공제율 " + r.baseRatePct + "%")
+      + " · " + group(r.recognizedTotal) + "원" + (r.isaRecognized > 0 ? " (ISA 포함)" : "");
+  }
+  $("resJudge").textContent = judge;
+  $("resJudge").className = "judge" + (judgeWarn ? " warn" : "");
+
+  const tips = [];
+  if (r.income <= 0) {
+    tips.push("총급여(또는 종합소득금액)를 입력하면 공제율이 확정됩니다. 지금은 15% 구간으로 계산했습니다.");
+  }
+  if (r.recognizedTotal <= 0) {
+    tips.push("연금저축·IRP·DC 납입액을 입력하면 세액공제액이 바로 계산됩니다.");
+  } else {
+    const parts = [];
+    if (r.pensionRecognized > 0) parts.push("연금저축 " + group(r.pensionRecognized) + "원");
+    if (r.irpRecognized > 0) parts.push("IRP·DC " + group(r.irpRecognized) + "원");
+    if (r.isaRecognized > 0) parts.push("ISA 전환 " + group(r.isaRecognized) + "원");
+    tips.push(parts.length > 1
+      ? parts.join(" + ") + " = " + won(r.recognizedTotal) + "이 공제 대상입니다."
+      : parts[0] + "이 공제 대상입니다.");
+    if (r.creditCapped) {
+      tips.push("계산상 세액공제액 " + won(r.creditBeforeCap) + "이 남은 산출세액 " + won(r.remainingTax) + "보다 커서 그 금액까지만 반영했습니다(소득세법 제61조).");
+    }
+    if (r.baseRemaining > 0) {
+      const roomText = [];
+      if (r.pensionRoom > 0) roomText.push("연금저축에 " + won(r.pensionRoom));
+      if (r.irpRoom > 0) roomText.push("IRP·DC에 " + won(r.irpRoom));
+      tips.push("합산 한도 900만원까지 " + roomText.join(", ") + "을 더 넣으면 소득세 " + won(r.roomCredit) + "(지방세 포함 " + won(r.roomSaving) + ")을 더 아낄 수 있습니다.");
+    } else {
+      tips.push("기본 한도 900만원을 모두 채웠습니다.");
+    }
+    if (r.pensionExcess > 0) {
+      tips.push("연금저축은 연 600만원까지만 공제되어 초과 " + won(r.pensionExcess) + "은 공제 대상에서 빠졌습니다. IRP·DC로 나눠 넣거나 납입연도 전환 특례(시행령 제118조의3)를 금융회사에 문의하세요.");
+    }
+    if (r.totalExcess > 0) {
+      tips.push("연금저축+퇴직연금 합산 900만원을 넘는 " + won(r.totalExcess) + "은 공제 대상에서 빠졌습니다.");
+    }
+    if (r.conversion > 0) {
+      if (r.isaRecognized > 0) {
+        tips.push("ISA 전환금액 " + won(r.conversion) + "의 10% → 추가 한도 " + won(r.isaAddCap) + " 중 " + won(r.isaRecognized) + "을 인정받았습니다(기본 한도와 별도, 최대 300만원). 60일 이내 납입과 만기 조건을 확인하세요.");
+      }
+    } else {
+      tips.push("ISA 만기자금을 만기일부터 60일 이내 연금계좌로 옮기면 전환금액의 10%(최대 300만원)를 추가로 공제받을 수 있습니다.");
+    }
+    if (r.isYouth && !r.lowIncome) {
+      tips.push("2027년 청년 특례는 퇴직연금계좌(IRP·DC) 납입액에만 15%를 적용하고 연금저축·ISA 전환금액은 12%를 적용했습니다.");
+    }
+    tips.push("2026년 귀속은 2026년 12월 31일까지 납입한 금액이 공제 대상입니다.");
+  }
+  $("saveTip").textContent = tips.join(" ");
+
+  const flash = [];
+  if (r.income <= 0) flash.push("총급여(또는 종합소득금액)를 입력하면 공제율이 확정됩니다. 지금은 15% 구간으로 계산했습니다.");
+  if (r.annualExcess > 0) flash.push("연금계좌 연간 납입한도는 1,800만원(+ISA 전환금액)입니다. 연금저축·IRP 납입액이 한도를 " + won(r.annualExcess) + " 넘었습니다(시행령 제40조의2).");
+  $("flash").textContent = flash.join(" ");
+}
+
+document.querySelectorAll("input.money").forEach(el => {
+  el.addEventListener("input", () => {
+    const digits = el.value.replace(/[^\d]/g, "");
+    el.value = digits ? group(Number(digits)) : "";
+    render();
+  });
+});
+["incomeType", "taxYear", "isYouth"].forEach(id => $(id).addEventListener("change", render));
+render();
+</script>
+</body>
+</html>
