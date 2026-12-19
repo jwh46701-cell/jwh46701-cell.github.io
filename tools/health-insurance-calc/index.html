@@ -642,7 +642,7 @@ function render() {
       tips.push("보수월액을 입력하면 건강보험료와 근로자 본인 부담액이 계산됩니다.");
     } else {
       tips.push("보수월액 " + won(r.salary) + " × " + r.healthPct + "% = 건강보험료 " + won(r.empHealthTotal) + "(사용자+가입자)이고, 근로자 본인 부담은 그 절반인 " + won(r.empHealth) + "입니다.");
-      tips.push("장기요양보험료는 건강보험료 × " + r.ltcRatioPct + "% = " + won(r.empLtcTotal) + "이고, 근로자 본인 부담은 " + won(r.empLtc) + "입니다.");
+      tips.push("장기요양보험료는 건강보험료 × " + r.ltcRatioPct.toFixed(2) + "% = " + won(r.empLtcTotal) + "이고, 근로자 본인 부담은 " + won(r.empLtc) + "입니다.");
       tips.push("월 급여에서 건강보험·장기요양으로 빠지는 금액은 " + won(r.empMonth) + ", 12개월로는 " + won(r.empYear) + "입니다.");
       if (r.empMaxApplied) tips.push("보수월액보험료가 상한 " + won(r.empMax) + "을 넘어 상한까지만 반영했습니다.");
       if (r.empMinApplied) tips.push("보수월액보험료가 하한 " + won(r.empMin) + "보다 작아 하한을 적용했습니다.");
@@ -667,7 +667,7 @@ function render() {
       tips.push("재산 평가액 " + won(r.propertyTotal) + "은 1억원 이하라 재산보험료가 0원입니다.");
     }
     if (r.localMaxApplied) tips.push("건강보험료가 상한 " + won(r.localMax) + "을 넘어 상한까지만 반영했습니다.");
-    tips.push("장기요양보험료는 건강보험료 " + won(r.localHealth) + " × " + r.ltcRatioPct + "% = " + won(r.localLtc) + "입니다.");
+    tips.push("장기요양보험료는 건강보험료 " + won(r.localHealth) + " × " + r.ltcRatioPct.toFixed(2) + "% = " + won(r.localLtc) + "입니다.");
     if (r.compareEmpMonth > 0) tips.push("같은 월 소득을 월급으로 받는 직장가입자라면 본인 부담이 약 " + won(r.compareEmpMonth) + "으로, 지역가입자 월 부담 " + won(r.localMonth) + "과 차이가 납니다.");
     tips.push("지역가입자 보험료는 2026년 11월분부터 2025년 소득과 2026년 재산 과세표준이 반영되어 2027년 10월분까지 이어집니다.");
   }
