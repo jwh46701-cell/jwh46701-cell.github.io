@@ -195,7 +195,7 @@
       <div class="row"><span>다음 누진 경계</span><strong id="rBoundary">-</strong></div>
       <div class="row"><span>같은 사용량을 하계(7~8월)에 쓰면</span><strong id="rSummer">-</strong></div>
       <div class="row"><span>같은 사용량을 기타계절에 쓰면</span><strong id="rOther">-</strong></div>
-      <div class="row"><span>주택용 고압이면 (참고)</span><strong id="rOtherType">-</strong></div>
+      <div class="row"><span id="lOtherType">주택용 고압이면 (참고)</span><strong id="rOtherType">-</strong></div>
       <div class="row"><span>저압·고압 차이</span><strong id="rTypeDiff">-</strong></div>
       <div class="row"><span>슈퍼유저 요금</span><strong id="rSuper">-</strong></div>
     </div>
@@ -524,6 +524,7 @@ function render() {
   // 계약 종별 비교
   const otherType = typeKey === "low" ? "high" : "low";
   const otherTypeR = computeElectricity({ ...opts, type: otherType });
+  $("lOtherType").textContent = EL_TYPES[otherType].name + "이면 (참고)";
   $("rOtherType").textContent = r.usage <= 0 ? "-" : won(otherTypeR.bill) + " (" + EL_TYPES[otherType].name + ")";
   const diffType = otherTypeR.bill - r.bill; // otherType (toggled) - current
   $("rTypeDiff").textContent = r.usage <= 0 ? "-"
