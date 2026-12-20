@@ -623,12 +623,13 @@ function render() {
   $("cmpNTotal").className = "sm" + (!r.specialAvailable ? "" : (r.specialBetter ? "" : " pick-em"));
   $("cmpSTotal").className = "sm" + (r.specialAvailable && r.specialBetter ? " pick-em" : "");
 
+  const filingMay = r.yearKey === "2027" ? "2028년 5월" : "2027년 5월";
   if (!r.specialAvailable) {
     $("cmpNote").textContent = "고배당기업 배당소득을 입력하면 분리과세 신청과 종합과세(신청 안 함)의 세부담을 비교합니다.";
   } else {
     const diff = Math.abs(n.totalIncremental - s.totalIncremental);
     if (r.specialBetter) {
-      $("cmpNote").textContent = "분리과세를 신청하는 쪽이 유리합니다 — 총 세부담(지방세 포함)이 " + won(diff) + " 적습니다. 실제 신청은 2027년 5월 확정신고 때 분리과세신청서로 합니다.";
+      $("cmpNote").textContent = "분리과세를 신청하는 쪽이 유리합니다 — 총 세부담(지방세 포함)이 " + won(diff) + " 적습니다. 실제 신청은 " + filingMay + " 확정신고 때 분리과세신청서로 합니다.";
     } else if (diff === 0) {
       $("cmpNote").textContent = "두 방법의 세부담이 같습니다. 고배당기업 배당이 2,000만원 이하이고 다른 소득이 적으면 차이가 없거나 종합과세가 유리할 수 있습니다.";
     } else {
@@ -643,11 +644,11 @@ function render() {
       tips.push("이자·배당 합계 " + won(r.totalFinancial) + "은 2,000만원 이하라 소득세 14% + 지방소득세 1.4%(15.4%) 원천징수로 과세가 종결됩니다. 국내에서 원천징수되지 않은 해외 금융소득이 있으면 2,000만원 이하여도 신고 대상입니다.");
     } else {
       if (c.comprehensive) {
-        tips.push("기준금융소득 " + won(c.effFi) + "이 2,000만원을 넘어 종합소득세 확정신고 대상입니다(2026년 귀속은 2027년 5월 1일~31일). 추가 납부 세액이 0원이어도 신고해야 합니다.");
+        tips.push("기준금융소득 " + won(c.effFi) + "이 2,000만원을 넘어 종합소득세 확정신고 대상입니다(" + r.rule.label + "은 " + filingMay + " 1일~31일). 추가 납부 세액이 0원이어도 신고해야 합니다.");
         tips.push("비교과세 결과 ① 종합과세 방식 " + won(c.method1) + ", ② 분리과세 방식 " + won(c.method2) + " 중 큰 금액이 산출세액이 되고, 배당세액공제 " + won(c.credit) + "을 반영한 일반 금융소득 결정세액은 " + won(c.ordinaryTax) + "입니다.");
       }
       if (c.useSpecial) {
-        tips.push("고배당기업 배당 " + won(r.highDiv) + "은 종합소득과세표준에 합산하지 않고 14~30% 분리과세로 계산한 세액 " + won(c.specialTax) + "이 붙습니다. 2027년 5월 확정신고 때 분리과세신청서를 내야 적용됩니다.");
+        tips.push("고배당기업 배당 " + won(r.highDiv) + "은 종합소득과세표준에 합산하지 않고 14~30% 분리과세로 계산한 세액 " + won(c.specialTax) + "이 붙습니다. " + filingMay + " 확정신고 때 분리과세신청서를 내야 적용됩니다.");
       }
       if (r.specialAvailable) {
         const diff = Math.abs(n.totalIncremental - s.totalIncremental);
