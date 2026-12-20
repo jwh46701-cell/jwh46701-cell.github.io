@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!-- 검색엔진 색인 허용 + 표준 URL + 소셜 공유 메타 -->
+<link rel="canonical" href="https://jwh46701-cell.github.io/tools/salary-raise-calc/">
+<meta name="language" content="Korean">
+<meta name="author" content="생활·재테크 미니 툴 모음">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활·재테크 미니 툴 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026·2027 연봉 인상률 · 물가 반영 실질 인상률 계산기 — 3% 인상 시 실질 +0.29%·2027 최저임금 10,700원">
+<meta property="og:description" content="현재 연봉과 인상률(또는 인상 후 연봉), 물가상승률을 넣으면 인상 후 연봉·월급, 명목 인상률과 물가를 반영한 실질 인상률, 현재 가치로 환산한 연봉, 2026·2027년 최저임금(시급 10,320원·10,700원, 월 2,156,880원·2,236,300원) 대비 수준을 계산합니다.">
+<meta property="og:url" content="https://jwh46701-cell.github.io/tools/salary-raise-calc/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026·2027 연봉 인상률 · 물가 반영 실질 인상률 계산기 — 3% 인상 시 실질 +0.29%·2027 최저임금 10,700원">
+<meta name="twitter:description" content="현재 연봉과 인상률, 물가상승률을 넣으면 인상 후 연봉·월급, 명목·실질 인상률, 현재 가치 환산 연봉, 2026·2027년 최저임금 대비 수준을 계산합니다.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"2026·2027 연봉 인상률 · 물가 반영 실질 인상률 계산기","url":"https://jwh46701-cell.github.io/tools/salary-raise-calc/","inLanguage":"ko","description":"현재 연봉과 인상률(또는 인상 후 연봉), 물가상승률을 넣으면 인상 후 연봉·월급, 명목 인상률과 물가를 반영한 실질 인상률, 현재 가치로 환산한 연봉, 2026·2027년 최저임금(시급 10,320원·10,700원, 월 2,156,880원·2,236,300원) 대비 수준을 계산합니다.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"JavaScript 지원 브라우저","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","url":"https://jwh46701-cell.github.io/","name":"생활·재테크 미니 툴 모음"},"provider":{"@type":"Organization","name":"생활·재테크 미니 툴 모음","url":"https://jwh46701-cell.github.io/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"연봉 인상률은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"인상률(%) = (인상 후 연봉 ÷ 현재 연봉 - 1) × 100입니다. 예를 들어 현재 연봉 4,000만원에서 41,200,000원으로 오르면 1,200,000원(3.0%) 인상입니다. 반대로 인상률을 알고 있으면 인상 후 연봉 = 현재 연봉 × (1 + 인상률 ÷ 100)으로 계산합니다."}},{"@type":"Question","name":"실질 인상률은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"물가상승률을 반영한 구매력 기준의 인상률입니다. 실질 인상률 = ((1 + 명목 인상률 ÷ 100) ÷ (1 + 물가상승률 ÷ 100) - 1) × 100으로 계산합니다. 예를 들어 명목 인상률이 3.0%, 물가상승률이 2.7%이면 실질 인상률은 약 +0.29%입니다. 같은 3% 인상이라도 물가가 3% 오르면 실질 임금은 제자리입니다."}},{"@type":"Question","name":"물가상승률만큼 오르려면 몇 % 인상되어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"소비자물가 상승률과 같은 비율로 오르면 구매력이 유지됩니다. 2026년 11월 소비자물가 상승률(전년동월비)은 2.7%이므로, 인상률이 2.7%보다 낮으면 실질 임금이 줄고 높으면 늘어납니다. 명목 인상률에서 물가상승률을 단순히 뺀 값보다 약간 차이가 날 수 있어 나눗셈 공식이 정확합니다."}},{"@type":"Question","name":"2027년 최저임금은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"2027년 적용 최저임금은 시급 10,700원, 일급 85,600원(8시간 기준), 월 환산액 2,236,300원(주 40시간·월 209시간 기준)입니다. 2026년(시급 10,320원·월 2,156,880원)보다 380원(3.7%) 올랐습니다."}},{"@type":"Question","name":"최저임금과 내 월급은 어떻게 비교하나요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기는 세전 연봉을 12로 나눈 월 급여와 해당 연도 최저임금 월 환산액(시급 × 209시간)을 비교합니다. 209시간은 주 소정근로 40시간과 주휴 8시간을 합친 월 평균 시간입니다. 실제로는 주 소정근로시간, 상여금·수당의 최저임금 산입 여부, 연장·야간·휴일근로에 따라 달라지므로 정확한 확인은 고용노동부 최저임금 안내를 보세요."}},{"@type":"Question","name":"최근 소비자물가 상승률은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"국가데이터처가 2026년 12월 2일 발표한 2026년 11월 소비자물가지수는 120.40(2020년=100)으로 전년동월비 2.7% 상승, 전월비 0.3% 하락했습니다. 식료품·에너지 제외 지수는 전년동월비 2.9% 올랐고, 2025년 연간 소비자물가 상승률은 2.1%였습니다."}},{"@type":"Question","name":"명목 인상률과 실질 인상률은 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"명목 인상률은 통장에 찍히는 연봉 숫자의 증가율이고, 실질 인상률은 그 돈으로 살 수 있는 양(구매력)의 증가율입니다. 예를 들어 연봉이 3.0% 오르고 물가가 2.7% 오르면 명목으로는 1,200,000원 늘지만 실질 구매력은 약 0.29%(현재 가치 116,845원) 늘어난 것에 그칩니다."}},{"@type":"Question","name":"인상률이 물가상승률보다 낮으면 문제인가요?","acceptedAnswer":{"@type":"Answer","text":"실질 임금이 줄어드는 것은 맞지만, 연봉 협상에서는 회사 실적·업계 상황·물가 외 요인도 함께 봐야 합니다. 이 계산기에서는 명목 인상률과 물가상승률을 나란히 보여 주고, 실질 인상률이 0%보다 낮으면 실질 임금 하락으로 표시합니다. 물가상승률에는 최근 수치를 직접 넣을 수 있습니다."}},{"@type":"Question","name":"상여금·수당·세금도 반영되나요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기는 세전 연봉을 기준으로 단순 비교합니다. 실제 통장에 들어오는 금액은 4대보험료와 근로소득세에 따라 달라지므로, 인상 후 실수령액은 함께 보는 연봉 실수령액 계산기에서 확인하세요. 성과급·상여금 변동, 승진·호봉, 근로시간 변화는 반영하지 않았습니다."}},{"@type":"Question","name":"이 계산기에 반영하지 않은 것은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"개인의 소비 구조에 따른 체감물가, 세금·4대보험, 회사별 임금협약·성과급, 근로시간·수당 변화, 물가상승률의 지역·가구별 차이는 반영하지 않았습니다. 모든 결과는 참고용 추정치이며 법적 효력이 없습니다."}}]}</script>
+<title>2026·2027 연봉 인상률 · 물가 반영 실질 인상률 계산기 — 3% 인상 시 실질 +0.29%·2027 최저임금 10,700원</title>
+<meta name="description" content="현재 연봉과 인상률(또는 인상 후 연봉), 물가상승률을 넣으면 인상 후 연봉·월급, 명목 인상률과 물가를 반영한 실질 인상률, 현재 가치로 환산한 연봉, 2026·2027년 최저임금(시급 10,320원·10,700원, 월 2,156,880원·2,236,300원) 대비 수준을 계산합니다.">
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#14171a; --sub:#5c6470; --line:#e5e7eb; --accent:#1d4ed8; --soft:#dbeafe; --warn:#b45309; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111315; --card:#1a1d21; --ink:#f3f4f6; --sub:#9ca3af; --line:#2a2f36; --accent:#60a5fa; --soft:rgba(96,165,250,.14); --warn:#fbbf24; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif; background:var(--bg); color:var(--ink); padding:20px 16px 40px; }
+  .wrap { max-width:540px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+  h1 { font-size:20px; margin:0 0 6px; letter-spacing:-.01em; }
+  h2 { font-size:15px; margin:0 0 12px; }
+  p { font-size:13px; color:var(--sub); margin:0 0 16px; line-height:1.55; }
+  label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+  .hint { font-size:11.5px; color:var(--sub); font-weight:400; margin-left:4px; }
+  input, select { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font-size:15px; margin-bottom:14px; font-variant-numeric:tabular-nums; }
+  input[type=checkbox] { width:18px; height:18px; margin:2px 8px 0 0; padding:0; flex:0 0 auto; }
+  input:focus, select:focus { outline:2px solid var(--accent); outline-offset:-1px; }
+  input:disabled, select:disabled { opacity:.55; }
+  .check { display:flex; align-items:flex-start; font-size:13px; font-weight:600; margin:0 0 14px; cursor:pointer; line-height:1.5; }
+  .check small { display:block; font-size:11.5px; color:var(--sub); font-weight:400; }
+  .res { background:var(--soft); border-radius:14px; padding:16px; }
+  .big { text-align:center; padding:4px 0 14px; border-bottom:1px dashed rgba(29,78,216,.4); margin-bottom:12px; }
+  .big span { display:block; font-size:12.5px; color:var(--sub); margin-bottom:4px; }
+  .big strong { font-size:29px; color:var(--accent); letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .big strong.warn { color:var(--warn); }
+  .big b.judge { display:inline-block; margin-top:8px; font-size:12.5px; font-weight:700; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:2px 10px; }
+  .big b.judge.warn { color:var(--warn); border-color:var(--warn); }
+  .row { display:flex; justify-content:space-between; gap:10px; font-size:13.5px; padding:5px 0; }
+  .row span { color:var(--sub); }
+  .row strong { font-variant-numeric:tabular-nums; font-weight:600; text-align:right; }
+  .row.plus strong { color:var(--accent); }
+  .row.minus strong { color:var(--warn); }
+  .row.ok strong { color:var(--accent); }
+  .row.no strong { color:var(--warn); }
+  .sep { border-top:1px solid rgba(0,0,0,.07); margin:8px 0; }
+  @media (prefers-color-scheme: dark) { .sep { border-top-color:rgba(255,255,255,.09); } }
+  .row.total { font-size:15px; font-weight:700; padding-top:8px; }
+  .row.total span { color:var(--ink); white-space:nowrap; flex:0 0 auto; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:4px; }
+  th, td { padding:8px 4px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--sub); font-weight:600; font-size:12px; }
+  tr:last-child td { border-bottom:none; }
+  td.sm, th.sm { font-size:11.5px; }
+  td.l { text-align:left; }
+  .note { font-size:11.5px; color:var(--sub); line-height:1.65; }
+  .note li { margin-bottom:5px; }
+  ul { padding-left:16px; margin:0; }
+  .flash { font-size:12px; color:var(--warn); margin:-6px 0 12px; min-height:0; line-height:1.6; }
+  .flash:empty { display:none; }
+  .tip { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:12.5px; line-height:1.6; margin-top:10px; }
+  .tip:empty { display:none; }
+  .faq { border-top:1px solid var(--line); padding:12px 0; }
+  .faq:first-of-type { border-top:none; padding-top:0; }
+  .faq:last-of-type { padding-bottom:0; }
+  .faq summary { font-size:13.5px; font-weight:600; cursor:pointer; }
+  .faq p { margin:8px 0 0; font-size:12.5px; }
+  .req { list-style:none; padding-left:0; }
+  .req li { font-size:12.5px; color:var(--ink); line-height:1.6; padding-left:18px; position:relative; margin-bottom:7px; }
+  .req li::before { content:"✓"; position:absolute; left:0; color:var(--accent); font-weight:700; }
+  .req li b { font-weight:600; }
+  .more { display:grid; gap:8px; }
+  .more a { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:13px; font-weight:600; }
+  .more a:hover, .more a:focus { border-color:var(--accent); }
+  .more a span { display:block; font-size:11.5px; color:var(--sub); font-weight:400; margin-top:3px; }
+  .scroll { overflow-x:auto; }
+  .scroll table { min-width:420px; }
+  /* --- 제휴·템플릿 안내 (공통) --- */
+  .picks { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin:0 0 14px; }
+  .picks h2 { margin-bottom:6px; }
+  .picks .lead { font-size:12.5px; color:var(--sub); margin:0 0 12px; line-height:1.6; }
+  .picks .list { display:grid; gap:8px; }
+  .picks a.pick { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:12px; padding:11px 13px; transition:border-color .15s; }
+  .picks a.pick:hover, .picks a.pick:focus { border-color:var(--accent); }
+  .picks a.pick strong { display:block; font-size:13px; margin-bottom:3px; letter-spacing:-.01em; }
+  .picks a.pick span { display:block; font-size:11.5px; color:var(--sub); line-height:1.5; }
+  .picks .coupang { font-size:11.5px; color:var(--sub); line-height:1.6; margin:12px 0 0; padding-top:10px; border-top:1px solid var(--line); }
+  .picks .coupang a { color:var(--accent); text-decoration:none; }
+  /* --- 공통 사이트 푸터 (SEO/정책 페이지 링크) --- */
+  .sitefoot { margin-top:26px; font-size:11.5px; color:var(--sub); line-height:1.7; border-top:1px solid var(--line); padding-top:14px; }
+  .sitefoot .fl { display:flex; flex-wrap:wrap; gap:2px 14px; margin-bottom:6px; }
+  .sitefoot a { color:var(--sub); text-decoration:none; border-bottom:1px solid transparent; }
+  .sitefoot a:hover, .sitefoot a:focus { color:var(--accent); border-bottom-color:var(--accent); }
+  .sitefoot .note { margin:0 0 4px; }
+  .sitefoot .cr { color:var(--sub); opacity:.85; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2395161342888959" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>💼 연봉 인상률 · 실질 인상률 계산기</h1>
+    <p>현재 연봉과 인상률(또는 인상 후 연봉), 물가상승률을 넣으면 인상 후 연봉·월급, 명목 인상률과 물가를 반영한 실질 인상률, 현재 가치로 환산한 연봉, 2026·2027년 최저임금 대비 수준을 계산합니다. 2027년 최저임금은 시급 10,700원·월 2,236,300원입니다.</p>
+
+    <label for="mode">계산 방식 <span class="hint">인상률을 넣거나, 인상 후 연봉을 넣고 인상률을 역산</span></label>
+    <select id="mode">
+      <option value="rate" selected>인상률(%)을 넣어서 계산</option>
+      <option value="after">인상 후 연봉(원)을 넣어서 계산</option>
+    </select>
+
+    <label for="current">현재 연봉 <span class="hint">세전 · 연간 총액 (원)</span></label>
+    <input id="current" class="money" type="text" inputmode="numeric" value="40,000,000" autocomplete="off">
+
+    <label for="raiseRate">인상률 <span class="hint">% · 동결은 0, 삭감은 음수(-)</span></label>
+    <input id="raiseRate" type="number" step="0.01" inputmode="decimal" value="3">
+
+    <label for="after">인상 후 연봉 <span class="hint">인상 후 연봉으로 계산할 때 입력 (원)</span></label>
+    <input id="after" class="money" type="text" inputmode="numeric" value="41,200,000" autocomplete="off" disabled>
+
+    <label for="inflation">물가상승률 <span class="hint">% · 소비자물가 전년 대비</span></label>
+    <input id="inflation" type="number" step="0.01" inputmode="decimal" value="2.7">
+    <p class="note" style="margin:-6px 0 14px">기본값 2.7%는 2026년 11월 소비자물가 상승률(전년동월비, 2026. 12. 2. 국가데이터처 발표)입니다. 2025년 연간 평균은 2.1%입니다.</p>
+
+    <label for="wageYear">최저임금 기준 연도</label>
+    <select id="wageYear">
+      <option value="2026">2026년 — 시급 10,320원 · 월 2,156,880원 · 인상률 2.9%</option>
+      <option value="2027" selected>2027년 — 시급 10,700원 · 월 2,236,300원 · 인상률 3.7%</option>
+    </select>
+
+    <div class="res" style="margin-top:6px">
+      <div class="big">
+        <span>인상 후 연봉 (세전)</span>
+        <strong id="resAfter">–</strong>
+        <b class="judge" id="resJudge">–</b>
+      </div>
+      <div class="row" id="rowRaise"><span>연 인상액</span><strong id="rRaiseAmount">–</strong></div>
+      <div class="row"><span>월 급여 (세전, 연봉 ÷ 12)</span><strong id="rMonthly">–</strong></div>
+      <div class="row" id="rowMonthlyRaise"><span>월 인상액 (연봉 ÷ 12)</span><strong id="rMonthlyRaise">–</strong></div>
+      <div class="sep"></div>
+      <div class="row"><span>명목 인상률</span><strong id="rNominal">–</strong></div>
+      <div class="row" id="rowReal"><span>실질 인상률 (물가 반영)</span><strong id="rReal">–</strong></div>
+      <div class="row"><span>현재 가치로 환산한 인상 후 연봉</span><strong id="rRealAfter">–</strong></div>
+      <div class="row" id="rowRealRaise"><span>실질 인상액 (연)</span><strong id="rRealRaise">–</strong></div>
+      <div class="sep"></div>
+      <div class="row"><span>시급 환산 (월 209시간 기준)</span><strong id="rHourly">–</strong></div>
+      <div class="row"><span id="lMw">최저임금 월 환산액 (2027년)</span><strong id="rMw">–</strong></div>
+      <div class="row" id="rowMwVs"><span id="lMwVs">최저임금 대비 (2027년 월 환산)</span><strong id="rMwVs">–</strong></div>
+      <div class="row" id="rowMwRate"><span id="lMwRate">최저임금 인상률(3.7%) 대비</span><strong id="rMwRate">–</strong></div>
+    </div>
+    <div class="flash" id="flash"></div>
+    <div class="tip" id="tip"></div>
+  </div>
+
+  <div class="card">
+    <h2>연봉 인상률 · 실질 인상률 계산 공식</h2>
+    <ul class="req">
+      <li><b>명목 인상률</b> — (인상 후 연봉 ÷ 현재 연봉 - 1) × 100. 인상률을 알고 있으면 인상 후 연봉 = 현재 연봉 × (1 + 인상률 ÷ 100)입니다.</li>
+      <li><b>실질 인상률</b> — ((1 + 명목 인상률 ÷ 100) ÷ (1 + 물가상승률 ÷ 100) - 1) × 100. 통계청 실질임금 지수처럼 명목 임금을 소비자물가지수로 나눈 구매력 기준입니다.</li>
+      <li><b>현재 가치 환산 연봉</b> — 인상 후 연봉 ÷ (1 + 물가상승률 ÷ 100). 인상 후 연봉으로 살 수 있는 양을 현재 연봉과 같은 기준으로 비교합니다.</li>
+      <li><b>시급 환산</b> — 연봉 ÷ (209시간 × 12개월 = 2,508시간). 209시간은 주 소정근로 40시간과 주휴 8시간을 합한 월 평균 기준시간입니다.</li>
+      <li><b>최저임금 비교</b> — 월 급여(연봉 ÷ 12)와 최저임금 월 환산액(시급 × 209시간)을 비교합니다. 2027년 2,236,300원, 2026년 2,156,880원입니다.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>2026·2027년 최저임금 (월 209시간 기준)</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>연도</th><th>시급</th><th>일급(8h)</th><th>월 환산</th><th>연 환산(×12)</th><th>인상률</th></tr></thead>
+        <tbody>
+          <tr><td>2026년</td><td>10,320원</td><td>82,560원</td><td>2,156,880원</td><td>25,882,560원</td><td>+2.9% (290원)</td></tr>
+          <tr><td>2027년</td><td>10,700원</td><td>85,600원</td><td>2,236,300원</td><td>26,835,600원</td><td>+3.7% (380원)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:10px">출처: 고용노동부고시 제2025-47호(2026년 적용 최저임금)·제2026-60호(2027년 적용 최저임금, 2026. 8. 5. 고시). 2027년 최저임금 인상률 3.7%는 물가상승률 2.7%를 가정하면 실질 +0.97%입니다. 최저임금에는 매월 지급하는 상여금·복리후생비 등이 산입될 수 있고 연장·야간·휴일근로 수당은 산입되지 않습니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>최근 소비자물가 상승률 (국가데이터처)</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>지표</th><th>수치</th><th>기준</th><th>발표</th></tr></thead>
+        <tbody>
+          <tr><td>2026년 11월 소비자물가지수</td><td>120.40</td><td>2020년=100</td><td>2026. 12. 2.</td></tr>
+          <tr><td>전년동월비 상승률</td><td>+2.7%</td><td>2025년 11월 대비</td><td>2026. 12. 2.</td></tr>
+          <tr><td>전월비</td><td>-0.3%</td><td>2026년 10월 대비</td><td>2026. 12. 2.</td></tr>
+          <tr><td>식료품·에너지 제외</td><td>+2.9%</td><td>전년동월비</td><td>2026. 12. 2.</td></tr>
+          <tr><td>2025년 연간 평균</td><td>+2.1%</td><td>2024년 대비</td><td>2025. 12. 31.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:10px">출처: 국가데이터처 「2026년 11월 소비자물가동향」(2026. 12. 2.)·「2025년 12월 및 연간 소비자물가동향」(2025. 12. 31.). 2026년 연간 소비자물가 상승률은 2026년 12월 자료가 나오는 2026년 12월 31일경 확정됩니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>인상률별 결과 예시 (현재 연봉 4,000만원 · 물가 2.7%)</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>인상률</th><th>인상 후 연봉</th><th>월 급여(세전)</th><th>실질 인상률</th><th>현재 가치 연봉</th></tr></thead>
+        <tbody>
+        <tr><td>0% <span class="note">(동결)</span></td><td>40,000,000원</td><td>3,333,333원</td><td>-2.63%</td><td>38,948,393원</td></tr>
+        <tr><td>2.1% <span class="note">(2025년 연간 물가)</span></td><td>40,840,000원</td><td>3,403,333원</td><td>-0.58%</td><td>39,766,310원</td></tr>
+        <tr><td>2.7% <span class="note">(2026.11 물가)</span></td><td>41,080,000원</td><td>3,423,333원</td><td>0.00%</td><td>40,000,000원</td></tr>
+        <tr><td>3% <span class="note">(기본 예시)</span></td><td>41,200,000원</td><td>3,433,333원</td><td>+0.29%</td><td>40,116,845원</td></tr>
+        <tr><td>3.7% <span class="note">(2027 최저임금 인상률)</span></td><td>41,480,000원</td><td>3,456,667원</td><td>+0.97%</td><td>40,389,484원</td></tr>
+        <tr><td>5%</td><td>42,000,000원</td><td>3,500,000원</td><td>+2.24%</td><td>40,895,813원</td></tr>
+        <tr><td>10%</td><td>44,000,000원</td><td>3,666,667원</td><td>+7.11%</td><td>42,843,233원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:10px">인상률이 물가상승률 2.7%와 같으면 실질 인상률은 0%로 제자리이고, 2.7%보다 낮으면 실질 임금이 줄어듭니다. 2027년 최저임금 인상률과 같은 3.7%는 실질 +0.97%에 해당합니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>자주 묻는 질문</h2>
+    <details class="faq"><summary>연봉 인상률은 어떻게 계산하나요?</summary><p>인상률(%) = (인상 후 연봉 ÷ 현재 연봉 - 1) × 100입니다. 예를 들어 현재 연봉 4,000만원에서 41,200,000원으로 오르면 1,200,000원(3.0%) 인상입니다. 반대로 인상률을 알고 있으면 인상 후 연봉 = 현재 연봉 × (1 + 인상률 ÷ 100)으로 계산합니다.</p></details>
+    <details class="faq"><summary>실질 인상률은 무엇인가요?</summary><p>물가상승률을 반영한 구매력 기준의 인상률입니다. 실질 인상률 = ((1 + 명목 인상률 ÷ 100) ÷ (1 + 물가상승률 ÷ 100) - 1) × 100으로 계산합니다. 예를 들어 명목 인상률이 3.0%, 물가상승률이 2.7%이면 실질 인상률은 약 +0.29%입니다. 같은 3% 인상이라도 물가가 3% 오르면 실질 임금은 제자리입니다.</p></details>
+    <details class="faq"><summary>물가상승률만큼 오르려면 몇 % 인상되어야 하나요?</summary><p>소비자물가 상승률과 같은 비율로 오르면 구매력이 유지됩니다. 2026년 11월 소비자물가 상승률(전년동월비)은 2.7%이므로, 인상률이 2.7%보다 낮으면 실질 임금이 줄고 높으면 늘어납니다. 명목 인상률에서 물가상승률을 단순히 뺀 값보다 약간 차이가 날 수 있어 나눗셈 공식이 정확합니다.</p></details>
+    <details class="faq"><summary>2027년 최저임금은 얼마인가요?</summary><p>2027년 적용 최저임금은 시급 10,700원, 일급 85,600원(8시간 기준), 월 환산액 2,236,300원(주 40시간·월 209시간 기준)입니다. 2026년(시급 10,320원·월 2,156,880원)보다 380원(3.7%) 올랐습니다.</p></details>
+    <details class="faq"><summary>최저임금과 내 월급은 어떻게 비교하나요?</summary><p>이 계산기는 세전 연봉을 12로 나눈 월 급여와 해당 연도 최저임금 월 환산액(시급 × 209시간)을 비교합니다. 209시간은 주 소정근로 40시간과 주휴 8시간을 합친 월 평균 시간입니다. 실제로는 주 소정근로시간, 상여금·수당의 최저임금 산입 여부, 연장·야간·휴일근로에 따라 달라지므로 정확한 확인은 고용노동부 최저임금 안내를 보세요.</p></details>
+    <details class="faq"><summary>최근 소비자물가 상승률은 얼마인가요?</summary><p>국가데이터처가 2026년 12월 2일 발표한 2026년 11월 소비자물가지수는 120.40(2020년=100)으로 전년동월비 2.7% 상승, 전월비 0.3% 하락했습니다. 식료품·에너지 제외 지수는 전년동월비 2.9% 올랐고, 2025년 연간 소비자물가 상승률은 2.1%였습니다.</p></details>
+    <details class="faq"><summary>명목 인상률과 실질 인상률은 어떻게 다른가요?</summary><p>명목 인상률은 통장에 찍히는 연봉 숫자의 증가율이고, 실질 인상률은 그 돈으로 살 수 있는 양(구매력)의 증가율입니다. 예를 들어 연봉이 3.0% 오르고 물가가 2.7% 오르면 명목으로는 1,200,000원 늘지만 실질 구매력은 약 0.29%(현재 가치 116,845원) 늘어난 것에 그칩니다.</p></details>
+    <details class="faq"><summary>인상률이 물가상승률보다 낮으면 문제인가요?</summary><p>실질 임금이 줄어드는 것은 맞지만, 연봉 협상에서는 회사 실적·업계 상황·물가 외 요인도 함께 봐야 합니다. 이 계산기에서는 명목 인상률과 물가상승률을 나란히 보여 주고, 실질 인상률이 0%보다 낮으면 실질 임금 하락으로 표시합니다. 물가상승률에는 최근 수치를 직접 넣을 수 있습니다.</p></details>
+    <details class="faq"><summary>상여금·수당·세금도 반영되나요?</summary><p>이 계산기는 세전 연봉을 기준으로 단순 비교합니다. 실제 통장에 들어오는 금액은 4대보험료와 근로소득세에 따라 달라지므로, 인상 후 실수령액은 함께 보는 연봉 실수령액 계산기에서 확인하세요. 성과급·상여금 변동, 승진·호봉, 근로시간 변화는 반영하지 않았습니다.</p></details>
+    <details class="faq"><summary>이 계산기에 반영하지 않은 것은 무엇인가요?</summary><p>개인의 소비 구조에 따른 체감물가, 세금·4대보험, 회사별 임금협약·성과급, 근로시간·수당 변화, 물가상승률의 지역·가구별 차이는 반영하지 않았습니다. 모든 결과는 참고용 추정치이며 법적 효력이 없습니다.</p></details>
+  </div>
+
+  <div class="card">
+    <h2>함께 보면 좋은 계산기</h2>
+    <div class="more">
+      <a href="/tools/salary-calc/">연봉 실수령액 계산기<span>4대보험과 근로소득세를 뺀 월 실수령액을 계산합니다.</span></a>
+      <a href="/tools/pay-calc/">주휴수당 · 알바 실수령액 계산기<span>시급과 주간 근무시간으로 주휴수당과 실수령액을 계산합니다.</span></a>
+      <a href="/tools/year-end-tax-calc/">연말정산 환급액 · 세액공제 계산기<span>총급여와 카드·연금저축·월세·의료비로 예상 환급액을 계산합니다.</span></a>
+      <a href="/tools/health-insurance-calc/">지역가입자·프리랜서 건강보험료 계산기<span>소득월액과 재산으로 월 보험료를 계산합니다.</span></a>
+      <a href="/tools/compound-calc/">예금·적금 이자 계산기<span>단리·복리와 이자소득세 15.4%를 반영한 세후 수령액을 계산합니다.</span></a>
+    </div>
+  </div>
+
+  <section class="picks" aria-labelledby="picks-h">
+    <h2 id="picks-h">함께 쓰면 좋은 도구·템플릿</h2>
+    <p class="lead">연말정산과 한 해 수입·지출을 미리 정리해 두면 세액공제를 빠뜨리지 않습니다. 직접 만든 엑셀·PDF 템플릿으로 검로드에서 내려받습니다(영문판).</p>
+    <div class="list">
+      <a class="pick" href="https://jwhisper83.gumroad.com/l/paycheck-budget-bill-calendar" target="_blank" rel="sponsored noopener">
+        <strong>Paycheck 월급 관리 · 고정지출 달력 (엑셀·구글시트)</strong>
+        <span>월급날 기준으로 고정지출·카드값·저축을 달력에 배치해 남는 돈을 확인하는 시트 · $9</span>
+      </a>
+      <a class="pick" href="https://jwhisper83.gumroad.com/l/2027-budget-planner-savings-challenge" target="_blank" rel="sponsored noopener">
+        <strong>2027 가계부 · 저축 챌린지 (PDF·엑셀)</strong>
+        <span>연간 예산을 한 번 정하고 12번 점검하는 가계부와 저축 챌린지 표 · 영문판 Lite $7부터</span>
+      </a>
+    </div>
+    <p class="coupang">생활·재테크 용품 추천 목록은 <a href="/links.html">꿀템 링크 모음</a>에서 봅니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+
+  <footer class="sitefoot">
+    <div class="fl">
+      <a href="/">전체 계산기</a>
+      <a href="/about.html">서비스 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/contact.html">문의하기</a>
+    </div>
+    <p class="note">모든 계산 결과는 참고용 추정치이며 법적 효력이 없습니다. 최저임금법 제5조·제10조, 고용노동부고시 제2025-47호(2026년 적용 최저임금)·제2026-60호(2027년 적용 최저임금), 근로기준법 제55조(주휴일), 국가데이터처 「2026년 11월 소비자물가동향」(2026. 12. 2.)·「2025년 12월 및 연간 소비자물가동향」(2025. 12. 31.)을 기준으로 합니다. 인상률·물가상승률을 바꾸면 결과가 바로 반영됩니다.</p>
+    <div class="cr">© 2026 생활·재테크 미니 툴 모음</div>
+  </footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+function group(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+const won = n => group(n) + "원";
+function signedWon(n) {
+  const r = Math.round(n);
+  if (r === 0) return "0원";
+  return (r > 0 ? "+" : "-") + group(Math.abs(r)) + "원";
+}
+function fmtPct(v) {
+  const r = Math.round(v * 100) / 100;
+  if (r === 0) return "0.00%";
+  return (r > 0 ? "+" : "-") + Math.abs(r).toFixed(2) + "%";
+}
+function moneyVal(id) {
+  const digits = String($(id).value).replace(/[^\d]/g, "");
+  return digits ? Number(digits) : 0;
+}
+
+/*CALC-CORE-START*/
+// 2026·2027 최저임금 (고용노동부고시 제2025-47호·제2026-60호, 월 환산 기준시간 209시간 = 주 40시간 + 주휴 8시간)
+const MIN_WAGE = {
+  "2026": { hourly: 10320, daily: 82560, monthly: 2156880, yearly: 25882560, rate: 2.9, prevHourly: 10030 },
+  "2027": { hourly: 10700, daily: 85600, monthly: 2236300, yearly: 26835600, rate: 3.7, prevHourly: 10320 }
+};
+const MONTH_HOURS = 209;
+const YEAR_HOURS = MONTH_HOURS * 12; // 2,508시간
+// 물가상승률 기본값 2.7%: 국가데이터처 「2026년 11월 소비자물가동향」(2026.12.2.) 전년동월비. 2025년 연간 평균 2.1%.
+
+function computeRaise(input) {
+  const yearKey = input.wageYear === "2026" ? "2026" : "2027";
+  const mw = MIN_WAGE[yearKey];
+  const mode = input.mode === "after" ? "after" : "rate";
+  const cur = Math.max(0, Math.round(Number(input.currentAnnual) || 0));
+  let infl = Number(input.inflationRate);
+  if (!isFinite(infl)) infl = 0;
+  const inflClamped = infl < -50 || infl > 100;
+  infl = Math.max(-50, Math.min(100, infl));
+  const priceIdx = 1 + infl / 100; // infl >= -50 이므로 항상 0.5 이상
+  let nominalRate, after;
+  if (mode === "after") {
+    after = Math.max(0, Math.round(Number(input.afterAnnual) || 0));
+    nominalRate = cur > 0 ? (after / cur - 1) * 100 : 0;
+  } else {
+    let rate = Number(input.raiseRate);
+    if (!isFinite(rate)) rate = 0;
+    nominalRate = Math.max(-100, Math.min(1000, rate));
+    after = Math.round(cur * (1 + nominalRate / 100));
+  }
+  const raiseAmount = after - cur;
+  const monthlyBefore = cur / 12;
+  const monthlyAfter = after / 12;
+  const monthlyRaise = monthlyAfter - monthlyBefore;
+  const realRate = ((1 + nominalRate / 100) / priceIdx - 1) * 100;
+  const realRateRounded = Math.round(realRate * 100) / 100;
+  const realAfter = after / priceIdx;
+  const realRaise = realAfter - cur;
+  const hourlyBefore = cur / YEAR_HOURS;
+  const hourlyAfter = after / YEAR_HOURS;
+  const mwRatio = mw.monthly > 0 ? monthlyAfter / mw.monthly : 0;
+  const mwGap = monthlyAfter - mw.monthly;
+  const belowMinWage = monthlyAfter < mw.monthly;
+  const mwRealRate = ((1 + mw.rate / 100) / priceIdx - 1) * 100;
+  const vsMwRate = nominalRate - mw.rate;
+  const realGain = realRateRounded > 0 ? "up" : (realRateRounded < 0 ? "down" : "flat");
+  return {
+    yearKey: yearKey, mode: mode, cur: cur, after: after, raiseAmount: raiseAmount,
+    monthlyBefore: monthlyBefore, monthlyAfter: monthlyAfter, monthlyRaise: monthlyRaise,
+    nominalRate: nominalRate, inflation: infl, inflClamped: inflClamped,
+    realRate: realRate, realRateRounded: realRateRounded, realAfter: realAfter, realRaise: realRaise,
+    hourlyBefore: hourlyBefore, hourlyAfter: hourlyAfter,
+    mwHourly: mw.hourly, mwDaily: mw.daily, mwMonthly: mw.monthly, mwYearly: mw.yearly, mwRate: mw.rate,
+    mwRatio: mwRatio, mwGap: mwGap, belowMinWage: belowMinWage, mwRealRate: mwRealRate, vsMwRate: vsMwRate,
+    realGain: realGain
+  };
+}
+/*CALC-CORE-END*/
+
+function readInputs() {
+  const mode = $("mode").value === "after" ? "after" : "rate";
+  return {
+    mode: mode,
+    currentAnnual: moneyVal("current"),
+    raiseRate: mode === "rate" ? parseFloat($("raiseRate").value) : null,
+    afterAnnual: mode === "after" ? moneyVal("after") : null,
+    inflationRate: parseFloat($("inflation").value),
+    wageYear: $("wageYear").value
+  };
+}
+
+function syncMode() {
+  const rateMode = $("mode").value !== "after";
+  $("raiseRate").disabled = !rateMode;
+  $("after").disabled = rateMode;
+}
+
+function render() {
+  const r = computeRaise(readInputs());
+  $("resAfter").textContent = won(r.after);
+
+  const judge = $("resJudge");
+  if (r.realGain === "up") {
+    judge.textContent = "실질 임금 상승 (" + fmtPct(r.realRate) + ")";
+    judge.className = "judge";
+  } else if (r.realGain === "down") {
+    judge.textContent = "실질 임금 하락 (" + fmtPct(r.realRate) + ")";
+    judge.className = "judge warn";
+  } else {
+    judge.textContent = "물가상승률과 같아 제자리";
+    judge.className = "judge";
+  }
+
+  $("rRaiseAmount").textContent = signedWon(r.raiseAmount);
+  $("rMonthly").textContent = won(r.monthlyBefore) + " → " + won(r.monthlyAfter);
+  $("rMonthlyRaise").textContent = signedWon(r.monthlyRaise);
+  $("rNominal").textContent = fmtPct(r.nominalRate);
+  $("rReal").textContent = fmtPct(r.realRate);
+  $("rRealAfter").textContent = won(r.realAfter);
+  $("rRealRaise").textContent = signedWon(r.realRaise);
+  $("rHourly").textContent = group(r.hourlyBefore) + "원 → " + group(r.hourlyAfter) + "원";
+
+  $("lMw").textContent = "최저임금 월 환산액 (" + r.yearKey + "년)";
+  $("rMw").textContent = won(r.mwMonthly) + " (" + group(r.mwHourly) + "원×" + MONTH_HOURS + "h)";
+  $("lMwVs").textContent = "최저임금 대비 (" + r.yearKey + "년 월 환산)";
+  if (r.belowMinWage) {
+    $("rMwVs").textContent = "미달 · 월 " + signedWon(r.mwGap);
+  } else {
+    $("rMwVs").textContent = r.mwRatio.toFixed(2) + "배 · 월 " + signedWon(r.mwGap);
+  }
+  $("lMwRate").textContent = "최저임금 인상률(" + r.mwRate.toFixed(1) + "%) 대비";
+  const vs = Math.round(r.vsMwRate * 100) / 100;
+  $("rMwRate").textContent = (vs === 0 ? "0.00" : (vs > 0 ? "+" : "-") + Math.abs(vs).toFixed(2)) + "%p";
+
+  $("rowRaise").className = "row " + (r.raiseAmount > 0 ? "plus" : (r.raiseAmount < 0 ? "minus" : ""));
+  $("rowMonthlyRaise").className = "row " + (r.monthlyRaise > 0 ? "plus" : (r.monthlyRaise < 0 ? "minus" : ""));
+  $("rowReal").className = "row " + (r.realGain === "up" ? "plus" : (r.realGain === "down" ? "minus" : ""));
+  $("rowRealRaise").className = "row " + (r.realRaise > 0.5 ? "plus" : (r.realRaise < -0.5 ? "minus" : ""));
+  $("rowMwVs").className = "row " + (r.belowMinWage ? "minus" : "plus");
+  $("rowMwRate").className = "row " + (vs > 0 ? "plus" : (vs < 0 ? "minus" : ""));
+
+  const flash = [];
+  if (r.belowMinWage) {
+    flash.push("인상 후 월 급여가 " + r.yearKey + "년 최저임금 월 환산액(" + won(r.mwMonthly) + ")보다 낮습니다. 주 40시간·209시간 기준으로 최저임금 미달일 수 있습니다.");
+  }
+  if (r.realGain === "down") {
+    flash.push("물가상승률(" + fmtPct(r.inflation) + ")보다 인상률(" + fmtPct(r.nominalRate) + ")이 낮아 실질 임금이 줄었습니다.");
+  }
+  if (r.nominalRate < 0) flash.push("인상률이 0%보다 낮습니다(동결·삭감).");
+  if (r.mode === "after" && r.cur === 0 && r.after > 0) flash.push("현재 연봉을 입력하면 인상률과 실질 인상률을 계산합니다.");
+  if (r.inflClamped) flash.push("물가상승률은 -50%~100% 범위로 계산했습니다.");
+  $("flash").textContent = flash.join(" ");
+
+  const tips = [];
+  if (r.cur > 0) {
+    tips.push("명목 인상률 " + fmtPct(r.nominalRate) + "는 물가상승률 " + fmtPct(r.inflation) + "와 비교해 실질 인상률 " + fmtPct(r.realRate) + "입니다.");
+    tips.push("인상 후 연봉 " + won(r.after) + "은 현재 가치로 " + won(r.realAfter) + "(실질 " + signedWon(r.realRaise) + ")입니다.");
+    if (r.mwRealRate !== 0 && r.yearKey === "2027") {
+      tips.push("참고로 2027년 최저임금 인상률 3.7%는 물가 2.7% 가정 시 실질 " + fmtPct(r.mwRealRate) + "입니다.");
+    }
+  }
+  tips.push("월 급여는 세전 연봉 ÷ 12 기준이고, 실제 통장에 들어오는 금액은 4대보험·근로소득세를 뺀 금액입니다(연봉 실수령액 계산기 참고).");
+  $("tip").textContent = tips.join(" ");
+
+  $("resAfter").className = r.belowMinWage ? "warn" : "";
+}
+
+document.querySelectorAll("input.money").forEach(el => {
+  el.addEventListener("input", () => {
+    const digits = el.value.replace(/[^\d]/g, "");
+    el.value = digits ? group(Number(digits)) : "";
+    render();
+  });
+});
+["raiseRate", "inflation", "after"].forEach(id => $(id).addEventListener("input", render));
+$("mode").addEventListener("change", () => { syncMode(); render(); });
+$("wageYear").addEventListener("change", render);
+syncMode();
+render();
+</script>
+</body>
+</html>
