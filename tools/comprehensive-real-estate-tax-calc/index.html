@@ -930,10 +930,10 @@ function buildTips(inp, r27, r26, r28) {
   // 1) 거주 여부 / 거주주택 비중
   if (modeOne) {
     if (inp.live) {
-      const alt = computeFor(Object.assign({}, inp, { live: false }), 2027);
+      const alt = computeFor(Object.assign({}, inp, { live: false, liveYears: 0 }), 2027);
       const save = alt.total - r27.total;
       if (save > 0) {
-        tips.push({ tone: "good", title: "실거주 14억 공제로 " + won(save) + " 절약", text: "같은 조건의 비거주(공제 12억원)라면 2027년 총 납부액이 " + won(alt.total) + "입니다. 과세기준일(6월 1일) 현재 그 주택에 실제 거주해야 14억원이 공제됩니다(취학·질병 요양·근무 형편 등 부득이한 사유는 시행령 예외)." });
+        tips.push({ tone: "good", title: "실거주 14억 공제로 " + won(save) + " 절약", text: "거주하지 않았다면(공제 12억원·거주기간 0) 2027년 총 납부액이 " + won(alt.total) + "입니다. 과세기준일(6월 1일) 현재 그 주택에 실제 거주해야 14억원이 공제되고, 거주기간도 세액공제에 반영됩니다(취학·질병 요양·근무 형편 등 부득이한 사유는 시행령 예외)." });
       } else {
         tips.push({ tone: "info", title: "실거주 14억 공제 적용 중", text: "공시가격 " + wonShort(inp.price) + " − 공제 14억원 = " + wonShort(r27.price - r27.deduction) + ", 여기에 70%를 곱한 " + wonShort(r27.taxableBase) + "이 과세표준입니다." });
       }
@@ -1025,7 +1025,7 @@ function buildTips(inp, r27, r26, r28) {
 function savingPotential(inp, r27) {
   const cands = [];
   if (inp.mode !== "multi") {
-    cands.push(computeFor(Object.assign({}, inp, { live: !inp.live }), 2027).total);
+    cands.push(computeFor(Object.assign({}, inp, inp.live ? { live: false, liveYears: 0 } : { live: true }), 2027).total);
     if (inp.age < 70) { const a = inp.age < 60 ? 60 : inp.age < 65 ? 65 : 70; cands.push(computeFor(Object.assign({}, inp, { age: a }), 2027).total); }
     if (inp.liveYears < 15) { const y = inp.liveYears < 5 ? 5 : inp.liveYears < 10 ? 10 : 15; cands.push(computeFor(Object.assign({}, inp, { liveYears: y }), 2027).total); }
   } else {
