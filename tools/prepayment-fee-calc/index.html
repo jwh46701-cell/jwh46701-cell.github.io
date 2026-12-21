@@ -411,7 +411,12 @@ function computePrepayment(i) {
 /*CALC-CORE-END*/
 
 function fmtDate(dt) {
-  return dt.getUTCFullYear() + "." + (dt.getUTCMonth() + 1) + ". " + dt.getUTCDate() + ".";
+  const mm = dt.getUTCMonth() + 1, dd = dt.getUTCDate();
+  return dt.getUTCFullYear() + "." + (mm < 10 ? "0" : "") + mm + "." + (dd < 10 ? "0" : "") + dd + ".";
+}
+function isoDate(dt) {
+  const mm = dt.getUTCMonth() + 1, dd = dt.getUTCDate();
+  return dt.getUTCFullYear() + "-" + (mm < 10 ? "0" : "") + mm + "-" + (dd < 10 ? "0" : "") + dd;
 }
 function fmtDateFull(dt) {
   return dt.getUTCFullYear() + "년 " + (dt.getUTCMonth() + 1) + "월 " + dt.getUTCDate() + "일";
@@ -433,10 +438,14 @@ function readInputs() {
   };
 }
 
-function buildTimeTable(base) {
+function buildTimeTable(inp, base) {
   const tbody = $("timeTableBody");
   if (!tbody) return;
   if (!base.valid) { tbody.innerHTML = "<tr><td colspan=\"4\" class=\"l\">날짜를 올바르게 입력하면 표시됩니다.</td></tr>"; return; }
+  const baseArgs = {
+    start: inp.start, maturity: inp.maturity, amount: inp.amount,
+    ratePct: inp.ratePct, firstLoan: inp.firstLoan, exemptPct: inp.exemptPct, usedExempt: inp.usedExempt
+  };
   const points = [
     { label: "지금 바로", date: base.repay },
     { label: "1개월 후", date: pfAddMonths(base.repay, 1) },
@@ -447,10 +456,10 @@ function buildTimeTable(base) {
     { label: "3년 도래일", date: base.threeYearDate }
   ];
   tbody.innerHTML = points.map(p => {
-    const r = computePrepayment({ ...base, repay: p.date });
+    const r = computePrepayment({ ...baseArgs, repay: isoDate(p.date) });
     const rem = r.valid && !r.afterWindow ? group(r.remainingDays) + "일" : "0일";
     const feeText = !r.valid ? "-" : (r.afterWindow ? "면제 (0원)" : won(r.fee));
-    const label = p.label === "3년 도래일" ? p.label + " (" + fmtDate(base.threeYearDate) + ")" : p.label + " (" + fmtDate(p.date) + ")";
+    const label = p.label + " (" + fmtDate(p.date) + ")";
     let diff = "-";
     if (r.valid && base.valid) {
       const d = base.fee - r.fee;
@@ -479,7 +488,7 @@ function render() {
     $("resJudge").className = "judge warn";
     ["rStart","rRepay","rWindowEnd","rDenom","rElapsed","rRemaining","rFreeDate","rAmount","rRate","rFeeBefore","rAnnualLimit","rLimitLeft","rExempt","rChargeable","rFee","rSaved","rDaily","rEffective"].forEach(id => $(id).textContent = "-");
     $("saveTip").textContent = "대출 실행일·만기일·중도상환일을 순서에 맞게 입력하면 중도상환수수료를 계산합니다.";
-    buildTimeTable(r);
+    buildTimeTable(inp, r);
     return;
   }
 
@@ -559,7 +568,7 @@ function render() {
   }
   $("saveTip").textContent = tips.join(" ");
   $("flash").textContent = flash.join(" ");
-  buildTimeTable(r);
+  buildTimeTable(inp, r);
 }
 
 ["start", "maturity", "repay", "exemptPct"].forEach(id => $(id).addEventListener("input", render));
