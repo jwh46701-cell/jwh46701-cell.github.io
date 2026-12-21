@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!-- 검색엔진 색인 허용 + 표준 URL + 소셜 공유 메타 -->
+<link rel="canonical" href="https://jwh46701-cell.github.io/tools/prepayment-fee-calc/">
+<meta name="language" content="Korean">
+<meta name="author" content="생활·재테크 미니 툴 모음">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활·재테크 미니 툴 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026 중도상환수수료 계산기 — 대출 조기상환 해약금·3년 창 1,095일·연 10% 면제 한도">
+<meta property="og:description" content="대출 실행일·만기일·중도상환일·상환 금액·수수료율을 넣으면 중도상환수수료를 계산합니다. 중도상환 원금 × 수수료율 × (잔존일수 ÷ 대출기간) 공식으로, 대출기간이 3년을 넘으면 대출 실행일부터 3년째 되는 날을 만기로 간주해 3년 창(약 1,095일) 기준으로 계산합니다. 부동산담보대출 연 최초 대출금액 10%(일부 30%) 면제 한도, 실행일부터 3년 경과 시 면제, KB국민은행 2026년 수수료율(부동산담보 변동 0.55%·그 외 0.75%, 신용 0.11%·0.18%, 보증서·기타담보 0.54%·0.96%), 시점별 예상 수수료까지 반영합니다.">
+<meta property="og:url" content="https://jwh46701-cell.github.io/tools/prepayment-fee-calc/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 중도상환수수료 계산기 — 대출 조기상환 해약금·3년 창 1,095일·연 10% 면제 한도">
+<meta name="twitter:description" content="대출 실행일·만기일·중도상환일·상환 금액·수수료율을 넣으면 중도상환수수료를 계산합니다. 중도상환 원금 × 수수료율 × (잔존일수 ÷ 대출기간) 공식으로, 대출기간이 3년을 넘으면 대출 실행일부터 3년째 되는 날을 만기로 간주해 3년 창(약 1,095일) 기준으로 계산합니다. 부동산담보대출 연 최초 대출금액 10%(일부 30%) 면제 한도, 실행일부터 3년 경과 시 면제, KB국민은행 2026년 수수료율(부동산담보 변동 0.55%·그 외 0.75%, 신용 0.11%·0.18%, 보증서·기타담보 0.54%·0.96%), 시점별 예상 수수료까지 반영합니다.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"2026 중도상환수수료 계산기","url":"https://jwh46701-cell.github.io/tools/prepayment-fee-calc/","inLanguage":"ko","description":"대출 실행일·만기일·중도상환일·상환 금액·수수료율을 넣으면 중도상환수수료를 계산합니다. 중도상환 원금 × 수수료율 × (잔존일수 ÷ 대출기간) 공식으로, 대출기간이 3년을 넘으면 대출 실행일부터 3년째 되는 날을 만기로 간주해 3년 창(약 1,095일) 기준으로 계산합니다. 부동산담보대출 연 최초 대출금액 10%(일부 30%) 면제 한도, 실행일부터 3년 경과 시 면제, KB국민은행 2026년 수수료율(부동산담보 변동 0.55%·그 외 0.75%, 신용 0.11%·0.18%, 보증서·기타담보 0.54%·0.96%), 시점별 예상 수수료까지 반영합니다.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"JavaScript 지원 브라우저","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","url":"https://jwh46701-cell.github.io/","name":"생활·재테크 미니 툴 모음"},"provider":{"@type":"Organization","name":"생활·재테크 미니 툴 모음","url":"https://jwh46701-cell.github.io/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"중도상환수수료는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"중도상환수수료 = 중도상환 원금 × 수수료율 × (잔존일수 ÷ 대출기간)입니다. 잔존일수는 상환일부터 만기일까지의 일수인데, 대출기간이 3년을 넘으면 대출 실행일부터 3년째 되는 날을 만기로 간주합니다. 분모인 대출기간도 3년을 넘으면 3년(약 1,095일)이 됩니다. 예를 들어 1억원을 수수료율 0.55%, 3년 창에서 1년 지난 뒤 갚으면 1억원 × 0.55% × (730일 ÷ 1,095일) ≈ 366,667원입니다."}},{"@type":"Question","name":"수수료율은 은행마다 다른가요?","acceptedAnswer":{"@type":"Answer","text":"은행·약정 시점·상품 종류·금리 유형마다 다릅니다. 요율은 대출을 실행한 시점에 확정되어 만기까지 그대로 적용되며, 이후 은행이 요율을 바꿔도 기존 대출에는 소급되지 않습니다. KB국민은행의 2026년 1월 1일 이후 신규취급 기준 요율은 부동산담보대출 변동금리 0.55%·그 외 0.75%, 신용대출 변동금리 0.11%·그 외 0.18%, 보증서 및 기타담보대출 변동금리 0.54%·그 외 0.96%입니다. 정확한 요율은 약정서나 은행 상품설명서에서 확인하세요."}},{"@type":"Question","name":"중도상환수수료는 언제 면제되나요?","acceptedAnswer":{"@type":"Answer","text":"첫째, 대출 실행일부터 3년이 지나면 면제됩니다. 금융소비자보호 제도상 중도상환수수료는 원칙적으로 부과할 수 없고 대출받은 날부터 3년 안에 갚는 경우만 예외적으로 허용되기 때문입니다. 둘째, 부동산담보대출은 매년 최초 대출금액의 10% 이내(집단 입주잔금대출 등 일부 상품은 30% 이내)에서 원금을 갚으면 그 금액에 대해 면제됩니다. 쓴 만큼만 인정되고 남은 한도는 다음 해로 넘어가지 않습니다. 셋째, 버팀목 전세자금대출 등 일부 정책대출과 일부 은행의 잔여기간 1개월 이내 상환도 상품별로 면제됩니다."}},{"@type":"Question","name":"계산식의 분모는 내 대출 만기(예: 30년)인가요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 대출기간이 3년을 초과하면 분모는 3년(약 1,095일)이고 잔존일수도 3년째 되는 날까지로 계산합니다. 그래서 만기 30년과 만기 10년인 두 대출이 같은 날 실행되고 요율이 같다면, 같은 날 같은 금액을 갚을 때 중도상환수수료도 같습니다. 만기가 3년보다 짧은 대출(예: 2년 만기 신용대출)은 그 실제 만기까지의 기간이 분모가 됩니다."}},{"@type":"Question","name":"3년이 지나면 정말 0원인가요?","acceptedAnswer":{"@type":"Answer","text":"네. 대출 실행일부터 3년째 되는 날 이후에는 중도상환수수료가 없습니다. 수수료는 실행일부터 3년 창 안에서 매일 조금씩 줄어들고, 3년째 되는 날 또는 만기일 중 먼저 오는 날에 0원이 됩니다. 이 계산기의 결과에서 '3년 면제 도래일'을 확인하세요."}},{"@type":"Question","name":"연 10% 면제 한도는 어떻게 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"부동산담보대출은 매년 최초 대출금액의 10% 이내에서 원금을 갚으면 그 금액에는 수수료가 붙지 않습니다. 예를 들어 최초 대출금액이 3억원이면 매년 3,000만원까지 면제됩니다. 그해에 이미 면제로 상환한 금액을 빼고 남은 한도까지만 인정되며, 한도 안에서 갚는 금액은 수수료가 0원입니다. 그해 한도를 안 쓰고 남겨도 다음 해로 넘어가지 않고, 해가 바뀌면 다시 채워집니다. 신용대출처럼 면제 한도가 없는 상품도 있습니다."}},{"@type":"Question","name":"일부 금액만 먼저 갚으면 수수료는 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"갚는 금액에만 중도상환수수료가 붙습니다. 남아 있는 대출 잔액에는 수수료가 붙지 않습니다. 예를 들어 3억원 중 1억원만 갚으면 1억원을 기준으로 수수료를 계산합니다. 부분상환을 여러 번 나눠 해도 3년 창은 최초 대출 실행일을 기준으로 한 번만 계산합니다."}},{"@type":"Question","name":"신용대출과 전세자금대출은 수수료율이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"대출 종류마다 요율이 다릅니다. KB국민은행의 2026년 1월 1일 이후 신규취급 기준으로 부동산담보대출은 변동금리 0.55%·그 외 0.75%, 신용대출은 변동금리 0.11%·그 외 0.18%, 보증서 및 기타담보대출(전세자금대출, 자동차대출, 중도금대출 등)은 변동금리 0.54%·그 외 0.96%입니다. 기금 상품이나 한국주택금융공사 상품(보금자리론 등), 은행 협약 상품은 별도의 기준을 따르고 버팀목 전세자금대출처럼 중도상환수수료를 면제하는 정책대출도 많습니다."}},{"@type":"Question","name":"이 계산기에 반영하지 않은 것은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"은행별 원 단위 반올림·절사 기준(10원 단위 또는 1,000원 단위 등), 은행마다 다른 면제 조항(예: SC제일은행의 잔여기간 1개월 이내 상환 면제), 대출계약 철회권 행사, 기한 연장 시 최초 계약 시점 적용, 기금·주택금융공사 상품의 별도 요율, 휴일 상환일 처리, 중도상환수수료율이 대출 실행 시점으로 고정되는 점을 전제로 하되 약정 변경 시 달라질 수 있습니다. 실제 부과 금액은 약정서·상품설명서와 은행 창구 확인을 기준으로 하세요."}},{"@type":"Question","name":"수수료를 아끼려면 언제 갚는 게 좋나요?","acceptedAnswer":{"@type":"Answer","text":"중도상환수수료만 보면 수수료가 적용되지 않는 3년째 되는 날 이후가 가장 좋고, 그 전이라면 매일 조금씩 줄어들므로 늦게 갚을수록 적습니다. 부동산담보대출이라면 매년 최초 대출금액의 10% 면제 한도를 먼저 채우는 방법도 있습니다. 다만 갚으면 대출 이자(연 3~5%)도 함께 줄어드므로, 남은 수수료와 앞으로 아낄 이자를 비교해 보세요. 아래 '시점별 예상 중도상환수수료' 표에서 시점별 금액을 확인할 수 있습니다."}}]}</script>
+<title>2026 중도상환수수료 계산기 — 대출 조기상환 해약금·3년 창 1,095일·연 10% 면제 한도</title>
+<meta name="description" content="대출 실행일·만기일·중도상환일·상환 금액·수수료율을 넣으면 중도상환수수료를 계산합니다. 중도상환 원금 × 수수료율 × (잔존일수 ÷ 대출기간) 공식으로, 대출기간이 3년을 넘으면 대출 실행일부터 3년째 되는 날을 만기로 간주해 3년 창(약 1,095일) 기준으로 계산합니다. 부동산담보대출 연 최초 대출금액 10%(일부 30%) 면제 한도, 실행일부터 3년 경과 시 면제, KB국민은행 2026년 수수료율(부동산담보 변동 0.55%·그 외 0.75%, 신용 0.11%·0.18%, 보증서·기타담보 0.54%·0.96%), 시점별 예상 수수료까지 반영합니다.">
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#14171a; --sub:#5c6470; --line:#e5e7eb; --accent:#6d28d9; --soft:#ede9fe; --warn:#b45309; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111315; --card:#1a1d21; --ink:#f3f4f6; --sub:#9ca3af; --line:#2a2f36; --accent:#a78bfa; --soft:rgba(167,139,250,.14); --warn:#fbbf24; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif; background:var(--bg); color:var(--ink); padding:20px 16px 40px; }
+  .wrap { max-width:540px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+  h1 { font-size:20px; margin:0 0 6px; letter-spacing:-.01em; }
+  h2 { font-size:15px; margin:0 0 12px; }
+  p { font-size:13px; color:var(--sub); margin:0 0 16px; line-height:1.55; }
+  label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+  .hint { font-size:11.5px; color:var(--sub); font-weight:400; margin-left:4px; }
+  input, select { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font-size:15px; margin-bottom:14px; font-variant-numeric:tabular-nums; }
+  input[type=checkbox] { width:18px; height:18px; margin:2px 8px 0 0; padding:0; flex:0 0 auto; }
+  input:focus, select:focus { outline:2px solid var(--accent); outline-offset:-1px; }
+  .res { background:var(--soft); border-radius:14px; padding:16px; }
+  .big { text-align:center; padding:4px 0 14px; border-bottom:1px dashed rgba(109,40,217,.35); margin-bottom:12px; }
+  .big span { display:block; font-size:12.5px; color:var(--sub); margin-bottom:4px; }
+  .big strong { display:block; font-size:27px; color:var(--accent); letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .big strong.warn { color:var(--warn); }
+  .big b.judge { display:inline-block; margin-top:10px; font-size:12.5px; font-weight:700; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:2px 10px; }
+  .big b.judge.warn { color:var(--warn); border-color:var(--warn); }
+  .row { display:flex; justify-content:space-between; gap:10px; font-size:13.5px; padding:5px 0; }
+  .row span { color:var(--sub); }
+  .row strong { font-variant-numeric:tabular-nums; font-weight:600; text-align:right; }
+  .row.ok strong { color:var(--accent); }
+  .row.no strong { color:var(--warn); }
+  .row.sub { padding-left:12px; font-size:12.5px; }
+  .sep { border-top:1px solid rgba(0,0,0,.07); margin:8px 0; }
+  @media (prefers-color-scheme: dark) { .sep { border-top-color:rgba(255,255,255,.09); } }
+  .row.total { font-size:15px; font-weight:700; padding-top:8px; }
+  .row.total span { color:var(--ink); white-space:nowrap; flex:0 0 auto; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:4px; }
+  th, td { padding:8px 4px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--sub); font-weight:600; font-size:12px; }
+  tr:last-child td { border-bottom:none; }
+  td.sm, th.sm { font-size:11.5px; }
+  td.l { text-align:left; }
+  .note { font-size:11.5px; color:var(--sub); line-height:1.65; }
+  .note li { margin-bottom:5px; }
+  ul { padding-left:16px; margin:0; }
+  .flash { font-size:12px; color:var(--warn); margin:-6px 0 12px; min-height:0; line-height:1.6; }
+  .flash:empty { display:none; }
+  .tip { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:12.5px; line-height:1.6; margin-top:10px; }
+  .tip:empty { display:none; }
+  .faq { border-top:1px solid var(--line); padding:12px 0; }
+  .faq:first-of-type { border-top:none; padding-top:0; }
+  .faq:last-of-type { padding-bottom:0; }
+  .faq summary { font-size:13.5px; font-weight:600; cursor:pointer; }
+  .faq p { margin:8px 0 0; font-size:12.5px; }
+  .req { list-style:none; padding-left:0; }
+  .req li { font-size:12.5px; color:var(--ink); line-height:1.6; padding-left:18px; position:relative; margin-bottom:7px; }
+  .req li::before { content:"✓"; position:absolute; left:0; color:var(--accent); font-weight:700; }
+  .req li b { font-weight:600; }
+  .more { display:grid; gap:8px; }
+  .more a { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:13px; font-weight:600; }
+  .more a:hover, .more a:focus { border-color:var(--accent); }
+  .more a span { display:block; font-size:11.5px; color:var(--sub); font-weight:400; margin-top:3px; }
+  .scroll { overflow-x:auto; }
+  .scroll table { min-width:420px; }
+  details.adv { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin-bottom:4px; background:var(--bg); }
+  details.adv summary { font-size:12.5px; font-weight:600; cursor:pointer; color:var(--ink); }
+  details.adv .advbody { padding-top:12px; }
+  details.adv label { margin-top:4px; }
+  details.adv input { margin-bottom:10px; }
+  /* --- 제휴·템플릿 안내 (공통) --- */
+  .picks { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin:0 0 14px; }
+  .picks h2 { margin-bottom:6px; }
+  .picks .lead { font-size:12.5px; color:var(--sub); margin:0 0 12px; line-height:1.6; }
+  .picks .list { display:grid; gap:8px; }
+  .picks a.pick { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:12px; padding:11px 13px; transition:border-color .15s; }
+  .picks a.pick:hover, .picks a.pick:focus { border-color:var(--accent); }
+  .picks a.pick strong { display:block; font-size:13px; margin-bottom:3px; letter-spacing:-.01em; }
+  .picks a.pick span { display:block; font-size:11.5px; color:var(--sub); line-height:1.5; }
+  .picks .coupang { font-size:11.5px; color:var(--sub); line-height:1.6; margin:12px 0 0; padding-top:10px; border-top:1px solid var(--line); }
+  .picks .coupang a { color:var(--accent); text-decoration:none; }
+  /* --- 공통 사이트 푸터 (SEO/정책 페이지 링크) --- */
+  .sitefoot { margin-top:26px; font-size:11.5px; color:var(--sub); line-height:1.7; border-top:1px solid var(--line); padding-top:14px; }
+  .sitefoot .fl { display:flex; flex-wrap:wrap; gap:2px 14px; margin-bottom:6px; }
+  .sitefoot a { color:var(--sub); text-decoration:none; border-bottom:1px solid transparent; }
+  .sitefoot a:hover, .sitefoot a:focus { color:var(--accent); border-bottom-color:var(--accent); }
+  .sitefoot .note { margin:0 0 4px; }
+  .sitefoot .cr { color:var(--sub); opacity:.85; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2395161342888959" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>🏦 2026 중도상환수수료 계산기</h1>
+    <p>대출 실행일·만기일·중도상환일과 상환 금액을 넣으면 중도상환수수료(해약금)를 계산합니다. 중도상환 원금 × 수수료율 × (잔존일수 ÷ 대출기간) 공식에 따라, 대출기간이 3년을 넘으면 대출 실행일부터 3년째 되는 날을 만기로 간주한 3년 창(약 1,095일)으로 계산합니다. 부동산담보대출의 연 최초 대출금액 10% 면제 한도와 3년 경과 면제까지 반영합니다.</p>
+
+    <label for="preset">수수료율 빠른 선택 (KB국민은행 공시 참고) <span class="hint">약정서의 요율이 우선</span></label>
+    <select id="preset">
+      <option value="0.55" selected>KB 2026.1.1 이후 · 부동산담보 · 변동금리 — 0.55%</option>
+      <option value="0.75">KB 2026.1.1 이후 · 부동산담보 · 그 외(고정금리 등) — 0.75%</option>
+      <option value="0.11">KB 2026.1.1 이후 · 신용 · 변동금리 — 0.11%</option>
+      <option value="0.18">KB 2026.1.1 이후 · 신용 · 그 외 — 0.18%</option>
+      <option value="0.54">KB 2026.1.1 이후 · 보증서·기타담보 · 변동금리 — 0.54%</option>
+      <option value="0.96">KB 2026.1.1 이후 · 보증서·기타담보 · 그 외 — 0.96%</option>
+      <option value="0.58">KB 2025.9.12~12.31 · 부동산담보 — 0.58%</option>
+      <option value="0.02">KB 2025.9.12~12.31 · 신용 — 0.02%</option>
+      <option value="0.58">KB 2025.9.12~12.31 · 보증서·기타담보 · 변동금리 — 0.58%</option>
+      <option value="0.77">KB 2025.9.12~12.31 · 보증서·기타담보 · 그 외 — 0.77%</option>
+      <option value="0.58">KB 2025.1.13~9.11 · 부동산담보 — 0.58%</option>
+      <option value="0.02">KB 2025.1.13~9.11 · 신용 — 0.02%</option>
+      <option value="0.59">KB 2025.1.13~9.11 · 보증서·기타담보 · 변동금리 — 0.59%</option>
+      <option value="0.79">KB 2025.1.13~9.11 · 보증서·기타담보 · 그 외 — 0.79%</option>
+      <option value="1.20">KB 2025.1.12 이전 · 주택자금·부동산담보 · 변동금리 — 1.20%</option>
+      <option value="1.40">KB 2025.1.12 이전 · 주택자금·부동산담보 · 그 외 — 1.40%</option>
+      <option value="1.00">KB 2025.1.12 이전 · 집단입주대출 · 변동금리 — 1.00%</option>
+      <option value="0.60">KB 2025.1.12 이전 · 그 외 대출 · 변동금리 — 0.60%</option>
+      <option value="0.70">KB 2025.1.12 이전 · 그 외 대출 · 그 외 — 0.70%</option>
+    </select>
+    <p class="note" style="margin:-6px 0 14px">KB국민은행 공시 기준 참고값입니다. 다른 은행·상품·기금·주택금융공사 상품은 요율이 다르므로, 아래 수수료율 입력칸에 약정서의 숫자를 직접 넣으세요.</p>
+
+    <label for="rate">중도상환수수료율 <span class="hint">% · 약정서의 해약금률</span></label>
+    <input id="rate" type="number" step="0.01" min="0" max="5" value="0.55">
+    <p class="note" style="margin:-6px 0 14px">대출을 실행한 시점의 요율이 만기까지 그대로 적용됩니다. 이후 은행 요율이 바뀌어도 이 대출에는 소급되지 않습니다.</p>
+
+    <label for="start">대출 실행일 <span class="hint">약정일</span></label>
+    <input id="start" type="date" value="2025-12-01">
+
+    <label for="maturity">대출 만기일 <span class="hint">3년을 넘으면 3년째 되는 날까지로 계산</span></label>
+    <input id="maturity" type="date" value="2055-12-01">
+
+    <label for="repay">중도상환일 <span class="hint">원금을 먼저 갚을 날</span></label>
+    <input id="repay" type="date" value="2026-12-21">
+
+    <label for="amount">중도상환 금액 <span class="hint">원 · 이번에 갚을 원금</span></label>
+    <input id="amount" class="num" type="text" inputmode="numeric" value="100,000,000" placeholder="예: 100,000,000">
+
+    <details class="adv" id="advBox">
+      <summary>면제 한도 설정 (부동산담보대출 기본값: 연 최초 대출금액의 10%)</summary>
+      <div class="advbody">
+        <label for="firstLoan">최초 대출금액 <span class="hint">원 · 대출 실행 당시 원금</span></label>
+        <input id="firstLoan" class="num" type="text" inputmode="numeric" value="300,000,000" placeholder="예: 300,000,000">
+        <label for="exemptPct">연간 면제 한도 <span class="hint">% · 최초 대출금액 대비 (부동산담보 보통 10%, 일부 상품 30%, 신용 0%)</span></label>
+        <input id="exemptPct" type="number" step="1" min="0" max="100" value="10">
+        <label for="usedExempt">올해 이미 면제로 상환한 금액 <span class="hint">원 · 올해 들어 면제 한도를 써서 갚은 누계</span></label>
+        <input id="usedExempt" class="num" type="text" inputmode="numeric" value="0" placeholder="예: 0">
+        <p class="note" style="margin:0">부동산담보대출은 매년 최초 대출금액의 10% 이내에서 원금을 갚으면 그 금액에 수수료가 붙지 않습니다. 그해에 남은 한도만 인정되며 쓰지 않은 한도는 다음 해로 넘어가지 않습니다. 면제 한도가 없는 상품은 0으로 두세요.</p>
+      </div>
+    </details>
+    <p class="flash" id="flash"></p>
+  </div>
+
+  <div class="card">
+    <h2>계산 결과</h2>
+    <div class="res">
+      <div class="big">
+        <span id="resLabel">예상 중도상환수수료</span>
+        <strong id="resTotal">0원</strong>
+        <b class="judge" id="resJudge">-</b>
+      </div>
+      <div class="row"><span>대출 실행일</span><strong id="rStart">-</strong></div>
+      <div class="row"><span>중도상환일</span><strong id="rRepay">-</strong></div>
+      <div class="row"><span>계산 기준 만기 <span class="hint">(3년 상한)</span></span><strong id="rWindowEnd">-</strong></div>
+      <div class="row"><span>수수료 부과 기간 <span class="hint">(분모 · 대출기간)</span></span><strong id="rDenom">-</strong></div>
+      <div class="row"><span>경과일수</span><strong id="rElapsed">-</strong></div>
+      <div class="row"><span>잔존일수 <span class="hint">(상환일 → 기준 만기)</span></span><strong id="rRemaining">-</strong></div>
+      <div class="row"><span>3년 면제 도래일</span><strong id="rFreeDate">-</strong></div>
+      <div class="sep"></div>
+      <div class="row"><span>중도상환 금액</span><strong id="rAmount">-</strong></div>
+      <div class="row"><span id="lRate">수수료율</span><strong id="rRate">-</strong></div>
+      <div class="row"><span>면제 반영 전 수수료</span><strong id="rFeeBefore">-</strong></div>
+      <div class="row"><span>연간 면제 한도</span><strong id="rAnnualLimit">-</strong></div>
+      <div class="row"><span>올해 남은 면제 한도</span><strong id="rLimitLeft">-</strong></div>
+      <div class="row"><span>이번 상환 면제 금액</span><strong id="rExempt">-</strong></div>
+      <div class="row"><span>수수료 부과 대상 원금</span><strong id="rChargeable">-</strong></div>
+      <div class="row total"><span>예상 중도상환수수료</span><strong id="rFee">-</strong></div>
+      <div class="row ok"><span>면제로 아낀 금액</span><strong id="rSaved">-</strong></div>
+      <div class="row"><span>하루 늦출 때 수수료 감소액</span><strong id="rDaily">-</strong></div>
+      <div class="row"><span>상환 금액 대비 실효 수수료율</span><strong id="rEffective">-</strong></div>
+    </div>
+    <div class="tip" id="saveTip"></div>
+  </div>
+
+  <div class="card">
+    <h2>중도상환수수료 계산 순서</h2>
+    <ul class="req">
+      <li><b>계산 기준 만기 정하기</b> — 대출기간이 3년을 넘으면 대출 실행일부터 3년째 되는 날을 만기로 간주합니다. 만기가 3년보다 짧으면 실제 만기일이 기준입니다.</li>
+      <li><b>대출기간(분모) 세기</b> — 대출 실행일부터 기준 만기까지의 일수입니다. 3년이면 약 1,095일(윤년이 끼면 1,096일)이고, 내 대출의 전체 만기(예: 30년)는 분모에 들어가지 않습니다.</li>
+      <li><b>잔존일수 세기</b> — 중도상환일부터 기준 만기까지 남은 일수입니다. 중도상환일이 기준 만기 이후면 0원입니다.</li>
+      <li><b>중도상환수수료 계산</b> — 수수료 부과 대상 원금 × 수수료율 × (잔존일수 ÷ 대출기간). 원 미만은 반올림해 표시합니다(은행별 절사 단위는 다를 수 있음).</li>
+      <li><b>면제 한도 적용</b> — 부동산담보대출은 매년 최초 대출금액의 10%(일부 상품 30%) 이내 상환분이 면제됩니다. 그해에 이미 면제로 갚은 금액을 빼고 남은 한도까지만 이번 상환에 적용합니다.</li>
+      <li><b>최종 수수료</b> — 수수료 부과 대상 원금에만 수수료율을 적용합니다. 면제 금액만큼 수수료가 줄어듭니다.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>은행 수수료율 참고표 — KB국민은행 공시 (2026. 12. 21. 확인)</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>약정 시점</th><th class="sm">대출 종류</th><th class="sm">변동금리</th><th class="sm">그 외*</th></tr></thead>
+      <tbody>
+        <tr><td class="sm">2026. 1. 1. 이후</td><td class="sm">부동산담보</td><td>0.55%</td><td>0.75%</td></tr>
+        <tr><td class="sm">2026. 1. 1. 이후</td><td class="sm">신용</td><td>0.11%</td><td>0.18%</td></tr>
+        <tr><td class="sm">2026. 1. 1. 이후</td><td class="sm">보증서·기타담보</td><td>0.54%</td><td>0.96%</td></tr>
+        <tr><td class="sm">2025. 9. 12.~12. 31.</td><td class="sm">부동산담보</td><td>0.58%</td><td>0.58%</td></tr>
+        <tr><td class="sm">2025. 9. 12.~12. 31.</td><td class="sm">신용</td><td>0.02%</td><td>0.02%</td></tr>
+        <tr><td class="sm">2025. 9. 12.~12. 31.</td><td class="sm">보증서·기타담보</td><td>0.58%</td><td>0.77%</td></tr>
+        <tr><td class="sm">2025. 1. 13.~9. 11.</td><td class="sm">부동산담보</td><td>0.58%</td><td>0.58%</td></tr>
+        <tr><td class="sm">2025. 1. 13.~9. 11.</td><td class="sm">신용</td><td>0.02%</td><td>0.02%</td></tr>
+        <tr><td class="sm">2025. 1. 13.~9. 11.</td><td class="sm">보증서·기타담보</td><td>0.59%</td><td>0.79%</td></tr>
+        <tr><td class="sm">2025. 1. 12. 이전</td><td class="sm">주택자금·부동산담보</td><td>1.20%</td><td>1.40%</td></tr>
+        <tr><td class="sm">2025. 1. 12. 이전</td><td class="sm">집단입주대출</td><td>1.00%</td><td>-</td></tr>
+        <tr><td class="sm">2025. 1. 12. 이전</td><td class="sm">그 외 대출</td><td>0.60%</td><td>0.70%</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:10px">* 금리 변동 주기 또는 고정금리 기간이 3년 이상이거나, 금리 변동 주기와 대출기간(기한 연장 시 연장 기간)이 같은 경우입니다. 보증서·기타담보에는 전세자금대출, 자동차대출, 중도금대출, 제3자 담보 예금담보대출 등이 포함됩니다. 기금 상품, 한국주택금융공사 상품(보금자리론 등), 협약 상품은 별도 기준을 따릅니다. 다른 은행은 요율이 다르므로 은행연합회 소비자포털의 공시와 약정서를 확인하세요.</p>
+  </div>
+
+  <div class="card">
+    <h2>시점별 예상 중도상환수수료</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>상환 시점</th><th class="sm">잔존일수</th><th class="sm">예상 수수료</th><th class="sm">지금과 차이</th></tr></thead>
+      <tbody id="timeTableBody">
+      </tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:10px">단위: 원. 입력한 중도상환 금액과 면제 한도 설정을 같은 조건으로 두고, 상환일만 시점별로 옮겨 계산한 참고값입니다. 실제 부동산 이자·대출 잔액 변동과 다른 해의 면제 한도 사용은 반영하지 않았습니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>면제 조건과 자주 틀리는 곳</h2>
+    <ul class="req">
+      <li><b>3년 창이 전부다</b> — 대출기간이 30년이든 10년이든 중도상환수수료는 실행일부터 3년 안에 갚을 때만 부과됩니다. 3년째 되는 날 이후에는 0원입니다.</li>
+      <li><b>분모는 3년(약 1,095일)</b> — 내 대출 만기(30년)가 아니라 3년이 분모입니다. 그래서 만기 30년과 만기 10년 대출의 수수료가 같습니다.</li>
+      <li><b>연 10% 면제 한도</b> — 부동산담보대출은 매년 최초 대출금액의 10% 이내(집단 입주잔금대출 등 일부 상품은 30%) 상환분이 면제됩니다. 그해에 쓰지 않은 한도는 다음 해로 넘어가지 않습니다.</li>
+      <li><b>요율은 실행 시점 고정</b> — 요율은 신규·대환·재대출 약정 시점에 정해지고 금리·담보가 바뀌어도 달라지지 않습니다. 2026년 인하 요율은 기존 대출에 소급되지 않습니다.</li>
+      <li><b>일부 은행은 잔여 1개월 이내 면제</b> — SC제일은행은 대출잔여기간 1개월 이내 상환 시 면제하는 등 은행마다 면제 조항이 다릅니다. 약정서와 상품설명서를 확인하세요.</li>
+      <li><b>정책대출·기금 상품</b> — 버팀목 전세자금대출 등은 중도상환수수료를 면제하는 상품이 많고, 보금자리론 등 주택금융공사 상품은 별도 기준을 따릅니다.</li>
+      <li><b>일부 상환도 같은 공식</b> — 갚는 원금에만 수수료가 붙고, 남은 잔액에는 붙지 않습니다. 여러 번 나눠 갚아도 3년 창은 최초 실행일 기준입니다.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>자주 묻는 질문</h2>
+    <details class="faq"><summary>중도상환수수료는 어떻게 계산하나요?</summary><p>중도상환수수료 = 중도상환 원금 × 수수료율 × (잔존일수 ÷ 대출기간)입니다. 잔존일수는 상환일부터 만기일까지의 일수인데, 대출기간이 3년을 넘으면 대출 실행일부터 3년째 되는 날을 만기로 간주합니다. 분모인 대출기간도 3년을 넘으면 3년(약 1,095일)이 됩니다. 예를 들어 1억원을 수수료율 0.55%, 3년 창에서 1년 지난 뒤 갚으면 1억원 × 0.55% × (730일 ÷ 1,095일) ≈ 366,667원입니다.</p></details>
+    <details class="faq"><summary>수수료율은 은행마다 다른가요?</summary><p>은행·약정 시점·상품 종류·금리 유형마다 다릅니다. 요율은 대출을 실행한 시점에 확정되어 만기까지 그대로 적용되며, 이후 은행이 요율을 바꿔도 기존 대출에는 소급되지 않습니다. KB국민은행의 2026년 1월 1일 이후 신규취급 기준 요율은 부동산담보대출 변동금리 0.55%·그 외 0.75%, 신용대출 변동금리 0.11%·그 외 0.18%, 보증서 및 기타담보대출 변동금리 0.54%·그 외 0.96%입니다. 정확한 요율은 약정서나 은행 상품설명서에서 확인하세요.</p></details>
+    <details class="faq"><summary>중도상환수수료는 언제 면제되나요?</summary><p>첫째, 대출 실행일부터 3년이 지나면 면제됩니다. 금융소비자보호 제도상 중도상환수수료는 원칙적으로 부과할 수 없고 대출받은 날부터 3년 안에 갚는 경우만 예외적으로 허용되기 때문입니다. 둘째, 부동산담보대출은 매년 최초 대출금액의 10% 이내(집단 입주잔금대출 등 일부 상품은 30% 이내)에서 원금을 갚으면 그 금액에 대해 면제됩니다. 쓴 만큼만 인정되고 남은 한도는 다음 해로 넘어가지 않습니다. 셋째, 버팀목 전세자금대출 등 일부 정책대출과 일부 은행의 잔여기간 1개월 이내 상환도 상품별로 면제됩니다.</p></details>
+    <details class="faq"><summary>계산식의 분모는 내 대출 만기(예: 30년)인가요?</summary><p>아닙니다. 대출기간이 3년을 초과하면 분모는 3년(약 1,095일)이고 잔존일수도 3년째 되는 날까지로 계산합니다. 그래서 만기 30년과 만기 10년인 두 대출이 같은 날 실행되고 요율이 같다면, 같은 날 같은 금액을 갚을 때 중도상환수수료도 같습니다. 만기가 3년보다 짧은 대출(예: 2년 만기 신용대출)은 그 실제 만기까지의 기간이 분모가 됩니다.</p></details>
+    <details class="faq"><summary>3년이 지나면 정말 0원인가요?</summary><p>네. 대출 실행일부터 3년째 되는 날 이후에는 중도상환수수료가 없습니다. 수수료는 실행일부터 3년 창 안에서 매일 조금씩 줄어들고, 3년째 되는 날 또는 만기일 중 먼저 오는 날에 0원이 됩니다. 이 계산기의 결과에서 '3년 면제 도래일'을 확인하세요.</p></details>
+    <details class="faq"><summary>연 10% 면제 한도는 어떻게 계산되나요?</summary><p>부동산담보대출은 매년 최초 대출금액의 10% 이내에서 원금을 갚으면 그 금액에는 수수료가 붙지 않습니다. 예를 들어 최초 대출금액이 3억원이면 매년 3,000만원까지 면제됩니다. 그해에 이미 면제로 상환한 금액을 빼고 남은 한도까지만 인정되며, 한도 안에서 갚는 금액은 수수료가 0원입니다. 그해 한도를 안 쓰고 남겨도 다음 해로 넘어가지 않고, 해가 바뀌면 다시 채워집니다. 신용대출처럼 면제 한도가 없는 상품도 있습니다.</p></details>
+    <details class="faq"><summary>일부 금액만 먼저 갚으면 수수료는 어떻게 되나요?</summary><p>갚는 금액에만 중도상환수수료가 붙습니다. 남아 있는 대출 잔액에는 수수료가 붙지 않습니다. 예를 들어 3억원 중 1억원만 갚으면 1억원을 기준으로 수수료를 계산합니다. 부분상환을 여러 번 나눠 해도 3년 창은 최초 대출 실행일을 기준으로 한 번만 계산합니다.</p></details>
+    <details class="faq"><summary>신용대출과 전세자금대출은 수수료율이 다른가요?</summary><p>대출 종류마다 요율이 다릅니다. KB국민은행의 2026년 1월 1일 이후 신규취급 기준으로 부동산담보대출은 변동금리 0.55%·그 외 0.75%, 신용대출은 변동금리 0.11%·그 외 0.18%, 보증서 및 기타담보대출(전세자금대출, 자동차대출, 중도금대출 등)은 변동금리 0.54%·그 외 0.96%입니다. 기금 상품이나 한국주택금융공사 상품(보금자리론 등), 은행 협약 상품은 별도의 기준을 따르고 버팀목 전세자금대출처럼 중도상환수수료를 면제하는 정책대출도 많습니다.</p></details>
+    <details class="faq"><summary>이 계산기에 반영하지 않은 것은 무엇인가요?</summary><p>은행별 원 단위 반올림·절사 기준(10원 단위 또는 1,000원 단위 등), 은행마다 다른 면제 조항(예: SC제일은행의 잔여기간 1개월 이내 상환 면제), 대출계약 철회권 행사, 기한 연장 시 최초 계약 시점 적용, 기금·주택금융공사 상품의 별도 요율, 휴일 상환일 처리, 중도상환수수료율이 대출 실행 시점으로 고정되는 점을 전제로 하되 약정 변경 시 달라질 수 있습니다. 실제 부과 금액은 약정서·상품설명서와 은행 창구 확인을 기준으로 하세요.</p></details>
+    <details class="faq"><summary>수수료를 아끼려면 언제 갚는 게 좋나요?</summary><p>중도상환수수료만 보면 수수료가 적용되지 않는 3년째 되는 날 이후가 가장 좋고, 그 전이라면 매일 조금씩 줄어들므로 늦게 갚을수록 적습니다. 부동산담보대출이라면 매년 최초 대출금액의 10% 면제 한도를 먼저 채우는 방법도 있습니다. 다만 갚으면 대출 이자(연 3~5%)도 함께 줄어드므로, 남은 수수료와 앞으로 아낄 이자를 비교해 보세요. 아래 '시점별 예상 중도상환수수료' 표에서 시점별 금액을 확인할 수 있습니다.</p></details>
+  </div>
+
+  <div class="card">
+    <h2>함께 보면 좋은 계산기</h2>
+    <div class="more">
+      <a href="/tools/loan-calc/">대출 이자·상환액 계산기<span>원리금균등·원금균등·만기일시 상환액과 연도별 상환 스케줄을 계산합니다.</span></a>
+      <a href="/tools/rent-calc/">전월세 전환율 · 전세 vs 월세 계산기<span>전세대출 이자율을 넣어 전세·반전세·월세의 월 실질 주거비를 비교합니다.</span></a>
+      <a href="/tools/savings-goal-calc/">목돈 만들기 · 목표 금액 달성 기간 계산기<span>목표 금액까지 걸리는 기간과 세후 수익을 계산합니다.</span></a>
+      <a href="/tools/compound-calc/">예금·적금 이자 계산기<span>단리·복리 비교와 이자소득세 15.4% 반영 세후 수령액을 계산합니다.</span></a>
+      <a href="/tools/acquisition-tax-calc/">부동산 취득세 계산기<span>취득가액과 주택 수로 취득세·지방교육세·농어촌특별세를 계산합니다.</span></a>
+    </div>
+  </div>
+
+  <section class="picks" aria-labelledby="picks-h">
+    <h2 id="picks-h">함께 쓰면 좋은 도구·템플릿</h2>
+    <p class="lead">대출·전월세 계약 조건을 표로 정리해 두면 갈아타기나 조기상환을 결정할 때 비교가 쉬워집니다. 직접 만든 엑셀·PDF 템플릿으로 검로드에서 내려받습니다(영문판).</p>
+    <div class="list">
+      <a class="pick" href="https://jwhisper83.gumroad.com/l/2027-rent-lease-workbook" target="_blank" rel="sponsored noopener">
+        <strong>2027 전월세 · 매수 체크리스트 워크북 (엑셀·PDF)</strong>
+        <span>보증금·권리관계 확인 10개 조항, 이사 체크리스트, 대출 상환 계산 시트 · 영문판 Lite $9부터</span>
+      </a>
+      <a class="pick" href="https://jwhisper83.gumroad.com/l/2027-budget-planner-savings-challenge" target="_blank" rel="sponsored noopener">
+        <strong>2027 가계부 · 저축 챌린지 (PDF·엑셀)</strong>
+        <span>연간 예산을 한 번 정하고 12번 점검하는 가계부와 저축 챌린지 표 · 영문판 Lite $7부터</span>
+      </a>
+    </div>
+    <p class="coupang">생활·재테크 용품 추천 목록은 <a href="/links.html">꿀템 링크 모음</a>에서 봅니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+
+  <footer class="sitefoot">
+    <div class="fl">
+      <a href="/">전체 계산기</a>
+      <a href="/about.html">서비스 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/contact.html">문의하기</a>
+    </div>
+    <p class="note">모든 계산 결과는 참고용 추정치이며 법적 효력이 없습니다. 근거: KB국민은행 수수료 공시(2026. 1. 1. 시행 요율 — 부동산담보 변동 0.55%·그 외 0.75%, 신용 0.11%·0.18%, 보증서·기타담보 0.54%·0.96%, 2025년 이전 약정 요율 포함; 2026. 12. 21. 확인. 계산식: 중도상환원금 × 수수료율 × (잔존일수 ÷ 대출기간), 대출기간이 3년을 초과하면 대출일로부터 3년째 되는 날을 만기로 간주), 금융소비자보호 관련 제도상 중도상환수수료 부과 3년 제한, 부동산담보대출 연 최초 대출금액 10% 이내(일부 상품 30%) 면제 기준. 은행마다 요율·면제 조항·반올림 단위가 다르므로 실제 부과 금액은 약정서·상품설명서와 거래 은행 창구로 확인하세요.</p>
+    <div class="cr">© 2026 생활·재테크 미니 툴 모음</div>
+  </footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+function group(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+const won = n => group(n) + "원";
+
+/*CALC-CORE-START*/
+// 2026 중도상환수수료 계산기 — 핵심 계산 로직 (2026. 12. 21. 기준)
+// 근거: 중도상환수수료 = 중도상환 원금 × 수수료율 × (잔존일수 ÷ 대출기간)
+//   · 대출기간이 3년을 초과하면 대출 실행일로부터 3년째 되는 날을 만기로 간주
+//   · 금융소비자보호 제도상 부과 가능 기간은 대출 실행일부터 3년
+//   · 부동산담보대출 연 최초 대출금액의 10% 이내(일부 상품 30%) 면제
+//   · KB국민은행 공시(2026. 1. 1. 시행): 부동산담보 변동 0.55%·그 외 0.75%,
+//     신용 변동 0.11%·그 외 0.18%, 보증서·기타담보 변동 0.54%·그 외 0.96%
+const PF_CAP_YEARS = 3;
+
+function pfNum(v, def) {
+  const x = Number(String(v == null ? "" : v).replace(/,/g, ""));
+  return isFinite(x) ? x : def;
+}
+
+function pfParseDate(s) {
+  if (!s) return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s).trim());
+  if (!m) return null;
+  const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  return dt;
+}
+
+function pfAddYears(dt, n) {
+  const y = dt.getUTCFullYear() + n, mo = dt.getUTCMonth(), d = dt.getUTCDate();
+  const last = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(y, mo, Math.min(d, last)));
+}
+
+function pfAddMonths(dt, n) {
+  const y0 = dt.getUTCFullYear(), m0 = dt.getUTCMonth() + n;
+  const y = y0 + Math.floor(m0 / 12), mo = ((m0 % 12) + 12) % 12, d = dt.getUTCDate();
+  const last = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(y, mo, Math.min(d, last)));
+}
+
+function pfDays(a, b) { return Math.round((b.getTime() - a.getTime()) / 86400000); }
+
+function computePrepayment(i) {
+  i = i || {};
+  const start = pfParseDate(i.start);
+  const maturity = pfParseDate(i.maturity);
+  const repay = pfParseDate(i.repay);
+  const amount = Math.max(0, Math.round(pfNum(i.amount, 0)));
+  const ratePct = Math.max(0, Math.min(5, pfNum(i.ratePct, 0)));
+  const firstLoan = Math.max(0, Math.round(pfNum(i.firstLoan, 0)));
+  const exemptPct = Math.max(0, Math.min(100, pfNum(i.exemptPct, 0)));
+  const usedExempt = Math.max(0, Math.round(pfNum(i.usedExempt, 0)));
+
+  if (!start || !maturity || !repay) return { valid: false, error: "date" };
+  const fullTermDays = pfDays(start, maturity);
+  if (fullTermDays <= 0) return { valid: false, error: "maturity" };
+  if (pfDays(start, repay) < 0) return { valid: false, error: "order" };
+
+  const threeYearDate = pfAddYears(start, PF_CAP_YEARS);
+  const threeYearDays = pfDays(start, threeYearDate);
+  const capped = threeYearDays < fullTermDays;           // 대출기간 > 3년 → 3년째 되는 날을 만기로 간주
+  const windowEnd = capped ? threeYearDate : maturity;   // 계산 기준 만기
+  const denomDays = pfDays(start, windowEnd);            // 분모: 대출기간(3년 상한)
+  const elapsedDays = pfDays(start, repay);
+  const rawRemaining = pfDays(repay, windowEnd);         // 잔존일수
+  const remainingDays = Math.max(0, rawRemaining);
+  const afterWindow = rawRemaining <= 0;
+  const afterMaturity = pfDays(repay, maturity) <= 0 && pfDays(repay, threeYearDate) > 0;
+
+  const annualLimit = firstLoan * exemptPct / 100;
+  const limitLeft = Math.max(0, annualLimit - usedExempt);
+  const active = !afterWindow && amount > 0 && denomDays > 0;
+  const exemptApplied = active ? Math.min(amount, limitLeft) : 0;
+  const chargeable = amount - exemptApplied;
+  const factor = denomDays > 0 ? remainingDays / denomDays : 0;
+  const feeBefore = active ? Math.round(amount * (ratePct / 100) * factor) : 0;
+  const fee = active ? Math.round(chargeable * (ratePct / 100) * factor) : 0;
+  const savedByExempt = feeBefore - fee;
+  const dailyDrop = denomDays > 0 ? amount * (ratePct / 100) / denomDays : 0;
+  const effectiveRatePct = amount > 0 ? (fee / amount) * 100 : 0;
+  const limitLeftAfter = active ? Math.max(0, limitLeft - exemptApplied) : limitLeft;
+
+  return {
+    valid: true, start, maturity, repay, amount, ratePct, firstLoan, exemptPct, usedExempt,
+    threeYearDate, capped, windowEnd, denomDays, elapsedDays, remainingDays, afterWindow, afterMaturity,
+    annualLimit, limitLeft, limitLeftAfter, active, exemptApplied, chargeable,
+    feeBefore, fee, savedByExempt, dailyDrop, effectiveRatePct
+  };
+}
+/*CALC-CORE-END*/
+
+function fmtDate(dt) {
+  return dt.getUTCFullYear() + "." + (dt.getUTCMonth() + 1) + ". " + dt.getUTCDate() + ".";
+}
+function fmtDateFull(dt) {
+  return dt.getUTCFullYear() + "년 " + (dt.getUTCMonth() + 1) + "월 " + dt.getUTCDate() + "일";
+}
+function parseNumField(el) {
+  const digits = el.value.replace(/[^\d]/g, "");
+  return digits ? Number(digits) : 0;
+}
+function readInputs() {
+  return {
+    start: $("start").value,
+    maturity: $("maturity").value,
+    repay: $("repay").value,
+    amount: parseNumField($("amount")),
+    ratePct: pfNum($("rate").value, 0),
+    firstLoan: parseNumField($("firstLoan")),
+    exemptPct: pfNum($("exemptPct").value, 0),
+    usedExempt: parseNumField($("usedExempt"))
+  };
+}
+
+function buildTimeTable(base) {
+  const tbody = $("timeTableBody");
+  if (!tbody) return;
+  if (!base.valid) { tbody.innerHTML = "<tr><td colspan=\"4\" class=\"l\">날짜를 올바르게 입력하면 표시됩니다.</td></tr>"; return; }
+  const points = [
+    { label: "지금 바로", date: base.repay },
+    { label: "1개월 후", date: pfAddMonths(base.repay, 1) },
+    { label: "3개월 후", date: pfAddMonths(base.repay, 3) },
+    { label: "6개월 후", date: pfAddMonths(base.repay, 6) },
+    { label: "1년 후", date: pfAddMonths(base.repay, 12) },
+    { label: "2년 후", date: pfAddMonths(base.repay, 24) },
+    { label: "3년 도래일", date: base.threeYearDate }
+  ];
+  tbody.innerHTML = points.map(p => {
+    const r = computePrepayment({ ...base, repay: p.date });
+    const rem = r.valid && !r.afterWindow ? group(r.remainingDays) + "일" : "0일";
+    const feeText = !r.valid ? "-" : (r.afterWindow ? "면제 (0원)" : won(r.fee));
+    const label = p.label === "3년 도래일" ? p.label + " (" + fmtDate(base.threeYearDate) + ")" : p.label + " (" + fmtDate(p.date) + ")";
+    let diff = "-";
+    if (r.valid && base.valid) {
+      const d = base.fee - r.fee;
+      if (p.label === "지금 바로") diff = "-";
+      else if (r.afterWindow) diff = "전액 면제 (" + won(base.fee) + " 절감)";
+      else if (d > 0) diff = "−" + won(d);
+      else if (d === 0) diff = "차이 없음";
+      else diff = "+" + won(-d);
+    }
+    return "<tr><td class=\"sm l\">" + label + "</td><td class=\"sm\">" + rem + "</td><td>" + feeText + "</td><td class=\"sm\">" + diff + "</td></tr>";
+  }).join("");
+}
+
+function render() {
+  const inp = readInputs();
+  const r = computePrepayment(inp);
+
+  const flash = [];
+  if (!r.valid) {
+    if (r.error === "date") flash.push("대출 실행일·만기일·중도상환일을 모두 입력하세요.");
+    else if (r.error === "maturity") flash.push("대출 만기일은 대출 실행일보다 뒤여야 합니다.");
+    else if (r.error === "order") flash.push("중도상환일은 대출 실행일보다 앞설 수 없습니다.");
+    $("flash").textContent = flash.join(" ");
+    $("resTotal").textContent = "-";
+    $("resJudge").textContent = "날짜를 확인하세요";
+    $("resJudge").className = "judge warn";
+    ["rStart","rRepay","rWindowEnd","rDenom","rElapsed","rRemaining","rFreeDate","rAmount","rRate","rFeeBefore","rAnnualLimit","rLimitLeft","rExempt","rChargeable","rFee","rSaved","rDaily","rEffective"].forEach(id => $(id).textContent = "-");
+    $("saveTip").textContent = "대출 실행일·만기일·중도상환일을 순서에 맞게 입력하면 중도상환수수료를 계산합니다.";
+    buildTimeTable(r);
+    return;
+  }
+
+  if (r.amount <= 0) flash.push("중도상환 금액을 입력하세요.");
+  if (r.amount > 0 && r.amount > r.firstLoan && r.firstLoan > 0) flash.push("중도상환 금액이 최초 대출금액보다 큽니다. 입력값을 확인하세요.");
+
+  $("resLabel").textContent = "예상 중도상환수수료 (수수료율 " + r.ratePct.toFixed(2) + "%)";
+  $("resTotal").textContent = won(r.fee);
+  $("resTotal").className = r.fee > 0 ? "warn" : "";
+  const judge = $("resJudge");
+  if (r.amount <= 0) {
+    judge.textContent = "중도상환 금액을 입력하세요";
+    judge.className = "judge warn";
+  } else if (r.afterWindow) {
+    judge.textContent = r.afterMaturity ? "만기 도래 — 중도상환수수료 없음" : "실행일부터 3년 경과 — 면제";
+    judge.className = "judge";
+  } else if (r.chargeable <= 0 && r.exemptApplied > 0) {
+    judge.textContent = "연 면제 한도 내 — 수수료 0원";
+    judge.className = "judge";
+  } else if (r.ratePct <= 0) {
+    judge.textContent = "수수료율 0% — 수수료 없음";
+    judge.className = "judge";
+  } else if (r.exemptApplied > 0) {
+    judge.textContent = "부과 대상 (면제 한도 " + won(r.exemptApplied) + " 적용)";
+    judge.className = "judge warn";
+  } else if (r.limitLeft <= 0 && r.annualLimit > 0) {
+    judge.textContent = "부과 대상 (올해 면제 한도 소진)";
+    judge.className = "judge warn";
+  } else {
+    judge.textContent = "부과 대상 (3년 창 " + group(r.denomDays) + "일 기준)";
+    judge.className = "judge warn";
+  }
+
+  $("rStart").textContent = fmtDateFull(r.start);
+  $("rRepay").textContent = fmtDateFull(r.repay);
+  $("rWindowEnd").textContent = fmtDateFull(r.windowEnd) + (r.capped ? " (3년 상한)" : " (실제 만기)");
+  $("rDenom").textContent = group(r.denomDays) + "일" + (r.capped ? " (약 " + (r.denomDays / 365).toFixed(2) + "년)" : "");
+  $("rElapsed").textContent = group(r.elapsedDays) + "일";
+  $("rRemaining").textContent = r.afterWindow ? "0일 (이미 경과)" : group(r.remainingDays) + "일";
+  $("rFreeDate").textContent = fmtDateFull(r.threeYearDate) + (r.capped ? " (0원)" : " · 실제 만기 " + fmtDateFull(r.maturity) + "에 0원");
+  $("rAmount").textContent = won(r.amount);
+  $("lRate").textContent = "수수료율 (약정 시점 고정)";
+  $("rRate").textContent = r.ratePct.toFixed(2) + "%";
+  $("rFeeBefore").textContent = r.afterWindow ? "면제 (0원)" : won(r.feeBefore);
+  $("rAnnualLimit").textContent = r.annualLimit > 0 ? won(r.annualLimit) + " (" + r.exemptPct + "%)" : "0원 (면제 한도 없음)";
+  $("rLimitLeft").textContent = won(r.limitLeft) + (r.usedExempt > 0 ? " (사용 " + won(r.usedExempt) + ")" : "");
+  if (r.exemptApplied > 0) {
+    $("rExempt").textContent = won(r.exemptApplied) + " (" + (r.limitLeftAfter > 0 ? "남은 한도 " + won(r.limitLeftAfter) : "한도 소진") + ")";
+  } else {
+    $("rExempt").textContent = r.afterWindow ? "해당 없음" : "0원";
+  }
+  $("rChargeable").textContent = r.afterWindow ? "0원" : won(r.chargeable);
+  $("rFee").textContent = won(r.fee);
+  $("rSaved").textContent = won(r.savedByExempt);
+  $("rDaily").textContent = r.afterWindow ? "-" : "약 " + Math.ceil(r.dailyDrop) + "원/일";
+  $("rEffective").textContent = r.amount > 0 ? (Math.round(r.effectiveRatePct * 1000) / 1000).toFixed(3) + "%" : "-";
+
+  const tips = [];
+  if (r.amount > 0) {
+    if (r.afterWindow) {
+      if (r.afterMaturity) tips.push("중도상환일이 대출 만기일 이후라 이미 만기가 지났습니다. 이 경우 중도상환수수료는 없습니다.");
+      else tips.push("대출 실행일 " + fmtDateFull(r.start) + "부터 3년이 지난 " + fmtDateFull(r.threeYearDate) + " 이후에는 중도상환수수료가 부과되지 않습니다. 이번 상환은 면제입니다.");
+    } else {
+      tips.push("중도상환수수료 = " + won(r.chargeable) + " × " + r.ratePct.toFixed(2) + "% × (" + group(r.remainingDays) + "일 ÷ " + group(r.denomDays) + "일) = " + won(r.fee) + "입니다.");
+      if (r.capped) tips.push("대출 만기까지 기간이 3년을 넘어 대출일로부터 3년째 되는 날(" + fmtDateFull(r.threeYearDate) + ")을 만기로 간주했고, 분모는 " + group(r.denomDays) + "일입니다. 30년 만기 대출도 이 3년 창으로 계산합니다.");
+      else tips.push("대출기간이 3년 이하라 실제 만기일(" + fmtDateFull(r.windowEnd) + ")까지의 " + group(r.denomDays) + "일이 분모입니다.");
+      tips.push("중도상환일 기준 " + fmtDateFull(r.threeYearDate) + "(3년째 되는 날)까지 " + group(r.remainingDays) + "일 남았고, 하루 지날 때마다 수수료가 약 " + Math.ceil(r.dailyDrop) + "원씩 줄어듭니다.");
+      if (r.annualLimit > 0) {
+        if (r.exemptApplied > 0) tips.push("부동산담보대출 연 면제 한도(" + won(r.annualLimit) + ") 중 " + won(r.exemptApplied) + "을 이번 상환에 적용해 " + won(r.savedByExempt) + "을 아꼈습니다. 올해 남은 면제 한도는 " + won(r.limitLeftAfter) + "입니다.");
+        else tips.push("올해 면제 한도(" + won(r.annualLimit) + ")를 이미 다 써서 이번 상환에는 면제가 적용되지 않았습니다. 한도는 매년 새로 채워지고, 쓰지 않은 한도는 다음 해로 넘어가지 않습니다.");
+      }
+      if (r.remainingDays <= 30) tips.push("잔여기간이 1개월 이내입니다. 일부 은행(예: SC제일은행)은 대출잔여기간 1개월 이내 상환 시 수수료를 면제하므로 거래 은행에 확인해 보세요.");
+      tips.push("이 결과는 참고용 예상액입니다. 은행별 원 단위 반올림·절사 기준과 면제 조항이 다르므로 실제 부과 금액은 약정서·상품설명서와 은행 창구에서 확인하세요.");
+    }
+  } else {
+    tips.push("중도상환 금액을 입력하면 예상 중도상환수수료와 면제 적용 내역을 계산합니다.");
+  }
+  $("saveTip").textContent = tips.join(" ");
+  $("flash").textContent = flash.join(" ");
+  buildTimeTable(r);
+}
+
+["start", "maturity", "repay", "exemptPct"].forEach(id => $(id).addEventListener("input", render));
+["start", "maturity", "repay", "exemptPct"].forEach(id => $(id).addEventListener("change", render));
+
+$("preset").addEventListener("change", () => {
+  const v = $("preset").value;
+  if (v !== "custom") {
+    $("rate").value = v;
+    render();
+  }
+});
+
+$("rate").addEventListener("input", () => {
+  // 직접 수정하면 빠른 선택을 해제
+  const val = pfNum($("rate").value, -1);
+  $("preset").value = "custom";
+  void val;
+  render();
+});
+
+["amount", "firstLoan", "usedExempt"].forEach(id => {
+  $(id).addEventListener("input", () => {
+    const el = $(id);
+    const digits = el.value.replace(/[^\d]/g, "");
+    el.value = digits ? group(Number(digits)) : "";
+    render();
+  });
+});
+
+// 빠른 선택에 직접 입력 옵션 추가
+(function addCustomOption() {
+  const opt = document.createElement("option");
+  opt.value = "custom";
+  opt.textContent = "직접 입력 — 아래 칸에 약정서 요율 입력";
+  $("preset").appendChild(opt);
+})();
+
+render();
+</script>
+</body>
+</html>
