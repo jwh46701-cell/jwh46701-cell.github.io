@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://jwh46701-cell.github.io/tools/debt-payoff-calc/">
+<meta name="language" content="Korean">
+<meta name="author" content="생활·재테크 미니 툴 모음">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f3efe3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1512" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활·재테크 미니 툴 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027 부채 상환 눈덩이 vs 눈사태 시뮬레이터 — 빚 0원까지 몇 개월·이자 얼마 아끼나">
+<meta property="og:description" content="카드·대출 잔액과 금리, 월 최소 상환액만 넣으면 빚 0원까지 걸리는 기간과 총 이자, 최소만 갚을 때보다 아끼는 이자를 바로 계산합니다. 눈사태 vs 스노우볼 비교, 추가 상환 시뮬레이션, 빚 0원 런웨이 차트, 결과 복사·맞춤 리포트까지.">
+<meta property="og:url" content="https://jwh46701-cell.github.io/tools/debt-payoff-calc/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2027 부채 상환 눈덩이 vs 눈사태 시뮬레이터 — 빚 0원까지 몇 개월·이자 얼마 아끼나">
+<meta name="twitter:description" content="부채 잔액·금리·최소 상환액을 넣으면 빚 0원까지 기간과 총 이자, 최소만 갚을 때보다 아끼는 이자를 즉시 계산. 눈사태 vs 스노우볼 비교와 추가 상환 시뮬레이션.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "2027 부채 상환 눈덩이 vs 눈사태 시뮬레이터 — 빚 0원까지 몇 개월·이자 얼마 아끼나", "url": "https://jwh46701-cell.github.io/tools/debt-payoff-calc/", "inLanguage": "ko", "description": "카드·대출 잔액과 금리, 월 최소 상환액만 넣으면 빚 0원까지 걸리는 기간과 총 이자, 최소만 갚을 때보다 아끼는 이자를 바로 계산합니다. 눈사태 vs 스노우볼 비교, 추가 상환 시뮬레이션, 빚 0원 런웨이 차트, 결과 복사·맞춤 리포트까지.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "JavaScript 지원 브라우저", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "url": "https://jwh46701-cell.github.io/", "name": "생활·재테크 미니 툴 모음"}, "provider": {"@type": "Organization", "name": "생활·재테크 미니 툴 모음", "url": "https://jwh46701-cell.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "부채 상환 기간과 이자는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "매달 시작 잔액에 월 이자(연 금리 ÷ 12)를 먼저 붙인 뒤, 모든 부채에 최소 상환액을 내고 남는 금액(추가 상환액 + 이미 끝난 부채의 최소액)을 우선순위 부채에 전부 넣습니다. 그 부채가 0원이 되면 다음 부채로 자동으로 넘어가며, 전체 잔액이 0원이 되는 달까지 반복합니다. 실제 금융사는 일할 계산·수수료·상환일 차이로 금액이 조금 다를 수 있어요."}}, {"@type": "Question", "name": "눈사태(Avalanche)와 스노우볼(Snowball)은 뭐가 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "눈사태는 연 금리가 가장 높은 부채부터, 스노우볼은 잔액이 가장 적은 부채부터 갚는 방식입니다. 수학적으로는 눈사태가 이자를 가장 적게 내고, 스노우볼은 작은 부채를 빨리 끝내 성취감을 얻는 데 유리합니다. 이 계산기는 두 전략을 항상 동시에 계산해서 기간·이자 차이를 보여줍니다."}}, {"@type": "Question", "name": "월 이자는 어떤 방식으로 붙나요?", "acceptedAnswer": {"@type": "Answer", "text": "각 부채의 남은 잔액 × 연 금리(%) ÷ 12로 매달 단리 계산합니다. 카드사·캐피탈은 실제로는 일할 계산, 수수료, 연체이자, 리볼빙 수수료를 별도로 붙이므로 명세서의 실제 청구액과 차이가 날 수 있습니다. 금리는 명세서·대출 상환표의 연 체광 기준으로 넣어 주세요."}}, {"@type": "Question", "name": "최소 상환액은 어디에 적혀 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "신용카드·체크카드는 월 청구서의 '최소 결제금액', 할부·신용대출·자동차 할부는 상환 계획표의 '월 납입액'을 넣으면 됩니다. 최소 상환액이 그 달의 이자보다 적으면 원금이 줄지 않아 계산기가 '상환 불가'로 표시하니, 이자보다 큰 금액으로 올려 주세요."}}, {"@type": "Question", "name": "추가 상환액은 어느 부채에 들어가나요?", "acceptedAnswer": {"@type": "Answer", "text": "매달 최소 상환액을 모두 낸 뒤 남는 금액 전액이 선택한 전략의 1순위 부채에 들어갑니다. 1순위 부채가 그 달에 0원이 되면 남은 금액은 바로 다음 순위 부채로 넘어갑니다. 이미 끝난 부채의 최소 상환액도 매달 총 상환액에 계속 포함되어 다음 부채를 갚는 데 쓰입니다."}}, {"@type": "Question", "name": "빚 0원이 되는 날짜는 어떻게 정하나요?", "acceptedAnswer": {"@type": "Answer", "text": "첫 상환월을 2027년 1월로 가정하고, N개월 뒤를 '2027년 1월 + (N−1)개월'로 표시합니다. 예를 들어 21개월이면 2028년 10월입니다. 실제 카드 결제일·대출 상환일과는 1~2개월 차이가 날 수 있으니 명세서 일정에 맞춰 조정해 보세요."}}, {"@type": "Question", "name": "어떤 전략이 더 유리한가요?", "acceptedAnswer": {"@type": "Answer", "text": "금리가 높은 카드·대출이 있으면 눈사태가 이자를 가장 적게 냅니다. 소액 부채를 빨리 없애야 의욕이 유지된다면 스노우볼도 좋은 선택입니다. 두 전략의 기간 차이가 크지 않고 이자 차이가 크면 눈사태를, 기간 차이가 거의 없고 심리적 성취감이 중요하면 스노우볼을 고르면 됩니다. 결과 카드에서 두 전략의 기간·이자를 나란히 확인하세요."}}, {"@type": "Question", "name": "'최소만 갚을 때'는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "각 부채의 최소 상환액만 계속 내고, 끝난 부채의 최소액을 다른 부채로 굴리지 않는 기준선입니다. 추가 상환액을 0원으로 두고도 남는 최소액이 다음 부채로 넘어가는 스노우볼 효과는 별도로 계산됩니다. 최소만 갚을 때의 이자·기간과 비교해 아끼는 금액과 단축 기간을 보여드립니다."}}, {"@type": "Question", "name": "원리금균등 대출에도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 계산기는 매달 같은 최소 상환액을 가정합니다. 원리금균등 대출은 상환할수록 이자 비중이 줄고 원금 비중이 커지므로, 실제 상환 기간은 계산 결과보다 조금 짧거나 이자가 적을 수 있습니다. 정확한 상환액은 금융사 상환표를 확인하고, 이 계산 결과는 대략적인 비교·계획용으로 봐 주세요."}}, {"@type": "Question", "name": "중도상환수수료나 대환대출도 반영되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 중도상환수수료·조기상환 수수료는 계산에 포함되지 않습니다. 아래의 중도상환수수료 계산기로 별도 확인하고, 대환대출·금리 인하 조건은 금융사와 상담하세요. 수수료를 내더라도 금리를 크게 낮출 수 있으면 총이자에서 유리한 경우가 있습니다."}}, {"@type": "Question", "name": "세금이나 신용점수에 영향이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 계산기는 부채 상환 계획만 계산하며 세금·신용점수는 다루지 않습니다. 연체 없이 제때 갚으면 신용점수에 도움이 될 수 있지만 산식은 금융사·신용평가사마다 다릅니다. 개인사업자의 대출 이자비용은 사업 경비 처리 여부가 따로 있으니 세무사와 상담하세요."}}, {"@type": "Question", "name": "입력한 값이 저장되거나 전송되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 입력한 부채·금리·추가 상환액은 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다. 페이지를 닫으면 사라지니 '결과 복사'나 '맞춤 리포트 복사'로 남겨 두고, 매달 말 실제 잔액으로 다시 계산해 보세요. 반복 기록은 엑셀 부채 상환 플래너를 함께 쓰면 편합니다."}}]}</script>
+<title>2027 부채 상환 눈덩이 vs 눈사태 시뮬레이터 — 빚 0원까지 몇 개월·이자 얼마 아끼나 (30초 계산)</title>
+<meta name="description" content="카드·대출 잔액과 금리, 월 최소 상환액만 넣으면 빚 0원까지 걸리는 기간과 총 이자, 최소만 갚을 때보다 아끼는 이자를 바로 계산합니다. 눈사태 vs 스노우볼 비교, 추가 상환 시뮬레이션, 빚 0원 런웨이 차트, 결과 복사·맞춤 리포트까지.">
+<style>
+  :root {
+    --bg:#f3efe3; --paper:#fffdf7; --paper2:#f8f4e8; --ink:#13211c; --sub:#4c5f57; --dim:#718077;
+    --line:#d9d2c0; --line2:#12231d;
+    --green:#0d4a38; --green-d:#083428; --green-l:#e7f2ec; --green-bg:#edf6f0;
+    --lime:#c9f24a; --lime-d:#b6e132; --lime-ink:#14240e;
+    --coral:#e54b2f; --coral-bg:#fdeae4;
+    --blue:#2457d6; --blue-bg:#e9efff;
+    --gold:#b87200; --gold-bg:#fff1d2;
+    --hero1:#071c16; --hero2:#0b3027; --hero3:#104b3b;
+    --shadow:6px 6px 0 var(--ink);
+    --r:16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0b1512; --paper:#111f1a; --paper2:#162720; --ink:#f0f5e8; --sub:#b0c2b8; --dim:#82968b;
+      --line:#273b32; --line2:#afc7ba;
+      --green:#8fe0bd; --green-d:#b4f0d4; --green-l:#17352a; --green-bg:#142d24;
+      --lime:#c9f24a; --lime-d:#d6f76a; --lime-ink:#14240e;
+      --coral:#ff7a5e; --coral-bg:#3a1d16;
+      --blue:#86a8ff; --blue-bg:#1b2a55;
+      --gold:#ffc65c; --gold-bg:#3b2c0f;
+      --hero1:#06130f; --hero2:#0a2a22; --hero3:#0f4436;
+      --shadow:6px 6px 0 #050c0a;
+    }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body {
+    margin:0; color:var(--ink); line-height:1.55; min-height:100vh;
+    font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background-color:var(--bg);
+    background-image:radial-gradient(rgba(19,33,28,.075) 1px, transparent 1px);
+    background-size:18px 18px;
+    padding:0 16px 96px;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { background-image:radial-gradient(rgba(200,230,210,.07) 1px, transparent 1px); }
+  }
+  a { color:var(--green); }
+  button, input { font:inherit; color:inherit; }
+  .page { max-width:1080px; margin:0 auto; }
+
+  /* ---------- top ---------- */
+  .top { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:16px 2px 14px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit; }
+  .brand .mark { width:40px; height:40px; border-radius:11px; background:var(--lime); color:var(--lime-ink); border:2px solid var(--ink); display:grid; place-items:center; font-size:19px; font-weight:900; box-shadow:3px 3px 0 var(--ink); }
+  .brand b { display:block; font-size:15px; letter-spacing:-.03em; line-height:1.15; }
+  .brand small { display:block; font-size:10.5px; color:var(--dim); letter-spacing:.02em; }
+  .backlink { font-size:12.5px; font-weight:800; text-decoration:none; color:var(--ink); border:2px solid var(--ink); background:var(--paper); border-radius:10px; padding:7px 12px; }
+  .backlink:hover { background:var(--lime); color:var(--lime-ink); }
+
+  /* ---------- hero: runway deck ---------- */
+  .hero {
+    position:relative; overflow:hidden; border-radius:24px; color:#fff;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 76px),
+      radial-gradient(640px 300px at 88% 8%, rgba(201,242,74,.22) 0%, transparent 62%),
+      radial-gradient(560px 340px at 0% 100%, rgba(255,184,32,.15) 0%, transparent 65%),
+      linear-gradient(145deg, var(--hero1) 0%, var(--hero2) 55%, var(--hero3) 100%);
+    border:2px solid #07120f;
+    box-shadow:8px 8px 0 #07120f;
+    padding:clamp(22px, 4.2vw, 40px);
+  }
+  .hero::before {
+    content:""; position:absolute; right:-20px; top:50%; width:58%; height:2px; background:repeating-linear-gradient(90deg, rgba(201,242,74,.55) 0 28px, transparent 28px 48px);
+    transform:rotate(-16deg); pointer-events:none; opacity:.75;
+  }
+  .hero::after {
+    content:""; position:absolute; right:34px; top:18px; width:132px; height:132px; border-radius:50%;
+    border:1px dashed rgba(201,242,74,.32); pointer-events:none;
+  }
+  .hero .kicker { display:inline-flex; align-items:center; gap:8px; margin:0 0 12px; font-size:11.5px; font-weight:900; letter-spacing:.08em; color:var(--lime); background:rgba(0,0,0,.22); border:1px solid rgba(201,242,74,.35); border-radius:999px; padding:5px 12px; }
+  .hero h1 { margin:0 0 12px; max-width:680px; font-size:clamp(30px, 5.6vw, 48px); line-height:1.12; letter-spacing:-.045em; font-weight:900; position:relative; z-index:1; }
+  .hero h1 em { font-style:normal; color:var(--lime); }
+  .hero .lede { margin:0 0 20px; max-width:620px; font-size:14.5px; line-height:1.7; color:#c7d8d0; position:relative; z-index:1; }
+  .hero .lede b { color:#fff; }
+  .hero-dash { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:12px; max-width:760px; position:relative; z-index:1; }
+  @media (max-width: 680px) { .hero-dash { grid-template-columns:1fr; } }
+  .hero-main { background:rgba(0,0,0,.24); border:1px solid rgba(201,242,74,.28); border-radius:18px; padding:15px 17px 13px; }
+  .hero-label { display:block; font-size:11px; font-weight:900; letter-spacing:.1em; color:#a9c4b6; }
+  .hero-months { display:flex; align-items:baseline; gap:5px; line-height:1; }
+  #heroMonths { display:inline-block; font-size:clamp(44px, 10vw, 70px); font-weight:900; letter-spacing:-.06em; color:var(--lime); font-variant-numeric:tabular-nums; }
+  #heroUnit { font-size:20px; font-weight:900; color:#e9f7ec; letter-spacing:-.03em; }
+  #heroDate { display:inline-block; margin-left:8px; font-size:13px; font-weight:800; color:#fff; background:rgba(201,242,74,.15); border-radius:8px; padding:3px 8px; vertical-align:middle; }
+  #heroSub { display:block; margin-top:8px; font-size:12px; color:#b8cdc3; line-height:1.55; }
+  .hero-side { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  @media (max-width: 680px) { .hero-side { grid-template-columns:1fr 1fr; } }
+  .hero-mini { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:14px; padding:11px 12px; min-width:0; }
+  .hero-mini span { display:block; font-size:10.5px; color:#a9c4b6; font-weight:700; }
+  .hero-mini b { display:block; margin-top:2px; font-size:17px; font-weight:900; letter-spacing:-.03em; color:#fff; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  .hero-cta { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; position:relative; z-index:1; }
+  .btn-p, .btn-g { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:46px; padding:0 17px; border-radius:12px; font-size:13.5px; font-weight:900; text-decoration:none; cursor:pointer; border:2px solid transparent; transition:transform .1s; }
+  .btn-p { background:var(--lime); color:var(--lime-ink); border-color:#07120f; box-shadow:3px 3px 0 #07120f; }
+  .btn-p:hover { background:var(--lime-d); }
+  .btn-g { background:rgba(255,255,255,.09); color:#fff; border-color:rgba(255,255,255,.28); }
+  .btn-g:hover { background:rgba(255,255,255,.17); }
+  .btn-p:active, .btn-g:active { transform:translate(2px,2px); box-shadow:none; }
+
+  /* ---------- panels ---------- */
+  .panel { background:var(--paper); border:2px solid var(--line2); border-radius:var(--r); padding:clamp(16px, 2.8vw, 24px); box-shadow:var(--shadow); margin-top:18px; }
+  .panel h2 { margin:0; font-size:19px; letter-spacing:-.03em; }
+  .psub { margin:5px 0 14px; font-size:12.3px; color:var(--sub); line-height:1.65; }
+  .kicker2 { display:inline-block; margin:0 0 6px; font-size:10.5px; font-weight:900; letter-spacing:.14em; color:var(--green); background:var(--green-bg); border-radius:6px; padding:3px 7px; }
+  @media (prefers-color-scheme: dark) { .kicker2 { color:var(--lime); } }
+
+  /* ---------- cockpit split ---------- */
+  .cockpit { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); gap:18px; align-items:start; margin-top:18px; }
+  .cockpit .panel { margin-top:0; }
+  @media (max-width: 900px) { .cockpit { grid-template-columns:minmax(0,1fr); } }
+  .cockpit > .panel, .debt-panel, .console, .debt-list, .ticket { min-width:0; }
+  .panel-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .panel-tools { display:flex; gap:6px; flex-wrap:wrap; }
+  .mini-btn { min-height:38px; padding:0 11px; border-radius:9px; border:2px solid var(--line2); background:var(--paper); font-size:12px; font-weight:900; cursor:pointer; }
+  .mini-btn:hover { background:var(--lime); color:var(--lime-ink); }
+  .debt-list { display:grid; gap:10px; margin-top:12px; }
+
+  /* ---------- boarding-pass debt ticket ---------- */
+  .ticket { position:relative; background:var(--paper2); border:2px solid var(--line2); border-radius:13px; padding:11px 12px 12px; }
+  .ticket::before, .ticket::after { content:""; position:absolute; top:50%; width:10px; height:10px; border-radius:50%; background:var(--paper); border:2px solid var(--line2); transform:translateY(-50%); }
+  .ticket::before { left:-7px; clip-path:inset(0 0 0 50%); }
+  .ticket::after { right:-7px; clip-path:inset(0 50% 0 0); }
+  .ticket.rank-first { border-color:var(--green); box-shadow:3px 3px 0 var(--green); }
+  .ticket-top { display:flex; align-items:center; gap:8px; }
+  .ticket-code { flex:0 0 auto; font-size:10.5px; font-weight:900; letter-spacing:.06em; background:var(--ink); color:var(--paper); border-radius:6px; padding:2px 6px; }
+  .ticket-name { flex:1 1 auto; min-width:0; border:0; background:transparent; font-size:14.5px; font-weight:900; letter-spacing:-.02em; padding:5px 4px; border-radius:6px; }
+  .ticket-name:focus { outline:2px solid var(--green); background:var(--paper); }
+  .ticket-rank { flex:0 0 auto; font-size:10.5px; font-weight:900; border-radius:999px; padding:3px 8px; background:var(--green-bg); color:var(--green); white-space:nowrap; }
+  @media (prefers-color-scheme: dark) { .ticket-rank { color:var(--lime); } }
+  .ticket.rank-first .ticket-rank { background:var(--lime); color:var(--lime-ink); }
+  .t-del { flex:0 0 auto; width:32px; height:32px; border-radius:8px; border:1.5px solid var(--line); background:var(--paper); font-size:15px; font-weight:900; cursor:pointer; color:var(--sub); }
+  .t-del:hover { border-color:var(--coral); color:var(--coral); background:var(--coral-bg); }
+  .ticket-fields { display:grid; grid-template-columns:1.35fr .9fr 1fr; gap:7px; margin-top:8px; }
+  @media (max-width: 480px) { .ticket-fields { grid-template-columns:1fr 1fr; } .ticket-fields label:first-child { grid-column:1 / -1; } }
+  .ticket-fields label { display:block; min-width:0; }
+  .ticket-fields label > span:first-child { display:block; font-size:10.5px; font-weight:800; color:var(--sub); margin-bottom:3px; }
+  .inp-wrap { display:flex; align-items:center; gap:3px; background:var(--paper); border:1.5px solid var(--line); border-radius:9px; padding:0 7px; }
+  .inp-wrap:focus-within { border-color:var(--green); outline:2px solid color-mix(in srgb, var(--green) 35%, transparent); }
+  .inp-wrap input { width:100%; min-width:0; border:0; background:transparent; padding:8px 0; font-size:13px; font-weight:900; font-variant-numeric:tabular-nums; text-align:right; outline:none; }
+  .inp-wrap i { font-style:normal; font-size:11px; font-weight:700; color:var(--dim); flex:0 0 auto; }
+  .debt-summary { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:12px; padding-top:11px; border-top:1.5px dashed var(--line); font-size:12px; color:var(--sub); }
+  .debt-summary b { color:var(--ink); font-weight:900; }
+
+  /* ---------- console ---------- */
+  .console { position:sticky; top:14px; }
+  @media (max-width: 900px) { .console { position:static; } }
+  .duel { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+  .duel-card { position:relative; text-align:left; border:2px solid var(--line); border-radius:13px; background:var(--paper2); padding:11px 12px; cursor:pointer; min-height:108px; }
+  .duel-card[aria-pressed="true"] { border-color:var(--green); background:var(--green-bg); box-shadow:3px 3px 0 var(--green); }
+  .duel-card .d-top { display:flex; align-items:center; justify-content:space-between; gap:5px; }
+  .duel-card .d-name { font-size:13.5px; font-weight:900; letter-spacing:-.02em; }
+  .duel-card .d-sub { display:block; font-size:10.5px; color:var(--sub); margin-top:1px; }
+  .duel-badge { font-size:9.5px; font-weight:900; border-radius:999px; padding:2px 6px; background:var(--line); color:var(--sub); white-space:nowrap; }
+  .duel-badge.win { background:var(--lime); color:var(--lime-ink); }
+  .duel-nums { display:flex; align-items:baseline; gap:4px; margin-top:9px; }
+  .duel-nums b { font-size:24px; font-weight:900; letter-spacing:-.04em; line-height:1; font-variant-numeric:tabular-nums; }
+  .duel-nums i { font-style:normal; font-size:11px; font-weight:800; color:var(--sub); }
+  .duel-int { display:block; font-size:11px; color:var(--sub); margin-top:4px; font-variant-numeric:tabular-nums; }
+  .field { margin-top:15px; }
+  .field-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .field-head label { font-size:12.5px; font-weight:900; }
+  #extraOut { font-size:17px; font-weight:900; letter-spacing:-.03em; color:var(--green); font-variant-numeric:tabular-nums; }
+  @media (prefers-color-scheme: dark) { #extraOut { color:var(--lime); } }
+  input[type="range"] { width:100%; height:28px; accent-color:var(--green); cursor:pointer; margin:4px 0 0; }
+  @media (prefers-color-scheme: dark) { input[type="range"] { accent-color:var(--lime); } }
+  .extra-row { display:flex; align-items:center; gap:7px; margin-top:3px; }
+  .extra-row span { font-size:11.5px; color:var(--sub); font-weight:700; white-space:nowrap; }
+  .extra-row input { flex:1 1 auto; min-width:0; min-height:40px; border:1.5px solid var(--line); background:var(--paper); border-radius:9px; padding:0 10px; text-align:right; font-size:13.5px; font-weight:900; font-variant-numeric:tabular-nums; }
+  .extra-row input:focus { outline:2px solid var(--green); border-color:transparent; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+  .chips button { min-height:36px; border-radius:999px; border:1.5px solid var(--line); background:var(--paper); font-size:11.5px; font-weight:800; padding:0 11px; cursor:pointer; }
+  .chips button[aria-pressed="true"] { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .chips button:hover { border-color:var(--green); }
+  .console-readout { margin-top:14px; background:var(--green-bg); border:1.5px solid var(--green); border-radius:12px; padding:10px 12px; }
+  .cr-row { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:12px; color:var(--sub); padding:2px 0; }
+  .cr-row b { color:var(--ink); font-weight:900; font-variant-numeric:tabular-nums; }
+  .cr-row.total { border-top:1px dashed var(--green); margin-top:5px; padding-top:6px; font-weight:900; color:var(--ink); }
+  .cr-row.total b { font-size:17px; letter-spacing:-.03em; }
+  .console-hint { margin:10px 0 0; font-size:11.5px; color:var(--sub); line-height:1.6; }
+
+  /* ---------- result ---------- */
+  .result-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .result-actions { display:flex; gap:6px; flex-wrap:wrap; }
+  .btn-copy, .btn-report { min-height:40px; padding:0 12px; border-radius:10px; border:2px solid var(--line2); background:var(--paper); font-size:12px; font-weight:900; cursor:pointer; }
+  .btn-copy:hover { background:var(--lime); color:var(--lime-ink); }
+  .btn-report { background:var(--green); color:#fff; border-color:var(--green-d); }
+  .btn-report:hover { background:var(--green-d); }
+  @media (prefers-color-scheme: dark) { .btn-report { color:#082018; } .btn-copy:hover { color:var(--lime-ink); } }
+  .result-grid { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:16px; margin-top:14px; align-items:stretch; }
+  @media (max-width: 820px) { .result-grid { grid-template-columns:1fr; } }
+  .runway-card { background:linear-gradient(145deg, var(--hero2), var(--hero3)); color:#fff; border:2px solid #07120f; border-radius:15px; padding:16px 17px; display:flex; flex-direction:column; }
+  .runway-big { display:flex; align-items:baseline; gap:6px; line-height:1; }
+  #resMonths { font-size:54px; font-weight:900; letter-spacing:-.06em; color:var(--lime); font-variant-numeric:tabular-nums; }
+  .runway-big span { font-size:19px; font-weight:900; color:#e9f7ec; }
+  #resDate { display:inline-block; margin-left:8px; font-size:12.5px; font-weight:800; color:#fff; background:rgba(255,255,255,.13); border-radius:8px; padding:3px 8px; }
+  #verdict { margin:9px 0 12px; font-size:12.6px; line-height:1.7; color:#d4e4dc; }
+  #verdict b { color:#fff; }
+  .runway-mini { margin-top:auto; display:grid; gap:6px; }
+  .rm-row { display:grid; grid-template-columns:76px 1fr 42px; gap:6px; align-items:center; font-size:10.5px; color:#b8cdc3; }
+  .rm-row b { font-weight:800; }
+  .rm-track { height:7px; border-radius:99px; background:rgba(255,255,255,.12); overflow:hidden; }
+  .rm-fill { height:100%; border-radius:99px; background:var(--lime); }
+  .rm-row.base .rm-fill { background:#ff8a70; }
+  .rm-row.plus .rm-fill { background:#8db3ff; }
+  .rm-row i { font-style:normal; text-align:right; color:#fff; font-weight:800; font-variant-numeric:tabular-nums; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+  .kpi-cell { background:var(--paper2); border:1.5px solid var(--line); border-radius:13px; padding:11px 12px; min-width:0; }
+  .kpi-cell span { display:block; font-size:11px; font-weight:800; color:var(--sub); }
+  .kpi-cell b { display:block; margin-top:2px; font-size:22px; font-weight:900; letter-spacing:-.04em; line-height:1.15; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  .kpi-cell b.good { color:var(--green); }
+  @media (prefers-color-scheme: dark) { .kpi-cell b.good { color:var(--lime); } }
+  .kpi-cell em { display:block; margin-top:3px; font-style:normal; font-size:10.8px; color:var(--dim); line-height:1.45; }
+
+  /* ---------- upsell ---------- */
+  .upsell { margin-top:18px; border-radius:20px; padding:20px; background:var(--hero2); color:#fff; border:2px solid #07120f; box-shadow:6px 6px 0 #07120f; }
+  .usp-kicker { margin:0 0 4px; font-size:10.5px; font-weight:900; letter-spacing:.12em; color:var(--lime); }
+  .upsell h2 { margin:0; font-size:20px; letter-spacing:-.03em; line-height:1.35; }
+  .usp-sub { margin:6px 0 13px; font-size:12.5px; color:#bed3c9; line-height:1.65; max-width:760px; }
+  .usp-cards { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:9px; }
+  @media (max-width: 760px) { .usp-cards { grid-template-columns:1fr; } }
+  .usp-card { display:flex; flex-direction:column; text-decoration:none; color:inherit; background:rgba(255,255,255,.07); border:1.5px solid rgba(255,255,255,.2); border-radius:14px; padding:13px; min-height:140px; }
+  .usp-card.primary { background:var(--lime); color:var(--lime-ink); border-color:#07120f; box-shadow:3px 3px 0 #07120f; }
+  .usp-card:hover { border-color:var(--lime); }
+  .usp-card.primary:hover { background:var(--lime-d); }
+  .usp-tag { display:inline-block; align-self:flex-start; font-size:9.5px; font-weight:900; border-radius:999px; padding:2px 7px; background:rgba(255,255,255,.16); margin-bottom:7px; }
+  .usp-card.primary .usp-tag { background:#07120f; color:#fff; }
+  .usp-card strong { display:block; font-size:13.5px; line-height:1.35; letter-spacing:-.02em; }
+  .usp-card .usp-desc { display:block; margin-top:5px; font-size:11.3px; line-height:1.55; color:#c6d8ce; }
+  .usp-card.primary .usp-desc { color:#233616; }
+  .usp-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:10px; font-size:11.5px; font-weight:900; }
+  .usp-price { opacity:.9; }
+  .usp-note { margin:12px 0 0; font-size:10.8px; color:#a8c0b5; line-height:1.6; }
+
+  /* ---------- charts ---------- */
+  .chart-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px; margin-top:18px; }
+  .chart-grid .panel { margin-top:0; }
+  @media (max-width: 860px) { .chart-grid { grid-template-columns:1fr; } }
+  .chart-svg { display:block; width:100%; height:auto; margin-top:6px; overflow:hidden; }
+  .chart-meta { margin:6px 0 0; font-size:11px; color:var(--dim); line-height:1.6; }
+  .legend { display:flex; gap:12px; flex-wrap:wrap; font-size:10.8px; color:var(--sub); margin:2px 0 0; }
+  .legend span { display:inline-flex; align-items:center; gap:4px; }
+  .legend i { display:inline-block; width:14px; height:3px; border-radius:99px; }
+  .lg-now { background:var(--green); } .lg-other { background:var(--blue); } .lg-base { background:var(--coral); }
+
+  /* ---------- first-month list ---------- */
+  .first-list { display:grid; gap:8px; margin-top:12px; }
+  .first-row { display:grid; grid-template-columns:34px minmax(0,1fr) auto; gap:10px; align-items:center; background:var(--paper2); border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; }
+  @media (max-width: 520px) { .first-row { grid-template-columns:30px minmax(0,1fr); } .first-amt { grid-column:2; text-align:left !important; } }
+  .first-rank { width:30px; height:30px; border-radius:9px; background:var(--ink); color:var(--paper); display:grid; place-items:center; font-size:12px; font-weight:900; }
+  .first-row:first-child .first-rank { background:var(--lime); color:var(--lime-ink); border:1.5px solid var(--ink); }
+  .first-name { font-size:13px; font-weight:900; letter-spacing:-.015em; line-height:1.35; }
+  .first-desc { display:block; font-size:11px; color:var(--sub); line-height:1.5; margin-top:2px; }
+  .first-amt { text-align:right; font-size:15px; font-weight:900; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .first-empty { font-size:12.5px; color:var(--sub); background:var(--coral-bg); border:1.5px solid var(--coral); border-radius:12px; padding:12px; line-height:1.65; }
+
+  /* ---------- tips ---------- */
+  .tips { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:9px; }
+  @media (max-width: 640px) { .tips { grid-template-columns:1fr; } }
+  .tip { background:var(--paper2); border:1.5px solid var(--line); border-radius:13px; padding:12px 13px; }
+  .tip-k { display:block; font-size:11px; font-weight:800; color:var(--sub); }
+  .tip-v { display:block; margin-top:2px; font-size:19px; font-weight:900; letter-spacing:-.03em; color:var(--green); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  @media (prefers-color-scheme: dark) { .tip-v { color:var(--lime); } }
+  .tip-d { display:block; font-size:11.2px; color:var(--sub); line-height:1.55; margin-top:2px; }
+
+  /* ---------- banner / faq / picks / footer ---------- */
+  .banner { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:18px; padding:16px 18px; border-radius:18px; background:linear-gradient(120deg, var(--green), var(--green-d)); color:#fff; border:2px solid #07120f; box-shadow:5px 5px 0 #07120f; flex-wrap:wrap; }
+  .b-copy b { display:block; font-size:14px; letter-spacing:-.02em; line-height:1.4; }
+  .b-copy span { display:block; font-size:12px; color:#c6dcd2; line-height:1.6; margin-top:3px; max-width:620px; }
+  .banner a { flex:0 0 auto; display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border-radius:11px; background:var(--lime); color:var(--lime-ink); font-size:13px; font-weight:900; text-decoration:none; border:2px solid #07120f; }
+  details.faq { border-bottom:1px solid var(--line); padding:11px 0; }
+  details.faq summary { cursor:pointer; font-size:13.5px; font-weight:900; letter-spacing:-.01em; list-style:none; display:flex; justify-content:space-between; gap:10px; }
+  details.faq summary::-webkit-details-marker { display:none; }
+  details.faq summary::after { content:"＋"; color:var(--green); flex:0 0 auto; }
+  @media (prefers-color-scheme: dark) { details.faq summary::after { color:var(--lime); } }
+  details.faq[open] summary::after { content:"－"; }
+  details.faq p { margin:8px 0 0; font-size:12.7px; color:var(--sub); line-height:1.75; }
+  .related h2 { margin:0 0 10px; font-size:16px; }
+  .more { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+  @media (max-width: 620px) { .more { grid-template-columns:1fr; } }
+  .more a { display:block; text-decoration:none; color:var(--ink); border:1.5px solid var(--line); border-radius:12px; padding:11px 12px; font-size:13px; font-weight:900; letter-spacing:-.01em; background:var(--paper); }
+  .more a:hover { border-color:var(--green); background:var(--green-bg); }
+  .more a span { display:block; font-size:11.3px; color:var(--sub); font-weight:500; margin-top:3px; line-height:1.55; }
+  .picks { background:var(--paper); border:2px solid var(--line2); border-radius:var(--r); padding:18px; margin-top:18px; box-shadow:var(--shadow); }
+  .picks h2 { font-size:16px; margin:0 0 5px; }
+  .picks .lead { font-size:12.2px; color:var(--sub); margin:0 0 12px; line-height:1.6; }
+  .picks .list { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+  @media (max-width: 620px) { .picks .list { grid-template-columns:1fr; } }
+  .picks a.pick { display:block; text-decoration:none; color:inherit; border:1.5px solid var(--line); border-radius:12px; padding:12px 13px; background:var(--paper2); }
+  .picks a.pick:hover { border-color:var(--green); background:var(--green-bg); }
+  .picks a.pick strong { display:block; font-size:13px; margin-bottom:3px; letter-spacing:-.01em; }
+  .picks a.pick span { display:block; font-size:11.3px; color:var(--sub); line-height:1.55; }
+  .picks .coupang { font-size:11.3px; color:var(--sub); line-height:1.6; margin:12px 0 0; padding-top:10px; border-top:1px solid var(--line); }
+  .sitefoot { margin-top:22px; border-top:1px solid var(--line); padding-top:14px; font-size:11.3px; color:var(--sub); }
+  .sitefoot .fl { display:flex; flex-wrap:wrap; gap:2px 14px; margin-bottom:8px; }
+  .sitefoot a { color:var(--sub); text-decoration:none; }
+  .sitefoot a:hover { color:var(--green); }
+  .sitefoot .note { line-height:1.7; margin:0 0 6px; }
+  .sitefoot .cr { opacity:.85; }
+
+  /* ---------- sticky CTA ---------- */
+  .sticky-cta { position:fixed; left:0; right:0; bottom:0; z-index:60; display:none; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:color-mix(in srgb, var(--paper) 95%, transparent); border-top:2px solid var(--line2); box-shadow:0 -12px 34px -24px rgba(0,0,0,.5); backdrop-filter:blur(8px); }
+  .sc-copy { min-width:0; }
+  .sc-copy span { display:block; font-size:10.5px; font-weight:700; color:var(--sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sc-copy b { display:block; font-size:13px; font-weight:900; letter-spacing:-.02em; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sticky-cta a { flex:0 0 auto; display:inline-flex; align-items:center; min-height:44px; padding:0 14px; border-radius:11px; background:var(--lime); color:var(--lime-ink); border:2px solid #07120f; font-size:12.5px; font-weight:900; text-decoration:none; }
+  @media (max-width: 880px) { .sticky-cta { display:flex; } body { padding-bottom:98px; } }
+
+  /* ---------- modal / toast ---------- */
+  .modal { position:fixed; inset:0; z-index:70; background:rgba(6,18,14,.66); display:flex; align-items:flex-end; justify-content:center; padding:0; }
+  .modal[hidden] { display:none; }
+  @media (min-width: 640px) { .modal { align-items:center; padding:20px; } }
+  .modal-card { width:100%; max-width:580px; max-height:88vh; display:flex; flex-direction:column; background:var(--paper); border:2px solid var(--line2); border-radius:22px 22px 0 0; overflow:hidden; }
+  @media (min-width: 640px) { .modal-card { border-radius:20px; box-shadow:8px 8px 0 var(--ink); } }
+  .modal-head { display:flex; align-items:center; justify-content:space-between; padding:16px 18px 10px; border-bottom:2px solid var(--line); }
+  .modal-head h2 { font-size:17px; margin:0; letter-spacing:-.02em; }
+  .modal-x { width:44px; height:44px; border-radius:11px; border:1.5px solid var(--line); background:var(--paper2); font-size:16px; font-weight:900; cursor:pointer; }
+  .modal-body { padding:14px 18px; overflow:auto; }
+  .modal-foot { display:flex; gap:8px; padding:12px 18px calc(14px + env(safe-area-inset-bottom)); border-top:2px solid var(--line); }
+  .modal-foot .btn-copy { flex:1; background:var(--lime); color:var(--lime-ink); }
+  .btn-ghost { min-height:40px; padding:0 14px; border-radius:10px; border:2px solid var(--line); background:var(--paper); font-size:12.5px; font-weight:900; cursor:pointer; }
+  .rep-meta { font-size:11.3px; color:var(--dim); margin:0 0 10px; }
+  .rep-kpis { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; }
+  .rep-kpi { background:var(--paper2); border:1.5px solid var(--line); border-radius:11px; padding:8px 9px; min-width:0; }
+  .rep-kpi span { display:block; font-size:10.5px; color:var(--sub); font-weight:700; }
+  .rep-kpi b { display:block; font-size:13px; font-weight:900; letter-spacing:-.02em; overflow-wrap:anywhere; }
+  @media (max-width: 520px) { .rep-kpis { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+  .rep-sec { margin-top:12px; }
+  .rep-sec h3 { font-size:13px; margin:0 0 5px; letter-spacing:-.01em; }
+  .rep-sec ul { margin:0; padding-left:17px; }
+  .rep-sec li { font-size:12.1px; color:var(--sub); line-height:1.65; margin-bottom:3px; }
+  .rep-sec li b { color:var(--ink); }
+  .rep-prod { display:block; text-decoration:none; color:inherit; border:2px solid var(--green); border-radius:12px; padding:10px 12px; background:var(--green-bg); }
+  .rep-prod strong { display:block; font-size:13px; }
+  .rep-prod span { display:block; font-size:11.5px; color:var(--sub); margin:3px 0; line-height:1.55; }
+  .rep-prod em { font-style:normal; font-size:12px; font-weight:900; color:var(--green); }
+  @media (prefers-color-scheme: dark) { .rep-prod em { color:var(--lime); } }
+  .toast { position:fixed; left:50%; bottom:22px; transform:translate(-50%, 14px); z-index:80; background:var(--ink); color:var(--paper); font-size:13px; font-weight:800; padding:11px 16px; border-radius:11px; box-shadow:0 16px 40px -16px rgba(0,0,0,.5); opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease; max-width:calc(100vw - 32px); text-align:center; }
+  .toast.show { opacity:1; transform:translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } html { scroll-behavior:auto; } }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2395161342888959" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">₩</span>
+      <span><b>부채 탈출 관제탑</b><small>생활·재테크 미니 툴 모음</small></span>
+    </a>
+    <a class="backlink" href="/">← 전체 계산기</a>
+  </header>
+
+  <section class="hero" aria-label="부채 탈출 시뮬레이션 요약">
+    <p class="kicker">● 2027 DEBT-FREE RUNWAY · 30초 계산</p>
+    <h1>빚, 몇 개월이면 <em>0원</em>이 될까?</h1>
+    <p class="lede">카드·대출의 <b>잔액·금리·월 최소 상환액</b>만 넣으면 빚 0원까지 걸리는 기간과 총 이자, 최소만 갚을 때보다 <b>아끼는 이자</b>를 바로 계산해요. 눈사태 vs 스노우볼 전략과 추가 상환액까지 한 화면에서 비교하세요.</p>
+    <div class="hero-dash" aria-live="polite">
+      <div class="hero-main">
+        <span class="hero-label">빚 0원까지</span>
+        <div class="hero-months"><strong id="heroMonths">—</strong><span id="heroUnit">개월</span><span id="heroDate">—</span></div>
+        <span id="heroSub">—</span>
+      </div>
+      <div class="hero-side">
+        <div class="hero-mini"><span>매달 총 상환액</span><b id="heroMonthly">—</b></div>
+        <div class="hero-mini"><span>최소만 갚을 때보다 아끼는 이자</span><b id="heroSaved">—</b></div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a class="btn-p" href="#cockpit">내 부채로 계산하기 →</a>
+      <button type="button" class="btn-g" id="copyBtn">📋 결과 복사</button>
+      <button type="button" class="btn-g" id="reportBtn">📊 맞춤 리포트</button>
+    </div>
+  </section>
+
+  <section class="cockpit" id="cockpit" aria-label="부채 입력과 상환 전략">
+    <div class="panel debt-panel">
+      <div class="panel-head">
+        <div>
+          <h2>🎫 부채 탑승권</h2>
+          <p class="psub">카드·대출을 하나씩 적어 주세요. 잔액·금리·최소 상환액을 고치면 결과가 바로 바뀝니다. 기본값은 예시예요.</p>
+        </div>
+        <div class="panel-tools">
+          <button type="button" class="mini-btn" id="addDebtBtn">＋ 부채 추가</button>
+          <button type="button" class="mini-btn" id="resetBtn">↺ 예시 복원</button>
+        </div>
+      </div>
+      <div class="debt-list" id="debtList"></div>
+      <div class="debt-summary" id="debtSummary">—</div>
+    </div>
+
+    <div class="panel console" aria-label="상환 전략 관제탑">
+      <p class="kicker2">STRATEGY CONSOLE</p>
+      <h2>어떤 순서로 갚을까?</h2>
+      <p class="psub">두 전략의 기간과 이자를 실시간으로 비교해요. 카드를 누르면 그 전략으로 모든 결과가 바뀝니다.</p>
+      <div class="duel" role="group" aria-label="상환 전략 선택">
+        <button type="button" class="duel-card" id="duelAvalanche" data-strategy="avalanche" aria-pressed="true">
+          <span class="d-top"><span><span class="d-name">🌋 눈사태</span><span class="d-sub">금리 높은 빚부터</span></span><span class="duel-badge" id="avBadge">이자 최소</span></span>
+          <span class="duel-nums"><b id="avMonths">—</b><i>개월</i></span>
+          <span class="duel-int">총 이자 <b id="avInt">—</b></span>
+        </button>
+        <button type="button" class="duel-card" id="duelSnowball" data-strategy="snowball" aria-pressed="false">
+          <span class="d-top"><span><span class="d-name">⛄ 스노우볼</span><span class="d-sub">금액 적은 빚부터</span></span><span class="duel-badge" id="snBadge">빠른 성취감</span></span>
+          <span class="duel-nums"><b id="snMonths">—</b><i>개월</i></span>
+          <span class="duel-int">총 이자 <b id="snInt">—</b></span>
+        </button>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="extraRange">매달 추가 상환액</label>
+          <output id="extraOut" for="extraRange">—</output>
+        </div>
+        <input type="range" id="extraRange" min="0" max="2000000" step="50000" value="350000" aria-label="매달 추가 상환액 슬라이더">
+        <div class="extra-row">
+          <span>직접 입력</span>
+          <input type="number" id="extraInput" min="0" max="5000000" step="10000" value="350000" inputmode="numeric" aria-label="매달 추가 상환액 직접 입력">
+          <span>원</span>
+        </div>
+        <div class="chips" id="extraChips" role="group" aria-label="추가 상환액 빠른 선택">
+          <button type="button" data-v="0">최소만</button>
+          <button type="button" data-v="100000">+10만</button>
+          <button type="button" data-v="300000">+30만</button>
+          <button type="button" data-v="500000">+50만</button>
+          <button type="button" data-v="1000000">+100만</button>
+        </div>
+      </div>
+
+      <div class="console-readout" aria-live="polite">
+        <div class="cr-row"><span>월 최소 상환 합계</span><b id="minSumOut">—</b></div>
+        <div class="cr-row"><span>추가 상환액</span><b id="extraOut2">—</b></div>
+        <div class="cr-row total"><span>매달 총 상환액</span><b id="totalMonthlyOut">—</b></div>
+      </div>
+      <p class="console-hint" id="consoleHint">—</p>
+    </div>
+  </section>
+
+  <section class="panel" id="result" aria-label="부채 탈출 결과" aria-live="polite">
+    <div class="result-head">
+      <div>
+        <p class="kicker2">DEBT-FREE RUNWAY</p>
+        <h2 id="resultTitle">—</h2>
+      </div>
+      <div class="result-actions">
+        <button type="button" class="btn-copy" id="copyBtn2">📋 결과 복사하기</button>
+        <button type="button" class="btn-report" id="reportBtn2">📊 맞춤 리포트</button>
+      </div>
+    </div>
+    <div class="result-grid">
+      <div class="runway-card">
+        <span class="hero-label">빚 0원까지</span>
+        <div class="runway-big"><strong id="resMonths">—</strong><span>개월</span><span id="resDate">—</span></div>
+        <p id="verdict">—</p>
+        <div class="runway-mini" id="runwayMini" aria-label="전략·추가 상환별 기간 비교"></div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-cell"><span>빚 0원까지</span><b id="kMonths">—</b><em id="kMonthsSub">—</em></div>
+        <div class="kpi-cell"><span>총 이자</span><b id="kInterest">—</b><em id="kInterestSub">—</em></div>
+        <div class="kpi-cell"><span>아끼는 이자</span><b id="kSaved" class="good">—</b><em id="kSavedSub">—</em></div>
+        <div class="kpi-cell"><span>단축 기간</span><b id="kShort">—</b><em id="kShortSub">—</em></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="upsell" id="upsell" aria-labelledby="uspHead">
+    <p class="usp-kicker">이 계산 결과에 맞춘 다음 단계</p>
+    <h2 id="uspHead">—</h2>
+    <p class="usp-sub" id="uspSub">—</p>
+    <div class="usp-cards" id="uspCards"></div>
+    <p class="usp-note">모든 상품은 제가 직접 만든 엑셀·PDF 템플릿입니다. 검로드 링크는 제휴 링크로, 구매 시 일정액의 수수료를 받을 수 있습니다. 가격·구성은 검로드 페이지 기준입니다.</p>
+  </section>
+
+  <div class="chart-grid">
+    <section class="panel" aria-label="빚 0원 런웨이 차트">
+      <h2>📉 빚 0원 런웨이</h2>
+      <p class="psub" id="chartSub">—</p>
+      <div class="legend" aria-hidden="true"><span><i class="lg-now"></i>내 플랜</span><span><i class="lg-other"></i>다른 전략</span><span><i class="lg-base"></i>최소만</span></div>
+      <svg class="chart-svg" id="runwayChart" viewBox="0 0 500 300" role="img" aria-label="월별 남은 부채 잔액이 0원까지 줄어드는 런웨이 차트"></svg>
+      <p class="chart-meta" id="chartMeta">—</p>
+    </section>
+    <section class="panel" aria-label="부채별 원금과 이자 차트">
+      <h2>🧾 부채별 원금 vs 이자</h2>
+      <p class="psub" id="catSub">—</p>
+      <svg class="chart-svg" id="debtChart" viewBox="0 0 500 240" role="img" aria-label="부채별로 갚게 되는 원금과 이자 금액 막대 차트"></svg>
+      <p class="chart-meta" id="catMeta">—</p>
+    </section>
+  </div>
+
+  <section class="panel" aria-label="첫 달 상환 배분">
+    <h2>🚦 첫 달 상환 배분</h2>
+    <p class="psub" id="firstSub">첫 달에 각 부채에 얼마씩 들어가는지 보여드려요. 추가 상환액은 1순위 부채에 먼저 들어갑니다.</p>
+    <div class="first-list" id="firstList"></div>
+  </section>
+
+  <section class="panel" aria-label="여기서 하나만 바꿔도">
+    <h2>여기서 하나만 바꿔도</h2>
+    <p class="psub">지금 입력값으로 바로 계산한 절약 처방입니다.</p>
+    <div class="tips" id="tips"></div>
+  </section>
+
+  <section class="banner" id="banner" aria-label="맞춤 템플릿 안내">
+    <div class="b-copy">
+      <b id="bannerHead">—</b>
+      <span id="bannerSub">—</span>
+    </div>
+    <a id="bannerBtn" href="#" target="_blank" rel="sponsored noopener">보기 →</a>
+  </section>
+
+  <section class="panel" aria-label="자주 묻는 질문">
+    <h2>자주 묻는 질문</h2>
+    <p class="psub">계산 방식과 가정을 그대로 설명합니다.</p>
+    <details class="faq"><summary>부채 상환 기간과 이자는 어떻게 계산하나요?</summary><p>매달 시작 잔액에 월 이자(연 금리 ÷ 12)를 먼저 붙인 뒤, 모든 부채에 최소 상환액을 내고 남는 금액(추가 상환액 + 이미 끝난 부채의 최소액)을 우선순위 부채에 전부 넣습니다. 그 부채가 0원이 되면 다음 부채로 자동으로 넘어가며, 전체 잔액이 0원이 되는 달까지 반복합니다. 실제 금융사는 일할 계산·수수료·상환일 차이로 금액이 조금 다를 수 있어요.</p></details>
+    <details class="faq"><summary>눈사태(Avalanche)와 스노우볼(Snowball)은 뭐가 다른가요?</summary><p>눈사태는 연 금리가 가장 높은 부채부터, 스노우볼은 잔액이 가장 적은 부채부터 갚는 방식입니다. 수학적으로는 눈사태가 이자를 가장 적게 내고, 스노우볼은 작은 부채를 빨리 끝내 성취감을 얻는 데 유리합니다. 이 계산기는 두 전략을 항상 동시에 계산해서 기간·이자 차이를 보여줍니다.</p></details>
+    <details class="faq"><summary>월 이자는 어떤 방식으로 붙나요?</summary><p>각 부채의 남은 잔액 × 연 금리(%) ÷ 12로 매달 단리 계산합니다. 카드사·캐피탈은 실제로는 일할 계산, 수수료, 연체이자, 리볼빙 수수료를 별도로 붙이므로 명세서의 실제 청구액과 차이가 날 수 있습니다. 금리는 명세서·대출 상환표의 연 체광 기준으로 넣어 주세요.</p></details>
+    <details class="faq"><summary>최소 상환액은 어디에 적혀 있나요?</summary><p>신용카드·체크카드는 월 청구서의 '최소 결제금액', 할부·신용대출·자동차 할부는 상환 계획표의 '월 납입액'을 넣으면 됩니다. 최소 상환액이 그 달의 이자보다 적으면 원금이 줄지 않아 계산기가 '상환 불가'로 표시하니, 이자보다 큰 금액으로 올려 주세요.</p></details>
+    <details class="faq"><summary>추가 상환액은 어느 부채에 들어가나요?</summary><p>매달 최소 상환액을 모두 낸 뒤 남는 금액 전액이 선택한 전략의 1순위 부채에 들어갑니다. 1순위 부채가 그 달에 0원이 되면 남은 금액은 바로 다음 순위 부채로 넘어갑니다. 이미 끝난 부채의 최소 상환액도 매달 총 상환액에 계속 포함되어 다음 부채를 갚는 데 쓰입니다.</p></details>
+    <details class="faq"><summary>빚 0원이 되는 날짜는 어떻게 정하나요?</summary><p>첫 상환월을 2027년 1월로 가정하고, N개월 뒤를 '2027년 1월 + (N−1)개월'로 표시합니다. 예를 들어 21개월이면 2028년 10월입니다. 실제 카드 결제일·대출 상환일과는 1~2개월 차이가 날 수 있으니 명세서 일정에 맞춰 조정해 보세요.</p></details>
+    <details class="faq"><summary>어떤 전략이 더 유리한가요?</summary><p>금리가 높은 카드·대출이 있으면 눈사태가 이자를 가장 적게 냅니다. 소액 부채를 빨리 없애야 의욕이 유지된다면 스노우볼도 좋은 선택입니다. 두 전략의 기간 차이가 크지 않고 이자 차이가 크면 눈사태를, 기간 차이가 거의 없고 심리적 성취감이 중요하면 스노우볼을 고르면 됩니다. 결과 카드에서 두 전략의 기간·이자를 나란히 확인하세요.</p></details>
+    <details class="faq"><summary>'최소만 갚을 때'는 어떻게 계산하나요?</summary><p>각 부채의 최소 상환액만 계속 내고, 끝난 부채의 최소액을 다른 부채로 굴리지 않는 기준선입니다. 추가 상환액을 0원으로 두고도 남는 최소액이 다음 부채로 넘어가는 스노우볼 효과는 별도로 계산됩니다. 최소만 갚을 때의 이자·기간과 비교해 아끼는 금액과 단축 기간을 보여드립니다.</p></details>
+    <details class="faq"><summary>원리금균등 대출에도 쓸 수 있나요?</summary><p>이 계산기는 매달 같은 최소 상환액을 가정합니다. 원리금균등 대출은 상환할수록 이자 비중이 줄고 원금 비중이 커지므로, 실제 상환 기간은 계산 결과보다 조금 짧거나 이자가 적을 수 있습니다. 정확한 상환액은 금융사 상환표를 확인하고, 이 계산 결과는 대략적인 비교·계획용으로 봐 주세요.</p></details>
+    <details class="faq"><summary>중도상환수수료나 대환대출도 반영되나요?</summary><p>아니요. 중도상환수수료·조기상환 수수료는 계산에 포함되지 않습니다. 아래의 중도상환수수료 계산기로 별도 확인하고, 대환대출·금리 인하 조건은 금융사와 상담하세요. 수수료를 내더라도 금리를 크게 낮출 수 있으면 총이자에서 유리한 경우가 있습니다.</p></details>
+    <details class="faq"><summary>세금이나 신용점수에 영향이 있나요?</summary><p>이 계산기는 부채 상환 계획만 계산하며 세금·신용점수는 다루지 않습니다. 연체 없이 제때 갚으면 신용점수에 도움이 될 수 있지만 산식은 금융사·신용평가사마다 다릅니다. 개인사업자의 대출 이자비용은 사업 경비 처리 여부가 따로 있으니 세무사와 상담하세요.</p></details>
+    <details class="faq"><summary>입력한 값이 저장되거나 전송되나요?</summary><p>아니요. 입력한 부채·금리·추가 상환액은 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다. 페이지를 닫으면 사라지니 '결과 복사'나 '맞춤 리포트 복사'로 남겨 두고, 매달 말 실제 잔액으로 다시 계산해 보세요. 반복 기록은 엑셀 부채 상환 플래너를 함께 쓰면 편합니다.</p></details>
+  </section>
+
+  <section class="panel related" aria-label="함께 보면 좋은 계산기">
+    <h2>함께 보면 좋은 계산기</h2>
+    <div class="more">
+      <a href="/tools/loan-calc/">2026 대출 이자·상환액 계산기<span>원리금균등·원금균등·만기일시 상환액을 한 건씩 자세히 계산합니다.</span></a>
+      <a href="/tools/prepayment-fee-calc/">2026 중도상환수수료 계산기<span>대출 조기상환 시 내는 해약금과 면제 한도를 확인합니다.</span></a>
+      <a href="/tools/salary-budget-calc/">2026·2027 월급 배분 시뮬레이터<span>연봉 실수령액에서 고정비·생활비·저축을 50/30/20으로 배분합니다.</span></a>
+      <a href="/tools/salary-calc/">2026 연봉 실수령액 계산기<span>4대보험과 근로소득세를 뺀 월 실수령액을 확인합니다.</span></a>
+      <a href="/tools/subscription-leak-calc/">2027 구독료 누수 진단기<span>구독료가 연봉의 몇 %인지 진단하고 고정비를 정리합니다.</span></a>
+      <a href="/tools/savings-goal-calc/">목돈 만들기 · 목표 금액 달성 기간 계산기<span>빚을 다 갚은 뒤 목표 금액까지 걸리는 기간을 계산합니다.</span></a>
+    </div>
+  </section>
+
+  <section class="picks" aria-labelledby="picks-h">
+    <h2 id="picks-h">함께 쓰면 좋은 도구·템플릿</h2>
+    <p class="lead">오늘 계산한 상환 플랜을 매달 자동으로 갱신할 수 있게 직접 만든 엑셀·PDF 템플릿입니다. 검로드에서 내려받습니다(영문판).</p>
+    <div class="list">
+      <a class="pick" href="https://jwhisper83.gumroad.com/l/debt-payoff-planner" target="_blank" rel="sponsored noopener">
+        <strong>부채 상환 플래너 &amp; 스노우볼/눈사태 트래커 (엑셀·구글시트)</strong>
+        <span>부채 12개·4가지 상환 전략 비교·월별 상환표·상환일 자동 계산 · $12</span>
+      </a>
+      <a class="pick" href="https://jwhisper83.gumroad.com/l/paycheck-budget-bill-calendar" target="_blank" rel="sponsored noopener">
+        <strong>Paycheck 월급 관리 · 고정지출 달력 (엑셀·구글시트)</strong>
+        <span>월급날 기준으로 카드값·할부·고정지출을 달력에 배치해 갚을 여력을 확보 · $9</span>
+      </a>
+      <a class="pick" href="https://jwhisper83.gumroad.com/l/2027-budget-planner-savings-challenge" target="_blank" rel="sponsored noopener">
+        <strong>2027 가계부 · 저축 챌린지 (PDF·엑셀)</strong>
+        <span>빚 0원 이후 비상금 3개월과 12개월 저축 챌린지를 기록하는 가계부 · Lite $7부터</span>
+      </a>
+    </div>
+    <p class="coupang">생활용품 추천 목록은 <a href="/links.html">꿀템 링크 모음</a>에서 봅니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+
+  <footer class="sitefoot">
+    <div class="fl">
+      <a href="/">전체 계산기</a>
+      <a href="/about.html">서비스 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/contact.html">문의하기</a>
+    </div>
+    <p class="note">모든 결과는 참고용 추정치이며 법적·세무·재무 자문이 아닙니다. 월 이자는 '잔액 × 연 금리 ÷ 12' 단리, 매달 같은 최소 상환액·같은 날 상환, 첫 상환월 2027년 1월을 가정합니다. 실제 금융사의 일할 계산·수수료·연체이자·중도상환수수료·세금·신용점수는 반영하지 않았습니다. 2026. 12. 21. 작성했습니다.</p>
+    <div class="cr">© 2026 생활·재테크 미니 툴 모음</div>
+  </footer>
+</div>
+
+<div class="sticky-cta" id="stickyCta" role="complementary" aria-label="맞춤 템플릿 바로가기">
+  <div class="sc-copy">
+    <span id="stickyLabel">부채 상환 플래너</span>
+    <b id="stickyVal">—</b>
+  </div>
+  <a id="stickyBtn" href="#" target="_blank" rel="sponsored noopener">보기 →</a>
+</div>
+
+<div class="modal" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="reportTitle">내 부채 탈출 맞춤 리포트</h2>
+      <button type="button" class="modal-x" id="reportClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body" id="reportBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn-copy" id="reportCopy">리포트 복사하기</button>
+      <button type="button" class="btn-ghost" id="reportClose2">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* 2027 부채 탈출 손익분기 시뮬레이터 — 순수 계산 코어 (43호) */
+(function (global) {
+  "use strict";
+  const MAX_MONTHS = 600;
+  const EPS = 0.5;
+
+  function num(v) {
+    const n = Number(v);
+    return Number.isFinite(n) ? n : 0;
+  }
+  function clamp(v, lo, hi) {
+    return Math.min(hi, Math.max(lo, v));
+  }
+  function normalizeDebts(debts) {
+    const arr = Array.isArray(debts) ? debts : [];
+    return arr.map((d, i) => ({
+      id: String(d && d.id != null ? d.id : "d" + (i + 1)),
+      name: String(d && d.name ? d.name : "부채 " + (i + 1)).slice(0, 30),
+      balance: Math.max(0, num(d && d.balance)),
+      apr: clamp(num(d && d.apr), 0, 100),
+      min: Math.max(0, num(d && d.min)),
+      idx: i
+    }));
+  }
+  function sortPriority(active, strategy) {
+    const arr = active.slice();
+    if (strategy === "snowball") {
+      arr.sort((a, b) => (a.bal - b.bal) || (b.apr - a.apr) || (a.idx - b.idx));
+    } else {
+      arr.sort((a, b) => (b.apr - a.apr) || (a.bal - b.bal) || (a.idx - b.idx));
+    }
+    return arr;
+  }
+  function dateFromMonths(months, startYear, startMonth) {
+    const sy = startYear || 2027, sm = startMonth || 1;
+    if (!Number.isFinite(months) || months < 0) return null;
+    const total = sm - 1 + Math.round(months);
+    return { year: sy + Math.floor(total / 12), month: (total % 12) + 1 };
+  }
+  function formatDate(months) {
+    if (months === 0) return "이미 완납";
+    const d = dateFromMonths(months, 2027, 1);
+    return d ? d.year + "년 " + d.month + "월" : null;
+  }
+
+  function emptyResult(totalPrincipal, extra) {
+    return {
+      possible: true, months: 0, totalInterest: 0, totalPaid: 0,
+      totalPrincipal: totalPrincipal, minSum: 0, extra: extra, totalMonthly: 0,
+      balanceSeries: [totalPrincipal], payoffOrder: [], perDebt: [], firstMonth: [],
+      remaining: 0, minShortfall: false, reason: "empty"
+    };
+  }
+
+  function simulate(rawDebts, extra, strategy) {
+    const list = normalizeDebts(rawDebts).map(d => Object.assign({}, d, {
+      bal: d.balance, totalInterest: 0, paid: 0, payoffMonth: null,
+      m1Base: 0, m1Extra: 0, m1Interest: 0, m1Pay: 0
+    }));
+    const totalPrincipal = list.reduce((s, d) => s + d.bal, 0);
+    const extraPay = Math.max(0, num(extra));
+    const minSum = list.reduce((s, d) => s + (d.bal > 0 ? d.min : 0), 0);
+    const totalMonthly = minSum + extraPay;
+    if (totalPrincipal <= EPS) return emptyResult(totalPrincipal, extraPay);
+
+    let minShortfall = false;
+    for (const d of list) {
+      if (d.bal > EPS && d.min < d.bal * d.apr / 1200) minShortfall = true;
+    }
+    if (totalMonthly <= EPS) {
+      return {
+        possible: false, months: null, totalInterest: null, totalPaid: 0,
+        totalPrincipal: totalPrincipal, minSum: minSum, extra: extraPay, totalMonthly: totalMonthly,
+        balanceSeries: [totalPrincipal], payoffOrder: [], perDebt: [], firstMonth: [],
+        remaining: totalPrincipal, minShortfall: minShortfall, reason: "no-payment"
+      };
+    }
+
+    let totalInterest = 0, totalPaid = 0, lastMonth = 0;
+    const balanceSeries = [totalPrincipal];
+    const payoffOrder = [];
+    const firstRows = [];
+
+    for (let m = 1; m <= MAX_MONTHS; m++) {
+      const active = list.filter(d => d.bal > EPS);
+      if (!active.length) break;
+      let monthInterest = 0;
+      for (const d of active) {
+        const int = d.bal * d.apr / 1200;
+        d.bal += int;
+        d.totalInterest += int;
+        monthInterest += int;
+        totalInterest += int;
+        if (m === 1) d.m1Interest = int;
+      }
+      let budget = totalMonthly;
+      function apply(d, amount, isExtra) {
+        const amt = Math.max(0, Math.min(amount, d.bal, budget));
+        d.bal -= amt;
+        d.paid += amt;
+        totalPaid += amt;
+        budget -= amt;
+        if (m === 1) {
+          d.m1Pay += amt;
+          if (isExtra) d.m1Extra += amt; else d.m1Base += amt;
+        }
+      }
+      // 1) every active debt gets its minimum first (capped at remaining balance)
+      for (const d of active) {
+        apply(d, d.min, false);
+      }
+      // 2) the entire remaining budget goes to the priority debt, cascading if it clears
+      const order = sortPriority(active.filter(d => d.bal > EPS), strategy);
+      for (const d of order) {
+        if (budget <= EPS) break;
+        apply(d, d.bal, true);
+      }
+      // 3) record any debts cleared this month, in priority order
+      const closed = active.filter(d => d.bal <= EPS && d.payoffMonth === null);
+      const rank = new Map(order.map((d, i) => [d.id, i]));
+      closed.sort((a, b) => (rank.has(a.id) ? rank.get(a.id) : 999) - (rank.has(b.id) ? rank.get(b.id) : 999));
+      for (const d of closed) {
+        d.bal = 0;
+        d.payoffMonth = m;
+        payoffOrder.push(d.id);
+      }
+      const remaining = list.reduce((s, d) => s + Math.max(0, d.bal), 0);
+      balanceSeries.push(remaining);
+      lastMonth = m;
+    }
+
+    const remaining = list.reduce((s, d) => s + Math.max(0, d.bal), 0);
+    const possible = remaining <= 1; // allow tiny float dust
+    const months = possible ? lastMonth : null;
+
+    if (possible) {
+      // first-month rows in actual priority order
+      const firstActive = list.filter(d => d.m1Pay > 0);
+      const rankMap = new Map();
+      const m1Order = sortPriority(firstActive.map(d => ({ id: d.id, bal: d.balance, apr: d.apr, idx: d.idx })), strategy);
+      m1Order.forEach((d, i) => rankMap.set(d.id, i));
+      firstActive.sort((a, b) => rankMap.get(a.id) - rankMap.get(b.id));
+      firstActive.forEach((d, i) => {
+        firstRows.push({
+          id: d.id, name: d.name, priority: i + 1,
+          pay: d.m1Pay, minPay: d.m1Base, extraPay: d.m1Extra,
+          interest: d.m1Interest, newBalance: d.balance - d.m1Interest - d.m1Base - d.m1Extra > 0 ? d.balance - d.m1Interest - d.m1Base - d.m1Extra : null,
+          apr: d.apr, balance: d.balance
+        });
+      });
+      // Correct newBalance from the first-month starting balance (simulation has mutated balances)
+      for (const row of firstRows) {
+        const src = list.find(d => d.id === row.id);
+        // reconstruct first-month ending balance from initial balance and payments
+        const initial = src ? src.balance : 0;
+        row.newBalance = Math.max(0, initial + (row.interest || 0) - row.pay);
+      }
+    }
+
+    const perDebt = list.map(d => ({
+      id: d.id, name: d.name, principal: d.balance, apr: d.apr, min: d.min,
+      totalInterest: d.totalInterest, totalPaid: d.paid,
+      payoffMonth: d.payoffMonth, payoffDate: d.payoffMonth ? formatDate(d.payoffMonth) : null,
+      cleared: d.payoffMonth !== null
+    }));
+
+    return {
+      possible: possible, months: months, totalInterest: possible ? totalInterest : null,
+      totalPaid: possible ? totalPaid : null,
+      totalPrincipal: totalPrincipal, minSum: minSum, extra: extraPay, totalMonthly: totalMonthly,
+      balanceSeries: balanceSeries, payoffOrder: payoffOrder, perDebt: perDebt, firstMonth: firstRows,
+      remaining: possible ? 0 : remaining, minShortfall: minShortfall,
+      reason: possible ? "ok" : "horizon"
+    };
+  }
+
+  function simulateMinimumOnly(rawDebts) {
+    const list = normalizeDebts(rawDebts).map(d => Object.assign({}, d, { bal: d.balance, totalInterest: 0, paid: 0 }));
+    const totalPrincipal = list.reduce((s, d) => s + d.bal, 0);
+    if (totalPrincipal <= EPS) return emptyResult(totalPrincipal, 0);
+    let impossible = false;
+    for (const d of list) {
+      if (d.bal > EPS && d.min < d.bal * d.apr / 1200) impossible = true;
+    }
+    if (impossible) {
+      return {
+        possible: false, months: null, totalInterest: null, totalPaid: null,
+        totalPrincipal: totalPrincipal, minSum: list.reduce((s, d) => s + d.min, 0), extra: 0,
+        totalMonthly: list.reduce((s, d) => s + d.min, 0), balanceSeries: [totalPrincipal],
+        payoffOrder: [], perDebt: [], firstMonth: [], remaining: totalPrincipal,
+        minShortfall: true, reason: "minimum-too-low"
+      };
+    }
+    let totalInterest = 0, totalPaid = 0, lastMonth = 0;
+    const balanceSeries = [totalPrincipal];
+    for (let m = 1; m <= MAX_MONTHS; m++) {
+      let any = false;
+      for (const d of list) {
+        if (d.bal <= EPS) continue;
+        any = true;
+        const int = d.bal * d.apr / 1200;
+        d.bal += int; d.totalInterest += int; totalInterest += int;
+        const pay = Math.min(d.bal, d.min);
+        d.bal -= pay; d.paid += pay; totalPaid += pay;
+        if (d.bal <= EPS) d.bal = 0;
+      }
+      balanceSeries.push(list.reduce((s, d) => s + Math.max(0, d.bal), 0));
+      lastMonth = m;
+      if (!any || list.every(d => d.bal <= EPS)) break;
+    }
+    const remaining = list.reduce((s, d) => s + Math.max(0, d.bal), 0);
+    const possible = remaining <= 1;
+    let payoffOrder = [];
+    if (possible) payoffOrder = list.slice().sort((a, b) => (a.payoffMonth || 999) - (b.payoffMonth || 999)).map(d => d.id);
+    return {
+      possible: possible, months: possible ? lastMonth : null,
+      totalInterest: possible ? totalInterest : null, totalPaid: possible ? totalPaid : null,
+      totalPrincipal: totalPrincipal, minSum: list.reduce((s, d) => s + d.min, 0), extra: 0,
+      totalMonthly: list.reduce((s, d) => s + d.min, 0), balanceSeries: balanceSeries,
+      payoffOrder: payoffOrder, perDebt: list.map(d => ({ id: d.id, totalInterest: d.totalInterest, totalPaid: d.paid, payoffMonth: d.payoffMonth })),
+      firstMonth: [], remaining: possible ? 0 : remaining, minShortfall: false,
+      reason: possible ? "ok" : "horizon"
+    };
+  }
+
+  function computeAll(rawDebts, extra, strategy) {
+    const debts = normalizeDebts(rawDebts);
+    const extraPay = Math.max(0, num(extra));
+    const strat = strategy === "snowball" ? "snowball" : "avalanche";
+    const avalanche = simulate(debts, extraPay, "avalanche");
+    const snowball = simulate(debts, extraPay, "snowball");
+    const baseline = simulateMinimumOnly(debts);
+    const active = strat === "snowball" ? snowball : avalanche;
+    const other = strat === "snowball" ? avalanche : snowball;
+    const plus100 = simulate(debts, extraPay + 100000, strat);
+    const totalDebt = debts.reduce((s, d) => s + d.balance, 0);
+    const minSum = debts.reduce((s, d) => s + (d.balance > 0 ? d.min : 0), 0);
+    const totalMonthly = minSum + extraPay;
+    const monthsSaved = baseline.possible && active.possible ? baseline.months - active.months : null;
+    const interestSaved = baseline.possible && active.possible ? baseline.totalInterest - active.totalInterest : null;
+    const plus100MonthsSaved = active.possible && plus100.possible ? active.months - plus100.months : null;
+    const plus100InterestSaved = active.possible && plus100.possible ? active.totalInterest - plus100.totalInterest : null;
+    // highest-interest debt share under active plan
+    let topDebt = null;
+    for (const d of active.perDebt) {
+      if (!topDebt || d.totalInterest > topDebt.totalInterest) topDebt = d;
+    }
+    const interestRatio = totalDebt > 0 && active.possible ? active.totalInterest / totalDebt : null;
+    return {
+      debts: debts, strategy: strat, extra: extraPay, totalDebt: totalDebt, minSum: minSum,
+      totalMonthly: totalMonthly, avalanche: avalanche, snowball: snowball, baseline: baseline,
+      active: active, other: other, plus100: plus100,
+      monthsSaved: monthsSaved, interestSaved: interestSaved,
+      plus100MonthsSaved: plus100MonthsSaved, plus100InterestSaved: plus100InterestSaved,
+      topDebt: topDebt, interestRatio: interestRatio
+    };
+  }
+
+  function chooseProduct(r) {
+    const a = r.active;
+    if (!a.possible) return "paycheck";
+    if (r.totalDebt <= 0.5) return "savings";
+    if (r.extra <= 0.5 && (a.months === null || a.months > 36)) return "paycheck";
+    if (a.months !== null && a.months <= 12 && r.interestRatio !== null && r.interestRatio < 0.06) return "savings";
+    if (r.interestRatio !== null && r.interestRatio < 0.06 && a.months <= 36) return "networth";
+    return "debt";
+  }
+
+
+  function priorityOrder(rawDebts, strategy) {
+    const arr = normalizeDebts(rawDebts).filter(d => d.balance > EPS).map(d => ({ id: d.id, bal: d.balance, apr: d.apr, idx: d.idx }));
+    return sortPriority(arr, strategy === "snowball" ? "snowball" : "avalanche").map(d => d.id);
+  }
+  global.DebtCore = {
+    MAX_MONTHS, normalizeDebts, dateFromMonths, formatDate,
+    simulate, simulateMinimumOnly, computeAll, chooseProduct, priorityOrder
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+
+
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(Number(n) || 0).toLocaleString("ko-KR");
+const won = n => "₩" + fmt(Math.abs(Number(n) || 0));
+const pct = (x, d) => ((Number(x) || 0) * 100).toFixed(d === undefined ? 1 : d) + "%";
+function compactWon(v) {
+  v = Math.abs(Number(v) || 0);
+  if (v >= 100000000) { const e = v / 100000000; return (e >= 10 ? Math.round(e) : Math.round(e * 10) / 10) + "억"; }
+  if (v >= 10000) return fmt(v / 10000) + "만";
+  return fmt(v);
+}
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function trunc(s, n) { s = String(s || ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+
+const PRODUCTS = {
+  debt: {
+    key: "debt",
+    name: "부채 상환 플래너 & 스노우볼/눈사태 트래커 (엑셀·구글시트)",
+    short: "부채 상환 플래너",
+    price: "$12",
+    href: "https://jwhisper83.gumroad.com/l/debt-payoff-planner",
+    cta: "상환표 받기 →",
+    desc: "부채 12개까지 등록해 눈사태·스노우볼·최소만 4가지 전략을 나란히 비교하고, 월별 상환표·상환일·이자를 자동 계산하는 엑셀 템플릿.",
+    tag: "부채 상환 직결"
+  },
+  paycheck: {
+    key: "paycheck",
+    name: "Paycheck 월급 관리 · 고정지출 달력 (엑셀·구글시트)",
+    short: "Paycheck 고정지출 달력",
+    price: "$9",
+    href: "https://jwhisper83.gumroad.com/l/paycheck-budget-bill-calendar",
+    cta: "여력 만들기 →",
+    desc: "월급날 기준으로 카드값·할부·고정지출을 달력에 배치해, 매달 갚을 수 있는 여력을 먼저 확보하는 시트.",
+    tag: "월급날 캐시플로우"
+  },
+  savings: {
+    key: "savings",
+    name: "2027 가계부 · 저축 챌린지 (PDF·엑셀)",
+    short: "2027 가계부·저축 챌린지",
+    price: "Lite $7부터",
+    href: "https://jwhisper83.gumroad.com/l/2027-budget-planner-savings-challenge",
+    cta: "저축 이어가기 →",
+    desc: "빚 0원 이후 첫 비상금 3개월과 12개월 저축 챌린지를 기록하는 가계부·저축 템플릿.",
+    tag: "빚 0원 다음 단계"
+  },
+  networth: {
+    key: "networth",
+    name: "예산 · 순자산 플래너 (엑셀)",
+    short: "예산·순자산 플래너",
+    price: "$9",
+    href: "https://jwhisper83.gumroad.com/l/budget-net-worth-planner",
+    cta: "순자산 기록하기 →",
+    desc: "월 예산·자산·부채를 한 화면에서 추적해 순자산 증가율을 관리하는 엑셀 템플릿.",
+    tag: "순자산 관리"
+  }
+};
+
+const DEFAULT_DEBTS = [
+  { id: "d1", name: "신용카드 A", balance: 5200000, apr: 18.5, min: 150000 },
+  { id: "d2", name: "신용카드 B", balance: 1200000, apr: 14.0, min: 45000 },
+  { id: "d3", name: "자동차 할부", balance: 7500000, apr: 7.5, min: 230000 },
+  { id: "d4", name: "가족·소액 대출", balance: 2000000, apr: 5.0, min: 60000 }
+];
+
+let debts = DEFAULT_DEBTS.map(d => Object.assign({}, d));
+let extra = 350000;
+let strategy = "avalanche";
+let nextId = 5;
+let lastResult = null;
+let lastProductKey = "debt";
+let toastTimer = null;
+
+function setToast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+}
+
+function renderDebtList() {
+  const box = $("debtList");
+  box.innerHTML = debts.map((d, i) => `
+    <div class="ticket" data-id="${esc(d.id)}">
+      <div class="ticket-top">
+        <span class="ticket-code">${String(i + 1).padStart(2, "0")}</span>
+        <input class="ticket-name" type="text" data-field="name" maxlength="30" value="${esc(d.name)}" aria-label="부채 ${i + 1} 이름">
+        <span class="ticket-rank" data-rank>—</span>
+        <button type="button" class="t-del" data-del aria-label="부채 ${i + 1} 삭제" title="삭제">✕</button>
+      </div>
+      <div class="ticket-fields">
+        <label><span>남은 잔액</span><span class="inp-wrap"><input type="number" data-field="balance" min="0" step="100000" value="${Math.round(d.balance)}" inputmode="numeric" aria-label="부채 ${i + 1} 잔액"><i>원</i></span></label>
+        <label><span>연 금리</span><span class="inp-wrap"><input type="number" data-field="apr" min="0" max="100" step="0.1" value="${Number(d.apr)}" inputmode="decimal" aria-label="부채 ${i + 1} 연 금리"><i>%</i></span></label>
+        <label><span>월 최소 상환</span><span class="inp-wrap"><input type="number" data-field="min" min="0" step="10000" value="${Math.round(d.min)}" inputmode="numeric" aria-label="부채 ${i + 1} 월 최소 상환액"><i>원</i></span></label>
+      </div>
+    </div>`).join("");
+}
+
+function syncExtraUI() {
+  $("extraRange").value = Math.min(2000000, Math.max(0, extra));
+  $("extraInput").value = Math.round(extra);
+  $("extraOut").textContent = extra === 0 ? "₩0 (최소만)" : "+" + won(extra);
+  document.querySelectorAll("#extraChips button").forEach(b => {
+    b.setAttribute("aria-pressed", Number(b.dataset.v) === Math.round(extra) ? "true" : "false");
+  });
+}
+
+function updateRanks(r) {
+  const order = DebtCore.priorityOrder(debts, strategy);
+  document.querySelectorAll("#debtList .ticket").forEach(tk => {
+    const idx = order.indexOf(tk.dataset.id);
+    const span = tk.querySelector("[data-rank]");
+    span.textContent = r.totalDebt > 0 ? (idx >= 0 ? (idx + 1) + "순위" : "완납") : "—";
+    tk.classList.toggle("rank-first", idx === 0 && r.totalDebt > 0);
+  });
+}
+
+function renderRunwayChart(r) {
+  const svg = $("runwayChart");
+  const W = 500, H = 300, L = 56, R = 18, T = 26, B = 58;
+  const a = r.active, other = r.other, base = r.baseline;
+  if (r.totalDebt <= 0.5) {
+    svg.innerHTML = `<text x="250" y="150" text-anchor="middle" font-size="13" fill="var(--sub)">부채를 추가하면 런웨어 차트가 그려집니다.</text>`;
+    $("chartSub").textContent = "입력된 부채가 없어요.";
+    $("chartMeta").textContent = "—";
+    return;
+  }
+  if (!a.possible) {
+    svg.innerHTML = `<text x="250" y="135" text-anchor="middle" font-size="13" font-weight="800" fill="var(--coral)">이 속도로는 50년 안에 0원이 되지 않아요</text><text x="250" y="157" text-anchor="middle" font-size="11.5" fill="var(--sub)">최소 상환액이 월 이자보다 큰지, 추가 상환액을 올려 보세요.</text>`;
+    $("chartSub").textContent = "상환 계획이 성립하지 않아 런웨이 곡선을 그릴 수 없어요.";
+    $("chartMeta").textContent = "총 잔액 " + won(r.totalDebt) + " · 월 이자 확인 필요";
+    return;
+  }
+  let xMax = Math.max(6, a.months || 0, other.possible ? other.months : 0);
+  if (base.possible && base.months) {
+    if (base.months <= Math.max(12, xMax * 2.4)) xMax = Math.max(xMax, base.months);
+    else xMax = Math.max(xMax, Math.min(base.months, Math.ceil(xMax * 2.2)));
+  }
+  xMax = Math.min(240, Math.max(6, Math.ceil(xMax / 6) * 6));
+  let yMax = r.totalDebt;
+  const mag = Math.pow(10, Math.floor(Math.log10(Math.max(1, yMax))));
+  yMax = Math.ceil((yMax * 1.04) / mag) * mag;
+  const x = m => L + (Math.min(m, xMax) / xMax) * (W - L - R);
+  const y = v => T + (1 - Math.min(1, Math.max(0, v) / yMax)) * (H - T - B);
+  const seriesAt = (s, m) => (m < s.length ? s[m] : 0);
+  const path = (s, limit) => {
+    const n = Math.min(limit, xMax, s.length - 1);
+    const pts = [];
+    for (let m = 0; m <= n; m++) pts.push(x(m).toFixed(1) + "," + y(seriesAt(s, m)).toFixed(1));
+    // extend to xMax at zero if debt cleared before xMax
+    if (n < xMax) pts.push(x(xMax).toFixed(1) + "," + y(0).toFixed(1));
+    return pts.join(" ");
+  };
+  let html = "";
+  // y grid
+  for (let i = 0; i <= 4; i++) {
+    const v = yMax * i / 4;
+    const yy = y(v);
+    html += `<line x1="${L}" y1="${yy.toFixed(1)}" x2="${W - R}" y2="${yy.toFixed(1)}" stroke="var(--line)" stroke-width="1" stroke-dasharray="${i === 0 ? "0" : "3 4"}"/>`;
+    html += `<text x="${L - 7}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="var(--dim)">${compactWon(v)}</text>`;
+  }
+  // x ticks
+  for (let i = 0; i <= 4; i++) {
+    const mm = Math.round(xMax * i / 4);
+    const xx = x(mm);
+    html += `<text x="${xx.toFixed(1)}" y="${H - B + 26}" text-anchor="middle" font-size="9.5" fill="var(--dim)">${mm}개월</text>`;
+  }
+  // baseline
+  if (base.possible && base.months && base.months <= xMax) {
+    const p = path(base.balanceSeries, base.months);
+    html += `<polyline points="${p}" fill="none" stroke="var(--coral)" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>`;
+    html += `<circle cx="${x(base.months).toFixed(1)}" cy="${y(0).toFixed(1)}" r="3.5" fill="var(--coral)"/>`;
+  }
+  // other
+  if (other.possible) {
+    const p = path(other.balanceSeries, other.months);
+    html += `<polyline points="${p}" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-dasharray="7 4" stroke-linejoin="round"/>`;
+    const ox = x(other.months), oy = y(0);
+    html += `<circle cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" r="3.5" fill="var(--blue)"/>`;
+    const anchor = ox > W - 105 ? "end" : "start";
+    html += `<text x="${(ox + (anchor === "end" ? -5 : 5)).toFixed(1)}" y="${(oy - (Math.abs(ox - x(a.months)) < 58 ? 29 : 13)).toFixed(1)}" text-anchor="${anchor}" font-size="10" font-weight="800" fill="var(--blue)">${strategy === "avalanche" ? "스노우볼" : "눈사태"} ${other.months}개월</text>`;
+  }
+  // active area + line
+  const pts = [];
+  for (let m = 0; m <= a.months; m++) pts.push(x(m).toFixed(1) + "," + y(seriesAt(a.balanceSeries, m)).toFixed(1));
+  const areaPts = pts.concat([x(a.months).toFixed(1) + "," + y(0).toFixed(1), x(0).toFixed(1) + "," + y(0).toFixed(1)]).join(" ");
+  html += `<polygon points="${areaPts}" fill="rgba(13,74,56,.10)"/>`;
+  if (a.months < xMax) pts.push(x(xMax).toFixed(1) + "," + y(0).toFixed(1));
+  html += `<polyline points="${pts.join(" ")}" fill="none" stroke="var(--green)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const ax = x(a.months), ay = y(0);
+  html += `<circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="4.5" fill="var(--green)" stroke="var(--paper)" stroke-width="1.5"/>`;
+  const aAnchor = ax > W - 100 ? "end" : "start";
+  html += `<text x="${(ax + (aAnchor === "end" ? -5 : 5)).toFixed(1)}" y="${(ay - 13).toFixed(1)}" text-anchor="${aAnchor}" font-size="10.5" font-weight="900" fill="var(--green)">내 플랜 ${a.months}개월</text>`;
+  if (base.possible && base.months && base.months <= xMax) {
+    const bx = x(base.months), by = y(0);
+    const bAnchor = bx > W - 95 ? "end" : "start";
+    html += `<text x="${(bx + (bAnchor === "end" ? -5 : 5)).toFixed(1)}" y="${(by + 16).toFixed(1)}" text-anchor="${bAnchor}" font-size="10" font-weight="800" fill="var(--coral)">최소만 ${base.months}개월</text>`;
+  }
+  svg.innerHTML = html;
+  const stratName = strategy === "snowball" ? "스노우볼" : "눈사태";
+  let sub = `선택한 '${stratName}' 플랜(초록 실선)이 ${a.months}개월 만에 0원에 닿는 궤적입니다. `;
+  if (other.possible) sub += `파란 점선은 ${strategy === "avalanche" ? "스노우볼" : "눈사태"}(${other.months}개월). `;
+  if (base.possible && base.months && base.months <= xMax) sub += `주황 점선은 최소만 갚을 때(${base.months}개월)입니다.`;
+  else if (base.possible && base.months) sub += `최소만 갚을 때(${base.months}개월)는 차트 범위 밖이라 선을 줄였어요.`;
+  else sub += "최소만 갚을 때는 이자가 원금보다 빨리 늘어 0원에 닿지 않아 점선을 생략했어요.";
+  $("chartSub").textContent = sub;
+  let meta = `내 플랜: ${a.months}개월 · 이자 ${won(a.totalInterest)}`;
+  if (other.possible) meta += ` | ${strategy === "avalanche" ? "스노우볼" : "눈사태"}: ${other.months}개월 · 이자 ${won(other.totalInterest)}`;
+  if (base.possible && base.months) meta += ` | 최소만: ${base.months}개월 · 이자 ${won(base.totalInterest)}`;
+  else meta += " | 최소만: 상환 불가";
+  $("chartMeta").textContent = meta;
+}
+
+function renderDebtChart(r) {
+  const svg = $("debtChart");
+  const a = r.active;
+  if (r.totalDebt <= 0.5 || !a.possible) {
+    const msg = r.totalDebt <= 0.5 ? "부채를 추가하면 부채별 원금·이자 막대가 표시됩니다." : "상환 계획이 성립하면 부채별 원금·이자 막대가 표시됩니다.";
+    svg.innerHTML = `<text x="250" y="120" text-anchor="middle" font-size="12.5" fill="var(--sub)">${msg}</text>`;
+    $("catSub").textContent = r.totalDebt <= 0.5 ? "입력된 부채가 없어요." : "상환 불가 상태에서는 이자 배분을 계산할 수 없어요.";
+    $("catMeta").textContent = "—";
+    return;
+  }
+  const order = a.payoffOrder && a.payoffOrder.length ? a.payoffOrder : a.perDebt.map(d => d.id);
+  const map = new Map(a.perDebt.map(d => [d.id, d]));
+  const rows = order.map(id => map.get(id)).filter(d => d && d.principal > 0);
+  const W = 500, rowH = 36, top = 34;
+  const H = Math.max(180, top + rows.length * rowH + 26);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const maxTotal = Math.max(1, ...rows.map(d => d.totalPaid || 0));
+  const x0 = 122, maxBar = 252;
+  let html = `<text x="8" y="18" font-size="10.5" font-weight="800" fill="var(--dim)">부채 이름</text><text x="386" y="18" text-anchor="end" font-size="10.5" font-weight="800" fill="var(--dim)">총 상환액</text>`;
+  rows.forEach((d, i) => {
+    const yy = top + i * rowH;
+    const total = d.totalPaid || d.principal;
+    const intPart = Math.min(d.totalInterest || 0, total);
+    const prinPart = Math.max(0, total - intPart);
+    const bwTotal = Math.max(3, maxBar * total / maxTotal);
+    const bwPrin = maxBar * prinPart / maxTotal;
+    const bwInt = Math.max(0, bwTotal - bwPrin);
+    html += `<text x="8" y="${yy + 15}" font-size="11" font-weight="800" fill="var(--ink)">${esc(trunc(d.name, 11))}</text>`;
+    html += `<rect x="${x0}" y="${yy + 4}" width="${maxBar}" height="14" rx="4" fill="var(--paper2)" stroke="var(--line)" stroke-width="1"/>`;
+    html += `<rect x="${x0}" y="${yy + 4}" width="${bwPrin.toFixed(1)}" height="14" rx="3" fill="var(--green)"/>`;
+    if (bwInt > 0.6) html += `<rect x="${(x0 + bwPrin).toFixed(1)}" y="${yy + 4}" width="${bwInt.toFixed(1)}" height="14" rx="3" fill="var(--coral)"/>`;
+    html += `<text x="494" y="${yy + 15}" text-anchor="end" font-size="11" font-weight="900" fill="var(--ink)">${compactWon(total)}</text>`;
+    html += `<text x="${x0}" y="${yy + 31}" font-size="9.5" fill="var(--dim)">원금 ${compactWon(prinPart)} + 이자 ${compactWon(intPart)}${d.payoffDate ? " · " + d.payoffDate : ""}</text>`;
+  });
+  // legend
+  html += `<rect x="${x0}" y="${H - 15}" width="10" height="7" rx="2" fill="var(--green)"/><text x="${x0 + 14}" y="${H - 9}" font-size="9.5" fill="var(--sub)">원금</text><rect x="${x0 + 48}" y="${H - 15}" width="10" height="7" rx="2" fill="var(--coral)"/><text x="${x0 + 62}" y="${H - 9}" font-size="9.5" fill="var(--sub)">이자</text>`;
+  svg.innerHTML = html;
+  const topDebt = r.topDebt;
+  if (topDebt) {
+    const share = a.totalInterest > 0 ? topDebt.totalInterest / a.totalInterest : 0;
+    $("catSub").textContent = `가장 많은 이자를 내는 부채는 '${topDebt.name}' — ${won(topDebt.totalInterest)} (전체 이자의 ${pct(share, 0)})입니다. 막대에서 주황 부분이 이자예요.`;
+  }
+  const totalPaid = a.totalPaid || (r.totalDebt + a.totalInterest);
+  $("catMeta").textContent = `${rows.length}개 부채 합계: 원금 ${won(r.totalDebt)} + 이자 ${won(a.totalInterest)} = 총 상환액 ${won(totalPaid)} (이자 비중 ${pct(r.interestRatio || 0, 1)})`;
+}
+
+function tipHTML(k, v, d) {
+  return `<div class="tip"><span class="tip-k">${esc(k)}</span><span class="tip-v">${esc(v)}</span><span class="tip-d">${esc(d)}</span></div>`;
+}
+
+function renderFirstMonth(r) {
+  const box = $("firstList");
+  const a = r.active;
+  $("firstSub").textContent = "첫 달에 각 부채에 얼마씩 들어가는지 보여드려요. 추가 상환액은 1순위 부채에 먼저 들어가고, 끝나면 다음 부채로 넘어갑니다.";
+  if (r.totalDebt <= 0.5) {
+    box.innerHTML = `<div class="first-empty">입력된 부채가 없어요. 왼쪽 '부채 탑승권'에서 부채를 추가하면 첫 달 상환 배분을 계산해 드려요.</div>`;
+    return;
+  }
+  if (!a.possible) {
+    box.innerHTML = `<div class="first-empty"><b>이 조건으로는 상환이 끝나지 않아요.</b><br>${a.reason === "no-payment" ? "매달 갚을 금액이 0원입니다. 최소 상환액이나 추가 상환액을 넣어 주세요." : "최소 상환액이 월 이자보다 작거나, 50년 안에 원금이 0원이 되지 않습니다. 최소 상환액을 이자보다 크게 올리거나 추가 상환액을 늘려 보세요."}</div>`;
+    return;
+  }
+  if (!a.firstMonth.length) {
+    box.innerHTML = `<div class="first-empty">첫 달에 상환할 금액이 없습니다.</div>`;
+    return;
+  }
+  box.innerHTML = a.firstMonth.map((row, i) => {
+    const reason = i === 0
+      ? (strategy === "snowball" ? `소액 우선 · 잔액 ${won(row.balance)}` : `고금리 우선 · 연 ${Number(row.apr).toFixed(1)}%`)
+      : `최소 상환만 (추가 상환은 1순위 집중)`;
+    const extraTxt = row.extraPay > 0.5 ? ` + 추가 ${won(row.extraPay)}` : "";
+    const nb = row.newBalance != null ? won(row.newBalance) : "0";
+    return `<div class="first-row">
+      <div class="first-rank">${i + 1}</div>
+      <div><div class="first-name">${esc(row.name)}</div><span class="first-desc">${esc(reason)} · 최소 ${won(row.minPay)}${extraTxt} · 이번 달 이자 ${won(row.interest)} → 잔액 ${nb}</span></div>
+      <div class="first-amt">${won(row.pay)}</div>
+    </div>`;
+  }).join("");
+}
+
+function renderTips(r) {
+  const a = r.active, base = r.baseline, other = r.other;
+  const arr = [];
+  if (r.totalDebt <= 0.5) {
+    $("tips").innerHTML = [
+      ["💡 부채가 0원이에요", "0원", "이제 모으는 단계 — 비상금 3개월과 저축 챌린지로 이어가세요."],
+      ["📊 다음 목표", "비상금", "월 생활비 3개월을 먼저 채우면 예상치 못한 지출에도 빌리지 않게 됩니다."]
+    ].map(x => tipHTML(x[0], x[1], x[2])).join("");
+    return;
+  }
+  if (!a.possible) {
+    $("tips").innerHTML = [
+      ["⚠️ 월 이자 점검", "최소액 ↑", "최소 상환액이 그 달 이자보다 커야 원금이 줄어듭니다."],
+      ["➕ 추가 상환", "여력 확보", "월급날 고정지출을 먼저 달력에 배치하면 추가 상환 여력을 찾기 쉬워요."],
+      ["🌋 순서", "고금리 먼저", "여유가 생기면 연 금리가 가장 높은 부채부터 갚아 보세요."],
+      ["🛟 안전장치", "비상금", "상환만 하다 생활비가 부족해 다시 빌리지 않도록 최소 비상금을 남겨 두세요."]
+    ].map(x => tipHTML(x[0], x[1], x[2])).join("");
+    return;
+  }
+  // +100k
+  if (r.plus100.possible) {
+    arr.push(["매달 ₩100,000 더 갚으면", `−${r.plus100MonthsSaved}개월`, `이자 ${won(r.plus100InterestSaved)} 추가 절약 · ${r.plus100.months}개월에 0원`]);
+  } else {
+    arr.push(["매달 ₩100,000 더 갚기", "이미 최소 상환", "추가 상환 여력을 더 넣을수록 기간과 이자가 줄어요."]);
+  }
+  // strategy diff
+  if (r.avalanche.possible && r.snowball.possible) {
+    const diff = r.snowball.totalInterest - r.avalanche.totalInterest;
+    if (diff > 0.5) {
+      arr.push(["눈사태 vs 스노우볼", `${won(diff)} 차이`, `눈사태가 스노우볼보다 이자를 덜 내요 (${r.avalanche.months}개월 vs ${r.snowball.months}개월)`]);
+    } else if (diff < -0.5) {
+      arr.push(["눈사태 vs 스노우볼", `${won(Math.abs(diff))} 차이`, `스노우볼이 이자를 조금 덜 내요 (${r.snowball.months}개월 vs ${r.avalanche.months}개월)`]);
+    } else {
+      arr.push(["눈사태 vs 스노우볼", "이자 동일", `두 전략 모두 ${r.avalanche.months}개월 · 이자 ${won(r.avalanche.totalInterest)}`]);
+    }
+  }
+  // top debt
+  if (r.topDebt && a.totalInterest > 0) {
+    const share = r.topDebt.totalInterest / a.totalInterest;
+    arr.push(["가장 많은 이자 부채", r.topDebt.name, `${won(r.topDebt.totalInterest)} (전체 이자의 ${pct(share, 0)}) · 연 ${Number(r.topDebt.apr).toFixed(1)}%`]);
+  }
+  // minimum only
+  if (base.possible && base.months) {
+    arr.push(["최소만 갚으면", `${base.months}개월`, `이자 ${won(base.totalInterest)} · 내 플랜보다 ${base.months - a.months}개월 길어요`]);
+  } else {
+    arr.push(["최소만 갚으면", "상환 불가", "최소액이 월 이자를 못 덮어 원금이 줄지 않아요."]);
+  }
+  $("tips").innerHTML = arr.slice(0, 4).map(x => tipHTML(x[0], x[1], x[2])).join("");
+}
+
+function renderUpsell(r, pKey) {
+  const p = PRODUCTS[pKey];
+  const a = r.active;
+  let head, sub;
+  if (pKey === "paycheck") {
+    head = "갚을 여력부터 만들려면 — 월급날 고정지출 달력";
+    sub = !a.possible
+      ? "최소 상환액이 월 이자를 못 덮거나 50년 안에 끝나지 않아요. 월급날 카드값·할부·고정지출을 달력에 먼저 배치해 매달 갚을 수 있는 금액부터 확보하세요."
+      : `추가 상환액이 0원이고 빚 0원까지 ${a.months}개월이 걸려요. 월급날 고정지출을 달력에 배치하면 매달 추가로 갚을 여력을 찾기 쉬워요.`;
+  } else if (pKey === "savings") {
+    head = "빚 0원이 가까워요 — 다음 단계는 비상금·저축";
+    sub = r.totalDebt <= 0.5
+      ? "부채가 0원이에요. 이제 첫 비상금 3개월과 12개월 저축 챌린지로 모으는 단계를 시작하세요."
+      : `빚 0원까지 ${a.months}개월! 상환이 끝난 뒤의 저축 계획까지 미리 세워 두면 빚을 다시 만들지 않아요.`;
+  } else if (pKey === "networth") {
+    head = "이자는 가볍게 끝나요 — 이제 순자산 기록으로";
+    sub = `이자 비중이 ${pct(r.interestRatio || 0, 1)}로 낮고 ${a.months}개월이면 끝나요. 월 예산·자산·부채를 한 화면에서 추적해 순자산 증가율을 관리해 보세요.`;
+  } else {
+    head = `빚 0원까지 ${a.months}개월 — 매달 상환표를 자동으로 갱신하세요`;
+    sub = `매달 ₩${fmt(r.totalMonthly)}씩 갚는 플랜이에요. 부채 상환 플래너에 잔액을 넣으면 눈사태·스노우볼·최소만 4가지 상환표와 상환일을 엑셀이 자동으로 다시 계산합니다.`;
+  }
+  $("uspHead").textContent = head;
+  $("uspSub").textContent = sub;
+  const secondaries = {
+    debt: ["paycheck", "savings"],
+    paycheck: ["debt", "savings"],
+    savings: ["networth", "debt"],
+    networth: ["debt", "savings"]
+  }[pKey];
+  const card = (prod, primary) => `<a class="usp-card${primary ? " primary" : ""}" href="${prod.href}" target="_blank" rel="sponsored noopener" data-key="${prod.key}">
+      <span class="usp-tag">${primary ? "이 결과에 맞춘 추천" : prod.tag}</span>
+      <strong>${esc(prod.name)}</strong>
+      <span class="usp-desc">${esc(prod.desc)}</span>
+      <span class="usp-foot"><span class="usp-price">${esc(prod.price)}</span><span>${esc(prod.cta)}</span></span>
+    </a>`;
+  $("uspCards").innerHTML = card(p, true) + secondaries.map(k => card(PRODUCTS[k], false)).join("");
+
+  $("bannerHead").textContent = "이 플랜, 매달 엑셀 상환표로 이어가세요 — " + p.short;
+  const stateTxt = !a.possible ? "상환 불가" : (r.totalDebt <= 0.5 ? "부채 0원" : `${a.months}개월 · 이자 ${won(a.totalInterest)}`);
+  $("bannerSub").textContent = `부채 ${r.debts.length}개 · 원금 ${won(r.totalDebt)} · ${stateTxt}. ${p.desc}`;
+  const btn = $("bannerBtn");
+  btn.href = p.href; btn.textContent = p.cta;
+
+  $("stickyLabel").textContent = p.short;
+  $("stickyVal").textContent = !a.possible ? "상환 불가 · 조건을 조정해 보세요" : (r.totalDebt <= 0.5 ? "부채 0원 · 저축 시작" : `빚 0원까지 ${a.months}개월 · 이자 ${won(a.totalInterest)}`);
+  const sb = $("stickyBtn");
+  sb.href = p.href; sb.textContent = p.cta;
+}
+
+function recalc() {
+  const r = DebtCore.computeAll(debts, extra, strategy);
+  lastResult = r;
+  const a = r.active, other = r.other, base = r.baseline;
+  const pKey = DebtCore.chooseProduct(r);
+  lastProductKey = pKey;
+
+  // debt summary
+  $("debtSummary").innerHTML = `<span>부채 <b>${r.debts.length}개</b> · 원금 <b>${won(r.totalDebt)}</b></span><span>월 최소 합계 <b>${won(r.minSum)}</b> · 추가 <b>${won(r.extra)}</b></span>`;
+  $("minSumOut").textContent = won(r.minSum);
+  $("extraOut2").textContent = r.extra === 0 ? "₩0 (최소만)" : "+" + won(r.extra);
+  $("totalMonthlyOut").textContent = won(r.totalMonthly);
+  $("consoleHint").textContent = "추가 상환액은 1순위 부채에 전액 들어가고, 끝나면 다음 부채로 자동으로 넘어갑니다.";
+
+  // duel cards
+  $("avMonths").textContent = r.avalanche.possible ? r.avalanche.months : (r.totalDebt <= 0.5 ? "0" : "—");
+  $("snMonths").textContent = r.snowball.possible ? r.snowball.months : (r.totalDebt <= 0.5 ? "0" : "—");
+  $("avInt").textContent = r.avalanche.possible ? won(r.avalanche.totalInterest) : "상환 불가";
+  $("snInt").textContent = r.snowball.possible ? won(r.snowball.totalInterest) : "상환 불가";
+  const avWin = r.avalanche.possible && r.snowball.possible && r.avalanche.totalInterest <= r.snowball.totalInterest + 0.5;
+  const snWin = r.avalanche.possible && r.snowball.possible && r.snowball.totalInterest < r.avalanche.totalInterest - 0.5;
+  $("avBadge").textContent = avWin ? "이자 최소" : "금리 우선";
+  $("avBadge").classList.toggle("win", avWin);
+  $("snBadge").textContent = snWin ? "이자 최소" : "성취감 우선";
+  $("snBadge").classList.toggle("win", snWin);
+  $("duelAvalanche").setAttribute("aria-pressed", strategy === "avalanche" ? "true" : "false");
+  $("duelSnowball").setAttribute("aria-pressed", strategy === "snowball" ? "true" : "false");
+
+  updateRanks(r);
+  syncExtraUI();
+
+  // hero + result
+  const dateStr = a.possible && a.months ? DebtCore.formatDate(a.months) : null;
+  if (r.totalDebt <= 0.5) {
+    $("heroMonths").textContent = "0"; $("heroUnit").textContent = "개월"; $("heroDate").textContent = "이미 완납";
+    $("heroSub").textContent = "입력된 부채가 0원이에요. 부채를 추가하면 0원까지 걸리는 기간과 이자를 계산해 드려요.";
+    $("heroMonthly").textContent = "₩0"; $("heroSaved").textContent = "₩0";
+    $("resultTitle").textContent = "부채가 0원이에요";
+    $("resMonths").textContent = "0"; $("resDate").textContent = "이미 완납";
+    $("verdict").textContent = "빌린 돈이 없어요. 이제 비상금 3개월과 저축 챌린지로 모으는 단계를 시작해 보세요.";
+  } else if (!a.possible) {
+    $("heroMonths").textContent = "—"; $("heroUnit").textContent = ""; $("heroDate").textContent = "상환 불가";
+    $("heroSub").textContent = a.reason === "no-payment" ? "매달 갚을 금액이 0원이에요. 최소 상환액이나 추가 상환액을 넣어 주세요." : "최소 상환액이 월 이자보다 작거나 50년 안에 원금이 0원이 되지 않아요. 조건을 조정해 보세요.";
+    $("heroMonthly").textContent = won(r.totalMonthly); $("heroSaved").textContent = "—";
+    $("resultTitle").textContent = "상환 계획을 조정해 주세요";
+    $("resMonths").textContent = "—"; $("resDate").textContent = "상환 불가";
+    $("verdict").textContent = a.reason === "no-payment"
+      ? "매달 갚을 금액이 0원이에요. 최소 상환액이나 추가 상환액을 넣어 주세요."
+      : "이 속도로는 50년 안에 빚이 0원이 되지 않아요. 각 부채의 최소 상환액이 월 이자보다 큰지 확인하고, 추가 상환액을 올려 보세요.";
+  } else {
+    $("heroMonths").textContent = String(a.months); $("heroUnit").textContent = "개월"; $("heroDate").textContent = dateStr;
+    const savedTxt = r.interestSaved != null ? won(r.interestSaved) : "최소만은 상환 불가";
+    $("heroSaved").textContent = savedTxt;
+    $("heroMonthly").textContent = won(r.totalMonthly);
+    let sub = `매달 ${won(r.totalMonthly)} · 총 이자 ${won(a.totalInterest)}`;
+    if (r.interestSaved != null) sub += ` · 최소만(${base.months}개월)보다 ${r.monthsSaved}개월 빨라요`;
+    else sub += " · 최소만 갚으면 상환 불가";
+    $("heroSub").textContent = sub;
+    $("resultTitle").textContent = `${a.months}개월 뒤, 빚 0원`;
+    $("resMonths").textContent = String(a.months); $("resDate").textContent = dateStr;
+    let v = "";
+    if (r.extra === 0) {
+      v = `매달 최소 상환액 ${won(r.minSum)}만큼만 내면 <b>${dateStr}</b>에 빚 0원 (${a.months}개월). `;
+      if (r.plus100.possible) v += `매달 ${won(100000)} 더 넣으면 ${r.plus100MonthsSaved}개월·이자 ${won(r.plus100InterestSaved)}을 아낍니다.`;
+    } else if (r.interestSaved != null) {
+      v = `매달 ${won(r.totalMonthly)}씩 갚으면 <b>${dateStr}</b>에 빚 0원 — 최소만 갚을 때(${base.months}개월)보다 <b>${r.monthsSaved}개월</b> 빠르고, 이자를 <b>${won(r.interestSaved)}</b> 덜 내요.`;
+    } else {
+      v = `매달 ${won(r.totalMonthly)}씩 갚으면 <b>${dateStr}</b>에 빚 0원 — 최소만 갚으면 이자가 원금보다 빨리 불어 끝나지 않아요.`;
+    }
+    $("verdict").textContent = "";
+    $("verdict").innerHTML = v;
+  }
+
+  // KPI
+  $("kMonths").textContent = !a.possible ? "—" : (r.totalDebt <= 0.5 ? "0개월" : a.months + "개월");
+  $("kMonthsSub").textContent = !a.possible ? "조건 조정 필요" : (r.totalDebt <= 0.5 ? "이미 완납" : dateStr);
+  $("kInterest").textContent = a.possible ? won(a.totalInterest) : "—";
+  $("kInterestSub").textContent = a.possible ? `원금의 ${pct(r.interestRatio || 0, 1)}` : "계산 불가";
+  $("kSaved").textContent = a.possible ? (r.interestSaved != null ? won(r.interestSaved) : "—") : "—";
+  $("kSavedSub").textContent = a.possible ? (r.interestSaved != null ? "최소만 대비 이자 절약" : "최소만 갚으면 상환 불가") : "최소만도 상환 불가";
+  $("kShort").textContent = a.possible && r.monthsSaved != null ? r.monthsSaved + "개월" : "—";
+  $("kShortSub").textContent = base.possible && base.months ? `최소만(${base.months}개월) 대비` : "최소만은 50년+";
+
+  // runway mini
+  let mini = "";
+  if (r.totalDebt > 0.5 && a.possible) {
+    const vals = [
+      { label: "내 플랜", months: a.months, cls: "now" },
+      { label: "+10만", months: r.plus100.possible ? r.plus100.months : null, cls: "plus" }
+    ];
+    if (base.possible && base.months) vals.push({ label: "최소만", months: base.months, cls: "base" });
+    const maxM = Math.max(...vals.map(v => v.months || 0), 1);
+    mini = vals.map(v => `<div class="rm-row ${v.cls}"><b>${v.label}</b><div class="rm-track"><div class="rm-fill" style="width:${v.months ? Math.max(4, Math.round(v.months / maxM * 100)) : 0}%"></div></div><i>${v.months != null ? v.months + "개월" : "—"}</i></div>`).join("");
+  } else {
+    mini = `<div class="rm-row"><b>${!a.possible ? "상환 불가" : "부채 0원"}</b><div class="rm-track"><div class="rm-fill" style="width:${!a.possible ? 0 : 100}%"></div></div><i>${!a.possible ? "—" : "완납"}</i></div>`;
+  }
+  $("runwayMini").innerHTML = mini;
+
+  renderFirstMonth(r);
+  renderTips(r);
+  renderUpsell(r, pKey);
+  renderRunwayChart(r);
+  renderDebtChart(r);
+}
+
+function buildCopyText(r, pKey) {
+  const a = r.active, base = r.baseline, p = PRODUCTS[pKey];
+  const lines = [];
+  lines.push("[2027 부채 탈출 손익분기 시뮬레이션]");
+  lines.push(`부채 ${r.debts.length}개 · 원금 ${fmt(r.totalDebt)}원 · 월 상환 ${fmt(r.totalMonthly)}원 (최소 ${fmt(r.minSum)} + 추가 ${fmt(r.extra)})`);
+  lines.push(`전략: ${r.strategy === "snowball" ? "스노우볼(소액 먼저)" : "눈사태(고금리 먼저)"}`);
+  if (r.totalDebt <= 0.5) {
+    lines.push("빚 0원 (이미 완납)");
+  } else if (!a.possible) {
+    lines.push("빚 0원까지: 상환 불가 (최소 상환액·추가 상환액 조정 필요)");
+    lines.push(`매달 최소 합계 ${fmt(r.minSum)}원 · 추가 ${fmt(r.extra)}원`);
+  } else {
+    lines.push(`빚 0원까지: ${a.months}개월 (${DebtCore.formatDate(a.months)})`);
+    lines.push(`총 이자: ${fmt(a.totalInterest)}원 (원금의 ${pct(r.interestRatio || 0, 1)})`);
+    if (r.interestSaved != null) lines.push(`최소만 갚을 때(${base.months}개월 · 이자 ${fmt(base.totalInterest)}원)보다 ${r.monthsSaved}개월 단축 · 이자 ${fmt(r.interestSaved)}원 절약`);
+    else lines.push("최소만 갚을 때: 상환 불가");
+    lines.push(`다른 전략(${r.strategy === "snowball" ? "눈사태" : "스노우볼"}): ${r.other.possible ? r.other.months + "개월 · 이자 " + fmt(r.other.totalInterest) + "원" : "상환 불가"}`);
+    if (r.plus100.possible) lines.push(`+10만원 더 갚으면: ${r.plus100.months}개월 · 이자 ${fmt(r.plus100.totalInterest)}원 (${r.plus100MonthsSaved}개월·${fmt(r.plus100InterestSaved)}원 추가 절약)`);
+    lines.push("첫 달 배분:");
+    a.firstMonth.forEach(row => lines.push(`  ${row.priority}. ${row.name}: ${fmt(row.pay)}원 (최소 ${fmt(row.minPay)}${row.extraPay > 0 ? " + 추가 " + fmt(row.extraPay) : ""})`));
+  }
+  lines.push(`추천 템플릿: ${p.name} (${p.price})`);
+  lines.push(p.href);
+  lines.push("https://jwh46701-cell.github.io/tools/debt-payoff-calc/");
+  return lines.join("\n");
+}
+
+function buildReportHTML(r, pKey) {
+  const a = r.active, p = PRODUCTS[pKey];
+  const saved = r.interestSaved != null ? won(r.interestSaved) : (r.totalDebt <= 0.5 ? "₩0" : "상환 불가");
+  const dateStr = a.possible && a.months ? DebtCore.formatDate(a.months) : "—";
+  let html = `<p class="rep-meta">2026. 12. 21. 기준 · 첫 상환월 2027년 1월 가정 · 부채 ${r.debts.length}개 · 월 상환 ${won(r.totalMonthly)} (최소 ${won(r.minSum)} + 추가 ${won(r.extra)})</p>`;
+  html += `<div class="rep-kpis">
+    <div class="rep-kpi"><span>빚 0원까지</span><b>${a.possible && r.totalDebt > 0.5 ? a.months + "개월" : (r.totalDebt <= 0.5 ? "0개월" : "상환 불가")}</b></div>
+    <div class="rep-kpi"><span>완납 예정</span><b>${dateStr}</b></div>
+    <div class="rep-kpi"><span>총 이자</span><b>${a.possible ? won(a.totalInterest) : "—"}</b></div>
+    <div class="rep-kpi"><span>최소 대비 절약</span><b>${saved}</b></div>
+  </div>`;
+  html += `<div class="rep-sec"><h3>전략 비교</h3><ul>
+    <li><b>🌋 눈사태(고금리 먼저)</b>: ${r.avalanche.possible ? r.avalanche.months + "개월 · 이자 " + won(r.avalanche.totalInterest) : "상환 불가"}</li>
+    <li><b>⛄ 스노우볼(소액 먼저)</b>: ${r.snowball.possible ? r.snowball.months + "개월 · 이자 " + won(r.snowball.totalInterest) : "상환 불가"}</li>
+    <li><b>최소만 갚기</b>: ${r.baseline.possible ? r.baseline.months + "개월 · 이자 " + won(r.baseline.totalInterest) : "상환 불가"}</li>
+    <li><b>선택한 전략</b>: ${r.strategy === "snowball" ? "스노우볼" : "눈사태"}${a.possible ? " · " + a.months + "개월 · 이자 " + won(a.totalInterest) : ""}</li>
+  </ul></div>`;
+  if (a.possible && r.totalDebt > 0.5) {
+    html += `<div class="rep-sec"><h3>첫 달 상환 배분</h3><ul>${a.firstMonth.map(row => `<li><b>${esc(row.name)}</b> ${won(row.pay)} (최소 ${won(row.minPay)}${row.extraPay > 0 ? " + 추가 " + won(row.extraPay) : ""})</li>`).join("")}</ul></div>`;
+    html += `<div class="rep-sec"><h3>실행 처방</h3><ul>`;
+    if (r.plus100.possible) html += `<li><b>매달 ${won(100000)} 더 넣기</b>: ${r.plus100.months}개월 · 이자 ${won(r.plus100.totalInterest)} (${r.plus100MonthsSaved}개월·${won(r.plus100InterestSaved)} 절약)</li>`;
+    if (r.avalanche.possible && r.snowball.possible) {
+      const diff = r.snowball.totalInterest - r.avalanche.totalInterest;
+      html += `<li><b>전략 차이</b>: ${diff >= 0 ? "눈사태가 스노우볼보다 이자 " + won(diff) + " 적어요" : "스노우볼이 눈사태보다 이자 " + won(Math.abs(diff)) + " 적어요"}</li>`;
+    }
+    if (r.topDebt) html += `<li><b>이자 1순위</b>: ${esc(r.topDebt.name)} — ${won(r.topDebt.totalInterest)} (전체 이자의 ${pct(a.totalInterest > 0 ? r.topDebt.totalInterest / a.totalInterest : 0, 0)})</li>`;
+    html += `</ul></div>`;
+  } else {
+    html += `<div class="rep-sec"><h3>다음 단계</h3><ul><li>${r.totalDebt <= 0.5 ? "부채가 0원이에요. 비상금 3개월과 저축 챌린지로 이어가세요." : "최소 상환액이 월 이자보다 큰지 확인하고, 월급날 고정지출 달력으로 갚을 여력을 먼저 확보하세요."}</li></ul></div>`;
+  }
+  html += `<div class="rep-sec"><h3>추천 템플릿</h3><a class="rep-prod" href="${p.href}" target="_blank" rel="sponsored noopener"><strong>${esc(p.name)}</strong><span>${esc(p.desc)}</span><em>${esc(p.price)} · ${esc(p.cta)}</em></a></div>`;
+  return html;
+}
+
+function openReport() {
+  if (!lastResult) return;
+  $("reportBody").innerHTML = buildReportHTML(lastResult, lastProductKey);
+  $("reportModal").hidden = false;
+  document.body.style.overflow = "hidden";
+}
+function closeReport() {
+  $("reportModal").hidden = true;
+  document.body.style.overflow = "";
+}
+
+function copyWithFallback(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+}
+function handleCopy(btn) {
+  if (!lastResult) return;
+  copyWithFallback(buildCopyText(lastResult, lastProductKey)).then(() => {
+    const old = btn.textContent;
+    btn.textContent = "✅ 복사했어요";
+    setToast("결과를 복사했어요. 카톡·메모에 붙여 넣어 보세요.");
+    setTimeout(() => { btn.textContent = old; }, 1600);
+  });
+}
+
+// ---------- event wiring ----------
+$("debtList").addEventListener("input", e => {
+  const tk = e.target.closest(".ticket");
+  if (!tk) return;
+  const d = debts.find(x => x.id === tk.dataset.id);
+  if (!d) return;
+  const field = e.target.dataset.field;
+  if (!field) return;
+  if (field === "name") d.name = e.target.value.slice(0, 30);
+  else d[field] = Math.max(0, Number(e.target.value) || 0);
+  if (field === "apr") d.apr = Math.min(100, d.apr);
+  recalc();
+});
+$("debtList").addEventListener("change", e => {
+  const tk = e.target.closest(".ticket");
+  if (!tk) return;
+  const d = debts.find(x => x.id === tk.dataset.id);
+  if (!d) return;
+  const field = e.target.dataset.field;
+  if (!field || field === "name") return;
+  e.target.value = field === "apr" ? Number(d.apr) : Math.round(d[field]);
+  recalc();
+});
+$("debtList").addEventListener("click", e => {
+  const del = e.target.closest("[data-del]");
+  if (!del) return;
+  const tk = del.closest(".ticket");
+  if (!tk) return;
+  if (debts.length <= 1) {
+    setToast("부채가 최소 1개는 있어야 계산할 수 있어요.");
+    return;
+  }
+  debts = debts.filter(x => x.id !== tk.dataset.id);
+  renderDebtList(); recalc();
+});
+$("addDebtBtn").addEventListener("click", () => {
+  if (debts.length >= 12) { setToast("부채는 최대 12개까지 넣을 수 있어요."); return; }
+  const id = "d" + nextId++;
+  debts.push({ id, name: "새 부채", balance: 1000000, apr: 10, min: 30000 });
+  renderDebtList(); recalc();
+  const last = $("debtList").lastElementChild;
+  const inp = last && last.querySelector("input[data-field='name']");
+  if (inp) { inp.focus(); inp.select(); }
+});
+$("resetBtn").addEventListener("click", () => {
+  debts = DEFAULT_DEBTS.map(d => Object.assign({}, d));
+  extra = 350000; strategy = "avalanche"; nextId = 5;
+  renderDebtList(); recalc();
+  setToast("기본 예시로 되돌렸어요.");
+});
+$("extraRange").addEventListener("input", e => {
+  extra = Math.max(0, Number(e.target.value) || 0);
+  syncExtraUI(); recalc();
+});
+$("extraInput").addEventListener("input", e => {
+  extra = Math.max(0, Math.min(5000000, Number(e.target.value) || 0));
+  syncExtraUI(); recalc();
+});
+$("extraChips").addEventListener("click", e => {
+  const b = e.target.closest("button[data-v]");
+  if (!b) return;
+  extra = Number(b.dataset.v) || 0;
+  syncExtraUI(); recalc();
+});
+$("duelAvalanche").addEventListener("click", () => { strategy = "avalanche"; recalc(); });
+$("duelSnowball").addEventListener("click", () => { strategy = "snowball"; recalc(); });
+$("copyBtn").addEventListener("click", e => handleCopy(e.currentTarget));
+$("copyBtn2").addEventListener("click", e => handleCopy(e.currentTarget));
+$("reportBtn").addEventListener("click", openReport);
+$("reportBtn2").addEventListener("click", openReport);
+$("reportClose").addEventListener("click", closeReport);
+$("reportClose2").addEventListener("click", closeReport);
+$("reportModal").addEventListener("click", e => { if (e.target === $("reportModal")) closeReport(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("reportModal").hidden) closeReport(); });
+$("reportCopy").addEventListener("click", () => {
+  if (!lastResult) return;
+  const report = buildCopyText(lastResult, lastProductKey).replace("[2027 부채 탈출 손익분기 시뮬레이션]", "[2027 부채 탈출 맞춤 리포트]");
+  copyWithFallback(report).then(() => setToast("맞춤 리포트를 복사했어요."));
+});
+
+renderDebtList();
+syncExtraUI();
+recalc();
+</script>
+</body>
+</html>
