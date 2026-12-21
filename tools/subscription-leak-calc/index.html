@@ -851,6 +851,8 @@ function calcLeak(input) {
   // ---- 맞춤 추천 상품 ----
   let primaryKey;
   if (count === 0) primaryKey = "sub78";
+  else if (fixedRatioAfter >= SL.FIXED_RATIO_LIMIT) primaryKey = "paycheck";
+  else if (hasCut && scoreAfter >= 70 && dupExtraCountAfter === 0 && afterRatio < 0.03) primaryKey = "budget2027";
   else if (dupExtraCount > 0 || ratio >= 0.03 || count >= 8 || score < 55) primaryKey = "sub78";
   else if (fixedRatio >= SL.FIXED_RATIO_LIMIT) primaryKey = "paycheck";
   else if (hasCut) primaryKey = "budget2027";
