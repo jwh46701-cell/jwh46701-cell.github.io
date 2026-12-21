@@ -897,7 +897,7 @@ function slVerdict(r) {
   }
   if (r.ratio > SL.RECOMMEND_RATIO && r.salary > 0) {
     return "구독료가 연봉의 " + slPct(r.ratio) + "(연 " + slWon(r.annualTotal) + ") — 권장 1% 기준으로 연 " +
-      slWon(Math.max(0, r.annualTotal - r.salary * SL.RECOMMEND_RATIO)) + "만 줄이면 딱 맞아요. 점수 " + r.score + "점('" + r.grade.label + "'). 3단계에서 정리할 구독을 골라 보세요.";
+      slWon(Math.max(0, r.annualTotal - r.salary * SL.RECOMMEND_RATIO)) + "을 줄이면 딱 맞아요. 점수 " + r.score + "점('" + r.grade.label + "'). 3단계에서 정리할 구독을 골라 보세요.";
   }
   if (r.count >= 8) {
     return "구독 " + r.count + "개에 월 " + slWon(r.monthlyTotal) + ". 개수가 많아질수록 안 쓰는 구독이 섞이기 쉬워요 — 3단계에서 정리할 구독을 골라 보세요.";
