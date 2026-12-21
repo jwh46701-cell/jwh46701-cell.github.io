@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!-- 검색엔진 색인 허용 + 표준 URL + 소셜 공유 메타 -->
+<link rel="canonical" href="https://jwh46701-cell.github.io/tools/comprehensive-real-estate-tax-calc/">
+<meta name="language" content="Korean">
+<meta name="author" content="생활·재테크 미니 툴 모음">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1310" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활·재테크 미니 툴 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027 종합부동산세(종부세) 계산기 — 1주택 실거주 14억·공정시장가액비율 70%·재산세 공제·농어촌특별세">
+<meta property="og:description" content="공시가격 합계와 주택 수·거주 여부·나이·거주기간을 넣으면 2026년 12월 2일 국회 통과 2027년 개정 종합부동산세법(1세대 1주택 실거주 14억·비거주 12억, 다주택 4억+5억×거주비율, 공정시장가액비율 70%, 2주택 이하 1.3~3.5% 세율, 세액공제 한도 800만원)으로 2027년 종부세 본세·농어촌특별세(20%)·총 납부액을 바로 계산합니다. 2026년 현행·2028년 예고 비교, 재산세 공제, 세부담 상한 150%, 분납 가능액, 맞춤 절세 팁까지.">
+<meta property="og:url" content="https://jwh46701-cell.github.io/tools/comprehensive-real-estate-tax-calc/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2027 종합부동산세(종부세) 계산기 — 1주택 실거주 14억·공정시장가액비율 70%·재산세 공제·농어촌특별세">
+<meta name="twitter:description" content="공시가격·주택 수·거주 여부·나이·거주기간만 넣으면 2027년 개정 종부세 본세와 농어촌특별세, 2026년 현행 대비 차이, 분납 가능액을 3초 만에 계산합니다.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "2027 종합부동산세(종부세) 계산기 — 1주택 실거주 14억·공정시장가액비율 70%·재산세 공제·농어촌특별세", "url": "https://jwh46701-cell.github.io/tools/comprehensive-real-estate-tax-calc/", "inLanguage": "ko", "description": "공시가격 합계와 주택 수·거주 여부·나이·거주기간을 넣으면 2026년 12월 2일 국회 통과 2027년 개정 종합부동산세법(1세대 1주택 실거주 14억·비거주 12억, 다주택 4억+5억×거주비율, 공정시장가액비율 70%, 2주택 이하 1.3~3.5% 세율, 세액공제 한도 800만원)으로 2027년 종부세 본세·농어촌특별세(20%)·총 납부액을 바로 계산합니다. 2026년 현행·2028년 예고 비교, 재산세 공제, 세부담 상한 150%, 분납 가능액, 맞춤 절세 팁까지.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "JavaScript 지원 브라우저", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "url": "https://jwh46701-cell.github.io/", "name": "생활·재테크 미니 툴 모음"}, "provider": {"@type": "Organization", "name": "생활·재테크 미니 툴 모음", "url": "https://jwh46701-cell.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2027년 종합부동산세는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "과세기준일(2027년 6월 1일) 현재 소유한 주택의 공시가격 합계에서 기본공제를 뺀 금액에 공정시장가액비율 70%를 곱해 과세표준을 구하고, 2027년 세율표(2주택 이하 0.5~3.5%, 3주택 이상 0.5~5.0%)를 적용한 산출세액에서 공제할 재산세액과 1세대 1주택자 세액공제를 뺀 뒤 20% 농어촌특별세를 더합니다."}}, {"@type": "Question", "name": "2026년 12월 2일 국회를 통과한 개정으로 무엇이 바뀌나요?", "acceptedAnswer": {"@type": "Answer", "text": "주택분 종부세는 2027년 1월 1일 시행되어 2027년 6월 1일 과세기준일 분(2027년 12월 납부)부터 적용됩니다. 1세대 1주택 기본공제는 실거주 14억원·비거주 12억원(납세의무 기준은 14억원), 다주택 등 공제는 4억원+5억원×거주주택 가액 비율로 바뀝니다. 공정시장가액비율 하한은 60%에서 70%로 오르고(2027년 70%, 2028년부터 3주택 이상·조정대상지역 보유자는 80%), 과세표준 6억~12억원 세율은 1.0%에서 1.3%로 오르며 2027년 2주택 이하 세율은 최고 3.5%가 됩니다. 2028년부터는 주택 수 구분 없이 단일 세율표(최고 5.0%)를 적용합니다. 1세대 1주택 세액공제는 거주기간 기준으로 전환되고 금액 한도가 2027년 800만원, 2028년 이후 600만원으로 생기며, 세부담 상한은 150%가 유지됩니다."}}, {"@type": "Question", "name": "1세대 1주택은 공시가격이 얼마까지 비과세인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2027년 1세대 1주택 납세의무 기준은 공시가격 14억원입니다. 실거주하면 14억원까지 공제되어 과세표준이 0이고, 비거주하면 공제는 12억원이지만 납세의무 기준(14억원) 이하이면 과세되지 않습니다. 공시가격 15억원인 비거주 1주택은 (15억원−12억원)×70%=2.1억원이 과세표준이 됩니다."}}, {"@type": "Question", "name": "공동명의 1주택은 어떻게 과세되나요?", "acceptedAnswer": {"@type": "Answer", "text": "부부 공동명의 1주택은 각자 지분(보통 1/2) 공시가격으로 따로 계산합니다. 2027년부터 1인당 공제는 실거주 9억원·비거주 6억원(납세의무 기준 9억원)입니다. 9월 16~30일 신청하면 부부 각자 계산한 세액 합계와 1인을 납세의무자로 본 1세대 1주택 세액 중 적은 금액으로 정해질 수 있습니다(개정 종합부동산세법 제10조의2). 이 계산기는 단독명의 1세대 1주택과 다주택만 계산합니다."}}, {"@type": "Question", "name": "다주택자의 기본공제는 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "1세대 1주택·공동명의에 해당하지 않는 개인은 납세의무 기준이 공시가격 합계 9억원이고, 기본공제는 4억원 + 5억원 × (거주주택 공시가격 ÷ 주택 공시가격 합계)입니다. 거주주택이 없으면 4억원, 모든 주택에 거주하면 최대 9억원입니다."}}, {"@type": "Question", "name": "2027년 주택분 종부세 세율은 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "2027년 성립분은 2주택 이하와 3주택 이상으로 나뉩니다. 2주택 이하: 3억원 이하 0.5%, 3억~6억원 150만원+0.7%, 6억~12억원 360만원+1.3%, 12억~25억원 1,140만원+1.5%, 25억~50억원 3,090만원+2.0%, 50억~94억원 8,090만원+2.7%, 94억원 초과 1억9,970만원+3.5%. 3주택 이상: 6억~12억원까지는 같고 12억~25억원 1,140만원+2.0%, 25억~50억원 3,740만원+3.0%, 50억~94억원 1억1,240만원+4.0%, 94억원 초과 2억8,840만원+5.0%입니다. 2028년부터는 주택 수 구분 없이 3주택 이상 표(최고 5.0%)를 적용합니다."}}, {"@type": "Question", "name": "재산세 공제는 어떻게 계산했나요?", "acceptedAnswer": {"@type": "Answer", "text": "공제할 재산세액 = 해당 연도 주택분 재산세 부과세액 × (종부세 과세표준 × 재산세 공정시장가액비율 × 0.4%) ÷ (주택을 합산해 재산세 표준세율로 계산한 재산세 상당액)입니다. 올해 재산세 본세를 직접 입력하지 않으면 2026년 재산세 기준(1세대 1주택 공정시장가액비율 45%, 그 외 60%, 표준세율 0.1~0.4% 누진)으로 추정합니다. 도시지역분과 지방교육세는 공제 대상이 아니어서 제외합니다."}}, {"@type": "Question", "name": "1세대 1주택 세액공제는 2027년에 어떻게 달라지나요?", "acceptedAnswer": {"@type": "Answer", "text": "고령자 공제(만 60세 20%, 65세 30%, 70세 40%)는 그대로이고, 장기 공제는 보유기간 대신 거주기간(5년 20%, 10년 40%, 15년 50%) 기준으로 바뀝니다. 2027년 성립분에는 거주기간 공제율과 종전 보유기간 공제율의 절반(5년 10%, 10년 20%, 15년 25%) 중 큰 금액을 공제하며, 합계는 80%, 금액은 800만원을 한도로 합니다. 2028년부터는 거주기간 공제만 적용되고 금액 한도는 600만원입니다."}}, {"@type": "Question", "name": "세부담 상한 150%는 어떻게 적용되나요?", "acceptedAnswer": {"@type": "Answer", "text": "올해 주택분 재산세와 종부세(상한 전) 합계가 전년도 재산세+종부세 합계의 150%를 넘으면 넘는 금액은 종부세에서 빼 줍니다. 2027년 개정에서도 150%가 유지되었습니다. 계산기의 전년도 합계 칸에 값을 넣으면 상한을 적용하며, 농어촌특별세는 상한 대상이 아닙니다."}}, {"@type": "Question", "name": "농어촌특별세와 분납은 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "종부세 납세의무자는 납부할 종부세액의 20%를 농어촌특별세로 함께 냅니다. 종부세 본세가 250만원을 넘으면 500만원 이하일 때는 250만원을 넘는 금액을, 500만원을 넘으면 본세의 50% 이하를 납부기한 다음 날부터 6개월 이내에 분납할 수 있습니다. 12월 15일까지 분납 신청서를 내야 하고, 농어촌특별세도 같은 비율로 분납됩니다."}}, {"@type": "Question", "name": "언제 신청하고 언제 내나요?", "acceptedAnswer": {"@type": "Answer", "text": "과세기준일은 6월 1일, 납부기한은 12월 1~15일(2027년은 12월 15일)입니다. 1세대 1주택 특례(일시적 2주택·상속주택 등), 공동명의 1주택 특례, 고령·거주 세액공제는 그해 9월 16일부터 30일까지 관할 세무서에 신청합니다."}}, {"@type": "Question", "name": "계산기에 반영하지 않은 것은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "일시적 2주택·상속주택·지방 저가주택 등 1세대 1주택 특례, 합산배제 주택(임대주택 등), 공동명의 1주택(부부 각자 과세·비교 결정), 조정대상지역 여부(2028년 예고 80% 적용), 세부담 상한의 직전 연도 재계산, 재산세 세부담상한·감면, 주택별 재산세 분리 계산은 반영하지 않았습니다. 2027년 공정시장가액비율 70%와 2028년 비율은 시행령으로 정해질 사항이라 국회예산정책처 분석 기준을 적용했습니다. 참고용 추정치이므로 실제 고지액은 홈택스·관할 세무서 고지서로 확인하세요."}}]}</script>
+<title>2027 종합부동산세(종부세) 계산기 — 1주택 실거주 14억·공정시장가액비율 70%·재산세 공제·농어촌특별세</title>
+<meta name="description" content="공시가격 합계와 주택 수·거주 여부·나이·거주기간을 넣으면 2026년 12월 2일 국회 통과 2027년 개정 종합부동산세법(1세대 1주택 실거주 14억·비거주 12억, 다주택 4억+5억×거주비율, 공정시장가액비율 70%, 2주택 이하 1.3~3.5% 세율, 세액공제 한도 800만원)으로 2027년 종부세 본세·농어촌특별세(20%)·총 납부액을 바로 계산합니다. 2026년 현행·2028년 예고 비교, 재산세 공제, 세부담 상한 150%, 분납 가능액, 맞춤 절세 팁까지.">
+<style>
+  :root {
+    --bg:#f5f1e8; --card:#fffdf8; --card2:#faf6ec; --ink:#1c241d; --sub:#5a675d; --dim:#7f8c82;
+    --line:#e4ddcc; --line2:#cdc4ae;
+    --green:#0e7c53; --green-d:#0a5e40; --mint:#e1f2e8; --mint-l:#f0f9f3; --on-green:#ffffff;
+    --amber:#a4580a; --amber-bg:#fcf0d5; --on-amber:#ffffff;
+    --orange:#b84a0c; --orange-bg:#fdeadd;
+    --red:#b42318; --red-bg:#fde8e6; --violet:#5b3fd6;
+    --cta-bg:#0e7c53; --cta-ink:#ffffff;
+    --r:20px; --shadow:0 24px 60px -44px rgba(28,36,29,.45);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0e1310; --card:#161e18; --card2:#1b251e; --ink:#eef5ef; --sub:#a6b5aa; --dim:#7d8d81;
+      --line:#28342b; --line2:#3a493d;
+      --green:#38d39f; --green-d:#22b886; --mint:rgba(56,211,159,.15); --mint-l:rgba(56,211,159,.07); --on-green:#04271a;
+      --amber:#fbbf24; --amber-bg:rgba(251,191,36,.14); --on-amber:#2a1a00;
+      --orange:#fb923c; --orange-bg:rgba(251,146,60,.13);
+      --red:#fb7185; --red-bg:rgba(251,113,133,.13); --violet:#a78bfa;
+      --cta-bg:#38d39f; --cta-ink:#04271a;
+      --shadow:0 24px 60px -40px rgba(0,0,0,.9);
+    }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body {
+    margin:0; color:var(--ink); line-height:1.55; min-height:100vh;
+    font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:
+      radial-gradient(900px 460px at 92% -8%, var(--mint) 0%, transparent 62%),
+      radial-gradient(720px 420px at -8% 4%, var(--orange-bg) 0%, transparent 58%),
+      var(--bg);
+    padding:0 16px 56px;
+  }
+  a { color:var(--green); }
+  .shell { max-width:1120px; margin:0 auto; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 0 12px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit; min-width:0; }
+  .brand .mark { width:40px; height:40px; border-radius:13px; display:grid; place-items:center; font-weight:800; font-size:19px; flex:0 0 auto;
+    background:linear-gradient(135deg, var(--green), var(--green-d)); color:var(--on-green); box-shadow:0 10px 24px -14px rgba(14,124,83,.8); }
+  .brand b { display:block; font-size:14.5px; letter-spacing:.02em; }
+  .brand small { display:block; font-size:11.5px; color:var(--sub); }
+  .top-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .backlink { font-size:12.5px; font-weight:700; color:var(--sub); text-decoration:none; border-bottom:1px solid transparent; padding:8px 2px; }
+  .backlink:hover, .backlink:focus-visible { color:var(--green); border-bottom-color:var(--green); }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline:2.5px solid var(--green); outline-offset:2px; }
+
+  .hero { padding:12px 2px 16px; }
+  .eyebrow { font-size:12px; letter-spacing:.12em; color:var(--green); font-weight:800; margin:0 0 8px; }
+  h1 { font-size:clamp(26px, 4vw, 40px); line-height:1.15; letter-spacing:-.025em; margin:0 0 12px; font-weight:800; }
+  h1 span { background:linear-gradient(90deg, var(--green), var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lede { margin:0 0 14px; color:var(--sub); font-size:14px; max-width:74ch; line-height:1.65; }
+  .lede b { color:var(--ink); }
+  .quickfacts { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+  .quickfacts li { font-size:12px; font-weight:700; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:999px; padding:6px 11px; }
+
+  .grid { display:grid; grid-template-columns:370px minmax(0,1fr); gap:18px; align-items:start; }
+  .dash { display:grid; gap:16px; min-width:0; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:20px; box-shadow:var(--shadow); min-width:0; }
+  .panel h2 { font-size:17px; margin:0 0 3px; letter-spacing:-.015em; }
+  .panel .psub { font-size:12.5px; color:var(--sub); margin:0 0 14px; }
+  .panel-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+  .panel-head > div { min-width:0; }
+  .panel-head .badge { font-size:11.5px; font-weight:800; border-radius:999px; padding:4px 10px; background:var(--card2); border:1px solid var(--line); color:var(--sub); white-space:nowrap; flex:0 0 auto; }
+  .panel-head .badge[data-tone="good"] { background:var(--mint); color:var(--green-d); }
+  .panel-head .badge[data-tone="warn"] { background:var(--amber-bg); color:var(--amber); }
+  .panel-head .badge[data-tone="bad"] { background:var(--red-bg); color:var(--red); }
+  @media (max-width: 560px) {
+    .panel-head { flex-wrap:wrap; }
+  }
+  .controls { position:sticky; top:14px; }
+  .controls .panel-head h2 { margin:0; }
+  .reset { border:1px solid var(--line); background:var(--card2); color:var(--sub); font:inherit; font-size:11.5px; font-weight:700; border-radius:999px; padding:6px 11px; min-height:34px; cursor:pointer; }
+  .reset:hover { color:var(--green); border-color:var(--green); }
+  .ctl { margin-bottom:16px; }
+  .ctl:last-child { margin-bottom:0; }
+  .ctl-top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:2px; }
+  label, .lbl { font-size:13px; font-weight:800; display:block; }
+  label .hint, .lbl .hint { display:block; font-weight:500; font-size:11px; color:var(--dim); line-height:1.4; margin-top:1px; }
+  select { width:100%; min-height:46px; border-radius:12px; border:1px solid var(--line2); background:var(--card); color:var(--ink); padding:0 12px; font:inherit; font-size:13px; font-weight:700; margin-top:5px; }
+  .moneywrap { position:relative; margin-top:5px; }
+  .money { width:100%; min-height:48px; border-radius:12px; border:1px solid var(--line2); background:var(--card); color:var(--ink); padding:0 30px 0 12px; font:inherit; font-size:15.5px; font-weight:800; font-variant-numeric:tabular-nums; text-align:right; }
+  .moneywrap .unit { position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:12.5px; font-weight:700; color:var(--dim); pointer-events:none; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .chips button { min-height:38px; padding:0 12px; border-radius:999px; border:1px solid var(--line2); background:var(--card2); color:var(--ink); font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
+  .chips button:hover { border-color:var(--green); color:var(--green); }
+  .chips button:active { transform:translateY(1px); }
+  .chips button.on { background:var(--green); border-color:var(--green); color:var(--on-green); }
+  .presets { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; }
+  .presets button { min-height:40px; padding:0 12px; border-radius:12px; border:1px solid var(--line2); background:var(--card2); color:var(--ink); font:inherit; font-size:12px; font-weight:800; cursor:pointer; text-align:left; line-height:1.25; }
+  .presets button:hover { border-color:var(--green); color:var(--green); }
+  .presets button:active { transform:translateY(1px); }
+  .seg { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:6px; }
+  .seg.seg2 { grid-template-columns:repeat(2,1fr); }
+  .seg button { min-height:44px; border-radius:12px; border:1px solid var(--line2); background:var(--card2); font:inherit; font-weight:800; font-size:12.5px; color:var(--ink); cursor:pointer; padding:4px 6px; line-height:1.25; }
+  .seg button[aria-pressed="true"] { background:var(--green); border-color:var(--green); color:var(--on-green); }
+  .chipgrid { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px; }
+  .chipgrid button { min-height:50px; border-radius:12px; border:1px solid var(--line2); background:var(--card2); font:inherit; font-weight:700; font-size:11.5px; color:var(--ink); cursor:pointer; padding:7px 9px; text-align:left; line-height:1.3; }
+  .chipgrid button b { display:block; font-size:11.5px; color:var(--green-d); margin-top:2px; }
+  .chipgrid button[aria-pressed="true"] { background:var(--green); border-color:var(--green); color:var(--on-green); }
+  .chipgrid button[aria-pressed="true"] b { color:var(--on-green); }
+  input[type="range"] { width:100%; margin:8px 0 0; accent-color:var(--green); height:28px; cursor:pointer; }
+  .range-out { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:12px; font-weight:800; color:var(--green-d); font-variant-numeric:tabular-nums; }
+  .range-out small { font-size:11px; font-weight:600; color:var(--dim); }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .num { width:100%; min-height:46px; border-radius:12px; border:1px solid var(--line2); background:var(--card); color:var(--ink); padding:0 10px; font:inherit; font-size:15px; font-weight:800; text-align:right; font-variant-numeric:tabular-nums; }
+  .check { display:flex; gap:8px; align-items:flex-start; font-size:12.5px; line-height:1.5; font-weight:600; margin:6px 0 0; cursor:pointer; }
+  .check input { width:20px; height:20px; flex:0 0 auto; margin:1px 0 0; accent-color:var(--green); }
+  details.adv { border:1px solid var(--line); border-radius:14px; padding:0 14px; background:var(--card2); margin-top:4px; }
+  details.adv summary { font-size:12.5px; font-weight:800; padding:12px 0; cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:8px; }
+  details.adv summary::-webkit-details-marker { display:none; }
+  details.adv summary::after { content:"▾"; color:var(--green); }
+  details.adv[open] summary::after { content:"▴"; }
+  details.adv .advbody { padding:2px 0 14px; }
+  details.adv .ctl { margin-bottom:14px; }
+  .adv-note { font-size:11px; color:var(--dim); line-height:1.55; margin:8px 0 0; }
+
+  /* 결과 */
+  .kpi { background:linear-gradient(165deg, var(--mint) 0%, var(--card) 58%); border:1px solid var(--line2); border-radius:16px; padding:18px; margin-bottom:14px; }
+  .kpi-label { font-size:12.5px; font-weight:700; color:var(--sub); letter-spacing:.02em; }
+  .kpi-num { font-size:clamp(34px, 4.6vw, 48px); font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums; margin:2px 0 2px; color:var(--green-d); line-height:1.12; word-break:keep-all; }
+  .kpi-num.zero { color:var(--sub); }
+  .kpi-num.neg { color:var(--red); }
+  .kpi-sub { font-size:12px; color:var(--sub); margin-bottom:10px; font-variant-numeric:tabular-nums; line-height:1.5; }
+  .kpi-chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .grade { display:inline-flex; align-items:center; font-size:12px; font-weight:800; border-radius:999px; padding:4px 10px; background:var(--mint); color:var(--green-d); border:1px solid var(--line); }
+  .grade[data-tone="good"] { background:var(--mint); color:var(--green-d); }
+  .grade[data-tone="ok"] { background:var(--amber-bg); color:var(--amber); }
+  .grade[data-tone="warn"] { background:var(--orange-bg); color:var(--orange); }
+  .grade[data-tone="bad"] { background:var(--red-bg); color:var(--red); }
+  .rate { display:inline-flex; align-items:center; font-size:12px; font-weight:700; border-radius:999px; padding:4px 10px; background:var(--card); border:1px solid var(--line); color:var(--sub); font-variant-numeric:tabular-nums; }
+  .verdict { font-size:13px; font-weight:700; border-radius:13px; padding:10px 12px; background:var(--mint-l); border:1px solid var(--line); color:var(--ink); line-height:1.6; margin:0; }
+  .verdict.neg { background:var(--red-bg); border-color:var(--line); color:var(--ink); }
+
+  .receipt { border-top:1px solid var(--line); }
+  .rg-title { font-size:11px; font-weight:800; color:var(--green-d); letter-spacing:.06em; margin:14px 0 2px; }
+  .rrow { display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:8px 2px; border-bottom:1px dashed var(--line); font-size:13px; }
+  .rrow .k { color:var(--ink); font-weight:700; }
+  .rrow .k small { display:block; font-weight:500; font-size:11px; color:var(--dim); line-height:1.4; }
+  .rrow .v { font-variant-numeric:tabular-nums; font-weight:800; white-space:nowrap; text-align:right; }
+  .rrow.ok .v { color:var(--green-d); }
+  .rrow.no .v { color:var(--red); }
+  .rrow.warn .v { color:var(--amber); }
+  .rrow.total { border-bottom:1px solid var(--line2); padding:11px 2px; }
+  .rrow.total .k { font-weight:800; }
+  .rrow.total .v { font-size:20px; font-weight:800; color:var(--ink); }
+  .rrow.save { border-bottom:0; padding-top:11px; }
+  .rrow.save .v { font-size:20px; color:var(--green); }
+  .rrow.save.zero .v { color:var(--sub); }
+  @media (max-width: 480px) {
+    .rrow { flex-wrap:wrap; gap:2px 12px; }
+    .rrow .v { text-align:left; }
+  }
+
+  /* ① 맞춤 팁 */
+  .tiplist { display:grid; gap:8px; }
+  .tipcard { display:flex; gap:10px; background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:12px 13px; }
+  .tipcard .ico { width:26px; height:26px; border-radius:9px; display:grid; place-items:center; font-size:13px; font-weight:800; flex:0 0 auto; background:var(--mint); color:var(--green-d); }
+  .tipcard[data-tone="warn"] .ico { background:var(--amber-bg); color:var(--amber); }
+  .tipcard[data-tone="bad"] .ico { background:var(--red-bg); color:var(--red); }
+  .tipcard[data-tone="info"] .ico { background:var(--card); color:var(--sub); border:1px solid var(--line); }
+  .tipcard strong { display:block; font-size:13px; margin-bottom:2px; letter-spacing:-.01em; }
+  .tipcard p { margin:0; font-size:12px; color:var(--sub); line-height:1.6; }
+
+  /* ② Gumroad 업셀 강조 박스 */
+  .upsell { position:relative; border:2px solid var(--amber); border-radius:var(--r); padding:20px; background:linear-gradient(160deg, var(--amber-bg) 0%, var(--card) 62%); box-shadow:var(--shadow); }
+  .usp-flag { display:inline-flex; align-items:center; font-size:10.5px; font-weight:800; letter-spacing:.05em; color:var(--on-amber); background:var(--amber); border-radius:999px; padding:4px 10px; }
+  .upsell h2 { font-size:19px; letter-spacing:-.02em; margin:10px 0 6px; line-height:1.32; }
+  .upsell .usp-sub { font-size:12.5px; color:var(--sub); margin:0 0 12px; line-height:1.55; }
+  .usp-list { list-style:none; margin:0 0 12px; padding:0; display:grid; gap:5px; }
+  .usp-list li { font-size:12.5px; line-height:1.5; padding-left:20px; position:relative; color:var(--ink); }
+  .usp-list li::before { content:"✓"; position:absolute; left:0; color:var(--amber); font-weight:800; }
+  .usp-compare { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 12px; }
+  .usp-compare > div { border:1px solid var(--line); border-radius:12px; padding:9px 10px; background:var(--card); min-width:0; }
+  .usp-compare > div.hl { border-color:var(--amber); background:var(--amber-bg); }
+  .usp-compare .cp-tag { display:inline-block; font-size:10px; font-weight:800; letter-spacing:.04em; color:var(--sub); }
+  .usp-compare .hl .cp-tag { color:var(--amber); }
+  .usp-compare b { display:block; font-size:12px; letter-spacing:-.01em; line-height:1.35; margin-top:2px; }
+  .usp-compare em { display:block; font-style:normal; font-size:10.5px; color:var(--sub); line-height:1.45; margin-top:2px; }
+  .usp-price { display:flex; align-items:baseline; justify-content:space-between; gap:10px; border-top:1px dashed var(--line2); padding-top:11px; margin-bottom:11px; font-size:12px; color:var(--sub); }
+  .usp-price strong { font-size:24px; color:var(--ink); letter-spacing:-.02em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .usp-btn { display:flex; align-items:center; justify-content:center; min-height:52px; border-radius:15px; background:var(--amber); color:var(--on-amber); font-size:14.5px; font-weight:800; text-decoration:none; box-shadow:0 12px 26px -16px rgba(164,88,10,.8); text-align:center; padding:8px 14px; }
+  .usp-btn:hover { filter:brightness(1.05); }
+  .usp-more { display:grid; gap:6px; margin-top:12px; }
+  .usp-more a { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:11px; padding:9px 11px; background:var(--card); font-size:12px; font-weight:800; }
+  .usp-more a span { display:block; font-size:11px; font-weight:500; color:var(--sub); margin-top:1px; line-height:1.45; }
+  .usp-more a:hover { border-color:var(--amber); }
+  .usp-note { font-size:10.5px; color:var(--dim); margin:9px 0 0; line-height:1.5; }
+
+  /* ③ 함께 쓰면 좋은 계산기 */
+  .related h2 { font-size:16px; margin:0 0 10px; }
+  .related .more { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+  .related a { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:12px; padding:11px 12px; font-size:13px; font-weight:800; background:var(--card); }
+  .related a span { display:block; font-size:11.5px; color:var(--sub); font-weight:500; margin-top:2px; line-height:1.45; }
+  .related a:hover { border-color:var(--green); }
+
+  /* 본문 안내 */
+  .support { display:grid; gap:16px; margin-top:18px; }
+  .support .panel h2 { font-size:18px; margin-bottom:10px; }
+  .alertbox { border:1px solid var(--amber); background:linear-gradient(160deg, var(--amber-bg) 0%, var(--card) 60%); border-radius:16px; padding:14px 15px; margin-bottom:12px; }
+  .alertbox b.head { display:block; font-size:14px; margin-bottom:4px; letter-spacing:-.01em; }
+  .alertbox p { margin:0; font-size:12.5px; color:var(--sub); line-height:1.65; }
+  .prose { font-size:12.5px; color:var(--sub); line-height:1.7; margin:0 0 10px; }
+  ul.req { list-style:none; padding-left:0; margin:0; }
+  ul.req li { font-size:12.5px; color:var(--ink); line-height:1.65; padding-left:20px; position:relative; margin-bottom:7px; }
+  ul.req li::before { content:"✓"; position:absolute; left:0; color:var(--green); font-weight:800; }
+  ul.req li b { font-weight:800; }
+  ol.steps { margin:0; padding-left:20px; }
+  ol.steps li { font-size:12.5px; color:var(--ink); line-height:1.65; margin-bottom:7px; }
+  ol.steps li b { font-weight:800; }
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:4px; }
+  th, td { padding:9px 6px; border-bottom:1px solid var(--line); text-align:right; vertical-align:top; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--sub); font-weight:700; font-size:11.5px; }
+  tr:last-child td { border-bottom:none; }
+  td.l { text-align:left; }
+  .note { font-size:11.5px; color:var(--sub); line-height:1.65; }
+  .note li { margin-bottom:5px; }
+  .src { font-size:11px; color:var(--dim); line-height:1.65; margin:10px 0 0; }
+
+  .faq-panel details.faq { border-bottom:1px solid var(--line); padding:0; }
+  .faq-panel details.faq:last-of-type { border-bottom:0; }
+  .faq-panel summary { font-size:13.5px; font-weight:800; padding:13px 24px 13px 2px; cursor:pointer; position:relative; list-style:none; }
+  .faq-panel summary::-webkit-details-marker { display:none; }
+  .faq-panel summary::after { content:"+"; position:absolute; right:3px; top:12px; font-size:18px; font-weight:600; color:var(--green); }
+  .faq-panel details[open] summary::after { content:"−"; }
+  .faq-panel details.faq p { font-size:12.5px; color:var(--sub); line-height:1.65; margin:0 0 14px; padding-right:8px; }
+
+  .picks { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:20px; margin-top:18px; box-shadow:var(--shadow); }
+  .picks h2 { font-size:16px; margin:0 0 5px; }
+  .picks .lead { font-size:12.5px; color:var(--sub); margin:0 0 12px; line-height:1.6; }
+  .picks .list { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:9px; }
+  .picks a.pick { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:13px; padding:12px 13px; transition:border-color .15s; }
+  .picks a.pick:hover { border-color:var(--green); }
+  .picks a.pick strong { display:block; font-size:13px; margin-bottom:3px; }
+  .picks a.pick span { display:block; font-size:11.5px; color:var(--sub); line-height:1.5; }
+  .picks .coupang { font-size:11.5px; color:var(--sub); line-height:1.6; margin:12px 0 0; padding-top:10px; border-top:1px solid var(--line); }
+
+  .sitefoot { margin-top:24px; font-size:11.5px; color:var(--sub); line-height:1.7; border-top:1px solid var(--line); padding-top:14px; }
+  .sitefoot .fl { display:flex; flex-wrap:wrap; gap:2px 14px; margin:0 0 8px; }
+  .sitefoot a { color:var(--sub); text-decoration:none; }
+  .sitefoot a:hover { color:var(--green); }
+  .sitefoot .note { margin:0 0 8px; }
+  .sitefoot .cr { opacity:.85; }
+
+  .sticky-cta { display:none; position:fixed; left:0; right:0; bottom:0; z-index:40; align-items:center; justify-content:space-between; gap:10px; padding:9px 14px calc(9px + env(safe-area-inset-bottom)); background:var(--card); border-top:1px solid var(--line2); box-shadow:0 -12px 30px -18px rgba(0,0,0,.35); }
+  .sticky-cta .sc-copy { min-width:0; }
+  .sticky-cta .sc-copy span { display:block; font-size:10.5px; color:var(--sub); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sticky-cta .sc-copy b { display:block; font-size:15px; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+  .sticky-cta a { flex:0 0 auto; min-height:44px; display:inline-flex; align-items:center; padding:0 14px; border-radius:12px; background:var(--amber); color:var(--on-amber); text-decoration:none; font-weight:800; font-size:12.5px; white-space:nowrap; }
+
+  @media (max-width: 920px) {
+    .sticky-cta { display:flex; }
+    body { padding-bottom:92px; }
+    .grid { grid-template-columns:1fr; }
+    .controls { position:static; }
+    .related .more { grid-template-columns:1fr; }
+    .picks .list { grid-template-columns:1fr; }
+  }
+  @media (max-width: 420px) {
+    body { padding-left:12px; padding-right:12px; }
+    .seg button { font-size:12px; }
+    .two-col { grid-template-columns:1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2395161342888959" crossorigin="anonymous"></script>
+</head>
+
+<body>
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">🏘️</span>
+      <span><b>2027 종합부동산세 계산기</b><small>생활·재테크 미니 툴 모음</small></span>
+    </a>
+    <div class="top-right">
+      <a class="backlink" href="/">← 전체 계산기</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">2027년 개정 종합부동산세 · 2026. 12. 2. 국회 본회의 통과</p>
+    <h1>종합부동산세, <span>2027년엔 얼마 내나?</span></h1>
+    <p class="lede">집을 <b>공시가격 합계</b>로 넣고 주택 수·거주 여부만 고르면 2027년 종합부동산세를 3초 만에 계산합니다. 2027년 개정으로 <b>1세대 1주택 실거주 14억원·비거주 12억원</b> 공제, <b>공정시장가액비율 70%</b>, <b>2주택 이하 세율 최고 3.5%</b>, <b>세액공제 한도 800만원</b>이 새로 적용됩니다. 2026년 현행·2028년 예고와 나란히 비교하고, <b>농어촌특별세 20%·재산세 공제·연 150% 세부담 상한·분납 가능액</b>까지 보여 드립니다.</p>
+    <ul class="quickfacts">
+      <li>프리셋 칩 + 슬라이더 3초 계산</li>
+      <li>2026 현행 vs 2027 개정 vs 2028 예고</li>
+      <li>재산세 공제·농특세 20%·분납까지</li>
+      <li>입력값은 브라우저 밖으로 나가지 않음</li>
+    </ul>
+  </section>
+
+  <div class="grid">
+    <!-- 입력 폼 -->
+    <section class="panel controls" aria-label="내 조건 입력">
+      <div class="panel-head">
+        <h2>내 조건 넣기</h2>
+        <button type="button" class="reset" id="resetBtn">초기화</button>
+      </div>
+      <p class="psub">값을 바꾸면 결과·맞춤 팁이 즉시 다시 계산돼요.</p>
+
+      <div class="presets" id="presetChips" role="group" aria-label="상황 빠른 선택">
+        <button type="button" data-preset="one25">1주택 실거주 25억 · 70세 · 15년 거주</button>
+        <button type="button" data-preset="one15">1주택 실거주 15억</button>
+        <button type="button" data-preset="one15off">1주택 비거주 15억</button>
+        <button type="button" data-preset="two20">2주택 합계 20억 · 거주비중 60%</button>
+        <button type="button" data-preset="three30">3주택 합계 30억</button>
+        <button type="button" data-preset="three40">3주택 합계 40억 · 거주주택 50%</button>
+      </div>
+
+      <div class="ctl">
+        <span class="lbl" id="modeLbl">주택 보유 형태 <span class="hint">납세의무자별 합산 · 부부라면 각자 계산</span></span>
+        <div class="seg seg2" id="modeSeg" role="group" aria-labelledby="modeLbl">
+          <button type="button" data-v="one" aria-pressed="true">1세대 1주택</button>
+          <button type="button" data-v="multi" aria-pressed="false">다주택 (그 외 개인)</button>
+        </div>
+      </div>
+
+      <div class="ctl" id="liveCtl">
+        <span class="lbl" id="liveLbl">거주 여부 <span class="hint">2027년 공제: 실거주 14억 · 비거주 12억</span></span>
+        <div class="seg seg2" id="liveSeg" role="group" aria-labelledby="liveLbl">
+          <button type="button" data-v="1" aria-pressed="true">실거주 (14억 공제)</button>
+          <button type="button" data-v="0" aria-pressed="false">비거주 (12억 공제)</button>
+        </div>
+      </div>
+
+      <div class="ctl" id="multiCtl" hidden>
+        <span class="lbl" id="housesLbl">보유 주택 수 <span class="hint">2027년 세율은 2주택 이하·3주택 이상으로 구분</span></span>
+        <div class="seg seg2" id="housesSeg" role="group" aria-labelledby="housesLbl">
+          <button type="button" data-v="2" aria-pressed="true">2주택 이하</button>
+          <button type="button" data-v="3" aria-pressed="false">3주택 이상</button>
+        </div>
+      </div>
+
+      <div class="ctl" id="shareCtl" hidden>
+        <label for="shareRange">거주주택이 차지하는 공시가격 비중 <span class="hint">2027년 공제 = 4억 + 5억 × 이 비율 (거주주택이 없으면 0%)</span></label>
+        <input type="range" id="shareRange" min="0" max="100" step="5" value="0" aria-label="거주주택 공시가격 비중 슬라이더">
+        <div class="range-out"><span id="shareOut">0%</span><small id="shareNote">거주주택 없음 → 공제 4억원</small></div>
+      </div>
+
+      <div class="ctl">
+        <label for="price">과세기준일 주택 공시가격 합계 <span class="hint">2027년 6월 1일 기준 · 공시가격(시세 아님)</span></label>
+        <div class="moneywrap"><input id="price" class="money" type="text" inputmode="numeric" value="2,500,000,000" placeholder="예: 2,500,000,000"><span class="unit">원</span></div>
+        <input type="range" id="priceRange" min="500000000" max="10000000000" step="10000000" value="2500000000" aria-label="공시가격 합계 슬라이더">
+        <div class="range-out"><span id="priceOut">25억원</span><small>슬라이더 5억~100억 · 직접 입력 가능</small></div>
+        <div class="chips" id="priceChips" role="group" aria-label="공시가격 빠른 선택">
+          <button type="button" data-v="1000000000">10억</button>
+          <button type="button" data-v="1500000000">15억</button>
+          <button type="button" data-v="2000000000">20억</button>
+          <button type="button" data-v="3000000000">30억</button>
+          <button type="button" data-v="5000000000">50억</button>
+        </div>
+      </div>
+
+      <div class="ctl" id="ageCtl">
+        <label for="age">만 나이 <span class="hint">과세기준일(6/1) 기준 · 고령자 세액공제 60세 20%·65세 30%·70세 40%</span></label>
+        <input id="age" class="num" type="number" min="0" max="100" step="1" value="70" inputmode="numeric">
+        <div class="chips" id="ageChips" role="group" aria-label="나이 빠른 선택">
+          <button type="button" data-v="45">45세</button>
+          <button type="button" data-v="55">55세</button>
+          <button type="button" data-v="60">60세</button>
+          <button type="button" data-v="65">65세</button>
+          <button type="button" data-v="70">70세</button>
+        </div>
+      </div>
+
+      <div class="ctl" id="yearsCtl">
+        <span class="lbl">보유기간 · 거주기간 <span class="hint">2027년 1주택 세액공제: 거주기간 공제율 vs 보유기간 공제율의 절반 중 큰 값</span></span>
+        <div class="two-col" style="margin-top:5px">
+          <div>
+            <label for="ownYears" style="font-size:11.5px;color:var(--sub)">보유기간 (년)</label>
+            <input id="ownYears" class="num" type="number" min="0" max="60" step="1" value="20" inputmode="numeric">
+          </div>
+          <div>
+            <label for="liveYears" style="font-size:11.5px;color:var(--sub)">거주기간 (년)</label>
+            <input id="liveYears" class="num" type="number" min="0" max="60" step="1" value="15" inputmode="numeric">
+          </div>
+        </div>
+        <div class="chips" id="ownChips" role="group" aria-label="보유기간 빠른 선택" style="margin-top:8px">
+          <button type="button" data-target="ownYears" data-v="5">보유 5년</button>
+          <button type="button" data-target="ownYears" data-v="10">10년</button>
+          <button type="button" data-target="ownYears" data-v="15">15년</button>
+        </div>
+        <div class="chips" id="liveChips" role="group" aria-label="거주기간 빠른 선택" style="margin-top:6px">
+          <button type="button" data-target="liveYears" data-v="0">거주 0년</button>
+          <button type="button" data-target="liveYears" data-v="5">5년</button>
+          <button type="button" data-target="liveYears" data-v="10">10년</button>
+          <button type="button" data-target="liveYears" data-v="15">15년</button>
+        </div>
+      </div>
+
+      <details class="adv">
+        <summary>재산세 · 세부담 상한 직접 입력 (선택)</summary>
+        <div class="advbody">
+          <div class="ctl">
+            <label for="propTax">올해 주택분 재산세 본세 합계 <span class="hint">고지서의 재산세(도시지역분·지방교육세 제외) · 비우면 자동 추정</span></label>
+            <div class="moneywrap"><input id="propTax" class="money" type="text" inputmode="numeric" value="" placeholder="비우면 자동 추정"><span class="unit">원</span></div>
+          </div>
+          <div class="ctl">
+            <label for="prevTotal">전년도 재산세 + 종부세 합계 <span class="hint">세부담 상한 150% 적용 · 농어촌특별세 제외 · 비우면 미적용</span></label>
+            <div class="moneywrap"><input id="prevTotal" class="money" type="text" inputmode="numeric" value="" placeholder="비우면 상한 미적용"><span class="unit">원</span></div>
+            <p class="adv-note">전년도 합계를 넣으면 올해 (재산세 + 종부세)가 전년도의 150%를 넘는 부분을 종부세에서 빼 줍니다. 계산기에서는 전년도 세액을 그대로 입력값으로 씁니다.</p>
+          </div>
+          <p class="adv-note">재산세를 비우면 1세대 1주택은 공정시장가액비율 45%, 다주택은 60%와 표준세율(0.1~0.4% 누진)로 추정합니다. 2027년 재산세 공정시장가액비율은 2026년 기준이 유지된다고 가정했습니다.</p>
+        </div>
+      </details>
+      <p class="adv-note" id="consoleHint" style="margin-top:10px">2027년 1월 1일 시행 개정안(2026. 12. 2. 국회 통과) · 공정시장가액비율 70% 적용 · 시행령 확정 전 참고용 추정입니다.</p>
+    </section>
+
+    <!-- 결과 + 전환 퍼널 -->
+    <div class="dash">
+      <section class="panel result" id="result" aria-label="계산 결과" aria-live="polite">
+        <div class="panel-head">
+          <div>
+            <h2>계산 결과</h2>
+            <p class="psub" id="resSub">2027년 납세의무 성립분 · 2027. 6. 1. 과세기준일 기준</p>
+          </div>
+          <span class="badge" id="eligBadge" data-tone="good">과세 대상</span>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-label">2027년 종합부동산세 총 납부액 (농어촌특별세 포함)</div>
+          <div class="kpi-num" id="totalNum">0원</div>
+          <div class="kpi-sub" id="totalSub">—</div>
+          <div class="kpi-chips">
+            <span class="grade" id="diffChip" data-tone="good">—</span>
+            <span class="rate" id="rateChip">—</span>
+            <span class="rate" id="effChip">—</span>
+          </div>
+          <p class="verdict" id="verdict">—</p>
+        </div>
+
+        <div class="receipt">
+          <div class="rg-title">① 2027년 과세표준</div>
+          <div class="rrow" id="rowPrice"><div class="k">과세기준일 공시가격 합계</div><div class="v" id="rPrice">—</div></div>
+          <div class="rrow" id="rowDeduct"><div class="k">기본공제 <small id="rDeductLabel">—</small></div><div class="v" id="rDeduct">—</div></div>
+          <div class="rrow" id="rowRatio"><div class="k">공정시장가액비율 <small>2026년 60% → 2027년 70% (법률 하한)</small></div><div class="v" id="rRatio">—</div></div>
+          <div class="rrow" id="rowBase"><div class="k">과세표준 <small>(공시가격 합계 − 기본공제) × 70%</small></div><div class="v" id="rBase">—</div></div>
+
+          <div class="rg-title">② 산출세액과 공제</div>
+          <div class="rrow" id="rowTable"><div class="k">적용 세율 <small id="rTableLabel">—</small></div><div class="v" id="rTable">—</div></div>
+          <div class="rrow" id="rowGross"><div class="k">산출세액 <small>과세표준 × 세율 − 누진공제</small></div><div class="v" id="rGross">—</div></div>
+          <div class="rrow ok" id="rowProp"><div class="k">− 공제할 재산세액 <small id="rPropLabel">—</small></div><div class="v" id="rProp">—</div></div>
+          <div class="rrow ok" id="rowCredit"><div class="k">− 1세대 1주택 세액공제 <small id="rCreditLabel">—</small></div><div class="v" id="rCredit">—</div></div>
+          <div class="rrow" id="rowCap"><div class="k">세부담 상한 (150%) <small id="rCapLabel">—</small></div><div class="v" id="rCap">—</div></div>
+
+          <div class="rg-title">③ 납부할 세액</div>
+          <div class="rrow" id="rowJongbu"><div class="k">종합부동산세 (본세)</div><div class="v" id="rJongbu">—</div></div>
+          <div class="rrow" id="rowNong"><div class="k">+ 농어촌특별세 <small>종부세 본세 × 20%</small></div><div class="v" id="rNong">—</div></div>
+          <div class="rrow total" id="rowTotal"><div class="k">2027년 총 납부액</div><div class="v" id="rTotal">—</div></div>
+          <div class="rrow" id="rowInstall"><div class="k">분납 가능액 <small id="rInstallLabel">—</small></div><div class="v" id="rInstall">—</div></div>
+
+          <div class="rg-title">④ 2026년 현행 · 2028년 예고와 비교</div>
+          <div class="rrow" id="rowC26"><div class="k">2026년 현행 제도 총 납부액 <small>공제 12억·60%·종전 세율</small></div><div class="v" id="rC26">—</div></div>
+          <div class="rrow" id="rowDiff"><div class="k">2027년 − 2026년 차이</div><div class="v" id="rDiff">—</div></div>
+          <div class="rrow" id="rowC28"><div class="k">2028년 예고 (참고) <small>단일 세율표 · 거주기간 공제 · 한도 600만원</small></div><div class="v" id="rC28">—</div></div>
+        </div>
+      </section>
+
+      <!-- ① 맞춤 절세·행동 팁 -->
+      <section class="panel tips-panel" id="tipsPanel" aria-labelledby="tipsHead">
+        <h2 id="tipsHead">① 내 결과 기준 맞춤 절세·행동 팁</h2>
+        <p class="psub">입력한 조건에 따라 바뀌는 판단과 다음 할 일입니다.</p>
+        <div class="tiplist" id="tipsList"></div>
+      </section>
+
+      <!-- ② Gumroad $5 PDF 업셀 카드 -->
+      <section class="upsell" id="upsell" aria-labelledby="uspHead">
+        <span class="usp-flag">② 추천 · 제휴 링크 · Gumroad $5 실전 PDF</span>
+        <h2 id="uspHead">—</h2>
+        <p class="usp-sub" id="uspSub">—</p>
+        <ul class="usp-list" id="uspList">
+          <li>2027년 달라지는 부동산 제도·세제 — 종부세 14억·양도세 완화·장기거주 소득공제·대출·월세·청약</li>
+          <li>취득세·양도세·증여세·상속세·청약가점 5대 세금 20쪽 정리 (근거 조문·실제 예제 3건)</li>
+          <li>부동산 계산기 5종 활용 가이드와 2027 세금 캘린더</li>
+        </ul>
+        <div class="usp-compare" aria-label="무료 계산기와 5달러 가이드 비교">
+          <div><span class="cp-tag">무료 계산기</span><b>2027 종부세 한 건 추정</b><em>이 화면에서 끝 · 입력값 저장 안 됨</em></div>
+          <div class="hl"><span class="cp-tag">$5 가이드</span><b>부동산 세금 5종 + 종부세 개정 20쪽</b><em>절세 체크리스트·서류·2027 세금 캘린더</em></div>
+        </div>
+        <div class="usp-price">
+          <span>PDF 20페이지 (A4, 인쇄 가능) · 평생 소장</span>
+          <strong>$5 <span style="font-size:12px;font-weight:600;color:var(--sub)">(KRW 결제 시 약 ₩6,700)</span></strong>
+        </div>
+        <a class="usp-btn" id="uspBtn" href="https://jwhisper83.gumroad.com/l/vqjegx" target="_blank" rel="sponsored noopener">Gumroad에서 $5로 내려받기 →</a>
+        <div class="usp-more" aria-label="같이 보면 좋은 템플릿">
+          <a href="https://jwhisper83.gumroad.com/l/rental-property-analyzer" target="_blank" rel="sponsored noopener">Rental Property ROI &amp; 10-Year Cash Flow Analyzer (Excel)<span>임대 현금흐름·cap rate·DSCR·IRR과 10년 전망 · 영문판 $15부터 (한국어판 포함 $19)</span></a>
+          <a href="https://jwhisper83.gumroad.com/l/2027-rent-lease-workbook" target="_blank" rel="sponsored noopener">2027 Rent, Buy &amp; Lease Workbook (Excel + PDF)<span>보증금·권리관계 확인 10개 조항, 이사 체크리스트, 대출 상환 계산 시트 · 영문판 Lite $9부터</span></a>
+        </div>
+        <p class="usp-note">직접 만든 PDF 가이드입니다. 이 페이지의 링크를 통해 구매하면 운영자에게 판매 수익이 발생합니다. 가격·구성은 Gumroad 상품 페이지에서 최종 확인하세요.</p>
+      </section>
+
+      <!-- ③ 함께 쓰면 좋은 계산기 -->
+      <section class="panel related" aria-labelledby="relHead">
+        <h2 id="relHead">③ 함께 쓰면 좋은 계산기</h2>
+        <div class="more">
+          <a href="/tools/property-tax-calc/">주택 재산세 계산기<span>공시가격으로 2026년 재산세 본세·도시지역분·지방교육세와 7·9월 납부액을 계산합니다.</span></a>
+          <a href="/tools/transfer-tax-calc/">부동산 양도소득세 계산기<span>1세대 1주택 비과세 12억·장기보유특별공제·다주택 중과를 반영합니다.</span></a>
+          <a href="/tools/acquisition-tax-calc/">부동산 취득세 계산기<span>취득가액과 주택 수로 취득세·지방교육세·농어촌특별세를 계산합니다.</span></a>
+          <a href="/tools/gift-tax-calc/">증여세 계산기<span>10년 공제한도·혼인출산 1억·세대생략 할증으로 예상 증여세를 계산합니다.</span></a>
+          <a href="/tools/inheritance-tax-calc/">상속세 계산기<span>일괄공제 5억·배우자공제 5~30억·금융재산 공제를 반영합니다.</span></a>
+          <a href="/tools/cheongyak-score-calc/">청약가점 계산기<span>무주택기간·부양가족·청약통장 가입기간으로 84점 만점 가점을 계산합니다.</span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 보조 안내 -->
+  <div class="support">
+    <section class="panel" aria-labelledby="changeHead">
+      <h2 id="changeHead">2027년 종부세, 무엇이 바뀌나 — 2026. 12. 2. 국회 본회의 통과</h2>
+      <div class="alertbox">
+        <b class="head">2027년 1월 1일 시행 → 2027년 6월 1일 과세기준일 분(2027년 12월 납부)부터 적용</b>
+        <p>종합부동산세법 일부개정법률안(대안, 의안 2223417)이 2026년 12월 2일 국회 본회의를 통과했습니다. 2027년 1월 1일 시행되며(종합합산 토지분 세율은 2028년 1월 1일), 시행 이후 납세의무가 성립하는 분부터 적용합니다. <b>2026년 12월에 내는 종부세는 종전 규정 그대로</b>이고, 2027년 6월 1일 기준으로 2027년 12월에 내는 몫부터 바뀐 규정이 적용됩니다. 공정시장가액비율의 구체적인 값(2027년 70% 등)은 시행령으로 정해지므로, 이 계산기는 법률 하한과 국회예산정책처 분석 기준을 적용했습니다.</p>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>항목</th><th>2026년 (현행)</th><th>2027년 (개정)</th></tr></thead>
+          <tbody>
+            <tr><td>1세대 1주택 납세의무 기준</td><td>공시가격 12억원</td><td><b>14억원</b></td></tr>
+            <tr><td>1세대 1주택 기본공제</td><td>12억원</td><td><b>실거주 14억원 · 비거주 12억원</b></td></tr>
+            <tr><td>다주택 등 기본공제</td><td>9억원</td><td><b>4억원 + 5억원 × 거주주택 가액 비율</b></td></tr>
+            <tr><td>부부 공동명의 1주택 공제(1인당)</td><td>9억원</td><td>실거주 9억원 · 비거주 6억원 (납세의무 기준 9억원)</td></tr>
+            <tr><td>공정시장가액비율</td><td>60%</td><td><b>70%</b> (2028년부터 3주택 이상·조정대상지역은 80%)</td></tr>
+            <tr><td>세율 (2주택 이하)</td><td>0.5~2.7%</td><td><b>0.5~3.5%</b> (6억 초과 12억 이하 1.0→1.3%)</td></tr>
+            <tr><td>세율 (3주택 이상)</td><td>0.5~5.0%</td><td>0.5~5.0% (6억 초과 12억 이하 1.0→1.3%)</td></tr>
+            <tr><td>1세대 1주택 세액공제</td><td>고령+보유기간, 합계 80%, 금액 한도 없음</td><td><b>고령+거주기간</b>(2027년은 보유기간 절반과 큰 값), 합계 80%, <b>800만원 한도</b>(2028년 600만원)</td></tr>
+            <tr><td>세부담 상한</td><td>150%</td><td>150% 유지</td></tr>
+            <tr><td>납부유예 소득 기준</td><td>총급여 7천만원·종합소득 6천만원 이하</td><td>총급여 8천만원·종합소득 7천만원 이하 (+ 만 65세 이상·10년 이상 거주·세부담이 소득의 10% 이상)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src">근거: 종합부동산세법 일부개정법률안(대안, 의안 2223417, 2026-12-02 본회의 원안가결) 제7조·제8조·제9조·제10조의2·제20조의2, 부칙 제1조·제2조. 국회예산정책처 2026년 세법개정안 분석(공정시장가액비율). 공포 및 시행령 확정 내용은 국세청 최종 안내를 확인하세요.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="rateHead">
+      <h2 id="rateHead">2027년 주택분 종합부동산세 세율표</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>과세표준</th><th>2027년 2주택 이하</th><th>2027년 3주택 이상<br>(= 2028년 이후 단일 세율)</th></tr></thead>
+          <tbody>
+            <tr><td>3억원 이하</td><td>0.5%</td><td>0.5%</td></tr>
+            <tr><td>3억원 초과 ~ 6억원 이하</td><td>150만원 + 0.7%</td><td>150만원 + 0.7%</td></tr>
+            <tr><td>6억원 초과 ~ 12억원 이하</td><td><b>360만원 + 1.3%</b></td><td><b>360만원 + 1.3%</b></td></tr>
+            <tr><td>12억원 초과 ~ 25억원 이하</td><td><b>1,140만원 + 1.5%</b></td><td>1,140만원 + 2.0%</td></tr>
+            <tr><td>25억원 초과 ~ 50억원 이하</td><td><b>3,090만원 + 2.0%</b></td><td>3,740만원 + 3.0%</td></tr>
+            <tr><td>50억원 초과 ~ 94억원 이하</td><td><b>8,090만원 + 2.7%</b></td><td>1억 1,240만원 + 4.0%</td></tr>
+            <tr><td>94억원 초과</td><td><b>1억 9,970만원 + 3.5%</b></td><td>2억 8,840만원 + 5.0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:10px">2026년 세율표는 2주택 이하 0.5~2.7%(6억 초과 12억 이하 1.0%, 12억 초과 25억 이하 1.3%, 25~50억 1.5%, 50~94억 2.0%, 94억 초과 2.7%), 3주택 이상 0.5~5.0%(12억 초과 25억 이하 2.0%, 25~50억 3.0%, 50~94억 4.0%, 94억 초과 5.0%)입니다. 법인은 2027년 2주택 이하 3.5%·3주택 이상 5.0% 단일세율이며 이 계산기는 개인만 계산합니다.</p>
+      <p class="src">근거: 종합부동산세법 제9조 제1항(2027년 성립분·2028년 이후 성립분 세율표), 제9조 제2항(법인).</p>
+    </section>
+
+    <section class="panel" aria-labelledby="whoHead">
+      <h2 id="whoHead">누가 내나 · 2027년 계산 순서</h2>
+      <ul class="req">
+        <li><b>납세의무자</b> — 과세기준일(2027년 6월 1일) 현재 주택분 재산세 납세의무자 중 주택 공시가격 합계가 1세대 1주택자 14억원, 그 밖의 개인(다주택 등) 9억원을 초과하는 사람. 법인은 0원 초과(모든 주택).</li>
+        <li><b>과세표준</b> — (공시가격 합계 − 기본공제) × 공정시장가액비율 70%. 0보다 작으면 0.</li>
+        <li><b>산출세액</b> — 과세표준에 2027년 세율표(누진공제 방식)를 적용합니다.</li>
+        <li><b>공제할 재산세액</b> — 같은 주택에 부과된 주택분 재산세 중 종부세 과세표준에 해당하는 몫을 뺍니다. 도시지역분·지역자원시설세·지방교육세는 공제 대상이 아닙니다.</li>
+        <li><b>1세대 1주택 세액공제</b> — (산출세액 − 재산세 공제) × (고령자 공제율 + 거주기간 공제율, 2027년은 보유기간 공제율 절반과 큰 값), 합계 80%·금액 800만원 한도.</li>
+        <li><b>세부담 상한</b> — 올해 (재산세 + 종부세)가 전년도 (재산세 + 종부세)의 150%를 넘으면 초과분은 종부세가 없는 것으로 봅니다.</li>
+        <li><b>농어촌특별세</b> — 납부할 종부세액의 20%를 함께 냅니다(농어촌특별세법 제5조).</li>
+        <li><b>납부</b> — 12월 1~15일(2027년은 12월 15일). 종부세 본세가 250만원을 넘으면 분납을 신청할 수 있고, 1세대 1주택 특례·세액공제는 그해 9월 16~30일 신청합니다.</li>
+      </ul>
+      <p class="src">근거: 종합부동산세법 제3조·제7조·제8조·제9조·제10조·제16조·제20조, 시행령 제2조의4·제4조의3·제16조, 농어촌특별세법 제5조 제1항 제8호.</p>
+    </section>
+
+    <section class="panel faq-panel" aria-labelledby="faqHead">
+      <h2 id="faqHead">자주 묻는 질문</h2>
+      <p class="psub">계산 방식과 가정을 그대로 설명합니다.</p>
+      <details class="faq"><summary>2027년 종합부동산세는 어떻게 계산하나요?</summary><p>과세기준일(2027년 6월 1일) 현재 소유한 주택의 공시가격 합계에서 기본공제를 뺀 금액에 공정시장가액비율 70%를 곱해 과세표준을 구하고, 2027년 세율표(2주택 이하 0.5~3.5%, 3주택 이상 0.5~5.0%)를 적용한 산출세액에서 공제할 재산세액과 1세대 1주택자 세액공제를 뺀 뒤 20% 농어촌특별세를 더합니다.</p></details>
+      <details class="faq"><summary>2026년 12월 2일 국회를 통과한 개정으로 무엇이 바뀌나요?</summary><p>주택분 종부세는 2027년 1월 1일 시행되어 2027년 6월 1일 과세기준일 분(2027년 12월 납부)부터 적용됩니다. 1세대 1주택 기본공제는 실거주 14억원·비거주 12억원(납세의무 기준은 14억원), 다주택 등 공제는 4억원+5억원×거주주택 가액 비율로 바뀝니다. 공정시장가액비율 하한은 60%에서 70%로 오르고(2027년 70%, 2028년부터 3주택 이상·조정대상지역 보유자는 80%), 과세표준 6억~12억원 세율은 1.0%에서 1.3%로 오르며 2027년 2주택 이하 세율은 최고 3.5%가 됩니다. 2028년부터는 주택 수 구분 없이 단일 세율표(최고 5.0%)를 적용합니다. 1세대 1주택 세액공제는 거주기간 기준으로 전환되고 금액 한도가 2027년 800만원, 2028년 이후 600만원으로 생기며, 세부담 상한은 150%가 유지됩니다.</p></details>
+      <details class="faq"><summary>1세대 1주택은 공시가격이 얼마까지 비과세인가요?</summary><p>2027년 1세대 1주택 납세의무 기준은 공시가격 14억원입니다. 실거주하면 14억원까지 공제되어 과세표준이 0이고, 비거주하면 공제는 12억원이지만 납세의무 기준(14억원) 이하이면 과세되지 않습니다. 공시가격 15억원인 비거주 1주택은 (15억원−12억원)×70%=2.1억원이 과세표준이 됩니다.</p></details>
+      <details class="faq"><summary>공동명의 1주택은 어떻게 과세되나요?</summary><p>부부 공동명의 1주택은 각자 지분(보통 1/2) 공시가격으로 따로 계산합니다. 2027년부터 1인당 공제는 실거주 9억원·비거주 6억원(납세의무 기준 9억원)입니다. 9월 16~30일 신청하면 부부 각자 계산한 세액 합계와 1인을 납세의무자로 본 1세대 1주택 세액 중 적은 금액으로 정해질 수 있습니다(개정 종합부동산세법 제10조의2). 이 계산기는 단독명의 1세대 1주택과 다주택만 계산합니다.</p></details>
+      <details class="faq"><summary>다주택자의 기본공제는 얼마인가요?</summary><p>1세대 1주택·공동명의에 해당하지 않는 개인은 납세의무 기준이 공시가격 합계 9억원이고, 기본공제는 4억원 + 5억원 × (거주주택 공시가격 ÷ 주택 공시가격 합계)입니다. 거주주택이 없으면 4억원, 모든 주택에 거주하면 최대 9억원입니다.</p></details>
+      <details class="faq"><summary>2027년 주택분 종부세 세율은 어떻게 되나요?</summary><p>2027년 성립분은 2주택 이하와 3주택 이상으로 나뉩니다. 2주택 이하: 3억원 이하 0.5%, 3억~6억원 150만원+0.7%, 6억~12억원 360만원+1.3%, 12억~25억원 1,140만원+1.5%, 25억~50억원 3,090만원+2.0%, 50억~94억원 8,090만원+2.7%, 94억원 초과 1억9,970만원+3.5%. 3주택 이상: 6억~12억원까지는 같고 12억~25억원 1,140만원+2.0%, 25억~50억원 3,740만원+3.0%, 50억~94억원 1억1,240만원+4.0%, 94억원 초과 2억8,840만원+5.0%입니다. 2028년부터는 주택 수 구분 없이 3주택 이상 표(최고 5.0%)를 적용합니다.</p></details>
+      <details class="faq"><summary>재산세 공제는 어떻게 계산했나요?</summary><p>공제할 재산세액 = 해당 연도 주택분 재산세 부과세액 × (종부세 과세표준 × 재산세 공정시장가액비율 × 0.4%) ÷ (주택을 합산해 재산세 표준세율로 계산한 재산세 상당액)입니다. 올해 재산세 본세를 직접 입력하지 않으면 2026년 재산세 기준(1세대 1주택 공정시장가액비율 45%, 그 외 60%, 표준세율 0.1~0.4% 누진)으로 추정합니다. 도시지역분과 지방교육세는 공제 대상이 아니어서 제외합니다.</p></details>
+      <details class="faq"><summary>1세대 1주택 세액공제는 2027년에 어떻게 달라지나요?</summary><p>고령자 공제(만 60세 20%, 65세 30%, 70세 40%)는 그대로이고, 장기 공제는 보유기간 대신 거주기간(5년 20%, 10년 40%, 15년 50%) 기준으로 바뀝니다. 2027년 성립분에는 거주기간 공제율과 종전 보유기간 공제율의 절반(5년 10%, 10년 20%, 15년 25%) 중 큰 금액을 공제하며, 합계는 80%, 금액은 800만원을 한도로 합니다. 2028년부터는 거주기간 공제만 적용되고 금액 한도는 600만원입니다.</p></details>
+      <details class="faq"><summary>세부담 상한 150%는 어떻게 적용되나요?</summary><p>올해 주택분 재산세와 종부세(상한 전) 합계가 전년도 재산세+종부세 합계의 150%를 넘으면 넘는 금액은 종부세에서 빼 줍니다. 2027년 개정에서도 150%가 유지되었습니다. 계산기의 전년도 합계 칸에 값을 넣으면 상한을 적용하며, 농어촌특별세는 상한 대상이 아닙니다.</p></details>
+      <details class="faq"><summary>농어촌특별세와 분납은 어떻게 되나요?</summary><p>종부세 납세의무자는 납부할 종부세액의 20%를 농어촌특별세로 함께 냅니다. 종부세 본세가 250만원을 넘으면 500만원 이하일 때는 250만원을 넘는 금액을, 500만원을 넘으면 본세의 50% 이하를 납부기한 다음 날부터 6개월 이내에 분납할 수 있습니다. 12월 15일까지 분납 신청서를 내야 하고, 농어촌특별세도 같은 비율로 분납됩니다.</p></details>
+      <details class="faq"><summary>언제 신청하고 언제 내나요?</summary><p>과세기준일은 6월 1일, 납부기한은 12월 1~15일(2027년은 12월 15일)입니다. 1세대 1주택 특례(일시적 2주택·상속주택 등), 공동명의 1주택 특례, 고령·거주 세액공제는 그해 9월 16일부터 30일까지 관할 세무서에 신청합니다.</p></details>
+      <details class="faq"><summary>계산기에 반영하지 않은 것은 무엇인가요?</summary><p>일시적 2주택·상속주택·지방 저가주택 등 1세대 1주택 특례, 합산배제 주택(임대주택 등), 공동명의 1주택(부부 각자 과세·비교 결정), 조정대상지역 여부(2028년 예고 80% 적용), 세부담 상한의 직전 연도 재계산, 재산세 세부담상한·감면, 주택별 재산세 분리 계산은 반영하지 않았습니다. 2027년 공정시장가액비율 70%와 2028년 비율은 시행령으로 정해질 사항이라 국회예산정책처 분석 기준을 적용했습니다. 참고용 추정치이므로 실제 고지액은 홈택스·관할 세무서 고지서로 확인하세요.</p></details>
+    </section>
+  </div>
+
+  <section class="picks" aria-labelledby="picks-h">
+    <h2 id="picks-h">함께 쓰면 좋은 도구·전자책</h2>
+    <p class="lead">직접 만든 한국어 PDF 가이드와 엑셀 템플릿입니다. 검로드에서 내려받습니다.</p>
+    <div class="list">
+      <a class="pick" href="https://jwhisper83.gumroad.com/l/vqjegx" target="_blank" rel="sponsored noopener">
+        <strong>2027 내 집 마련·부동산 세금 완벽 가이드 (PDF 20쪽)</strong>
+        <span>취득세·양도소득세·증여세·상속세·청약가점·토지거래허가구역과 2027년 종부세 개정(14억)까지 · $5</span>
+      </a>
+      <a class="pick" href="https://jwhisper83.gumroad.com/l/rental-property-analyzer" target="_blank" rel="sponsored noopener">
+        <strong>Rental Property ROI &amp; 10-Year Cash Flow Analyzer (Excel)</strong>
+        <span>매수가·대출·임대료·운영비로 월 현금흐름, cap rate, DSCR, IRR과 10년 전망 · 영문판 $15부터 (한국어판 포함 $19)</span>
+      </a>
+      <a class="pick" href="https://jwhisper83.gumroad.com/l/2027-rent-lease-workbook" target="_blank" rel="sponsored noopener">
+        <strong>2027 Rent, Buy &amp; Lease Workbook (Excel + PDF)</strong>
+        <span>보증금·권리관계 확인 10개 조항, 이사 체크리스트, 대출 상환 계산 시트 · 영문판 Lite $9부터</span>
+      </a>
+    </div>
+    <p class="coupang">생활·재테크 용품 추천 목록은 <a href="/links.html">꿀템 링크 모음</a>에서 봅니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+
+  <footer class="sitefoot">
+    <div class="fl">
+      <a href="/">전체 계산기</a>
+      <a href="/about.html">서비스 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/contact.html">문의하기</a>
+    </div>
+    <p class="note">모든 계산 결과는 참고용 추정치이며 법적 효력이 없는 세무 자문이 아닙니다. 근거: 종합부동산세법(2026. 12. 2. 국회 통과 개정안 대안, 의안 2223417) 제7조~제10조·제10조의2·제16조·제20조·제20조의2, 시행령 제2조의4·제4조의3·제16조, 농어촌특별세법 제5조 제1항 제8호, 지방세법 제110조~제112조. 2027년 공정시장가액비율 70%와 2028년 비율은 시행령 확정 전으로 국회예산정책처 분석 기준을 적용했고, 재산세는 2026년 기준(1세대 1주택 45%·그 외 60%, 표준세율)으로 추정합니다. 2026. 12. 21. 작성했습니다. 실제 고지액은 홈택스·관할 세무서 고지서로 확인하세요.</p>
+    <div class="cr">© 2026 생활·재테크 미니 툴 모음</div>
+  </footer>
+</div>
+
+<div class="sticky-cta" id="stickyCta" role="complementary" aria-label="부동산 세금 가이드 바로가기">
+  <div class="sc-copy">
+    <span>2027 내 집 마련·부동산 세금 완벽 가이드 (PDF 20쪽)</span>
+    <b id="stickyVal">$5 · Gumroad</b>
+  </div>
+  <a id="stickyBtn" href="https://jwhisper83.gumroad.com/l/vqjegx" target="_blank" rel="sponsored noopener">가이드 보기 →</a>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function group(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function won(n) { return group(n) + "원"; }
+function wonShort(n) {
+  n = Math.round(n);
+  const sign = n < 0 ? "−" : "";
+  n = Math.abs(n);
+  if (n >= 100000000) {
+    const eok = Math.floor(n / 100000000), man = Math.round((n % 100000000) / 10000);
+    return sign + group(eok) + "억" + (man ? " " + group(man) + "만" : "") + "원";
+  }
+  if (n >= 10000) {
+    const man = Math.floor(n / 10000), rest = n % 10000;
+    return sign + group(man) + "만" + (rest ? " " + group(rest) : "") + "원";
+  }
+  return sign + group(n) + "원";
+}
+function signedWon(n) { return (n > 0 ? "+" : n < 0 ? "−" : "") + won(Math.abs(n)); }
+function signedShort(n) { return (n > 0 ? "+" : n < 0 ? "−" : "") + wonShort(Math.abs(n)); }
+function pct(x) { const v = Math.round(x * 1000) / 10; return (Number.isInteger(v) ? String(v) : v.toFixed(1)) + "%"; }
+function parseMoney(v) { const d = String(v == null ? "" : v).replace(/[^\d]/g, ""); return d ? Number(d) : 0; }
+function fmtMoneyInput(el) { const d = el.value.replace(/[^\d]/g, ""); el.value = d ? group(Number(d)) : ""; }
+function f10(n) { return Math.floor(Math.max(0, n) / 10) * 10; }
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+/*CALC-CORE-START*/
+// 2027년 주택분 종합부동산세 계산 코어 (2026. 12. 21. 기준)
+// 근거: 종합부동산세법 일부개정법률안(대안, 의안 2223417, 2026-12-02 국회 본회의 원안가결)
+//   제7조(납세의무자 기준 1세대 1주택 14억·그 외 9억), 제8조(공제: 실거주 14억·비거주 12억,
+//   다주택 4억+5억×거주비율, 공정시장가액비율 하한 70%), 제9조(2027년 2주택 이하·3주택 이상 세율표,
+//   2028년 단일 세율표, 1세대 1주택 세액공제 거주기간 전환·2027년 800만·2028년 600만 한도),
+//   제10조(세부담 상한 150%), 시행령 제4조의3(공제할 재산세액), 농어촌특별세법 제5조(20%)
+const RATE_2026_LE2 = [
+  { up: 300000000, from: 0, base: 0, rate: 0.005, label: "3억원 이하" },
+  { up: 600000000, from: 300000000, base: 1500000, rate: 0.007, label: "3억원 초과 6억원 이하 · 150만원 + 0.7%" },
+  { up: 1200000000, from: 600000000, base: 3600000, rate: 0.010, label: "6억원 초과 12억원 이하 · 360만원 + 1.0%" },
+  { up: 2500000000, from: 1200000000, base: 9600000, rate: 0.013, label: "12억원 초과 25억원 이하 · 960만원 + 1.3%" },
+  { up: 5000000000, from: 2500000000, base: 26500000, rate: 0.015, label: "25억원 초과 50억원 이하 · 2,650만원 + 1.5%" },
+  { up: 9400000000, from: 5000000000, base: 64000000, rate: 0.020, label: "50억원 초과 94억원 이하 · 6,400만원 + 2.0%" },
+  { up: Infinity, from: 9400000000, base: 152000000, rate: 0.027, label: "94억원 초과 · 1억 5,200만원 + 2.7%" }
+];
+const RATE_2026_3P = [
+  { up: 300000000, from: 0, base: 0, rate: 0.005, label: "3억원 이하" },
+  { up: 600000000, from: 300000000, base: 1500000, rate: 0.007, label: "3억원 초과 6억원 이하 · 150만원 + 0.7%" },
+  { up: 1200000000, from: 600000000, base: 3600000, rate: 0.010, label: "6억원 초과 12억원 이하 · 360만원 + 1.0%" },
+  { up: 2500000000, from: 1200000000, base: 9600000, rate: 0.020, label: "12억원 초과 25억원 이하 · 960만원 + 2.0%" },
+  { up: 5000000000, from: 2500000000, base: 35600000, rate: 0.030, label: "25억원 초과 50억원 이하 · 3,560만원 + 3.0%" },
+  { up: 9400000000, from: 5000000000, base: 110600000, rate: 0.040, label: "50억원 초과 94억원 이하 · 1억 1,060만원 + 4.0%" },
+  { up: Infinity, from: 9400000000, base: 286600000, rate: 0.050, label: "94억원 초과 · 2억 8,660만원 + 5.0%" }
+];
+const RATE_2027_LE2 = [
+  { up: 300000000, from: 0, base: 0, rate: 0.005, label: "3억원 이하" },
+  { up: 600000000, from: 300000000, base: 1500000, rate: 0.007, label: "3억원 초과 6억원 이하 · 150만원 + 0.7%" },
+  { up: 1200000000, from: 600000000, base: 3600000, rate: 0.013, label: "6억원 초과 12억원 이하 · 360만원 + 1.3%" },
+  { up: 2500000000, from: 1200000000, base: 11400000, rate: 0.015, label: "12억원 초과 25억원 이하 · 1,140만원 + 1.5%" },
+  { up: 5000000000, from: 2500000000, base: 30900000, rate: 0.020, label: "25억원 초과 50억원 이하 · 3,090만원 + 2.0%" },
+  { up: 9400000000, from: 5000000000, base: 80900000, rate: 0.027, label: "50억원 초과 94억원 이하 · 8,090만원 + 2.7%" },
+  { up: Infinity, from: 9400000000, base: 199700000, rate: 0.035, label: "94억원 초과 · 1억 9,970만원 + 3.5%" }
+];
+// 2027년 3주택 이상 = 2028년 이후 단일 세율표 (개정 제9조 제1항)
+const RATE_2027_3P = [
+  { up: 300000000, from: 0, base: 0, rate: 0.005, label: "3억원 이하" },
+  { up: 600000000, from: 300000000, base: 1500000, rate: 0.007, label: "3억원 초과 6억원 이하 · 150만원 + 0.7%" },
+  { up: 1200000000, from: 600000000, base: 3600000, rate: 0.013, label: "6억원 초과 12억원 이하 · 360만원 + 1.3%" },
+  { up: 2500000000, from: 1200000000, base: 11400000, rate: 0.020, label: "12억원 초과 25억원 이하 · 1,140만원 + 2.0%" },
+  { up: 5000000000, from: 2500000000, base: 37400000, rate: 0.030, label: "25억원 초과 50억원 이하 · 3,740만원 + 3.0%" },
+  { up: 9400000000, from: 5000000000, base: 112400000, rate: 0.040, label: "50억원 초과 94억원 이하 · 1억 1,240만원 + 4.0%" },
+  { up: Infinity, from: 9400000000, base: 288400000, rate: 0.050, label: "94억원 초과 · 2억 8,840만원 + 5.0%" }
+];
+const RATE_2028 = RATE_2027_3P;
+
+function bracketOf(table, base) {
+  for (let k = 0; k < table.length; k++) {
+    const b = table[k];
+    if (base <= b.up) {
+      const tax = Math.round(b.base + (base - b.from) * b.rate);
+      return { tax: tax, rate: b.rate, label: b.label, from: b.from, base: b.base };
+    }
+  }
+  return { tax: 0, rate: 0, label: "과세표준 없음", from: 0, base: 0 };
+}
+
+// 주택 재산세 본세(표준세율 0.1~0.4% 누진, 지방세법 제112조) — 공제할 재산세액 추정용
+function proMainTax(base, special) {
+  if (!(base > 0)) return 0;
+  let t;
+  if (special) {
+    if (base <= 60000000) t = base * 0.0005;
+    else if (base <= 150000000) t = 30000 + (base - 60000000) * 0.001;
+    else if (base <= 300000000) t = 120000 + (base - 150000000) * 0.002;
+    else t = 420000 + (base - 300000000) * 0.0035;
+  } else {
+    if (base <= 60000000) t = base * 0.001;
+    else if (base <= 150000000) t = 60000 + (base - 60000000) * 0.0015;
+    else if (base <= 300000000) t = 195000 + (base - 150000000) * 0.0025;
+    else t = 570000 + (base - 300000000) * 0.004;
+  }
+  return Math.floor(t);
+}
+
+function computeFor(inp, year) {
+  const price = Math.max(0, inp.price || 0);
+  const mode = inp.mode === "multi" ? "multi" : "one";
+  const live = !!inp.live;
+  const houses3 = inp.houses === "3";
+  const share = clamp(inp.share || 0, 0, 1);
+  const age = inp.age || 0, ownYears = inp.ownYears || 0, liveYears = inp.liveYears || 0;
+
+  let threshold, deduction, table, ratio, deductLabel, thresholdLabel, tableLabel;
+  if (year === 2026) {
+    ratio = 0.60;
+    if (mode === "one") {
+      threshold = 1200000000; deduction = 1200000000; table = RATE_2026_LE2;
+      deductLabel = "1세대 1주택 12억원"; thresholdLabel = "1세대 1주택 12억원"; tableLabel = "2026년 2주택 이하 세율표";
+    } else {
+      threshold = 900000000; deduction = 900000000;
+      table = houses3 ? RATE_2026_3P : RATE_2026_LE2;
+      deductLabel = "그 외 개인 9억원"; thresholdLabel = "그 외 개인 9억원";
+      tableLabel = houses3 ? "2026년 3주택 이상 세율표" : "2026년 2주택 이하 세율표";
+    }
+  } else if (year === 2027) {
+    ratio = 0.70;
+    if (mode === "one") {
+      threshold = 1400000000;
+      deduction = live ? 1400000000 : 1200000000;
+      table = RATE_2027_LE2;
+      deductLabel = live ? "1세대 1주택 실거주 14억원" : "1세대 1주택 비거주 12억원";
+      thresholdLabel = "1세대 1주택 14억원"; tableLabel = "2027년 2주택 이하 세율표";
+    } else {
+      threshold = 900000000;
+      deduction = 400000000 + 500000000 * share;
+      table = houses3 ? RATE_2027_3P : RATE_2027_LE2;
+      deductLabel = "4억원 + 5억원 × 거주비율 " + pct(share) + " = " + wonShort(deduction);
+      thresholdLabel = "그 외 개인 9억원";
+      tableLabel = houses3 ? "2027년 3주택 이상 세율표(= 2028년 단일 세율)" : "2027년 2주택 이하 세율표";
+    }
+  } else {
+    ratio = (mode === "multi" && houses3) ? 0.80 : 0.70;
+    if (mode === "one") {
+      threshold = 1400000000;
+      deduction = live ? 1400000000 : 1200000000;
+      table = RATE_2028;
+      deductLabel = live ? "1세대 1주택 실거주 14억원" : "1세대 1주택 비거주 12억원";
+      thresholdLabel = "1세대 1주택 14억원"; tableLabel = "2028년 이후 단일 세율표";
+    } else {
+      threshold = 900000000;
+      deduction = 400000000 + 500000000 * share;
+      table = RATE_2028;
+      deductLabel = "4억원 + 5억원 × 거주비율 " + pct(share);
+      thresholdLabel = "그 외 개인 9억원"; tableLabel = "2028년 이후 단일 세율표";
+    }
+  }
+
+  const taxable = price > threshold;
+  let taxableBase = 0, gross = 0, br = null;
+  if (taxable) {
+    taxableBase = Math.max(0, price - deduction) * ratio;
+    if (taxableBase > 0) { br = bracketOf(table, taxableBase); gross = br.tax; }
+  }
+
+  // 재산세: 1세대 1주택 공정시장가액비율 45%(공시 6억 초과), 그 외 60%. 공시 9억 이하 1주택 특례세율은
+  // 종부세 대상(공시 12억 초과)에는 해당하지 않으므로 표준세율만 사용.
+  const propRatio = (mode === "one") ? 0.45 : 0.60;
+  const propStd = proMainTax(Math.floor(price * propRatio), false);
+  const propPaidInput = Math.max(0, inp.propTax || 0);
+  const propPaid = propPaidInput > 0 ? propPaidInput : propStd;
+
+  let propCredit = 0;
+  if (taxable && taxableBase > 0 && gross > 0 && propStd > 0) {
+    const numerator = taxableBase * propRatio * 0.004;
+    propCredit = Math.min(gross, Math.round(propPaid * (numerator / propStd)));
+  }
+  const afterProp = Math.max(0, gross - propCredit);
+
+  // 1세대 1주택자 세액공제
+  const ageRate = age >= 70 ? 0.40 : age >= 65 ? 0.30 : age >= 60 ? 0.20 : 0;
+  let longRate = 0, longType = "", creditCap = Infinity;
+  if (mode === "one") {
+    if (year === 2026) {
+      longRate = ownYears >= 15 ? 0.50 : ownYears >= 10 ? 0.40 : ownYears >= 5 ? 0.20 : 0;
+      longType = "보유 " + ownYears + "년";
+    } else if (year === 2027) {
+      const liveRate = liveYears >= 15 ? 0.50 : liveYears >= 10 ? 0.40 : liveYears >= 5 ? 0.20 : 0;
+      const ownHalf = ownYears >= 15 ? 0.25 : ownYears >= 10 ? 0.20 : ownYears >= 5 ? 0.10 : 0;
+      longRate = Math.max(liveRate, ownHalf);
+      longType = liveRate >= ownHalf ? "거주 " + liveYears + "년" : "보유경과 " + ownYears + "년(절반)";
+      creditCap = 8000000;
+    } else {
+      longRate = liveYears >= 15 ? 0.50 : liveYears >= 10 ? 0.40 : liveYears >= 5 ? 0.20 : 0;
+      longType = "거주 " + liveYears + "년";
+      creditCap = 6000000;
+    }
+  }
+  const capRate = mode === "one" ? Math.min(0.80, ageRate + longRate) : 0;
+  const creditRaw = Math.round(afterProp * capRate);
+  const credit = Math.min(creditRaw, creditCap);
+  const afterCredit = Math.max(0, afterProp - credit);
+
+  // 세부담 상한 150% (법 제10조) — 입력한 전년도 재산세+종부세 합계의 150%
+  let capApplied = false, capLimit = 0, capOver = 0, capAfter = afterCredit;
+  if ((inp.prevTotal || 0) > 0 && afterCredit > 0) {
+    capLimit = (inp.prevTotal || 0) * 1.5;
+    const totalBefore = propPaid + afterCredit;
+    if (totalBefore > capLimit) {
+      capOver = totalBefore - capLimit;
+      capApplied = true;
+      capAfter = Math.max(0, afterCredit - capOver);
+    }
+  }
+
+  const jongbu = f10(capAfter);
+  const nong = f10(jongbu * 0.2);
+  const total = jongbu + nong;
+
+  let deferred = 0;
+  if (jongbu > 2500000) deferred = jongbu <= 5000000 ? (jongbu - 2500000) : Math.floor(jongbu * 0.5);
+
+  return {
+    year: year, mode: mode, live: live, houses3: houses3, share: share,
+    age: age, ownYears: ownYears, liveYears: liveYears,
+    price: price, ratio: ratio, threshold: threshold, thresholdLabel: thresholdLabel,
+    deduction: deduction, deductLabel: deductLabel, tableLabel: tableLabel,
+    taxable: taxable, taxableBase: taxableBase, br: br, gross: gross,
+    propRatio: propRatio, propStd: propStd, propPaid: propPaid, propPaidIsInput: propPaidInput > 0,
+    propCredit: propCredit, afterProp: afterProp,
+    ageRate: ageRate, longRate: longRate, longType: longType, capRate: capRate,
+    creditRaw: creditRaw, credit: credit, creditCap: creditCap, creditCapped: creditRaw > creditCap,
+    capLimit: capLimit, capOver: capOver, capApplied: capApplied,
+    jongbu: jongbu, nong: nong, total: total, deferred: deferred
+  };
+}
+/*CALC-CORE-END*/
+
+function segVal(id) {
+  const b = document.querySelector("#" + id + ' button[aria-pressed="true"]');
+  return b ? b.dataset.v : null;
+}
+function setSeg(id, val) {
+  document.querySelectorAll("#" + id + " button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === val ? "true" : "false"));
+}
+
+function readInputs() {
+  return {
+    mode: segVal("modeSeg"),
+    live: segVal("liveSeg") === "1",
+    houses: segVal("housesSeg"),
+    share: Number($("shareRange").value) / 100,
+    price: parseMoney($("price").value),
+    age: Number($("age").value) || 0,
+    ownYears: Number($("ownYears").value) || 0,
+    liveYears: Number($("liveYears").value) || 0,
+    propTax: parseMoney($("propTax").value),
+    prevTotal: parseMoney($("prevTotal").value)
+  };
+}
+
+function toggleMode() {
+  const mode = segVal("modeSeg");
+  const one = mode !== "multi";
+  $("liveCtl").hidden = !one;
+  $("multiCtl").hidden = one;
+  $("shareCtl").hidden = one;
+  $("ageCtl").hidden = !one;
+  $("yearsCtl").hidden = !one;
+}
+
+function buildTips(inp, r27, r26, r28) {
+  const tips = [];
+  const modeOne = inp.mode !== "multi";
+  const diff = r27.total - r26.total;
+
+  // 1) 거주 여부 / 거주주택 비중
+  if (modeOne) {
+    if (inp.live) {
+      const alt = computeFor(Object.assign({}, inp, { live: false }), 2027);
+      const save = alt.total - r27.total;
+      if (save > 0) {
+        tips.push({ tone: "good", title: "실거주 14억 공제로 " + won(save) + " 절약", text: "같은 조건의 비거주(공제 12억원)라면 2027년 총 납부액이 " + won(alt.total) + "입니다. 과세기준일(6월 1일) 현재 그 주택에 실제 거주해야 14억원이 공제됩니다(취학·질병 요양·근무 형편 등 부득이한 사유는 시행령 예외)." });
+      } else {
+        tips.push({ tone: "info", title: "실거주 14억 공제 적용 중", text: "공시가격 " + wonShort(inp.price) + " − 공제 14억원 = " + wonShort(r27.price - r27.deduction) + ", 여기에 70%를 곱한 " + wonShort(r27.taxableBase) + "이 과세표준입니다." });
+      }
+    } else {
+      const alt = computeFor(Object.assign({}, inp, { live: true }), 2027);
+      const save = r27.total - alt.total;
+      if (r27.total === 0) {
+        tips.push({ tone: "info", title: "2027년은 납세의무가 없습니다", text: "1세대 1주택 납세의무 기준(공시 14억원) 이하입니다. 다만 비거주 공제는 12억원이라 공시가 14억원을 넘으면 과세됩니다. 예: 15억원이면 (15억−12억)×70%=2.1억원이 과세표준." });
+      } else if (save > 0) {
+        tips.push({ tone: "good", title: "실제 거주하면 " + won(save) + " 절세", text: "지금은 비거주(공제 12억원) 기준으로 " + won(r27.total) + "입니다. 실거주하면 공제가 14억원으로 늘어 2027년 총 납부액이 " + won(alt.total) + "으로 줄어듭니다." });
+      } else {
+        tips.push({ tone: "info", title: "비거주 12억 공제 적용", text: "공시가격 " + wonShort(inp.price) + " − 공제 12억원 = " + wonShort(r27.price - r27.deduction) + ", 여기에 70%를 곱한 " + wonShort(r27.taxableBase) + "이 과세표준입니다." });
+      }
+    }
+  } else {
+    const alt = computeFor(Object.assign({}, inp, { share: 1 }), 2027);
+    const save = r27.total - alt.total;
+    if (save > 0) {
+      tips.push({ tone: "good", title: "거주주택 비중 " + pct(inp.share) + " → 공제 " + wonShort(r27.deduction), text: "2027년 다주택 공제는 4억원 + 5억원 × 거주주택 가액 비율입니다. 거주주택 비중이 100%면 공제 9억원으로 늘어 2027년 총 납부액이 " + won(alt.total) + "(" + won(save) + " 절약)이 됩니다." });
+    } else {
+      tips.push({ tone: "info", title: "다주택 공제 " + wonShort(r27.deduction), text: "2027년 다주택 공제는 4억원 + 5억원 × 거주주택 가액 비율(최대 9억원)입니다. 거주주택이 없으면 4억원만 공제됩니다." });
+    }
+  }
+
+  // 2) 세액공제 · 절세 여지
+  if (modeOne) {
+    if (r27.creditCapped) {
+      tips.push({ tone: "warn", title: "세액공제 한도 800만원 적용 — " + won(r27.creditRaw - r27.credit) + " 공제 못 받음", text: "2027년 성립분부터 고령·거주 세액공제 합계 금액 한도가 800만원(2028년 600만원)입니다. 2026년에는 금액 한도가 없었습니다." });
+    } else {
+      let best = null;
+      if (inp.age < 70) {
+        const nextAge = inp.age < 60 ? 60 : inp.age < 65 ? 65 : 70;
+        const altA = computeFor(Object.assign({}, inp, { age: nextAge }), 2027);
+        const d = r27.total - altA.total;
+        if (d > 0) best = { d: d, title: "만 " + nextAge + "세가 되면 " + won(d) + " 절세", text: "고령자 세액공제가 " + pct(altA.ageRate) + "로 올라 2027년 총 납부액이 " + won(altA.total) + "이 됩니다." };
+      }
+      if (inp.liveYears < 15) {
+        const nextY = inp.liveYears < 5 ? 5 : inp.liveYears < 10 ? 10 : 15;
+        const altY = computeFor(Object.assign({}, inp, { liveYears: nextY }), 2027);
+        const d = r27.total - altY.total;
+        if (d > 0 && (!best || d > best.d)) best = { d: d, title: "거주 " + nextY + "년이면 " + won(d) + " 절세", text: "거주기간 공제율이 " + pct(altY.longRate) + "로 올라 2027년 총 납부액이 " + won(altY.total) + "이 됩니다(2027년 성립분은 보유기간 공제율의 절반과 거주기간 공제율 중 큰 값)." };
+      }
+      if (best) tips.push({ tone: "good", title: best.title, text: best.text });
+      else tips.push({ tone: "info", title: "세액공제 " + pct(r27.capRate) + " 적용 (고령 " + pct(r27.ageRate) + " + " + r27.longType + " " + pct(r27.longRate) + ")", text: "합계 80% 한도, 2027년 금액 한도 800만원입니다. 공제 대상은 산출세액에서 재산세 공제를 뺀 " + won(r27.afterProp) + "이며 세액공제로 " + won(r27.credit) + "을 뺐습니다." });
+    }
+  } else {
+    if (inp.houses === "3") {
+      const altH = computeFor(Object.assign({}, inp, { houses: "2" }), 2027);
+      const save = r27.total - altH.total;
+      if (save > 0) tips.push({ tone: "good", title: "3주택 → 2주택이면 " + won(save) + " 절세", text: "2027년 성립분은 2주택 이하 세율표(최고 3.5%)와 3주택 이상 세율표(최고 5.0%)가 12억원 초과 구간부터 달라집니다. 같은 공시가격 기준 2주택 이하 세액은 " + won(altH.total) + "입니다." });
+      else tips.push({ tone: "info", title: "3주택 이상 세율표 적용", text: "과세표준 " + wonShort(r27.taxableBase) + "이 12억원 이하라 2주택 이하·3주택 이상 세율이 같습니다(6억~12억원 1.3%). 12억원을 넘으면 3주택 이상 세율(2.0~5.0%)이 적용됩니다." });
+    } else {
+      const altH = computeFor(Object.assign({}, inp, { houses: "3" }), 2028);
+      if (altH.total > r28.total) tips.push({ tone: "warn", title: "2028년에는 주택 수 구분이 사라집니다", text: "2028년부터는 2주택 이하도 단일 세율표(12억원 초과 2.0~5.0%)를 적용해 같은 조건에서 총 납부액이 " + won(altH.total) + "(+ " + won(altH.total - r28.total) + ")이 됩니다. 다만 3주택 이상·조정대상지역 보유자는 공정시장가액비율이 80%로 올라 더 커집니다." });
+    }
+  }
+
+  // 3) 2026년 현행 대비
+  if (r27.total === 0 && r26.total > 0) {
+    tips.push({ tone: "good", title: "2026년 " + won(r26.total) + " → 2027년 0원", text: "2027년 납세의무 기준이 14억원으로 오르고(비거주 공제 12억원) 과세표준이 0이 됐습니다." });
+  } else if (diff < 0) {
+    tips.push({ tone: "good", title: "2026년 현행보다 " + won(-diff) + " 적습니다", text: "2026년 현행 " + won(r26.total) + " → 2027년 개정 " + won(r27.total) + ". 기본공제·세율표 변화가 공정시장가액비율 60%→70% 인상분보다 큽니다." });
+  } else if (diff > 0) {
+    tips.push({ tone: "warn", title: "2026년 현행보다 " + won(diff) + " 늘어납니다", text: "2026년 현행 " + won(r26.total) + " → 2027년 개정 " + won(r27.total) + ". 공정시장가액비율 60%→70% 인상과 6억~12억원 구간 세율 1.0%→1.3% 인상, 세액공제 800만원 한도가 반영됐습니다." });
+  } else {
+    tips.push({ tone: "info", title: "2026년 현행과 같습니다", text: "2026년·2027년 모두 " + won(r27.total) + "입니다." });
+  }
+
+  // 4) 2028년 예고
+  {
+    const d28 = r28.total - r27.total;
+    tips.push({ tone: "info", title: "2028년 예고: " + won(r28.total) + (d28 !== 0 ? " (" + signedShort(d28) + ")" : ""), text: "2028년부터 주택 수 구분 없이 단일 세율표(12억원 초과 2.0~5.0%), 세액공제는 거주기간만·600만원 한도가 적용됩니다. 3주택 이상·조정대상지역 보유자(1세대 1주택 제외)는 공정시장가액비율 80%를 적용한다고 가정했습니다." });
+  }
+
+  // 5) 일정 · 분납 · 납부유예
+  if (r27.total > 0) {
+    if (r27.deferred > 0) {
+      tips.push({ tone: "info", title: "납부기한 12월 1~15일 — 분납 " + won(r27.deferred) + " 가능", text: "종부세 본세 " + won(r27.jongbu) + "이 250만원을 넘습니다. 500만원 이하이면 250만원을 넘는 금액, 500만원을 초과하면 본세의 50% 이하를 12월 15일까지 신청해 납부기한 다음 날부터 6개월 이내에 낼 수 있습니다(농어촌특별세도 같은 비율)." });
+    } else {
+      tips.push({ tone: "info", title: "납부기한 12월 1~15일 · 250만원 이하라 분납 불가", text: "주택분 종부세 특례(일시적 2주택·상속주택 등)와 고령·거주 세액공제는 그해 9월 16~30일 관할 세무서에 신청합니다. 고지서는 납부기간 시작 5일 전까지 발급됩니다." });
+    }
+    if (modeOne && (inp.age >= 60 || inp.ownYears >= 5) && r27.jongbu > 1000000) {
+      tips.push({ tone: "info", title: "납부유예를 신청할 수 있습니다", text: "2027년부터 1세대 1주택자(공동명의 포함)가 만 60세 이상이거나 5년 이상 보유하고 직전 연도 총급여 8천만원(종합소득 7천만원) 이하이면서 종부세가 100만원을 넘으면 납부기한 3일 전까지 신청해 납부를 미룰 수 있습니다(담보 제공)." });
+    }
+  }
+  return tips.slice(0, 5);
+}
+
+function savingPotential(inp, r27) {
+  const cands = [];
+  if (inp.mode !== "multi") {
+    cands.push(computeFor(Object.assign({}, inp, { live: !inp.live }), 2027).total);
+    if (inp.age < 70) { const a = inp.age < 60 ? 60 : inp.age < 65 ? 65 : 70; cands.push(computeFor(Object.assign({}, inp, { age: a }), 2027).total); }
+    if (inp.liveYears < 15) { const y = inp.liveYears < 5 ? 5 : inp.liveYears < 10 ? 10 : 15; cands.push(computeFor(Object.assign({}, inp, { liveYears: y }), 2027).total); }
+  } else {
+    cands.push(computeFor(Object.assign({}, inp, { share: 1 }), 2027).total);
+    if (inp.houses === "3") cands.push(computeFor(Object.assign({}, inp, { houses: "2" }), 2027).total);
+  }
+  let best = 0;
+  cands.forEach(t => { if (r27.total - t > best) best = r27.total - t; });
+  return best;
+}
+
+function render() {
+  toggleMode();
+  const inp = readInputs();
+  const r26 = computeFor(inp, 2026);
+  const r27 = computeFor(inp, 2027);
+  const r28 = computeFor(inp, 2028);
+  const r = r27;
+
+  // 슬라이더·보조 표기
+  $("priceOut").textContent = wonShort(inp.price);
+  $("shareOut").textContent = pct(inp.share);
+  $("shareNote").textContent = inp.share > 0 ? "공제 " + wonShort(r27.deduction) + " (4억 + 5억 × " + pct(inp.share) + ")" : "거주주택 없음 → 공제 4억원";
+
+  const diff = r27.total - r26.total;
+
+  // 배지
+  const badge = $("eligBadge");
+  if (!r.taxable) {
+    badge.textContent = "과세 대상 아님";
+    badge.dataset.tone = "good";
+  } else if (diff < 0) {
+    badge.textContent = "2026년보다 " + wonShort(-diff) + " 절약";
+    badge.dataset.tone = "good";
+  } else if (diff > 0) {
+    badge.textContent = "2026년보다 " + wonShort(diff) + " 부담 증가";
+    badge.dataset.tone = "bad";
+  } else {
+    badge.textContent = "2026년과 동일";
+    badge.dataset.tone = "ok";
+  }
+
+  // KPI
+  $("totalNum").textContent = won(r.total);
+  $("totalNum").className = "kpi-num" + (r.total === 0 ? " zero" : "");
+  $("totalSub").textContent = r.total === 0
+    ? "납세의무 기준 " + r.thresholdLabel + " 이하 — 낼 종부세가 없습니다"
+    : "종부세 본세 " + won(r.jongbu) + " + 농어촌특별세 " + won(r.nong);
+
+  const dc = $("diffChip");
+  if (!r.taxable && r26.total === 0) { dc.textContent = "2026년·2027년 모두 과세 대상 아님"; dc.dataset.tone = "good"; }
+  else if (diff < 0) { dc.textContent = "2026년 대비 −" + wonShort(-diff); dc.dataset.tone = "good"; }
+  else if (diff > 0) { dc.textContent = "2026년 대비 +" + wonShort(diff); dc.dataset.tone = "bad"; }
+  else { dc.textContent = "2026년과 동일"; dc.dataset.tone = "ok"; }
+
+  $("rateChip").textContent = r.taxable && r.br ? pct(r.br.rate) + " 구간 · " + (inp.mode === "multi" && inp.houses === "3" ? "3주택 이상" : "2주택 이하") : "세율 적용 없음";
+  $("effChip").textContent = inp.price > 0 ? "실효세율 " + pct(r.total / inp.price) : "실효세율 —";
+
+  const vd = $("verdict");
+  vd.className = "verdict" + (r.total > 0 && diff > 0 ? " neg" : "");
+  if (!r.taxable) {
+    let s = "2027년 과세기준일 공시가격 합계 " + wonShort(inp.price) + "은 납세의무 기준(" + r.thresholdLabel + ") 이하라 종부세가 0원입니다.";
+    if (r26.total > 0) s += " 2026년 현행 기준으로는 " + won(r26.total) + "이 과세됐습니다.";
+    if (inp.mode !== "multi" && !inp.live && inp.price > 1200000000) s += " 공시가격 14억원을 넘으면 비거주 공제 12억원으로 과세됩니다(15억원이면 과세표준 2.1억원).";
+    vd.textContent = s;
+  } else {
+    let s = "2027년 과세표준 " + wonShort(r.taxableBase) + "에 " + r.br.label + "을 적용한 산출세액 " + won(r.gross) + "에서 재산세 공제 " + won(r.propCredit) + "·세액공제 " + won(r.credit) + "을 빼고 농어촌특별세 20%를 더했습니다.";
+    if (r.capApplied) s += " 세부담 상한 150%로 " + won(r.capOver) + "을 깎았습니다.";
+    if (diff < 0) s += " 2026년 현행(" + won(r26.total) + ")보다 " + won(-diff) + " 적습니다.";
+    else if (diff > 0) s += " 2026년 현행(" + won(r26.total) + ")보다 " + won(diff) + " 많습니다.";
+    else s += " 2026년 현행과 같습니다.";
+    vd.textContent = s;
+  }
+
+  // 영수증
+  $("rPrice").textContent = won(r.price);
+  $("rDeductLabel").textContent = r.deductLabel;
+  $("rDeduct").textContent = r.taxable ? "− " + won(r.deduction) : "—";
+  $("rRatio").textContent = r.taxable ? pct(r.ratio) + (r.year === 2028 && inp.mode === "multi" && inp.houses === "3" ? " (3주택 이상 80%)" : "") : "—";
+  $("rBase").textContent = r.taxable ? won(r.taxableBase) : "0원";
+  $("rBase").parentElement.className = "rrow" + (r.taxable ? " total" : "");
+  if (!r.taxable) {
+    $("rTableLabel").textContent = "납세의무 기준 " + r.thresholdLabel + " 이하 → 세율 미적용";
+    $("rTable").textContent = "—";
+  } else if (r.br) {
+    $("rTableLabel").textContent = r.tableLabel + " · " + r.br.label;
+    $("rTable").textContent = pct(r.br.rate);
+  }
+  $("rGross").textContent = r.taxable ? won(r.gross) : "0원";
+  $("rPropLabel").textContent = !r.taxable ? "과세 대상 아님" : (r.propPaidIsInput ? "입력한 재산세 " + won(r.propPaid) + " 기준 · 재산세 " + pct(r.propRatio) + "·0.4%" : "재산세 추정 " + won(r.propPaid) + " · 재산세 " + pct(r.propRatio) + "·0.4%");
+  $("rProp").textContent = r.taxable ? "− " + won(r.propCredit) : "—";
+  $("rowProp").className = "rrow" + (r.taxable ? " ok" : " dim");
+  if (inp.mode === "multi") {
+    $("rCreditLabel").textContent = "1세대 1주택자만 해당 — 다주택은 세액공제 없음";
+    $("rCredit").textContent = "—";
+    $("rowCredit").className = "rrow dim";
+  } else {
+    $("rCreditLabel").textContent = r.taxable
+      ? "고령 " + pct(r.ageRate) + " + " + r.longType + " " + pct(r.longRate) + " = " + pct(r.capRate) + " (한도 80%" + (isFinite(r.creditCap) ? "·" + wonShort(r.creditCap) : "") + ")"
+      : "고령 " + pct(r.ageRate) + " + " + r.longType + " " + pct(r.longRate);
+    $("rCredit").textContent = r.taxable ? "− " + won(r.credit) : "—";
+    $("rowCredit").className = "rrow" + (r.taxable ? (r.creditCapped ? " warn" : " ok") : " dim");
+  }
+  if (!r.taxable) {
+    $("rCapLabel").textContent = "과세 대상 아님";
+    $("rCap").textContent = "—";
+    $("rowCap").className = "rrow dim";
+  } else if ((inp.prevTotal || 0) > 0) {
+    $("rCapLabel").textContent = "전년도 " + won(inp.prevTotal) + " × 150% = 상한 " + won(r.capLimit);
+    $("rCap").textContent = r.capApplied ? "− " + won(r.capOver) : "적용 안 함";
+    $("rowCap").className = "rrow" + (r.capApplied ? " ok" : " dim");
+  } else {
+    $("rCapLabel").textContent = "전년도 합계 미입력 — 상한 미적용";
+    $("rCap").textContent = "적용 안 함";
+    $("rowCap").className = "rrow dim";
+  }
+  $("rJongbu").textContent = won(r.jongbu);
+  $("rNong").textContent = won(r.nong);
+  $("rTotal").textContent = won(r.total);
+  if (r.deferred > 0) {
+    $("rInstallLabel").textContent = "본세 250만원 초과 · 12.15까지 신청 → 기한 다음 날부터 6개월 이내";
+    $("rInstall").textContent = won(r.deferred);
+    $("rowInstall").className = "rrow ok";
+  } else {
+    $("rInstallLabel").textContent = "본세 250만원 이하 — 분납 불가";
+    $("rInstall").textContent = "—";
+    $("rowInstall").className = "rrow dim";
+  }
+  $("rC26").textContent = won(r26.total);
+  const rd = $("rDiff");
+  rd.textContent = (diff > 0 ? "+" : diff < 0 ? "−" : "") + won(Math.abs(diff));
+  $("rDiff").parentElement.className = "rrow" + (diff < 0 ? " ok" : diff > 0 ? " no" : " dim");
+  $("rC28").textContent = won(r28.total);
+  $("rC28").parentElement.className = "rrow" + (r28.total > r27.total ? " warn" : " dim");
+
+  // ① 맞춤 팁
+  const tips = buildTips(inp, r27, r26, r28);
+  const iconOf = { good: "✓", warn: "!", bad: "✕", info: "i" };
+  $("tipsList").innerHTML = tips.map(t =>
+    '<div class="tipcard" data-tone="' + t.tone + '"><span class="ico" aria-hidden="true">' + (iconOf[t.tone] || "i") + '</span><div><strong>' + t.title + '</strong><p>' + t.text + '</p></div></div>'
+  ).join("");
+
+  // ② 업셀 카드 동적 문구
+  const pot = savingPotential(inp, r27);
+  if (r.taxable) {
+    if (pot > 0) {
+      $("uspHead").textContent = "종부세 " + wonShort(r.total) + " 확인 — 줄일 수 있는 " + wonShort(pot) + "이 남아 있습니다. 실전 가이드($5) 한 번으로 실수 없이 끝내기";
+    } else {
+      $("uspHead").textContent = "종부세 " + wonShort(r.total) + " 확인 — 12월 신고·납부와 2027 개정 부동산 세금, 실전 가이드($5) 한 번으로 실수 없이 끝내기";
+    }
+    $("uspSub").textContent = "이 계산 기준 2027년 종부세 본세 " + won(r.jongbu) + " + 농어촌특별세 " + won(r.nong) + " = " + won(r.total) + " (2026년 현행 " + won(r26.total) + " 대비 " + signedWon(diff) + "). 「2027 내 집 마련·부동산 세금 완벽 가이드」는 종부세 14억 개정과 취득·양도·증여·상속·청약까지 20쪽으로 정리한 PDF입니다.";
+  } else {
+    $("uspHead").textContent = "2027년 종부세는 0원 — 공시가격이 기준선을 넘는 순간 12월 고지가 시작됩니다. 부동산 세금 실전 가이드($5)로 미리 대비하세요";
+    $("uspSub").textContent = "공시가격 " + wonShort(inp.price) + "은 납세의무 기준(" + r.thresholdLabel + ") 이하입니다. 2027년 개정으로 1세대 1주택 실거주 14억·비거주 12억, 공정시장가액비율 70%가 새로 적용되니 경계선 공시가격은 미리 확인해 두는 게 안전합니다.";
+  }
+  $("stickyVal").textContent = r.taxable
+    ? "종부세 " + wonShort(r.total) + (diff < 0 ? " · " + wonShort(-diff) + " 절세" : diff > 0 ? " · " + wonShort(diff) + " 증가" : "")
+    : "2027년 종부세 0원";
+}
+
+/* ---------- 이벤트 ---------- */
+function bindSeg(segId) {
+  document.querySelectorAll("#" + segId + " button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#" + segId + " button").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      render();
+    });
+  });
+}
+["modeSeg", "liveSeg", "housesSeg"].forEach(bindSeg);
+
+$("price").addEventListener("input", () => {
+  fmtMoneyInput($("price"));
+  const v = parseMoney($("price").value);
+  $("priceRange").value = clamp(v, Number($("priceRange").min), Number($("priceRange").max));
+  render();
+});
+$("priceRange").addEventListener("input", () => {
+  $("price").value = group(Number($("priceRange").value));
+  render();
+});
+$("shareRange").addEventListener("input", render);
+["age", "ownYears", "liveYears"].forEach(id => $(id).addEventListener("input", render));
+["propTax", "prevTotal"].forEach(id => $(id).addEventListener("input", () => { fmtMoneyInput($(id)); render(); }));
+
+document.querySelectorAll("#priceChips button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const v = Number(btn.dataset.v);
+    $("price").value = group(v);
+    $("priceRange").value = clamp(v, Number($("priceRange").min), Number($("priceRange").max));
+    render();
+  });
+});
+document.querySelectorAll("#ageChips button").forEach(btn => {
+  btn.addEventListener("click", () => { $("age").value = btn.dataset.v; render(); });
+});
+document.querySelectorAll("#ownChips button, #liveChips button").forEach(btn => {
+  btn.addEventListener("click", () => { $(btn.dataset.target).value = btn.dataset.v; render(); });
+});
+
+const PRESETS = {
+  one25:    { mode: "one",   live: "1", houses: "2", share: 0,  price: 2500000000, age: 70, ownYears: 20, liveYears: 15 },
+  one15:    { mode: "one",   live: "1", houses: "2", share: 0,  price: 1500000000, age: 45, ownYears: 8,  liveYears: 5  },
+  one15off: { mode: "one",   live: "0", houses: "2", share: 0,  price: 1500000000, age: 55, ownYears: 10, liveYears: 0  },
+  two20:    { mode: "multi", live: "1", houses: "2", share: 60, price: 2000000000, age: 45, ownYears: 10, liveYears: 10 },
+  three30:  { mode: "multi", live: "1", houses: "3", share: 0,  price: 3000000000, age: 45, ownYears: 10, liveYears: 10 },
+  three40:  { mode: "multi", live: "1", houses: "3", share: 50, price: 4000000000, age: 45, ownYears: 10, liveYears: 10 }
+};
+function applyPreset(p) {
+  setSeg("modeSeg", p.mode);
+  setSeg("liveSeg", p.live);
+  setSeg("housesSeg", p.houses);
+  $("shareRange").value = p.share;
+  $("price").value = group(p.price);
+  $("priceRange").value = clamp(p.price, Number($("priceRange").min), Number($("priceRange").max));
+  $("age").value = p.age;
+  $("ownYears").value = p.ownYears;
+  $("liveYears").value = p.liveYears;
+  $("propTax").value = "";
+  $("prevTotal").value = "";
+  render();
+}
+document.querySelectorAll("#presetChips button").forEach(btn => {
+  btn.addEventListener("click", () => applyPreset(PRESETS[btn.dataset.preset]));
+});
+
+const DEFAULTS = Object.assign({}, PRESETS.one25);
+$("resetBtn").addEventListener("click", () => applyPreset(DEFAULTS));
+
+render();
+</script>
+</body>
+</html>
