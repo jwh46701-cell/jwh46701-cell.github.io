@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!-- 검색엔진 색인 허용 + 표준 URL + 소셜 공유 메타 -->
+<link rel="canonical" href="https://jwh46701-cell.github.io/tools/corp-conversion-calc/">
+<meta name="language" content="Korean">
+<meta name="author" content="생활·재테크 미니 툴 모음">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#070b12">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활·재테크 미니 툴 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026·2027 개인사업자 → 법인전환 손익분기점 시뮬레이터 — 종합소득세 45% vs 법인세 10%·배당 15.4%">
+<meta property="og:description" content="연 영업이익·대표 급여 비중·배당 비율을 슬라이더로 움직이면 개인사업자(종합소득세+지역 건강보험·국민연금)와 법인(법인세 10%+대표 급여 근로소득세·4대보험+배당소득세 15.4%·종합과세)의 총부담을 실시간 비교하고, 실시간 차트로 손익분기점 연 영업이익을 찾습니다. 2026년 법인세율 인상(10/20/22/25%)·2027년 국민연금 10%·장기요양 13.9%·배당가산 11% 반영.">
+<meta property="og:url" content="https://jwh46701-cell.github.io/tools/corp-conversion-calc/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026·2027 개인사업자 → 법인전환 손익분기점 시뮬레이터 — 종합소득세 45% vs 법인세 10%·배당 15.4%">
+<meta name="twitter:description" content="연 영업이익·대표 급여 비중·배당 비율을 슬라이더로 움직이면 개인사업자와 법인의 총부담을 실시간 비교하고, 실시간 차트로 손익분기점 연 영업이익을 찾습니다. 2026년 법인세율 인상(10/20/22/25%)·2027년 국민연금 10%·장기요양 13.9%·배당가산 11% 반영.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "2026·2027 개인사업자 → 법인전환 손익분기점 시뮬레이터", "url": "https://jwh46701-cell.github.io/tools/corp-conversion-calc/", "inLanguage": "ko", "description": "연 영업이익·대표 급여 비중·배당 비율을 슬라이더로 움직이면 개인사업자(종합소득세+지역 건강보험·국민연금)와 법인(법인세 10%+대표 급여 근로소득세·4대보험+배당소득세 15.4%·종합과세)의 총부담을 실시간 비교하고, 실시간 차트로 손익분기점 연 영업이익을 찾습니다. 2026년 법인세율 인상(10/20/22/25%)·2027년 국민연금 10%·장기요양 13.9%·배당가산 11% 반영.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "JavaScript 지원 브라우저", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "url": "https://jwh46701-cell.github.io/", "name": "생활·재테크 미니 툴 모음"}, "provider": {"@type": "Organization", "name": "생활·재테크 미니 툴 모음", "url": "https://jwh46701-cell.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "법인전환 손익분기점은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "같은 연 영업이익에서 개인사업자의 종합소득세+지방소득세+지역 건강보험·국민연금과 법인의 법인세+법인지방소득세+대표 급여 근로소득세·4대보험(회사·대표 합계)+배당소득세+법인 추가 운영비를 비교해 법인 총부담이 더 작아지는 첫 영업이익을 찾습니다. 기본값(급여 40%·배당 50%·운영비 200만원·노란우산 공제)에서는 약 3,100만원 안팎에서 법인이 유리해집니다."}}, {"@type": "Question", "name": "2026년 법인세율은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 1월 1일 이후 개시 사업연도부터 2억원 이하 10%, 2억~200억원 20%(누진공제 2,000만원), 200억~3,000억원 22%, 3,000억원 초과 25%로 구간마다 1%p 올랐습니다(법인세법 제55조, 2025. 12. 23. 개정). 법인지방소득세 10%를 더하면 과세표준 2억원 이하 실효세율은 11%입니다."}}, {"@type": "Question", "name": "개인사업자 종합소득세는 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "1,400만원 이하 6%, 5,000만원 이하 15%(누진공제 126만원), 8,800만원 이하 24%(576만원), 1.5억원 이하 35%(1,544만원), 3억원 이하 38%(1,994만원), 5억원 이하 40%(2,594만원), 10억원 이하 42%(3,594만원), 초과 45%(6,594만원)에 지방소득세 10%가 더해집니다. 이 계산기는 개인사업자의 지역 건강보험료·장기요양보험료를 필요경비로 빼고(소득세법 시행령 제55조 제1항 제11호의3), 국민연금 보험료와 기본공제 150만원·노란우산 공제를 소득공제로 반영합니다."}}, {"@type": "Question", "name": "법인 대표이사는 4대보험이 모두 적용되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 대표이사는 국민연금(9.5%, 회사·본인 각 4.75%)과 건강보험(7.19%, 각 3.595%)·장기요양 의무가입 대상이지만 고용보험과 산재보험은 원칙적으로 제외됩니다(고용보험법 제10조, 산업재해보상보험법 제122조). 그래서 이 계산기는 대표 급여에 국민연금·건강보험·장기요양만, 회사 부담과 본인 부담을 절반씩 계산합니다."}}, {"@type": "Question", "name": "법인에서 급여로 받는 돈에도 세금이 붙나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 대표 급여는 법인에는 비용(손금)으로 인정되지만 대표 본인에게는 근로소득으로 과세됩니다. 근로소득공제·기본공제 150만원·연금보험료 공제·근로소득세액공제·표준세액공제 13만원을 뺀 과세표준에 종합소득세와 같은 6~45% 누진세율이 적용되고 지방소득세 10%가 붙습니다."}}, {"@type": "Question", "name": "배당금에는 세금이 얼마나 붙나요?", "acceptedAnswer": {"@type": "Answer", "text": "배당금이 연 2,000만원 이하이면 14% 소득세(지방소득세 포함 15.4%) 원천징수로 끝납니다. 2,000만원을 넘으면 초과분이 대표의 근로소득과 합산되는 금융소득 종합과세 대상이 되어 배당가산(2026년 10%, 2027년 11%)·배당세액공제·비교과세를 거쳐 최고 49.5%까지 오를 수 있습니다. 또 보수 외 소득이 연 2,000만원을 넘으면 직장가입자 소득월액 건강보험료(초과분 × 7.19% + 장기요양)도 따로 부과됩니다."}}, {"@type": "Question", "name": "법인에 남긴 유보금은 세금이 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "법인 통장에 남은 돈은 당장은 법인세 11~22%만 내고 배당·근로소득세가 과세되지 않지만 대표 개인의 돈은 아닙니다. 나중에 배당·급여·퇴직금·청산으로 꺼낼 때 다시 과세되고, 영업 외 목적으로 인출하면 가지급금(2026년 법정이율 연 4.6%)으로 인정되어 상여 처분될 수 있습니다. 이 계산기는 유보금을 '법인 유보(주주가치)'로 따로 표시하고 총부담에는 포함하되, 즉시 가용현금과 구분합니다."}}, {"@type": "Question", "name": "노란우산 공제와 건강보험료는 어떻게 반영했나요?", "acceptedAnswer": {"@type": "Answer", "text": "개인사업자의 지역가입자 건강보험료·장기요양보험료는 사업소득의 필요경비로 넣고(소득세법 시행령 제55조 제1항 제11호의3), 국민연금 보험료는 연금보험료 공제로 뺍니다(소득세법 제51조의3). 건강보험료는 소득월액 × 7.19% + 장기요양(건강보험료의 13.14%)으로 계산하고 재산은 1억원 이하(재산 보험료 0원)를 가정합니다. 재산이 많으면 지역가입자 보험료가 더 나와 개인사업자에게 불리해집니다."}}, {"@type": "Question", "name": "2027년에는 무엇이 달라지나요?", "acceptedAnswer": {"@type": "Answer", "text": "국민연금 보험료율이 9.5%에서 10%(회사·본인 각 5%)로 오르고, 장기요양보험료율이 건강보험료의 13.14%에서 13.9%로 오릅니다. 배당가산율은 10%에서 11%로 올라 종합과세 대상 배당의 세부담이 소폭 늘어납니다. 법인세율은 2026년 인상된 10%·20%·22%·25%가 그대로 이어지고, 2027년 국민연금 기준소득월액 상·하한과 장기요양 상·하한은 아직 고시 전이어서 2026년 값을 잠정 적용했습니다."}}, {"@type": "Question", "name": "법인 운영비는 얼마로 잡아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "법인은 기장료가 개인사업자보다 연 100만~300만원 더 들고 법인세 신고·결산·등기 유지 비용이 붙습니다. 기본값은 연 200만원이고 슬라이더로 0~1,000만원까지 바꿀 수 있습니다. 이 금액이 커질수록 손익분기점은 올라(법인이 유리해지는 이익은 더 커짐) 갑니다."}}, {"@type": "Question", "name": "손익분기점이 실제 결정과 다른 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "이 계산기는 본인 1인·부양가족 없음·다른 소득 없음·재산 1억원 이하·노란우산 한도 납입·중소기업 세액감면 미반영을 가정한 참고용 추정입니다. 실제로는 업종별 경비율, 기장 방식, 부양가족·의료비 등 세액공제, 중소기업 특별세액감면·창업감면·최저한세, 직원 유무, 4대보험 보수월액 정산, 가업·골목길 등 정책에 따라 달라집니다. 전환 전 세무사와 시뮬레이션을 확인하세요."}}, {"@type": "Question", "name": "법인전환이 항상 유리한가요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 이익을 매년 전액 급여·배당으로 꺼내 써야 하는 1인 사업이라면 절세 효과가 크지 않거나 4대보험·운영비 때문에 개인사업자가 유리할 수 있습니다. 반대로 이익의 상당 부분을 회사에 남겨 재투자하거나, 이익이 1억원을 넘어 종합소득세 35~45% 구간에 들어가면 법인세 11%(2억원 이하)와 유보 효과가 커집니다. 법인전환 시 사업용 자산 양도에 따른 세금과 가지급금·소득처분 문제도 함께 검토해야 합니다."}}]}</script>
+<title>2026·2027 개인사업자 → 법인전환 손익분기점 시뮬레이터 — 종합소득세 45% vs 법인세 10%·배당 15.4%</title>
+<meta name="description" content="연 영업이익·대표 급여 비중·배당 비율을 슬라이더로 움직이면 개인사업자(종합소득세+지역 건강보험·국민연금)와 법인(법인세 10%+대표 급여 근로소득세·4대보험+배당소득세 15.4%·종합과세)의 총부담을 실시간 비교하고, 실시간 차트로 손익분기점 연 영업이익을 찾습니다. 2026년 법인세율 인상(10/20/22/25%)·2027년 국민연금 10%·장기요양 13.9%·배당가산 11% 반영.">
+
+<style>
+  :root {
+    --bg:#070b12; --bg2:#0b1220; --panel:#0f172a; --panel2:#131f36; --line:rgba(148,163,184,.16); --line2:rgba(148,163,184,.28);
+    --ink:#e8f0ff; --sub:#94a7c4; --dim:#64748b;
+    --cyan:#22d3ee; --cyan2:#0e7490; --amber:#fbbf24; --green:#34d399; --rose:#fb7185; --violet:#a78bfa;
+    --r:18px;
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body {
+    margin:0; color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:
+      radial-gradient(1100px 520px at 85% -10%, rgba(34,211,238,.16), transparent 60%),
+      radial-gradient(900px 480px at -10% 10%, rgba(167,139,250,.12), transparent 55%),
+      var(--bg);
+    padding:0 16px 48px; line-height:1.55; min-height:100vh;
+  }
+  .shell { max-width:1180px; margin:0 auto; }
+  a { color:var(--cyan); }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 0 14px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; min-width:0; }
+  .brand .mark { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; font-weight:800; font-size:18px;
+    background:linear-gradient(135deg, rgba(34,211,238,.25), rgba(167,139,250,.25)); border:1px solid var(--line2); color:var(--cyan); flex:0 0 auto; }
+  .brand b { display:block; font-size:14px; letter-spacing:.08em; }
+  .brand small { display:block; font-size:11.5px; color:var(--sub); }
+  .years { display:inline-flex; background:rgba(15,23,42,.85); border:1px solid var(--line); border-radius:999px; padding:4px; gap:2px; }
+  .years button { border:0; background:transparent; color:var(--sub); font:inherit; font-size:12.5px; font-weight:700; padding:9px 14px; min-height:38px; border-radius:999px; cursor:pointer; }
+  .years button[aria-pressed="true"] { background:linear-gradient(135deg, rgba(34,211,238,.22), rgba(34,211,238,.08)); color:var(--ink); box-shadow:inset 0 0 0 1px rgba(34,211,238,.45); }
+  .years button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline:2px solid var(--cyan); outline-offset:2px; }
+
+  .hero { display:grid; grid-template-columns:1.35fr 1fr; gap:16px; align-items:stretch; margin-bottom:16px; }
+  .hero-main { padding:20px 4px 8px; min-width:0; }
+  .eyebrow { font-size:11.5px; letter-spacing:.14em; color:var(--cyan); font-weight:700; margin:0 0 8px; text-transform:uppercase; }
+  h1 { font-size:clamp(26px, 4.2vw, 42px); line-height:1.14; letter-spacing:-.02em; margin:0 0 12px; font-weight:800; }
+  h1 span { background:linear-gradient(90deg, var(--cyan), var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lede { margin:0; color:var(--sub); font-size:14px; max-width:52ch; }
+  .kpi { background:linear-gradient(160deg, rgba(34,211,238,.14), rgba(15,23,42,.92) 55%); border:1px solid rgba(34,211,238,.32); border-radius:var(--r); padding:18px 18px 16px; box-shadow:0 20px 50px -28px rgba(34,211,238,.5); min-width:0; }
+  .kpi-label { font-size:12px; color:var(--sub); letter-spacing:.04em; }
+  .kpi-num { font-size:clamp(30px, 4vw, 40px); font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; margin:2px 0 2px; color:#fff; }
+  .kpi-sub { font-size:11.5px; color:var(--sub); margin-bottom:12px; }
+  .verdict { font-size:13px; font-weight:700; border-radius:12px; padding:10px 12px; background:rgba(52,211,153,.12); border:1px solid rgba(52,211,153,.35); color:#a7f3d0; line-height:1.5; }
+  .verdict.neg { background:rgba(251,113,133,.1); border-color:rgba(251,113,133,.35); color:#fecdd3; }
+
+  .grid { display:grid; grid-template-columns:340px minmax(0,1fr); gap:16px; align-items:start; margin-bottom:16px; }
+  .panel { background:linear-gradient(180deg, rgba(19,31,54,.92), rgba(15,23,42,.92)); border:1px solid var(--line); border-radius:var(--r); padding:18px; min-width:0; box-shadow:0 24px 60px -40px rgba(0,0,0,.9); }
+  .panel h2 { font-size:15px; margin:0 0 4px; letter-spacing:-.01em; }
+  .panel .psub { font-size:12px; color:var(--sub); margin:0 0 14px; }
+
+  .ctl { margin-bottom:18px; }
+  .ctl:last-child { margin-bottom:0; }
+  .ctl-top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:2px; }
+  .ctl-top label { font-size:13px; font-weight:700; }
+  .ctl-top label .hint { display:block; font-weight:400; font-size:11px; color:var(--dim); }
+  .ctl-top output { font-size:14px; font-weight:800; color:var(--cyan); font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right; }
+  input[type=range] { -webkit-appearance:none; appearance:none; width:100%; height:40px; margin:0; background:transparent; cursor:pointer; display:block; }
+  input[type=range]::-webkit-slider-runnable-track { height:6px; border-radius:999px; background:linear-gradient(90deg, var(--cyan) 0, var(--cyan) var(--p,50%), rgba(148,163,184,.2) var(--p,50%), rgba(148,163,184,.2) 100%); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:24px; height:24px; margin-top:-9px; border-radius:50%; background:#e8f0ff; border:3px solid var(--cyan); box-shadow:0 0 0 5px rgba(34,211,238,.16); }
+  input[type=range]::-moz-range-track { height:6px; border-radius:999px; background:rgba(148,163,184,.2); }
+  input[type=range]::-moz-range-progress { height:6px; border-radius:999px; background:var(--cyan); }
+  input[type=range]::-moz-range-thumb { width:20px; height:20px; border-radius:50%; background:#e8f0ff; border:3px solid var(--cyan); }
+  .scale { display:flex; justify-content:space-between; font-size:10.5px; color:var(--dim); margin-top:-6px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .chips button { font:inherit; font-size:11.5px; font-weight:700; color:var(--sub); background:rgba(148,163,184,.09); border:1px solid var(--line); border-radius:999px; padding:8px 11px; min-height:36px; cursor:pointer; }
+  .chips button[aria-pressed="true"] { color:var(--cyan); border-color:rgba(34,211,238,.55); background:rgba(34,211,238,.1); }
+  .switch { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0 2px; border-top:1px solid var(--line); }
+  .switch span { font-size:13px; font-weight:700; }
+  .switch small { display:block; font-weight:400; font-size:11px; color:var(--dim); }
+  .switch input { position:absolute; opacity:0; pointer-events:none; }
+  .switch .track { width:50px; height:30px; border-radius:999px; background:rgba(148,163,184,.22); border:1px solid var(--line2); position:relative; flex:0 0 auto; cursor:pointer; transition:background .15s; }
+  .switch .track::after { content:""; position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#cbd5e1; transition:transform .15s, background .15s; }
+  .switch input:checked + .track { background:rgba(34,211,238,.35); border-color:rgba(34,211,238,.6); }
+  .switch input:checked + .track::after { transform:translateX(20px); background:#e8f0ff; }
+  .switch input:focus-visible + .track { outline:2px solid var(--cyan); outline-offset:2px; }
+  .flash { font-size:11.5px; line-height:1.6; color:var(--amber); margin:12px 0 0; }
+  .flash:empty { display:none; }
+  .flash p { margin:0 0 4px; }
+
+  .dash-head { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+  .dash-head .meta { font-size:11.5px; color:var(--dim); }
+  .cards { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  .sc { background:rgba(7,11,18,.6); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; flex-direction:column; min-width:0; position:relative; }
+  .sc.win { border-color:rgba(52,211,153,.55); box-shadow:0 0 0 1px rgba(52,211,153,.2), 0 18px 40px -26px rgba(52,211,153,.55); background:linear-gradient(180deg, rgba(52,211,153,.08), rgba(7,11,18,.6) 45%); }
+  .sc header { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+  .sc .dot { width:10px; height:10px; border-radius:50%; flex:0 0 auto; }
+  .sc.sole .dot { background:var(--amber); }
+  .sc.retain .dot { background:#94a3b8; }
+  .sc.div .dot { background:var(--cyan); }
+  .sc h3 { font-size:13.5px; margin:0; letter-spacing:-.01em; }
+  .sc header small { display:block; font-size:10.5px; color:var(--dim); font-weight:400; }
+  .sc .badge { margin-left:auto; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; border:1px solid var(--line2); color:var(--dim); white-space:nowrap; }
+  .sc.win .badge { color:#6ee7b7; border-color:rgba(52,211,153,.55); background:rgba(52,211,153,.12); }
+  .sc .big span { display:block; font-size:10.5px; color:var(--dim); }
+  .sc .big strong { display:block; font-size:clamp(19px, 2vw, 23px); font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; margin-top:1px; }
+  .sc.win .big strong { color:#6ee7b7; }
+  .meter { height:5px; border-radius:999px; background:rgba(148,163,184,.16); overflow:hidden; margin:8px 0 4px; }
+  .meter i { display:block; height:100%; border-radius:999px; }
+  .sc.sole .meter i { background:var(--amber); }
+  .sc.retain .meter i { background:#94a3b8; }
+  .sc.div .meter i { background:var(--cyan); }
+  .rate { font-size:11px; color:var(--sub); margin-bottom:10px; }
+  .kv { display:grid; gap:6px; margin:0 0 10px; }
+  .kv div { display:flex; justify-content:space-between; gap:8px; font-size:11.5px; }
+  .kv dt { color:var(--sub); }
+  .kv dd { margin:0; font-weight:700; font-variant-numeric:tabular-nums; text-align:right; }
+  .kv .hl dd { color:var(--ink); }
+  .bd { list-style:none; margin:0; padding:10px 0 0; border-top:1px solid var(--line); display:grid; gap:5px; }
+  .bd li { display:flex; justify-content:space-between; gap:8px; font-size:11px; color:var(--sub); }
+  .bd li b { color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
+  .delta { margin-top:10px; padding-top:10px; border-top:1px solid var(--line); font-size:11.5px; font-weight:700; line-height:1.45; }
+  .delta.good { color:#6ee7b7; }
+  .delta.bad { color:#fda4af; }
+  .delta.base { color:var(--dim); }
+
+  .chart-panel { margin-bottom:16px; }
+  .chart-wrap { overflow-x:auto; }
+  svg.chart { display:block; width:100%; min-width:560px; height:auto; }
+  svg.chart text { font-family:inherit; font-variant-numeric:tabular-nums; }
+  svg.chart .grid { stroke:rgba(148,163,184,.14); stroke-width:1; }
+  svg.chart .vgrid { stroke-dasharray:2 4; }
+  svg.chart .ylab, svg.chart .xlab { fill:var(--dim); font-size:11px; }
+  svg.chart .ln { fill:none; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+  svg.chart .ln.amber { stroke:var(--amber); }
+  svg.chart .ln.cyan { stroke:var(--cyan); }
+  svg.chart .ln.dashed { stroke:#94a3b8; stroke-width:1.8; stroke-dasharray:5 4; }
+  svg.chart .curline { stroke:rgba(232,240,255,.55); stroke-width:1; stroke-dasharray:3 3; }
+  svg.chart .beline { stroke:var(--green); stroke-width:1.4; stroke-dasharray:5 4; }
+  svg.chart .pt { stroke:#070b12; stroke-width:2; }
+  svg.chart .tag-bg { fill:rgba(7,11,18,.88); stroke:rgba(148,163,184,.35); rx:6; }
+  svg.chart .tag-tx { fill:var(--ink); font-size:11px; font-weight:700; }
+  svg.chart .tag-tx.green { fill:#6ee7b7; }
+  .legend { display:flex; flex-wrap:wrap; gap:14px; margin-top:10px; font-size:11.5px; color:var(--sub); }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+  .legend i { width:16px; height:0; border-top:3px solid var(--amber); border-radius:2px; display:inline-block; }
+  .legend i.c { border-top-color:var(--cyan); }
+  .legend i.d { border-top:2px dashed #94a3b8; }
+  .legend i.g { border-top:2px dashed var(--green); }
+  .chart-note { font-size:11px; color:var(--dim); margin:8px 0 0; }
+
+  .table-panel { margin-bottom:16px; }
+  .tbl-scroll { overflow-x:auto; }
+  table.cmp { width:100%; min-width:520px; border-collapse:collapse; font-size:12.5px; }
+  table.cmp th, table.cmp td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
+  table.cmp th:first-child, table.cmp td:first-child { text-align:left; }
+  table.cmp thead th { font-size:11.5px; color:var(--sub); font-weight:700; border-bottom:1px solid var(--line2); }
+  table.cmp thead th.sole { color:var(--amber); }
+  table.cmp thead th.div { color:var(--cyan); }
+  table.cmp tr.total td { font-weight:800; font-size:13.5px; color:var(--ink); border-top:1px solid var(--line2); }
+  table.cmp tr.sub td { color:var(--sub); }
+  table.cmp td.num { white-space:nowrap; }
+
+  .notes { margin-bottom:16px; }
+  .notes .note { font-size:12px; color:var(--sub); line-height:1.7; }
+  .notes ul { padding-left:17px; margin:0 0 10px; }
+  .notes li { margin-bottom:5px; }
+  .notes b { color:var(--ink); }
+  .faq-card, .related, .picks { background:linear-gradient(180deg, rgba(19,31,54,.92), rgba(15,23,42,.92)); border:1px solid var(--line); border-radius:var(--r); padding:18px; margin-bottom:16px; }
+  .faq-card h2, .related h2, .picks h2 { font-size:15px; margin:0 0 10px; }
+  details.faq { border-top:1px solid var(--line); padding:12px 0; }
+  details.faq:first-of-type { border-top:none; padding-top:0; }
+  details.faq:last-of-type { padding-bottom:0; }
+  details.faq summary { font-size:13.5px; font-weight:700; cursor:pointer; line-height:1.5; }
+  details.faq p { margin:8px 0 0; font-size:12.5px; color:var(--sub); line-height:1.7; }
+  .more { display:grid; gap:8px; }
+  .more a { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:12px; padding:12px 13px; font-size:13px; font-weight:700; background:rgba(7,11,18,.35); }
+  .more a:hover, .more a:focus { border-color:rgba(34,211,238,.55); }
+  .more a span { display:block; font-size:11.5px; color:var(--sub); font-weight:400; margin-top:3px; }
+  .picks .lead { font-size:12px; color:var(--sub); margin:0 0 12px; line-height:1.6; }
+  .picks .list { display:grid; gap:8px; }
+  .picks a.pick { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:12px; padding:12px 13px; background:rgba(7,11,18,.35); }
+  .picks a.pick:hover, .picks a.pick:focus { border-color:rgba(34,211,238,.55); }
+  .picks a.pick strong { display:block; font-size:13px; margin-bottom:3px; }
+  .picks a.pick span { display:block; font-size:11.5px; color:var(--sub); }
+  .picks .coupang { font-size:11px; color:var(--dim); margin:10px 0 0; line-height:1.6; }
+  footer.sitefoot { border-top:1px solid var(--line); padding:16px 2px 8px; font-size:12px; color:var(--sub); }
+  footer.sitefoot .fl { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:10px; }
+  footer.sitefoot .fl a { color:var(--sub); text-decoration:none; }
+  footer.sitefoot .fl a:hover { color:var(--cyan); }
+  footer.sitefoot .note { font-size:11px; color:var(--dim); margin:0 0 6px; line-height:1.65; }
+  footer.sitefoot .cr { color:var(--dim); font-size:11px; }
+
+  @media (max-width:1040px) {
+    .grid { grid-template-columns:1fr; }
+    .hero { grid-template-columns:1fr; }
+  }
+  @media (max-width:760px) {
+    body { padding:0 12px 40px; }
+    .cards { grid-template-columns:1fr; }
+    .panel { padding:15px; }
+    .kpi { padding:16px; }
+    svg.chart { min-width:520px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2395161342888959" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">∑</span>
+      <div>
+        <b>CORP·CONVERT</b>
+        <small>2026·2027 법인전환 손익분기점 시뮬레이터</small>
+      </div>
+    </div>
+    <div class="years" role="group" aria-label="귀속 연도 선택">
+      <button type="button" id="year2026" aria-pressed="true">2026년 귀속</button>
+      <button type="button" id="year2027" aria-pressed="false">2027년 귀속</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-main">
+      <p class="eyebrow">개인사업자 vs 법인 · 실시간 대시보드</p>
+      <h1>법인으로 바꾸면<br><span>얼마부터 유리해질까?</span></h1>
+      <p class="lede">연 영업이익과 대표 급여·배당 비율을 슬라이더로 움직이면 종합소득세 6~45%, 법인세 10~22%, 4대보험, 배당소득세 15.4%를 한눈에 비교하고, 차트로 손익분기점을 실시간 추적합니다.</p>
+    </div>
+    <div class="kpi" aria-live="polite">
+      <div class="kpi-label">손익분기 연 영업이익</div>
+      <div class="kpi-num" id="beValue">—</div>
+      <div class="kpi-sub" id="beSub">—</div>
+      <div class="verdict" id="verdict">—</div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="panel controls" aria-label="입력">
+      <h2>시나리오 조정</h2>
+      <p class="psub">값을 움직이면 오른쪽 비교 카드와 차트가 바로 바뀝니다.</p>
+
+      <div class="ctl">
+        <div class="ctl-top">
+          <label for="profit">연 영업이익 <span class="hint">대표 인건비 차감 전 · 개인사업자 사업소득 기준</span></label>
+          <output id="profitOut" for="profit">1억 5,000만원</output>
+        </div>
+        <input type="range" id="profit" min="20000000" max="500000000" step="1000000" value="150000000" aria-describedby="profitScale">
+        <div class="scale" id="profitScale"><span>2,000만</span><span>2.5억</span><span>5억</span></div>
+        <div class="chips" id="profitChips" role="group" aria-label="영업이익 빠른 선택">
+          <button type="button" data-p="50000000">5,000만</button>
+          <button type="button" data-p="100000000">1억</button>
+          <button type="button" data-p="150000000" aria-pressed="true">1.5억</button>
+          <button type="button" data-p="200000000">2억</button>
+          <button type="button" data-p="300000000">3억</button>
+          <button type="button" data-p="500000000">5억</button>
+        </div>
+      </div>
+
+      <div class="ctl">
+        <div class="ctl-top">
+          <label for="salaryRatio">대표 급여 비중 <span class="hint">법인 영업이익 중 대표 급여(손금)로 받는 비율</span></label>
+          <output id="salaryOut" for="salaryRatio">40% · 6,000만원</output>
+        </div>
+        <input type="range" id="salaryRatio" min="0" max="100" step="5" value="40">
+        <div class="scale"><span>0% (급여 0)</span><span>50%</span><span>100%</span></div>
+      </div>
+
+      <div class="ctl">
+        <div class="ctl-top">
+          <label for="dividendRatio">배당 인출 비율 <span class="hint">세후 법인 이익 중 대표에게 배당하는 비율</span></label>
+          <output id="dividendOut" for="dividendRatio">50%</output>
+        </div>
+        <input type="range" id="dividendRatio" min="0" max="100" step="5" value="50">
+        <div class="scale"><span>0% (전액 유보)</span><span>50%</span><span>100% (전액 배당)</span></div>
+      </div>
+
+      <div class="ctl">
+        <div class="ctl-top">
+          <label for="extraCost">법인 추가 운영비 <span class="hint">기장료 차액·결산·등기 유지비 (연)</span></label>
+          <output id="extraCostOut" for="extraCost">200만원</output>
+        </div>
+        <input type="range" id="extraCost" min="0" max="10000000" step="500000" value="2000000">
+        <div class="scale"><span>0원</span><span>500만</span><span>1,000만</span></div>
+      </div>
+
+      <div class="switch">
+        <span>노란우산 공제 가입 <small>개인사업자 소득공제 — 구간 한도까지 납입 가정</small></span>
+        <input type="checkbox" id="yellowUmbrella" checked>
+        <label class="track" for="yellowUmbrella" aria-label="노란우산 공제 적용"></label>
+      </div>
+
+      <div class="flash" id="flash" aria-live="polite"></div>
+    </section>
+
+    <section class="panel dash" aria-label="시나리오 비교">
+      <div class="dash-head">
+        <div>
+          <h2>3가지 시나리오 실시간 비교</h2>
+          <p class="psub" style="margin:0">같은 연 영업이익에 대한 연간 총부담(세금+4대보험+법인 운영비)과 손에 남는 돈.</p>
+        </div>
+        <span class="meta" id="dashMeta">—</span>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+  </div>
+
+  <section class="panel chart-panel" aria-label="손익분기 차트">
+    <h2>연 영업이익별 총부담 — 개인사업자 vs 법인</h2>
+    <p class="psub">급여 비중·배당 비율·운영비를 현재 설정대로 고정하고 영업이익만 1,000만~5억원으로 바꿔 그렸습니다. 두 선이 만나는 곳이 손익분기점입니다.</p>
+    <div class="chart-wrap">
+      <svg class="chart" id="chart" viewBox="0 0 720 300" role="img" aria-label="연 영업이익별 개인사업자와 법인의 연간 총부담 비교 차트"></svg>
+    </div>
+    <div class="legend">
+      <span><i></i>개인사업자 · 종합소득세</span>
+      <span><i class="c"></i>법인 · 급여 + 배당</span>
+      <span><i class="d"></i>법인 · 급여만 (배당 0%)</span>
+      <span><i class="g"></i>손익분기점</span>
+    </div>
+    <p class="chart-note">y축: 연간 세금+4대보험+법인 운영비(총부담). 법인 유보금은 아직 대표 개인에게 과세되지 않은 금액이라 총부담이 작게 보일 수 있습니다 — 아래 표의 '대표 즉시 가용현금'과 함께 보세요.</p>
+  </section>
+
+  <section class="panel table-panel" aria-label="항목별 상세 비교">
+    <h2>항목별 상세 비교</h2>
+    <p class="psub">연 영업이익 <b id="tblProfit">—</b> · 대표 급여 <b id="tblSalary">—</b> 기준.</p>
+    <div class="tbl-scroll">
+      <table class="cmp" id="cmpTable">
+        <thead>
+          <tr><th>항목 (연간)</th><th class="sole" id="thSole">개인사업자</th><th id="thRetain">법인 · 급여만</th><th class="div" id="thDiv">법인 · 급여+배당</th></tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel notes" aria-label="계산 기준">
+    <h2>계산 기준 (2026. 12. 21. 확인)</h2>
+    <div class="note">
+      <ul>
+        <li><b>2026년 법인세율</b>: 2026년 1월 1일 이후 개시 사업연도부터 2억원 이하 10% · 2억 초과 200억원 이하 20%(누진공제 2,000만원) · 200억 초과 3,000억원 이하 22% · 3,000억원 초과 25% (법인세법 제55조, 2025. 12. 23. 개정 법률 제21217호). 법인지방소득세는 법인세의 10%(지방세법 제103조의20).</li>
+        <li><b>개인 종합소득세율</b>: 1,400만원 이하 6% · 5,000만원 이하 15%(누진공제 126만원) · 8,800만원 이하 24%(576만원) · 1.5억원 이하 35%(1,544만원) · 3억원 이하 38%(1,994만원) · 5억원 이하 40%(2,594만원) · 10억원 이하 42%(3,594만원) · 초과 45%(6,594만원), 지방소득세 10% (소득세법 제55조).</li>
+        <li><b>개인사업자 4대보험</b>: 지역가입자 건강보험료 소득분 = 소득월액 × 7.19%(월 하한 20,160원·상한 4,591,740원) + 장기요양(건강보험료의 13.14%, 2027년 13.90%). 지역 건강보험료·장기요양보험료는 사업소득 필요경비(소득세법 시행령 제55조 제1항 제11호의3), 국민연금(= 기준소득월액 41만~659만원 × 9.5%, 2027년 10%)은 연금보험료 공제. 재산 1억원 이하(재산 보험료 0원) 가정.</li>
+        <li><b>법인 대표 4대보험</b>: 국민연금 9.5%(회사·대표 각 4.75%, 2027년 10%·각 5.0%), 건강보험 7.19%(각 3.595%), 장기요양(건강보험료의 13.14%, 2027년 13.90%) 각 50%. 대표이사는 고용보험·산재보험 원칙 제외(고용보험법 제10조, 산업재해보상보험법 제122조). 배당이 연 2,000만원을 넘으면 초과분 소득월액 건강보험료(7.19% + 장기요양)를 추가 반영(국민건강보험법 시행규칙 제44조).</li>
+        <li><b>배당소득세</b>: 연 2,000만원 이하 14% + 지방소득세 1.4%(15.4%). 2,000만원 초과 시 종합과세(배당가산 2026년 10%·2027년 11%, 비교과세·배당세액공제 반영, 소득세법 제56조·제17조·제62조).</li>
+        <li><b>가정</b>: 본인 1인 · 부양가족 없음 · 다른 종합소득 없음 · 노란우산 한도 납입(4,000만원 이하 600만·6,000만원 이하 500만·1억원 이하 400만·초과 200만원, 연 1,800만원·종합한도 2,500만원) · 법인 추가 운영비 기본 200만원 · 중소기업 특별세액감면·창업감면·최저한세·세무조정 미반영. 2027년 국민연금 기준소득월액 상·하한과 장기요양 상·하한은 미고시로 2026년 값 잠정 적용.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="faq-card">
+    <h2>자주 묻는 질문</h2>
+    <details class="faq"><summary>법인전환 손익분기점은 어떻게 계산하나요?</summary><p>같은 연 영업이익에서 개인사업자의 종합소득세+지방소득세+지역 건강보험·국민연금과 법인의 법인세+법인지방소득세+대표 급여 근로소득세·4대보험(회사·대표 합계)+배당소득세+법인 추가 운영비를 비교해 법인 총부담이 더 작아지는 첫 영업이익을 찾습니다. 기본값(급여 40%·배당 50%·운영비 200만원·노란우산 공제)에서는 약 3,100만원 안팎에서 법인이 유리해집니다.</p></details>
+    <details class="faq"><summary>2026년 법인세율은 얼마인가요?</summary><p>2026년 1월 1일 이후 개시 사업연도부터 2억원 이하 10%, 2억~200억원 20%(누진공제 2,000만원), 200억~3,000억원 22%, 3,000억원 초과 25%로 구간마다 1%p 올랐습니다(법인세법 제55조, 2025. 12. 23. 개정). 법인지방소득세 10%를 더하면 과세표준 2억원 이하 실효세율은 11%입니다.</p></details>
+    <details class="faq"><summary>개인사업자 종합소득세는 얼마인가요?</summary><p>1,400만원 이하 6%, 5,000만원 이하 15%(누진공제 126만원), 8,800만원 이하 24%(576만원), 1.5억원 이하 35%(1,544만원), 3억원 이하 38%(1,994만원), 5억원 이하 40%(2,594만원), 10억원 이하 42%(3,594만원), 초과 45%(6,594만원)에 지방소득세 10%가 더해집니다. 이 계산기는 개인사업자의 지역 건강보험료·장기요양보험료를 필요경비로 빼고(소득세법 시행령 제55조 제1항 제11호의3), 국민연금 보험료와 기본공제 150만원·노란우산 공제를 소득공제로 반영합니다.</p></details>
+    <details class="faq"><summary>법인 대표이사는 4대보험이 모두 적용되나요?</summary><p>아닙니다. 대표이사는 국민연금(9.5%, 회사·본인 각 4.75%)과 건강보험(7.19%, 각 3.595%)·장기요양 의무가입 대상이지만 고용보험과 산재보험은 원칙적으로 제외됩니다(고용보험법 제10조, 산업재해보상보험법 제122조). 그래서 이 계산기는 대표 급여에 국민연금·건강보험·장기요양만, 회사 부담과 본인 부담을 절반씩 계산합니다.</p></details>
+    <details class="faq"><summary>법인에서 급여로 받는 돈에도 세금이 붙나요?</summary><p>네. 대표 급여는 법인에는 비용(손금)으로 인정되지만 대표 본인에게는 근로소득으로 과세됩니다. 근로소득공제·기본공제 150만원·연금보험료 공제·근로소득세액공제·표준세액공제 13만원을 뺀 과세표준에 종합소득세와 같은 6~45% 누진세율이 적용되고 지방소득세 10%가 붙습니다.</p></details>
+    <details class="faq"><summary>배당금에는 세금이 얼마나 붙나요?</summary><p>배당금이 연 2,000만원 이하이면 14% 소득세(지방소득세 포함 15.4%) 원천징수로 끝납니다. 2,000만원을 넘으면 초과분이 대표의 근로소득과 합산되는 금융소득 종합과세 대상이 되어 배당가산(2026년 10%, 2027년 11%)·배당세액공제·비교과세를 거쳐 최고 49.5%까지 오를 수 있습니다. 또 보수 외 소득이 연 2,000만원을 넘으면 직장가입자 소득월액 건강보험료(초과분 × 7.19% + 장기요양)도 따로 부과됩니다.</p></details>
+    <details class="faq"><summary>법인에 남긴 유보금은 세금이 없나요?</summary><p>법인 통장에 남은 돈은 당장은 법인세 11~22%만 내고 배당·근로소득세가 과세되지 않지만 대표 개인의 돈은 아닙니다. 나중에 배당·급여·퇴직금·청산으로 꺼낼 때 다시 과세되고, 영업 외 목적으로 인출하면 가지급금(2026년 법정이율 연 4.6%)으로 인정되어 상여 처분될 수 있습니다. 이 계산기는 유보금을 '법인 유보(주주가치)'로 따로 표시하고 총부담에는 포함하되, 즉시 가용현금과 구분합니다.</p></details>
+    <details class="faq"><summary>노란우산 공제와 건강보험료는 어떻게 반영했나요?</summary><p>개인사업자의 지역가입자 건강보험료·장기요양보험료는 사업소득의 필요경비로 넣고(소득세법 시행령 제55조 제1항 제11호의3), 국민연금 보험료는 연금보험료 공제로 뺍니다(소득세법 제51조의3). 건강보험료는 소득월액 × 7.19% + 장기요양(건강보험료의 13.14%)으로 계산하고 재산은 1억원 이하(재산 보험료 0원)를 가정합니다. 재산이 많으면 지역가입자 보험료가 더 나와 개인사업자에게 불리해집니다.</p></details>
+    <details class="faq"><summary>2027년에는 무엇이 달라지나요?</summary><p>국민연금 보험료율이 9.5%에서 10%(회사·본인 각 5%)로 오르고, 장기요양보험료율이 건강보험료의 13.14%에서 13.9%로 오릅니다. 배당가산율은 10%에서 11%로 올라 종합과세 대상 배당의 세부담이 소폭 늘어납니다. 법인세율은 2026년 인상된 10%·20%·22%·25%가 그대로 이어지고, 2027년 국민연금 기준소득월액 상·하한과 장기요양 상·하한은 아직 고시 전이어서 2026년 값을 잠정 적용했습니다.</p></details>
+    <details class="faq"><summary>법인 운영비는 얼마로 잡아야 하나요?</summary><p>법인은 기장료가 개인사업자보다 연 100만~300만원 더 들고 법인세 신고·결산·등기 유지 비용이 붙습니다. 기본값은 연 200만원이고 슬라이더로 0~1,000만원까지 바꿀 수 있습니다. 이 금액이 커질수록 손익분기점은 올라(법인이 유리해지는 이익은 더 커짐) 갑니다.</p></details>
+    <details class="faq"><summary>손익분기점이 실제 결정과 다른 이유는 무엇인가요?</summary><p>이 계산기는 본인 1인·부양가족 없음·다른 소득 없음·재산 1억원 이하·노란우산 한도 납입·중소기업 세액감면 미반영을 가정한 참고용 추정입니다. 실제로는 업종별 경비율, 기장 방식, 부양가족·의료비 등 세액공제, 중소기업 특별세액감면·창업감면·최저한세, 직원 유무, 4대보험 보수월액 정산, 가업·골목길 등 정책에 따라 달라집니다. 전환 전 세무사와 시뮬레이션을 확인하세요.</p></details>
+    <details class="faq"><summary>법인전환이 항상 유리한가요?</summary><p>아닙니다. 이익을 매년 전액 급여·배당으로 꺼내 써야 하는 1인 사업이라면 절세 효과가 크지 않거나 4대보험·운영비 때문에 개인사업자가 유리할 수 있습니다. 반대로 이익의 상당 부분을 회사에 남겨 재투자하거나, 이익이 1억원을 넘어 종합소득세 35~45% 구간에 들어가면 법인세 11%(2억원 이하)와 유보 효과가 커집니다. 법인전환 시 사업용 자산 양도에 따른 세금과 가지급금·소득처분 문제도 함께 검토해야 합니다.</p></details>
+  </div>
+
+  <div class="related">
+    <h2>함께 보면 좋은 계산기</h2>
+    <div class="more">
+      <a href="/tools/freelancer-tax-calc/">프리랜서 3.3% 실수령액 · 종합소득세 환급 계산기<span>원천징수 후 실수령액과 5월 종합소득세 정산액을 계산합니다.</span></a>
+      <a href="/tools/salary-calc/">연봉 실수령액 계산기<span>대표 급여(연봉)에서 4대보험·근로소득세를 뺀 실수령액을 확인합니다.</span></a>
+      <a href="/tools/health-insurance-calc/">지역가입자·프리랜서 건강보험료 계산기<span>소득월액과 재산으로 개인사업자 지역 건강보험료를 정밀하게 계산합니다.</span></a>
+      <a href="/tools/yellow-umbrella-calc/">노란우산 소득공제 계산기<span>소득구간별 한도와 예상 절세액을 계산합니다.</span></a>
+      <a href="/tools/simplified-vat-calc/">부가가치세 간이과세 계산기<span>법인전환 전후 부가가치세 과세 유형과 납부세액을 계산합니다.</span></a>
+      <a href="/tools/pension-tax-credit-calc/">연금저축·IRP 세액공제 계산기<span>법인 대표 급여에서 받을 수 있는 연금계좌 세액공제를 계산합니다.</span></a>
+    </div>
+  </div>
+
+  <section class="picks" aria-labelledby="picks-h">
+    <h2 id="picks-h">함께 쓰면 좋은 도구·템플릿</h2>
+    <p class="lead">법인전환·종합소득세 신고를 준비하면서 현금흐름과 경비를 정리할 수 있게 직접 만든 엑셀·PDF 템플릿입니다. 검로드에서 내려받습니다(영문판).</p>
+    <div class="list">
+      <a class="pick" href="https://jwhisper83.gumroad.com/l/2027-budget-planner-savings-challenge" target="_blank" rel="sponsored noopener">
+        <strong>2027 가계부 · 저축 챌린지 (PDF·엑셀)</strong>
+        <span>연간 예산을 한 번 정하고 12번 점검하는 가계부와 저축 챌린지 표 · Lite $7부터</span>
+      </a>
+      <a class="pick" href="https://jwhisper83.gumroad.com/l/2027-freelancer-tax-kit" target="_blank" rel="sponsored noopener">
+        <strong>2027 프리랜서 세무 키트 (엑셀 + 14쪽 체크리스트)</strong>
+        <span>부가세·경비 추적 시트와 월별 마감 체크리스트 · Lite $9부터</span>
+      </a>
+    </div>
+    <p class="coupang">생활용품 추천 목록은 <a href="/links.html">꿀템 링크 모음</a>에서 봅니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+
+  <footer class="sitefoot">
+    <div class="fl">
+      <a href="/">전체 계산기</a>
+      <a href="/about.html">서비스 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/contact.html">문의하기</a>
+    </div>
+    <p class="note">모든 계산 결과는 참고용 추정치이며 법적 효력이 없는 세무 자문이 아닙니다. 소득세법(시행 2026. 7. 1., 법률 제21221호) 제55조·제56조·제59조의4, 소득세법 시행령 제55조 제1항 제11호의3, 법인세법(시행 2026. 1. 1., 법률 제21217호) 제55조, 지방세법 제103조의20, 2026년 4대보험 요율(국민연금 9.5%·건강보험 7.19%·장기요양 13.14%)을 기준으로 2026. 12. 21. 작성했습니다. 실제 세액은 개인의 소득·공제·감면·세무조정에 따라 달라질 수 있습니다.</p>
+    <div class="cr">© 2026 생활·재테크 미니 툴 모음</div>
+  </footer>
+</div>
+<script>
+// 2026·2027 개인사업자 → 법인전환 손익분기점 시뮬레이터 — 핵심 계산 로직 (2026. 12. 21. 기준)
+// 근거:
+//   소득세법(시행 2026. 7. 1., 법률 제21221호) 제55조(종합소득세율 6~45%), 제59조의4 제9항(표준세액공제 — 종합소득 7만원·근로소득 13만원),
+//   제51조의3(연금보험료 공제), 제56조·제17조(배당가산 — 2026년 10%, 2027년 11%, 배당세액공제), 제62조(금융소득 종합과세 2,000만원 기준).
+//   소득세법 시행령(시행 2026. 12. 3., 대통령령 제36878호) 제55조 제1항 제11호의3(개인사업자 지역가입자 건강보험료·장기요양보험료는 필요경비),
+//   제51조의3(연금보험료 공제), 별표 2(근로소득공제).
+//   법인세법(시행 2026. 1. 1., 법률 제21217호) 제55조 — 2026년 1월 1일 이후 개시 사업연도부터 2억원 이하 10%·2억 초과 200억 이하 20%(누진공제 2,000만원)·200억 초과 3,000억 이하 22%·3,000억 초과 25%.
+//   지방세법 제92조(개인지방소득세 10%)·제103조의20(법인지방소득세 — 법인세의 10%).
+//   조세특례제한법 제86조의3(노란우산 소득공제 600·500·400·200만원, 연 납입 1,800만원, 종합한도 2,500만원).
+//   2026년 4대보험: 국민연금 9.5%(근로자·사업주 각 4.75%, 기준소득월액 41만~659만원), 건강보험 7.19%(각 3.595%), 장기요양 건강보험료의 13.14%,
+//   고용보험 실업급여 1.8%(근로자 0.9%·사업주 0.9%), 고용안정·직업능력개발 0.25%(150인 미만 사업주), 산재보험 업종별(평균 1.47%, 사업주 전액).
+//   2027년: 국민연금 10%(각 5.0%), 건강보험 7.19%, 장기요양 13.90%(건정심 2026. 9. 8.·장기요양위원회 2026. 10. 30., 상·하한 미고시 → 2026년 값 잠정), 배당가산 11%.
+//   법인 대표이사: 국민연금·건강보험 의무가입(회사·대표 50%씩), 고용보험·산재보험 원칙 제외(고용보험법 제10조, 산업재해보상보험법 제122조).
+//   직장가입자 보수 외 소득(배당)이 연 2,000만원을 넘으면 초과분 소득월액 건강보험료(7.19%×12 + 장기요양) 추가(국민건강보험법 시행규칙 제44조).
+const CV = {
+  YEARS: {
+    2026: {
+      key: 2026, label: "2026년 귀속",
+      pensionRate: 0.095, pensionMin: 410000, pensionMax: 6590000,
+      healthRate: 0.0719, ltcRatio: 0.1314, localMin: 20160, localMax: 4591740,
+      grossUpRate: 0.10
+    },
+    2027: {
+      key: 2027, label: "2027년 귀속",
+      pensionRate: 0.10, pensionMin: 410000, pensionMax: 6590000,
+      healthRate: 0.0719, ltcRatio: 0.1390, localMin: 20160, localMax: 4591740,
+      grossUpRate: 0.11
+    }
+  },
+  INCOME_BRACKETS: [
+    [14000000, 0.06, 0], [50000000, 0.15, 1260000], [88000000, 0.24, 5760000],
+    [150000000, 0.35, 15440000], [300000000, 0.38, 19940000],
+    [500000000, 0.40, 25940000], [1000000000, 0.42, 35940000], [Infinity, 0.45, 65940000]
+  ],
+  // 2026년 1월 1일 이후 개시 사업연도(법인세법 제55조, 2025. 12. 23. 개정)
+  CORP_BRACKETS: [
+    [200000000, 0.10, 0], [20000000000, 0.20, 20000000], [Infinity, 0.22, 420000000]
+  ],
+  BASIC_DEDUCTION: 1500000,      // 본인 기본공제 150만원
+  STD_CREDIT_SOLE: 70000,        // 종합소득 표준세액공제 7만원
+  STD_CREDIT_WORK: 130000,       // 근로소득 표준세액공제 13만원
+  LOCAL_RATE: 0.10,              // 지방소득세 10%
+  FIN_THRESHOLD: 20000000,       // 금융소득 종합과세 기준 2,000만원
+  DIV_BASE_RATE: 0.14,           // 배당 원천징수 소득세율 14% (+지방 1.4% = 15.4%)
+  YU_LIMITS: [[40000000, 6000000], [60000000, 5000000], [100000000, 4000000], [Infinity, 2000000]], // 노란우산 한도
+  YU_ANNUAL_CAP: 18000000,       // 연 납입한도 1,800만원
+  TOTAL_DEDUCTION_CAP: 25000000, // 소득공제 종합한도 2,500만원
+  INCOME_MIN_MONTHLY: 280000     // 지역가입자 소득월액 28만원 이하 → 하한 보험료
+};
+
+function cvFloor10(n) { return Math.floor((n + 1e-7) / 10) * 10; }
+function cvClamp(v, a, b) { return Math.min(Math.max(v, a), b); }
+function cvNum(v) { const x = Number(v); return isFinite(x) && x > 0 ? x : 0; }
+
+function cvTaxOnBase(base, brackets) {
+  const b = Math.max(0, Math.floor(Number(base) || 0));
+  if (b <= 0) return 0;
+  for (const br of brackets) {
+    if (b <= br[0]) return Math.max(0, Math.floor(b * br[1] - br[2]));
+  }
+  return 0;
+}
+function cvMarginalRate(base, brackets) {
+  const b = Math.max(0, Number(base) || 0);
+  for (const br of brackets) if (b <= br[0]) return br[1];
+  return brackets[brackets.length - 1][1];
+}
+
+// 근로소득공제 (소득세법 시행령 별표 2)
+function cvWorkingDeduction(g) {
+  if (!(g > 0)) return 0;
+  let d;
+  if (g <= 5000000) d = g * 0.7;
+  else if (g <= 15000000) d = 3500000 + (g - 5000000) * 0.4;
+  else if (g <= 45000000) d = 7500000 + (g - 15000000) * 0.15;
+  else if (g <= 100000000) d = 12000000 + (g - 45000000) * 0.05;
+  else d = 14750000 + (g - 100000000) * 0.02;
+  return Math.min(d, 20000000, g);
+}
+
+// 근로소득세액공제 (소득세법 제59조) — 연봉 실수령액 계산기(salary-calc)와 동일한 산식
+function cvEarnedCredit(tax, total) {
+  if (tax <= 0) return 0;
+  let raw = tax <= 1300000 ? tax * 0.55 : 715000 + (tax - 1300000) * 0.3;
+  let cap;
+  if (total <= 33000000) cap = 740000;
+  else if (total <= 70000000) cap = Math.max(660000, 740000 - (total - 33000000) * 0.008);
+  else if (total <= 120000000) cap = Math.max(500000, 660000 - (total - 70000000) * 0.5);
+  else cap = Math.max(200000, 500000 - (total - 120000000) * 0.5);
+  return Math.min(raw, cap, tax);
+}
+
+// 배당소득세 — 2,000만원 이하 15.4% 분리과세, 초과 시 종합과세(배당가산 10%·11%, 비교과세, 배당세액공제)
+// (금융소득 종합과세 계산기(financial-income-tax-calc)의 ordinaryIncomeTax와 같은 구조)
+function cvDividendTax(dividend, otherIncome, deduction, gupRate) {
+  const d = Math.max(0, Math.floor(dividend));
+  if (d <= 0) return { income: 0, local: 0, total: 0, comprehensive: false, grossUp: 0, effective: 0 };
+  if (d <= CV.FIN_THRESHOLD) {
+    const income = Math.floor(d * CV.DIV_BASE_RATE);
+    const local = Math.round(income * CV.LOCAL_RATE);
+    return { income, local, total: income + local, comprehensive: false, grossUp: 0, effective: d > 0 ? (income + local) / d : 0 };
+  }
+  const wBase = Math.max(0, Math.floor(otherIncome - deduction));
+  const wTax = cvTaxOnBase(wBase, CV.INCOME_BRACKETS);
+  const excess = d - CV.FIN_THRESHOLD;
+  const grossUp = Math.floor(Math.min(d, excess) * gupRate);
+  const base1 = Math.max(0, excess + grossUp + wBase);
+  const m1 = cvTaxOnBase(base1, CV.INCOME_BRACKETS) + Math.floor(CV.FIN_THRESHOLD * CV.DIV_BASE_RATE);
+  const m2 = wTax + Math.floor(d * CV.DIV_BASE_RATE);
+  const computed = Math.max(m1, m2);
+  const credit = Math.max(0, Math.min(grossUp, computed - m2));
+  const decision = Math.max(computed - credit, m2);
+  const income = decision - wTax;   // 이 배당 때문에 늘어나는 소득세(증분)
+  const local = Math.round(income * CV.LOCAL_RATE);
+  return { income, local, total: income + local, comprehensive: true, grossUp, effective: d > 0 ? (income + local) / d : 0 };
+}
+
+// 직장가입자 보수 외 소득(배당) 2,000만원 초과 시 소득월액 건강보험료(본인 전액 부담)
+function cvDividendExtraHealth(dividend, year) {
+  const d = Math.max(0, Number(dividend) || 0);
+  if (d <= CV.FIN_THRESHOLD) return 0;
+  const monthly = (d - CV.FIN_THRESHOLD) / 12;
+  let prem = cvFloor10(monthly * year.healthRate);
+  if (prem > year.localMax) prem = year.localMax;
+  const ltc = cvFloor10(prem * year.ltcRatio);
+  return (prem + ltc) * 12;
+}
+
+// ---------- ① 개인사업자 (종합소득세 + 지역가입 4대보험) ----------
+function computeSole(input) {
+  const year = CV.YEARS[Number(input.year)] || CV.YEARS[2026];
+  const P = Math.max(0, Math.round(cvNum(input.profit)));
+  const useYU = input.yellowUmbrella !== false;
+
+  // 지역가입자 건강보험료(소득분) + 장기요양 (재산 0·재산 기본공제 1억원 이하 가정)
+  const monthlyIncome = P / 12;
+  let healthMonth = cvFloor10(monthlyIncome * year.healthRate);
+  if (P > 0 && (monthlyIncome <= CV.INCOME_MIN_MONTHLY || healthMonth < year.localMin)) healthMonth = year.localMin;
+  if (healthMonth > year.localMax) healthMonth = year.localMax;
+  const ltcMonth = cvFloor10(healthMonth * year.ltcRatio);
+  const healthYear = (healthMonth + ltcMonth) * 12;
+  const healthOnlyYear = healthMonth * 12;
+  const ltcYear = ltcMonth * 12;
+
+  // 국민연금(지역가입자 본인 전액): 기준소득월액 41만~659만원 × 9.5%(2027년 10%)
+  const stdMonthly = P > 0 ? cvClamp(Math.floor(monthlyIncome / 1000) * 1000, year.pensionMin, year.pensionMax) : 0;
+  const pensionMonth = P > 0 ? cvFloor10(stdMonthly * year.pensionRate) : 0;
+  const pensionYear = pensionMonth * 12;
+
+  // 사업소득금액 = 영업이익 − 지역 건강보험료·장기요양보험료(필요경비, 소득세법 시행령 제55조①11의3)
+  const businessIncome = Math.max(0, P - healthYear);
+
+  // 노란우산공제 소득공제 (구간 한도, 연 1,800만원, 종합한도 2,500만원)
+  let yuLimit = 0;
+  if (P > 0 && businessIncome > 0) {
+    for (const b of CV.YU_LIMITS) { if (businessIncome <= b[0]) { yuLimit = b[1]; break; } }
+  }
+  const yuDed = useYU ? Math.min(yuLimit, CV.YU_ANNUAL_CAP, Math.max(0, CV.TOTAL_DEDUCTION_CAP - CV.BASIC_DEDUCTION - pensionYear)) : 0;
+
+  // 소득공제: 기본공제 150만 + 연금보험료 공제(국민연금) + 노란우산 (종합소득금액 한도)
+  const dedRaw = CV.BASIC_DEDUCTION + pensionYear + yuDed;
+  const deduction = Math.min(businessIncome, dedRaw);
+  const taxBase = Math.max(0, businessIncome - deduction);
+
+  const calculatedTax = cvTaxOnBase(taxBase, CV.INCOME_BRACKETS);
+  const stdCredit = calculatedTax > 0 ? Math.min(calculatedTax, CV.STD_CREDIT_SOLE) : 0;
+  const decidedIncomeTax = Math.max(0, calculatedTax - stdCredit);
+  const localTax = Math.round(decidedIncomeTax * CV.LOCAL_RATE);
+  const incomeTaxTotal = decidedIncomeTax + localTax;
+
+  const totalBurden = incomeTaxTotal + pensionYear + healthYear;
+  const netCash = P - totalBurden;
+
+  return {
+    valid: P > 0,
+    profit: P,
+    year: year.key,
+    healthMonth, ltcMonth, healthOnlyYear, ltcYear, healthYear,
+    stdMonthly, pensionMonth, pensionYear,
+    healthAsExpense: healthYear,
+    businessIncome,
+    yuLimit, yuDed, deduction, taxBase,
+    marginalRate: cvMarginalRate(taxBase, CV.INCOME_BRACKETS),
+    calculatedTax, stdCredit, incomeTax: decidedIncomeTax, localTax, incomeTaxTotal,
+    totalBurden, netCash,
+    effectiveRate: P > 0 ? totalBurden / P : 0
+  };
+}
+
+// ---------- ②·③ 법인 (대표 급여 + 배당 + 4대보험 + 법인세) ----------
+function computeCorpCore(P, G, dividendRatio, extraCost, year) {
+  const salary = Math.max(0, Math.round(G));
+  const beta = cvClamp(Number(dividendRatio) || 0, 0, 1);
+  const cost = Math.max(0, Math.round(extraCost));
+  const m = salary / 12;
+
+  // 대표 4대보험: 국민연금(기준소득월액 41만~659만 × 9.5%/10%, 회사·대표 절반) + 건강보험 7.19%(절반) + 장기요양(13.14%/13.90%, 절반)
+  // 대표이사는 고용보험·산재보험 원칙 제외
+  let pensionMonth = 0, healthMonth = 0, ltcMonth = 0;
+  if (salary > 0) {
+    const std = cvClamp(Math.floor(m / 1000) * 1000, year.pensionMin, year.pensionMax);
+    pensionMonth = cvFloor10(std * year.pensionRate / 2);
+    healthMonth = Math.max(cvFloor10(m * year.healthRate / 2), cvFloor10(year.localMin / 2));
+    ltcMonth = cvFloor10(healthMonth * year.ltcRatio);
+  }
+  const pensionEach = pensionMonth * 12;
+  const healthEach = healthMonth * 12;
+  const ltcEach = ltcMonth * 12;
+  const insEmployee = pensionEach + healthEach + ltcEach;
+  const insEmployer = insEmployee;
+  const insTotal = insEmployee + insEmployer;
+
+  // 대표 급여 근로소득세 (연봉 실수령액 계산기와 같은 산식: 근로소득공제·기본공제 150만·연금보험료 공제·근로소득세액공제·표준세액공제 13만)
+  const workDed = cvWorkingDeduction(salary);
+  const earnedIncome = Math.max(0, salary - workDed);
+  const salaryTaxBase = salary > 0 ? Math.max(0, earnedIncome - CV.BASIC_DEDUCTION - pensionEach) : 0;
+  const salaryCalculated = cvTaxOnBase(salaryTaxBase, CV.INCOME_BRACKETS);
+  const earnedCredit = salaryCalculated > 0 ? Math.floor(cvEarnedCredit(salaryCalculated, salary)) : 0;
+  const salaryStdCredit = salaryCalculated > 0 ? CV.STD_CREDIT_WORK : 0;
+  const salaryIncomeTax = Math.max(0, salaryCalculated - earnedCredit - salaryStdCredit);
+  const salaryLocalTax = Math.round(salaryIncomeTax * CV.LOCAL_RATE);
+  const salaryTaxTotal = salaryIncomeTax + salaryLocalTax;
+
+  // 법인세: 과세표준 = 영업이익 − 대표 급여 − 회사 부담 4대보험 − 법인 추가 운영비 (음수면 결손)
+  const corpRawIncome = P - salary - insEmployer - cost;
+  const corpTaxBase = Math.max(0, corpRawIncome);
+  const corpTax = cvTaxOnBase(corpTaxBase, CV.CORP_BRACKETS);
+  const corpLocalTax = Math.round(corpTax * CV.LOCAL_RATE);
+  const corpTaxTotal = corpTax + corpLocalTax;
+
+  // 세후 법인 이익 → 배당·유보
+  const afterCorp = corpRawIncome - corpTaxTotal;         // 음수면 법인 결손
+  const dividend = afterCorp > 0 ? Math.round(afterCorp * beta) : 0;
+  const retained = afterCorp - dividend;                   // 법인 유보(음수면 결손)
+
+  // 배당소득세 (대표 급여의 근로소득금액을 다른 종합소득으로 넣어 2,000만원 초과 시 종합과세 증분 계산)
+  const divDeduction = CV.BASIC_DEDUCTION + pensionEach;
+  const div = cvDividendTax(dividend, earnedIncome, divDeduction, year.grossUpRate);
+  const divExtraHealth = cvDividendExtraHealth(dividend, year);
+
+  const totalBurden = corpTaxTotal + salaryTaxTotal + insTotal + div.total + divExtraHealth + cost;
+  const cashNow = salary - salaryTaxTotal - insEmployee + dividend - div.total - divExtraHealth;
+  // 검산: P − cashNow − retained == totalBurden
+
+  return {
+    valid: P > 0,
+    profit: P,
+    year: year.key,
+    salary, salaryMonth: m,
+    pensionEach, healthEach, ltcEach, insEmployee, insEmployer, insTotal,
+    workDed, earnedIncome, salaryTaxBase, salaryCalculated, earnedCredit, salaryStdCredit,
+    salaryIncomeTax, salaryLocalTax, salaryTaxTotal,
+    corpRawIncome, corpTaxBase, corpTax, corpLocalTax, corpTaxTotal,
+    afterCorp, dividend, dividendRatio: beta, retained,
+    divComprehensive: div.comprehensive, divGrossUp: div.grossUp, divTaxIncome: div.income, divTaxLocal: div.local, divTaxTotal: div.total,
+    divExtraHealth,
+    cost,
+    totalBurden, cashNow, retainedNet: retained,
+    effectiveRate: P > 0 ? totalBurden / P : 0,
+    deficit: corpRawIncome < 0
+  };
+}
+
+function computeCorp(input) {
+  const year = CV.YEARS[Number(input.year)] || CV.YEARS[2026];
+  const P = Math.max(0, Math.round(cvNum(input.profit)));
+  const salaryRatio = cvClamp(Number(input.salaryRatio) || 0, 0, 1);
+  const dividendRatio = cvClamp(Number(input.dividendRatio) || 0, 0, 1);
+  const extraCost = Math.max(0, Math.round(cvNum(input.extraCost)));
+  const salary = Math.round(P * salaryRatio);
+  return computeCorpCore(P, salary, dividendRatio, extraCost, year);
+}
+
+// ---------- 시나리오 3종 + 손익분기점 + 차트 시리즈 ----------
+function computeComparison(input) {
+  const year = CV.YEARS[Number(input.year)] || CV.YEARS[2026];
+  const P = Math.max(0, Math.round(cvNum(input.profit)));
+  const salaryRatio = cvClamp(Number(input.salaryRatio) || 0, 0, 1);
+  const dividendRatio = cvClamp(Number(input.dividendRatio) || 0, 0, 1);
+  const extraCost = Math.max(0, Math.round(cvNum(input.extraCost)));
+  const yellowUmbrella = input.yellowUmbrella !== false;
+
+  const sole = computeSole({ year: year.key, profit: P, yellowUmbrella });
+  const G = Math.round(P * salaryRatio);
+  const corpRetain = computeCorpCore(P, G, 0, extraCost, year);           // ② 법인 · 급여만 (배당 0%)
+  const corpDiv = computeCorpCore(P, G, dividendRatio, extraCost, year);   // ③ 법인 · 급여 + 배당
+  const corpBest = corpDiv.totalBurden <= corpRetain.totalBurden ? corpDiv : corpRetain;
+
+  const savingC = sole.totalBurden - corpDiv.totalBurden;
+  const savingB = sole.totalBurden - corpRetain.totalBurden;
+
+  // 현재 설정(급여 비중·배당 비율) 기준 손익분기점: 법인 총부담 < 개인 총부담이 되는 첫 영업이익
+  function burdenDiffAt(p) {
+    const g = Math.round(p * salaryRatio);
+    const s = computeSole({ year: year.key, profit: p, yellowUmbrella }).totalBurden;
+    const c = computeCorpCore(p, g, dividendRatio, extraCost, year).totalBurden;
+    return c - s; // < 0 이면 법인 유리
+  }
+  let breakeven = null;
+  let prevP = 0, prevD = burdenDiffAt(0);
+  const MAXP = 1000000000;
+  for (let p = 5000000; p <= MAXP; p += 5000000) {
+    const d = burdenDiffAt(p);
+    if (d < 0) {
+      let lo = prevP, hi = p;
+      for (let k = 0; k < 40; k++) {
+        const mid = Math.round((lo + hi) / 2);
+        if (burdenDiffAt(mid) < 0) hi = mid; else lo = mid;
+      }
+      breakeven = Math.round(hi / 100000) * 100000;
+      break;
+    }
+    prevP = p; prevD = d;
+  }
+  const breakevenBurden = breakeven !== null
+    ? computeSole({ year: year.key, profit: breakeven, yellowUmbrella }).totalBurden
+    : null;
+
+  // 차트 시리즈 (1,000만 ~ 5억, 49구간)
+  const CHART_MAX = 500000000, CHART_MIN = 10000000, STEPS = 49;
+  const series = [];
+  for (let i = 0; i <= STEPS; i++) {
+    const p = Math.round(CHART_MIN + (CHART_MAX - CHART_MIN) * i / STEPS);
+    const g = Math.round(p * salaryRatio);
+    const s = computeSole({ year: year.key, profit: p, yellowUmbrella });
+    const cb = computeCorpCore(p, g, 0, extraCost, year);
+    const cc = computeCorpCore(p, g, dividendRatio, extraCost, year);
+    series.push({ profit: p, sole: s.totalBurden, corpRetain: cb.totalBurden, corpDiv: cc.totalBurden });
+  }
+
+  return {
+    input: { year: year.key, profit: P, salaryRatio, dividendRatio, extraCost, yellowUmbrella },
+    year, sole, corpRetain, corpDiv, corpBest,
+    savingC, savingB,
+    corpBetter: corpDiv.totalBurden < sole.totalBurden,
+    breakeven, breakevenBurden, series
+  };
+}
+/*CALC-CORE-END*/
+
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const fmtWon = n => "₩" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+const grp = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+function manShort(n) {
+  n = Math.round(n);
+  if (n >= 100000000) {
+    const eok = Math.floor(n / 100000000), man = Math.round((n % 100000000) / 10000);
+    return eok + "억" + (man ? " " + grp(man) + "만" : "");
+  }
+  if (n >= 10000) {
+    const man = Math.round(n / 10000 * 10) / 10;
+    return (Math.abs(man - Math.round(man)) < 1e-9 ? grp(Math.round(man)) : man.toLocaleString("ko-KR")) + "만";
+  }
+  return grp(n);
+}
+const pct = (v, d = 1) => (v * 100).toFixed(d) + "%";
+
+const state = { year: 2026, yellowUmbrella: true };
+
+function readInput() {
+  return {
+    year: state.year,
+    yellowUmbrella: state.yellowUmbrella,
+    profit: Number($("profit").value),
+    salaryRatio: Number($("salaryRatio").value) / 100,
+    dividendRatio: Number($("dividendRatio").value) / 100,
+    extraCost: Number($("extraCost").value)
+  };
+}
+
+function syncFill(el) {
+  const min = Number(el.min), max = Number(el.max), v = Number(el.value);
+  el.style.setProperty("--p", ((v - min) / (max - min) * 100).toFixed(1) + "%");
+}
+
+function cardHTML(cls, title, sub, r, kind, deltaHTML, isWin) {
+  const win = isWin ? " win" : "";
+  const badge = isWin ? "유리" : (kind === "sole" ? "기준" : "비교");
+  let kv, bd;
+  if (kind === "sole") {
+    kv = `<div class="hl"><dt>대표 즉시 가용현금</dt><dd>${fmtWon(r.netCash)}</dd></div>
+          <div><dt>법인 유보금</dt><dd>—</dd></div>`;
+    bd = `<li><span>종합소득세 + 지방소득세</span><b>${fmtWon(r.incomeTaxTotal)}</b></li>
+          <li><span>국민연금 (지역)</span><b>${fmtWon(r.pensionYear)}</b></li>
+          <li><span>건강보험 + 장기요양 (지역)</span><b>${fmtWon(r.healthYear)}</b></li>
+          <li><span>노란우산 소득공제</span><b>−${fmtWon(r.yuDed)}</b></li>`;
+  } else {
+    const ret = r.retainedNet;
+    kv = `<div class="hl"><dt>대표 즉시 가용현금</dt><dd>${fmtWon(r.cashNow)}</dd></div>
+          <div><dt>법인 유보금(주주가치)</dt><dd>${ret < 0 ? "결손 −" + fmtWon(-ret) : fmtWon(ret)}</dd></div>`;
+    bd = `<li><span>법인세 + 법인지방소득세</span><b>${fmtWon(r.corpTaxTotal)}</b></li>
+          <li><span>근로소득세 + 지방소득세</span><b>${fmtWon(r.salaryTaxTotal)}</b></li>
+          <li><span>4대보험 (대표 + 회사)</span><b>${fmtWon(r.insTotal)}</b></li>
+          ${r.divTaxTotal > 0 ? `<li><span>배당소득세 + 지방세${r.divComprehensive ? " (종합과세)" : ""}</span><b>${fmtWon(r.divTaxTotal)}</b></li>` : ""}
+          ${r.divExtraHealth > 0 ? `<li><span>배당 소득월액 건강보험</span><b>${fmtWon(r.divExtraHealth)}</b></li>` : ""}
+          <li><span>법인 추가 운영비</span><b>${fmtWon(r.cost)}</b></li>`;
+  }
+  const width = Math.min(100, r.effectiveRate * 100).toFixed(1);
+  const rateTxt = kind === "sole"
+    ? `실효부담률 ${pct(r.effectiveRate)} · 한계세율 ${Math.round(r.marginalRate * 100)}%`
+    : `실효부담률 ${pct(r.effectiveRate)} · 급여 ${fmtWon(r.salary)}`;
+  return `<article class="sc ${cls}${win}">
+    <header><span class="dot"></span><h3>${title}<small>${sub}</small></h3><span class="badge">${badge}</span></header>
+    <div class="big"><span>연간 총부담 (세금+보험+운영비)</span><strong>${fmtWon(r.totalBurden)}</strong></div>
+    <div class="meter" aria-hidden="true"><i style="width:${width}%"></i></div>
+    <div class="rate">${rateTxt}</div>
+    <dl class="kv">${kv}</dl>
+    <ul class="bd">${bd}</ul>
+    <div class="delta ${deltaHTML.cls}">${deltaHTML.txt}</div>
+  </article>`;
+}
+
+function niceMax(v) {
+  const step = 10000000;
+  return Math.max(step, Math.ceil(v / step) * step);
+}
+
+function renderChart(r) {
+  const ser = r.series;
+  const W = 720, H = 300, L = 64, R = 16, T = 20, B = 36;
+  const x0 = L, x1 = W - R, y0 = H - B, y1 = T;
+  const pMin = ser[0].profit, pMax = ser[ser.length - 1].profit;
+  let vMax = 0;
+  ser.forEach(p => { vMax = Math.max(vMax, p.sole, p.corpDiv, p.corpRetain); });
+  vMax = niceMax(vMax);
+  const X = p => x0 + (p - pMin) / (pMax - pMin) * (x1 - x0);
+  const Y = v => y0 - (Math.max(0, v) / vMax) * (y0 - y1);
+
+  let g = "";
+  g += `<defs>
+    <linearGradient id="areaCyan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".22"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient>
+    <linearGradient id="winGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34d399" stop-opacity=".12"/><stop offset="1" stop-color="#34d399" stop-opacity=".02"/></linearGradient>
+  </defs>`;
+  for (let i = 0; i <= 4; i++) {
+    const v = vMax * i / 4, y = Y(v);
+    g += `<line class="grid" x1="${x0}" y1="${y.toFixed(1)}" x2="${x1}" y2="${y.toFixed(1)}"/>`;
+    g += `<text class="ylab" x="${x0 - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end">${i === 0 ? "0" : manShort(v)}</text>`;
+  }
+  [100000000, 200000000, 300000000, 400000000, 500000000].forEach(p => {
+    const x = X(p);
+    g += `<line class="grid vgrid" x1="${x.toFixed(1)}" y1="${y0}" x2="${x.toFixed(1)}" y2="${y1}"/>`;
+    g += `<text class="xlab" x="${x.toFixed(1)}" y="${y0 + 19}" text-anchor="middle">${p / 100000000}억</text>`;
+  });
+
+  const be = r.breakeven;
+  if (be !== null && be > pMin && be < pMax) {
+    const bx = X(be);
+    g += `<rect x="${bx.toFixed(1)}" y="${y1}" width="${(x1 - bx).toFixed(1)}" height="${y0 - y1}" fill="url(#winGrad)"/>`;
+    g += `<line class="beline" x1="${bx.toFixed(1)}" y1="${y0}" x2="${bx.toFixed(1)}" y2="${y1 + 6}"/>`;
+    const by = Y(r.breakevenBurden);
+    g += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="5" fill="#34d399" class="pt"/>`;
+    const lx = Math.min(bx + 8, x1 - 118);
+    g += `<rect class="tag-bg" x="${lx.toFixed(1)}" y="${(y1 - 2).toFixed(1)}" width="112" height="20"/>`;
+    g += `<text class="tag-tx green" x="${(lx + 8).toFixed(1)}" y="${(y1 + 12).toFixed(1)}">손익분기 ${manShort(be)}원</text>`;
+  }
+
+  const path = key => ser.map((p, i) => (i ? "L" : "M") + X(p.profit).toFixed(1) + " " + Y(p[key]).toFixed(1)).join(" ");
+  g += `<path d="${path("corpDiv")} L ${x1} ${y0} L ${x0} ${y0} Z" fill="url(#areaCyan)"/>`;
+  g += `<path class="ln dashed" d="${path("corpRetain")}"/>`;
+  g += `<path class="ln amber" d="${path("sole")}"/>`;
+  g += `<path class="ln cyan" d="${path("corpDiv")}"/>`;
+
+  const curP = r.input.profit;
+  if (curP >= pMin && curP <= pMax) {
+    const cx = X(curP);
+    g += `<line class="curline" x1="${cx.toFixed(1)}" y1="${y0}" x2="${cx.toFixed(1)}" y2="${y1}"/>`;
+    const pts = [[r.sole.totalBurden, "#fbbf24"], [r.corpRetain.totalBurden, "#94a3b8"], [r.corpDiv.totalBurden, "#22d3ee"]];
+    pts.forEach(pt => { g += `<circle cx="${cx.toFixed(1)}" cy="${Y(pt[0]).toFixed(1)}" r="4.5" fill="${pt[1]}" class="pt"/>`; });
+    const tx = Math.min(Math.max(cx - 38, x0 + 2), x1 - 84);
+    g += `<rect class="tag-bg" x="${tx.toFixed(1)}" y="${(y1 - 2).toFixed(1)}" width="80" height="20"/>`;
+    g += `<text class="tag-tx" x="${(tx + 7).toFixed(1)}" y="${(y1 + 12).toFixed(1)}">현재 ${manShort(curP)}</text>`;
+  }
+  $("chart").innerHTML = g;
+}
+
+function render() {
+  const inp = readInput();
+  const r = computeComparison(inp);
+  const sole = r.sole, cr = r.corpRetain, cd = r.corpDiv;
+
+  // 슬라이더 값 표시
+  $("profitOut").textContent = manShort(inp.profit) + "원";
+  $("salaryOut").textContent = Math.round(inp.salaryRatio * 100) + "% · " + fmtWon(cd.salary);
+  $("dividendOut").textContent = Math.round(inp.dividendRatio * 100) + "%" + (cd.dividend > 0 ? " · " + fmtWon(cd.dividend) : "");
+  $("extraCostOut").textContent = manShort(inp.extraCost) + "원";
+  document.querySelectorAll("#profitChips button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.p) === inp.profit ? "true" : "false"));
+  ["profit", "salaryRatio", "dividendRatio", "extraCost"].forEach(id => syncFill($(id)));
+
+  // KPI
+  const be = r.breakeven;
+  $("beValue").textContent = be === null ? "10억원 초과" : manShort(be) + "원";
+  $("beSub").textContent = `${r.year.label} · 급여 ${Math.round(inp.salaryRatio * 100)}%·배당 ${Math.round(inp.dividendRatio * 100)}%·운영비 ${manShort(inp.extraCost)}원 기준 · 총부담 비교`;
+  const v = $("verdict");
+  if (r.corpBetter) {
+    v.className = "verdict";
+    v.textContent = `현재 연 영업이익 ${manShort(inp.profit)}원 → 법인 유리 · 연 ${fmtWon(r.savingC)} 적음 (${pct(sole.effectiveRate)} → ${pct(cd.effectiveRate)})`;
+  } else {
+    v.className = "verdict neg";
+    v.textContent = `현재 연 영업이익 ${manShort(inp.profit)}원 → 개인사업자 유리 · 법인이 연 ${fmtWon(-r.savingC)} 더 부담`;
+  }
+  $("dashMeta").textContent = r.year.label + " · 총부담 기준";
+
+  // 카드
+  const winSole = sole.totalBurden < cd.totalBurden && sole.totalBurden < cr.totalBurden;
+  const winRetain = cr.totalBurden < sole.totalBurden && cr.totalBurden <= cd.totalBurden;
+  const winDiv = cd.totalBurden < sole.totalBurden && cd.totalBurden < cr.totalBurden;
+  const dSole = winSole ? { cls: "good", txt: "개인사업자가 가장 유리 · 법인보다 연 " + fmtWon(Math.min(cr.totalBurden, cd.totalBurden) - sole.totalBurden) + " 적음" }
+    : { cls: "base", txt: "비교 기준" };
+  const dRetain = cr.totalBurden < sole.totalBurden
+    ? { cls: "good", txt: "개인사업자보다 연 " + fmtWon(sole.totalBurden - cr.totalBurden) + " 적음 · 전액 법인 유보 가정" }
+    : { cls: "bad", txt: "개인사업자보다 연 " + fmtWon(cr.totalBurden - sole.totalBurden) + " 많음" };
+  const dDiv = cd.totalBurden < sole.totalBurden
+    ? { cls: "good", txt: "개인사업자보다 연 " + fmtWon(sole.totalBurden - cd.totalBurden) + " 적음" }
+    : { cls: "bad", txt: "개인사업자보다 연 " + fmtWon(cd.totalBurden - sole.totalBurden) + " 많음" };
+  $("cards").innerHTML =
+    cardHTML("sole", "개인사업자", "종합소득세 6~45% + 지역 건강보험", sole, "sole", dSole, winSole) +
+    cardHTML("retain", "법인 · 급여만", "배당 0% · 세후 이익 전액 유보", cr, "retain", dRetain, winRetain) +
+    cardHTML("div", "법인 · 급여 + 배당", "세후 이익의 " + Math.round(inp.dividendRatio * 100) + "% 배당", cd, "div", dDiv, winDiv);
+
+  // 차트
+  renderChart(r);
+
+  // 상세 비교표
+  $("tblProfit").textContent = manShort(inp.profit) + "원";
+  $("tblSalary").textContent = fmtWon(cd.salary) + " (" + Math.round(inp.salaryRatio * 100) + "%)";
+  $("thSole").textContent = "개인사업자";
+  $("thRetain").textContent = "법인 · 급여만";
+  $("thDiv").textContent = "법인 · 급여+배당";
+  const rows = [
+    ["영업이익", [sole.profit, cr.profit, cd.profit], "num"],
+    ["종합소득세 + 지방소득세", [sole.incomeTaxTotal, null, null], "num"],
+    ["법인세 + 법인지방소득세", [null, cr.corpTaxTotal, cd.corpTaxTotal], "num"],
+    ["대표 근로소득세 + 지방소득세", [null, cr.salaryTaxTotal, cd.salaryTaxTotal], "num"],
+    ["4대보험 합계 (개인 / 회사+대표)", [sole.pensionYear + sole.healthYear, cr.insTotal, cd.insTotal], "num"],
+    ["배당소득세 + 지방소득세", [null, 0, cd.divTaxTotal], "num"],
+    ["배당 소득월액 건강보험", [null, 0, cd.divExtraHealth], "num"],
+    ["법인 추가 운영비", [null, cr.cost, cd.cost], "num"],
+    ["총부담 (세금+보험+운영비)", [sole.totalBurden, cr.totalBurden, cd.totalBurden], "total"],
+    ["실효부담률", [sole.effectiveRate, cr.effectiveRate, cd.effectiveRate], "sub"],
+    ["대표 즉시 가용현금", [sole.netCash, cr.cashNow, cd.cashNow], "num"],
+    ["법인 유보금 (추후 인출 시 과세)", [null, cr.retainedNet, cd.retainedNet], "num"]
+  ];
+  const cell = (v, k) => {
+    if (v === null) return `<td class="num" style="color:var(--dim)">—</td>`;
+    if (k === "total") return `<td class="num">${fmtWon(v)}</td>`;
+    if (k === "sub") return `<td class="num">${pct(v)}</td>`;
+    if (v < 0) return `<td class="num" style="color:var(--rose)">−${fmtWon(-v)}</td>`;
+    return `<td class="num">${fmtWon(v)}</td>`;
+  };
+  $("cmpBody").innerHTML = rows.map(row => `<tr class="${row[2] === "total" ? "total" : (row[2] === "sub" ? "sub" : "")}"><td>${row[0]}</td>${row[1].map(v => cell(v, row[2])).join("")}</tr>`).join("");
+
+  // 알림
+  const flash = [];
+  if (cd.deficit) flash.push(`급여 ${manShort(cd.salary)}원 + 회사 부담 보험료 + 운영비가 영업이익을 초과해 법인 결손 ${fmtWon(-cd.retainedNet)}이 생깁니다. 급여 비중을 낮춰 보세요.`);
+  if (cd.divComprehensive) flash.push(`배당 ${fmtWon(cd.dividend)} → 연 2,000만원 초과로 금융소득 종합과세 대상(배당가산 ${Math.round(r.year.grossUpRate * 100)}%)이며, 소득월액 건강보험료 ${fmtWon(cd.divExtraHealth)}을 추가 반영했습니다.`);
+  if (inp.salaryRatio === 0) flash.push("대표 급여 0원(무보수 대표) 가정입니다. 실제로는 직장가입자 자격을 잃고 지역가입자로 전환되어 보험료가 달라질 수 있습니다.");
+  if (!inp.yellowUmbrella) flash.push("노란우산 공제를 끄면 개인사업자 과세표준이 늘어나 손익분기점이 낮아집니다(법인이 더 유리해짐).");
+  $("flash").innerHTML = flash.map(t => `<p>⚠ ${t}</p>`).join("");
+}
+
+function setYear(y) {
+  state.year = y;
+  $("year2026").setAttribute("aria-pressed", y === 2026 ? "true" : "false");
+  $("year2027").setAttribute("aria-pressed", y === 2027 ? "true" : "false");
+  render();
+}
+
+["profit", "salaryRatio", "dividendRatio", "extraCost"].forEach(id => $(id).addEventListener("input", render));
+$("yellowUmbrella").addEventListener("change", e => { state.yellowUmbrella = e.target.checked; render(); });
+$("year2026").addEventListener("click", () => setYear(2026));
+$("year2027").addEventListener("click", () => setYear(2027));
+document.querySelectorAll("#profitChips button").forEach(b => b.addEventListener("click", () => {
+  $("profit").value = b.dataset.p; render();
+}));
+render();
+</script>
+</body>
+</html>
