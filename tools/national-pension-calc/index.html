@@ -963,9 +963,10 @@ function render() {
   // 수령 시기별 비교표
   $("timingBody").innerHTML = r.table.map(row => {
     const name = row.shift < 0 ? (row.k + "년 앞당김") : (row.shift > 0 ? (row.k + "년 연기") : "정상 수령");
-    const diff = row.shift === 0 ? "기준" : ((row.diffRate * 100).toFixed(1) + "%");
+    const diff = row.shift === 0 ? "기준" : ((row.diffRate > 0 ? "+" : "") + (row.diffRate * 100).toFixed(1) + "%");
     const be = row.breakEven ? "약 " + ageText(row.breakEven) : "—";
-    return '<tr' + (row.cur ? ' class="cur"' : '') + '><td>' + name + (row.cur ? " ◀" : "") + '</td><td>' + row.startAge + '세</td><td>' + Math.round(row.rate * 100) + '%</td><td><b>' + (r.eligible ? won(Math.round(row.monthly)) : "수급 불가") + '</b></td><td>' + diff + '</td><td>' + be + '</td></tr>';
+    if (!r.eligible) return '<tr' + (row.cur ? ' class="cur"' : '') + '><td>' + name + '</td><td>' + row.startAge + '세</td><td>—</td><td><b>수급 불가</b></td><td>—</td><td>—</td></tr>';
+    return '<tr' + (row.cur ? ' class="cur"' : '') + '><td>' + name + (row.cur ? " ◀" : "") + '</td><td>' + row.startAge + '세</td><td>' + Math.round(row.rate * 100) + '%</td><td><b>' + won(Math.round(row.monthly)) + '</b></td><td>' + diff + '</td><td>' + be + '</td></tr>';
   }).join("");
 
   // sticky CTA 금액
