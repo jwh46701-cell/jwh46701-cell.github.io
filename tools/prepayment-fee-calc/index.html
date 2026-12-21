@@ -397,7 +397,7 @@ function computePrepayment(i) {
   const feeBefore = active ? Math.round(amount * (ratePct / 100) * factor) : 0;
   const fee = active ? Math.round(chargeable * (ratePct / 100) * factor) : 0;
   const savedByExempt = feeBefore - fee;
-  const dailyDrop = denomDays > 0 ? amount * (ratePct / 100) / denomDays : 0;
+  const dailyDrop = denomDays > 0 ? chargeable * (ratePct / 100) / denomDays : 0;
   const effectiveRatePct = amount > 0 ? (fee / amount) * 100 : 0;
   const limitLeftAfter = active ? Math.max(0, limitLeft - exemptApplied) : limitLeft;
 
@@ -464,7 +464,7 @@ function buildTimeTable(inp, base) {
     if (r.valid && base.valid) {
       const d = base.fee - r.fee;
       if (p.label === "지금 바로") diff = "-";
-      else if (r.afterWindow) diff = "전액 면제 (" + won(base.fee) + " 절감)";
+      else if (r.afterWindow) diff = base.fee > 0 ? "전액 면제 (" + won(base.fee) + " 절감)" : "차이 없음";
       else if (d > 0) diff = "−" + won(d);
       else if (d === 0) diff = "차이 없음";
       else diff = "+" + won(-d);
@@ -543,7 +543,7 @@ function render() {
   $("rChargeable").textContent = r.afterWindow ? "0원" : won(r.chargeable);
   $("rFee").textContent = won(r.fee);
   $("rSaved").textContent = won(r.savedByExempt);
-  $("rDaily").textContent = r.afterWindow ? "-" : "약 " + Math.ceil(r.dailyDrop) + "원/일";
+  $("rDaily").textContent = (r.afterWindow || r.fee <= 0) ? "-" : "약 " + Math.ceil(r.dailyDrop) + "원/일";
   $("rEffective").textContent = r.amount > 0 ? (Math.round(r.effectiveRatePct * 1000) / 1000).toFixed(3) + "%" : "-";
 
   const tips = [];
@@ -552,10 +552,15 @@ function render() {
       if (r.afterMaturity) tips.push("중도상환일이 대출 만기일 이후라 이미 만기가 지났습니다. 이 경우 중도상환수수료는 없습니다.");
       else tips.push("대출 실행일 " + fmtDateFull(r.start) + "부터 3년이 지난 " + fmtDateFull(r.threeYearDate) + " 이후에는 중도상환수수료가 부과되지 않습니다. 이번 상환은 면제입니다.");
     } else {
-      tips.push("중도상환수수료 = " + won(r.chargeable) + " × " + r.ratePct.toFixed(2) + "% × (" + group(r.remainingDays) + "일 ÷ " + group(r.denomDays) + "일) = " + won(r.fee) + "입니다.");
+      if (r.chargeable <= 0) {
+        tips.push("중도상환 금액 " + won(r.amount) + "이 모두 연 면제 한도 안에 들어 중도상환수수료는 0원입니다. 올해 남은 면제 한도는 " + won(r.limitLeftAfter) + "입니다.");
+      } else {
+        tips.push("중도상환수수료 = " + won(r.chargeable) + " × " + r.ratePct.toFixed(2) + "% × (" + group(r.remainingDays) + "일 ÷ " + group(r.denomDays) + "일) = " + won(r.fee) + "입니다.");
+      }
       if (r.capped) tips.push("대출 만기까지 기간이 3년을 넘어 대출일로부터 3년째 되는 날(" + fmtDateFull(r.threeYearDate) + ")을 만기로 간주했고, 분모는 " + group(r.denomDays) + "일입니다. 30년 만기 대출도 이 3년 창으로 계산합니다.");
       else tips.push("대출기간이 3년 이하라 실제 만기일(" + fmtDateFull(r.windowEnd) + ")까지의 " + group(r.denomDays) + "일이 분모입니다.");
-      tips.push("중도상환일 기준 " + fmtDateFull(r.threeYearDate) + "(3년째 되는 날)까지 " + group(r.remainingDays) + "일 남았고, 하루 지날 때마다 수수료가 약 " + Math.ceil(r.dailyDrop) + "원씩 줄어듭니다.");
+      if (r.fee > 0) tips.push("중도상환일 기준 " + fmtDateFull(r.threeYearDate) + "(3년째 되는 날)까지 " + group(r.remainingDays) + "일 남았고, 하루 지날 때마다 수수료가 약 " + Math.ceil(r.dailyDrop) + "원씩 줄어듭니다.");
+      else tips.push("중도상환일 기준 " + fmtDateFull(r.threeYearDate) + "(3년째 되는 날)까지 " + group(r.remainingDays) + "일 남았습니다.");
       if (r.annualLimit > 0) {
         if (r.exemptApplied > 0) tips.push("부동산담보대출 연 면제 한도(" + won(r.annualLimit) + ") 중 " + won(r.exemptApplied) + "을 이번 상환에 적용해 " + won(r.savedByExempt) + "을 아꼈습니다. 올해 남은 면제 한도는 " + won(r.limitLeftAfter) + "입니다.");
         else tips.push("올해 면제 한도(" + won(r.annualLimit) + ")를 이미 다 써서 이번 상환에는 면제가 적용되지 않았습니다. 한도는 매년 새로 채워지고, 쓰지 않은 한도는 다음 해로 넘어가지 않습니다.");
