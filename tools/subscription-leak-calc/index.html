@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!-- 검색엔진 색인 허용 + 표준 URL + 소셜 공유 메타 -->
+<link rel="canonical" href="https://jwh46701-cell.github.io/tools/subscription-leak-calc/">
+<meta name="language" content="Korean">
+<meta name="author" content="생활·재테크 미니 툴 모음">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f3f1fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0c1d" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활·재테크 미니 툴 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027 구독료 누수 진단기 — 연간 구독료·연봉 대비 고정비 새는 돈 계산">
+<meta property="og:description" content="지금 쓰는 구독을 고르고 연봉·고정비만 넣으면 1년 구독료와 연봉 대비 비율, 중복 구독, 진단 점수(0~100)를 바로 계산합니다. 정리 시뮬레이션, 12개월 누수 비교 차트, 10년 적립액, 결과 복사·맞춤 리포트까지.">
+<meta property="og:url" content="https://jwh46701-cell.github.io/tools/subscription-leak-calc/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2027 구독료 누수 진단기 — 연간 구독료·연봉 대비 고정비 새는 돈 계산">
+<meta name="twitter:description" content="구독을 고르고 연봉을 넣으면 연간 구독료·연봉 대비 비율·중복 구독·진단 점수를 즉시 진단. 정리 시뮬레이션과 12개월 누수 차트, 10년 적립액까지.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "2027 구독료 누수 진단기 — 연간 구독료·연봉 대비 고정비 누수 계산", "url": "https://jwh46701-cell.github.io/tools/subscription-leak-calc/", "inLanguage": "ko", "description": "지금 쓰는 구독을 고르고 연봉·고정비만 넣으면 연간 구독료와 연봉 대비 비율, 중복 구독, 진단 점수(0~100)를 바로 계산합니다. 3단계 정리 시뮬레이션으로 연간 절약액과 정리 후 점수, 12개월 누수 비교 차트, 10년 적립액, 결과 복사·맞춤 리포트까지. 구독 요금은 참고용 기본값이며 화면에서 직접 수정할 수 있습니다.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "JavaScript 지원 브라우저", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "url": "https://jwh46701-cell.github.io/", "name": "생활·재테크 미니 툴 모음"}, "provider": {"@type": "Organization", "name": "생활·재테크 미니 툴 모음", "url": "https://jwh46701-cell.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "구독 누수 진단은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "1단계에서 고른 구독의 월 요금을 모두 더해 월 구독료를 구하고 ×12로 연간 구독료를 냅니다. 연간 구독료를 세전 연봉으로 나눠 '연봉 대비 구독료 비율'을 계산하고, 같은 카테고리(영상·음악·독서·AI·쇼핑·생활)에 2개 이상이면 중복 구독으로 봅니다. 이 세 가지에 개수 감점을 더해 0~100점의 진단 점수를 매기고, 3단계에서 '정리'로 표시한 구독의 월 요금 ×12를 연간 절약액으로 보여줍니다."}}, {"@type": "Question", "name": "구독료는 연봉의 몇 %가 적당한가요?", "acceptedAnswer": {"@type": "Answer", "text": "이 진단기는 구독료가 연봉의 1% 이하일 때 '권장 이내'로 봅니다. 연봉 4,000만원이면 연 40만원·월 약 3만 3천원 수준입니다. 1%를 넘으면 '살짝 초과', 3%를 넘으면 '주의', 5%를 넘으면 '누수 심각 구간'으로 진단합니다. 기준은 하나의 참고선일 뿐이므로 소득·가족 상황에 맞춰 판단하세요."}}, {"@type": "Question", "name": "고정비 비율 50% 기준은 어디서 왔나요?", "acceptedAnswer": {"@type": "Answer", "text": "월 소득을 고정비 50%·생활비 30%·저축 20%로 나누는 50/30/20 법칙의 고정비 상한입니다. 이 계산기는 구독료를 포함한 '고정비 + 구독료'를 월 수입(연봉 ÷ 12)과 비교해 50%를 넘으면 경고를 띄웁니다. 세금·4대보험을 뺀 실수령 기준이 아니므로 참고용으로만 봐 주세요."}}, {"@type": "Question", "name": "중복 구독은 어떻게 판단하나요?", "acceptedAnswer": {"@type": "Answer", "text": "같은 카테고리에 2개 이상을 골랐을 때 중복으로 봅니다. 예를 들어 넷플릭스·디즈니+·티빙을 함께 고르면 '영상 3개 중복'이 되고, 가장 비싼 1개만 남겼을 때 줄어드는 금액을 연간 절약 가능액으로 계산합니다. 카테고리는 영상·음악·독서·학습·AI·업무·쇼핑·멤버십·생활·건강 여섯 가지입니다."}}, {"@type": "Question", "name": "진단 점수는 어떻게 매기나요?", "acceptedAnswer": {"@type": "Answer", "text": "100점에서 시작해 개수(4개 이상 −6, 6개 이상 −12, 8개 이상 −18, 10개 이상 −25), 연봉 대비 비율(1% 초과 −7, 2% 초과 −15, 3% 초과 −22, 5% 초과 −30), 중복 1개당 −6(최대 −18)을 뺍니다. 85점 이상 '절약 달인', 70점 이상 '양호', 50점 이상 '주의', 50점 미만 '누수 심각'입니다. 3단계에서 정리를 고르면 '정리 후 예상 점수'도 함께 보여줍니다."}}, {"@type": "Question", "name": "구독 요금 기본값이 실제와 다른데요?", "acceptedAnswer": {"@type": "Answer", "text": "기본 요금은 2026년 12월 기준 국내 공개 요금을 참고용으로 적은 값입니다. 실제로는 요금제·프로모션·부가세·가족 요금제에 따라 다를 수 있어요. 3단계 목록에서 각 구독의 금액을 직접 고치거나, 1단계 아래 '직접 추가'로 이름과 월 금액을 넣으면 정확하게 진단할 수 있습니다."}}, {"@type": "Question", "name": "연간 결제 할인 16%는 어떤 가정인가요?", "acceptedAnswer": {"@type": "Answer", "text": "유튜브 프리미엄·밀리의 서재·어도비 같은 일부 서비스는 연간 결제 시 월간 대비 약 15~20% 할인을 제공합니다. 서비스마다 조건이 달라 이 계산기는 편의를 위해 영상·음악·독서·AI 카테고리에 16%를 가정치로 적용해 '연간 결제 전환 시 최대 절약액'을 보여줍니다. 실제 할인율과 해지·환불 조건은 각 서비스에서 확인하세요."}}, {"@type": "Question", "name": "10년 후 금액은 어떻게 계산했나요?", "acceptedAnswer": {"@type": "Answer", "text": "정리로 아낀 월 금액(정리를 고르지 않았으면 구독료의 20%)을 매월 말 적립한다고 가정하고, 연 수익률 4%에서 이자소득세 15.4%(소득세 14% + 지방소득세 1.4%)를 뺀 세후 수익률 약 3.38%로 120개월 월 복리 적립한 금액입니다. 예금·적금은 이자소득세 15.4%가 원천징수되며, ISA·연금저축처럼 세제가 다른 계좌는 수익률을 직접 조정해 비교해 보세요."}}, {"@type": "Question", "name": "어떤 구독부터 정리해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "① 이번 달에 한 번도 쓰지 않은 구독 → ② 같은 카테고리 중복(가장 비싼 1개만 유지) → ③ 가장 비싼 단일 구독의 요금제 낮추기 → ④ 연간 결제 전환 순서로 쳐다보면 효과가 큽니다. 3단계에서 '정리'를 눌러 절약액을 확인하고, 결과 화면의 진단 신호에 어떤 항목이 가장 큰 누수인지 표시됩니다."}}, {"@type": "Question", "name": "2027년에 달라지는 점이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "2027년에는 국민연금 보험료율이 9.5%에서 10%로, 장기요양보험료율이 13.14%에서 13.90%로 올라 월 실수령액이 조금 줄어듭니다. 구독료를 줄여 아낀 돈은 세금이 이미 붙은 돈이라 그대로 절약액이 되고, 연봉 실수령액과 함께 보고 싶다면 아래의 '2026·2027 월급 배분 시뮬레이터'를 같이 사용해 보세요."}}, {"@type": "Question", "name": "결과가 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 입력한 구독·금액·연봉은 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다. 페이지를 닫으면 입력이 사라지니, 결과 복사하기나 맞춤 리포트 복사로 요약을 남겨 두고 12개월 구독 점검은 직접 만든 엑셀 템플릿에 기록해 보세요."}}, {"@type": "Question", "name": "이 계산기는 세금 신고에 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 구독료 참고 요금과 간단한 가정(권장 비율 1%, 고정비 50%, 할인 16%, 수익률 4%)으로 만든 참고용 진단입니다. 실제 구독 청구액·소득·세액은 각 서비스 결제 내역과 급여명세서, 세무 자료를 기준으로 확인하세요."}}]}</script>
+<title>2027 구독료 누수 진단기 — 연간 구독료·연봉 대비 고정비 새는 돈 계산 (30초 진단)</title>
+<meta name="description" content="지금 쓰는 구독을 고르고 연봉·고정비만 넣으면 1년 구독료와 연봉 대비 비율, 중복 구독, 진단 점수(0~100)를 바로 계산합니다. 정리 시뮬레이션, 12개월 누수 비교 차트, 10년 적립액, 결과 복사·맞춤 리포트까지.">
+
+<style>
+  :root {
+    --bg:#f3f1fb; --card:#ffffff; --card2:#f7f5ff; --ink:#18152e; --sub:#5d5878; --dim:#7d7899;
+    --line:#e3def7; --line2:#c9c2ea;
+    --violet:#5b46e8; --violet-d:#4632c9; --violet-bg:#ece8ff; --violet-l:#f4f1ff; --on-violet:#ffffff;
+    --coral:#d93b48; --coral-bg:#fde8ea;
+    --mint:#0a7f60; --mint-bg:#e1f4ed;
+    --amber:#a15f00; --amber-bg:#fcf0d6;
+    --cta:#5b46e8; --cta-ink:#ffffff;
+    --hero1:#1a1345; --hero2:#2b1b78; --hero3:#4a2ab5; --hero-ink:#ffffff; --hero-sub:#c9c2f5; --hero-accent:#ff9aa0; --hero-mint:#8ff0cf;
+    --r:22px; --shadow:0 26px 60px -44px rgba(36,24,96,.55);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0e0c1d; --card:#17142c; --card2:#1d1938; --ink:#f0edff; --sub:#b3acd0; --dim:#8b84a9;
+      --line:#2a2549; --line2:#403a6b;
+      --violet:#9d8dff; --violet-d:#b4a7ff; --violet-bg:rgba(157,141,255,.16); --violet-l:rgba(157,141,255,.07); --on-violet:#12102a;
+      --coral:#ff8189; --coral-bg:rgba(255,129,137,.14);
+      --mint:#3cdcab; --mint-bg:rgba(60,220,171,.14);
+      --amber:#f6c15a; --amber-bg:rgba(246,193,90,.14);
+      --cta:#9d8dff; --cta-ink:#12102a;
+      --hero1:#0c0a1d; --hero2:#211762; --hero3:#3a2496; --hero-ink:#ffffff; --hero-sub:#bdb5ec; --hero-accent:#ff9aa0; --hero-mint:#8ff0cf;
+      --shadow:0 26px 60px -40px rgba(0,0,0,.9);
+    }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body {
+    margin:0; color:var(--ink); line-height:1.55; min-height:100vh;
+    font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:var(--bg);
+    padding:0 16px 84px;
+  }
+  a { color:var(--violet); }
+  button { font:inherit; color:inherit; }
+  .page { max-width:1040px; margin:0 auto; }
+
+  /* ---------- top ---------- */
+  .top { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:16px 2px 14px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit; }
+  .brand .mark { width:38px; height:38px; border-radius:12px; background:linear-gradient(140deg,var(--hero2),var(--hero3)); color:#fff; display:grid; place-items:center; font-size:18px; font-weight:900; }
+  .brand b { display:block; font-size:15px; letter-spacing:-.02em; line-height:1.2; }
+  .brand small { display:block; font-size:11px; color:var(--dim); }
+  .backlink { font-size:12.5px; font-weight:700; text-decoration:none; color:var(--sub); border:1px solid var(--line); background:var(--card); border-radius:999px; padding:8px 13px; }
+  .backlink:hover { border-color:var(--violet); color:var(--violet); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position:relative; overflow:hidden; border-radius:28px; color:var(--hero-ink);
+    background:radial-gradient(700px 380px at 100% 0%, rgba(255,154,160,.30) 0%, transparent 60%),
+               radial-gradient(520px 360px at 0% 100%, rgba(143,240,207,.20) 0%, transparent 60%),
+               linear-gradient(150deg, var(--hero1) 0%, var(--hero2) 55%, var(--hero3) 100%);
+    padding:clamp(22px, 4.4vw, 42px);
+    box-shadow:var(--shadow);
+  }
+  .hero .kicker { display:inline-flex; align-items:center; gap:8px; margin:0 0 12px; font-size:12px; font-weight:800; letter-spacing:.02em; color:var(--hero-mint); background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.18); border-radius:999px; padding:5px 12px; }
+  .hero h1 { margin:0 0 12px; font-size:clamp(27px, 5.2vw, 44px); line-height:1.18; letter-spacing:-.035em; font-weight:900; }
+  .hero h1 em { font-style:normal; color:var(--hero-accent); text-decoration:underline; text-decoration-thickness:4px; text-underline-offset:5px; text-decoration-color:rgba(255,154,160,.45); }
+  .hero .lede { margin:0 0 20px; max-width:620px; font-size:14.5px; line-height:1.7; color:var(--hero-sub); }
+  .hero .lede b { color:#fff; }
+  .hero-kpi { background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.20); border-radius:20px; padding:16px 18px; backdrop-filter:blur(4px); max-width:560px; }
+  .hk-label { display:block; font-size:12.5px; font-weight:700; color:var(--hero-sub); }
+  #heroLeak { display:block; font-size:clamp(34px, 8vw, 54px); font-weight:900; letter-spacing:-.04em; line-height:1.12; font-variant-numeric:tabular-nums; }
+  #heroLeak em { font-style:normal; font-size:.5em; font-weight:800; color:var(--hero-accent); margin-left:4px; }
+  #heroSub { display:block; font-size:12.5px; color:var(--hero-sub); line-height:1.6; margin-top:4px; }
+  .hero-cta { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  .btn-p, .btn-g { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:46px; padding:0 18px; border-radius:14px; font-size:14px; font-weight:800; text-decoration:none; cursor:pointer; border:1px solid transparent; transition:transform .12s, filter .12s; }
+  .btn-p { background:var(--hero-mint); color:#062b20; }
+  .btn-p:hover { filter:brightness(1.05); }
+  .btn-g { background:rgba(255,255,255,.10); color:#fff; border-color:rgba(255,255,255,.25); }
+  .btn-g:hover { background:rgba(255,255,255,.18); }
+  .btn-p:active, .btn-g:active { transform:translateY(1px); }
+
+  /* ---------- cards ---------- */
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:clamp(16px, 3vw, 24px); box-shadow:var(--shadow); margin-top:16px; }
+  .card h2 { margin:0; font-size:18px; letter-spacing:-.025em; }
+  .psub { margin:5px 0 14px; font-size:12.5px; color:var(--sub); line-height:1.6; }
+
+  /* ---------- stepper ---------- */
+  .steps { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; background:var(--card2); border:1px solid var(--line); border-radius:16px; padding:5px; margin-bottom:14px; }
+  .step-tab { display:flex; align-items:center; justify-content:center; gap:7px; min-height:46px; border:0; border-radius:12px; background:transparent; font-size:13px; font-weight:800; color:var(--sub); cursor:pointer; padding:0 6px; }
+  .step-tab i { font-style:normal; width:21px; height:21px; border-radius:50%; background:var(--line); color:var(--sub); display:grid; place-items:center; font-size:11.5px; flex:0 0 auto; }
+  .step-tab[aria-selected="true"] { background:var(--violet); color:var(--on-violet); }
+  .step-tab[aria-selected="true"] i { background:rgba(255,255,255,.25); color:inherit; }
+  .step-tab.done i { background:var(--mint-bg); color:var(--mint); }
+  .step-pane[hidden] { display:none; }
+  .step-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .step-head h3 { margin:0; font-size:16.5px; letter-spacing:-.02em; }
+  .step-head p { margin:4px 0 0; font-size:12.5px; color:var(--sub); line-height:1.6; }
+  .step-nav { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
+  .step-nav button { min-height:44px; border-radius:12px; padding:0 16px; font-size:13.5px; font-weight:800; cursor:pointer; border:1px solid var(--line2); background:var(--card); color:var(--ink); }
+  .step-nav button.primary { background:var(--cta); color:var(--cta-ink); border-color:transparent; }
+  .step-nav button:disabled { opacity:.35; cursor:default; }
+  #stepCount { font-size:12px; font-weight:700; color:var(--dim); }
+
+  /* ---------- step 1: catalog ---------- */
+  .cat-filter { display:flex; gap:6px; overflow-x:auto; padding:2px 0 8px; margin:0 -2px; scrollbar-width:thin; }
+  .fchip { flex:0 0 auto; min-height:38px; padding:0 13px; border-radius:999px; border:1px solid var(--line); background:var(--card); font-size:12.5px; font-weight:700; color:var(--sub); cursor:pointer; }
+  .fchip[aria-pressed="true"] { background:var(--ink); color:var(--card); border-color:var(--ink); }
+  .cat-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(158px, 1fr)); gap:8px; }
+  .sub-chip { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; min-height:74px; padding:10px 11px; border-radius:14px; border:1.5px solid var(--line); background:var(--card); cursor:pointer; transition:border-color .12s, background .12s, transform .1s; }
+  .sub-chip .ci { font-size:17px; line-height:1.2; }
+  .sub-chip .cn { font-size:12.8px; font-weight:800; letter-spacing:-.01em; line-height:1.3; }
+  .sub-chip .cp { font-size:11.5px; color:var(--sub); font-weight:600; }
+  .sub-chip:hover { border-color:var(--line2); }
+  .sub-chip[aria-checked="true"] { border-color:var(--violet); background:var(--violet-bg); }
+  .sub-chip[aria-checked="true"]::after { content:"✓"; position:absolute; top:8px; right:8px; width:20px; height:20px; border-radius:50%; background:var(--violet); color:var(--on-violet); font-size:11px; font-weight:900; display:grid; place-items:center; }
+  .sub-chip .cg-del { position:absolute; bottom:7px; right:7px; font-size:10.5px; font-weight:700; color:var(--sub); border:0; background:transparent; text-decoration:underline; cursor:pointer; padding:2px; }
+  .custom-row { display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; }
+  .custom-row input { min-height:44px; border-radius:12px; border:1px solid var(--line2); background:var(--card); color:var(--ink); padding:0 11px; font-size:13px; min-width:0; }
+  .custom-row input:focus { outline:2px solid var(--violet); outline-offset:1px; border-color:transparent; }
+  #customName { flex:1 1 160px; }
+  #customPrice { flex:0 1 110px; }
+  #customAdd { min-height:44px; border-radius:12px; border:0; padding:0 14px; background:var(--ink); color:var(--card); font-size:13px; font-weight:800; cursor:pointer; }
+  .selbar { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:12px; padding:10px 12px; border-radius:13px; background:var(--violet-l); border:1px solid var(--line); font-size:12.8px; font-weight:700; flex-wrap:wrap; }
+  .selbar b { font-variant-numeric:tabular-nums; color:var(--violet); }
+  .selbar .linkbtn { border:0; background:transparent; color:var(--sub); font-size:12px; font-weight:700; text-decoration:underline; cursor:pointer; padding:6px; }
+
+  /* ---------- step 2: fields ---------- */
+  .field { padding:12px 0 6px; border-bottom:1px dashed var(--line); }
+  .field:last-of-type { border-bottom:0; }
+  .field-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  .field-head label { font-size:14px; font-weight:800; letter-spacing:-.01em; }
+  .field-head output { font-size:19px; font-weight:900; color:var(--violet); font-variant-numeric:tabular-nums; }
+  .field .hint { font-size:11.5px; color:var(--dim); line-height:1.55; margin:2px 0 0; }
+  input[type=range] { -webkit-appearance:none; appearance:none; width:100%; height:8px; border-radius:99px; margin:14px 0 6px; background:linear-gradient(90deg, var(--violet) 0 var(--p,50%), var(--line) var(--p,50%) 100%); outline:none; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:26px; height:26px; border-radius:50%; background:#fff; border:3px solid var(--violet); box-shadow:0 2px 8px rgba(0,0,0,.2); cursor:pointer; }
+  input[type=range]::-moz-range-thumb { width:22px; height:22px; border-radius:50%; background:#fff; border:3px solid var(--violet); box-shadow:0 2px 8px rgba(0,0,0,.2); cursor:pointer; }
+  input[type=range]:focus-visible { outline:2px solid var(--violet); outline-offset:4px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 10px; }
+  .chips button, .chip-act { min-height:38px; padding:0 12px; border-radius:999px; border:1px solid var(--line2); background:var(--card); font-size:12.5px; font-weight:700; color:var(--sub); cursor:pointer; }
+  .chips button:hover, .chip-act:hover { border-color:var(--violet); color:var(--violet); }
+  .step2-summary { margin-top:12px; padding:12px 14px; border-radius:14px; background:var(--card2); border:1px solid var(--line); font-size:12.8px; line-height:1.7; color:var(--sub); }
+  .step2-summary b { color:var(--ink); }
+
+  /* ---------- step 3: keep list ---------- */
+  .keep-tools { display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 10px; }
+  .keep-list { display:grid; gap:7px; }
+  .kl-row { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:8px; padding:9px 10px; border:1px solid var(--line); border-radius:14px; background:var(--card); }
+  .kl-row.cut { background:var(--card2); border-style:dashed; }
+  .kl-row.cut .kl-name b { text-decoration:line-through; color:var(--sub); }
+  .kl-name { min-width:0; }
+  .kl-name b { display:block; font-size:13px; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .kl-name small { font-size:11px; color:var(--dim); }
+  .kl-amt-wrap { display:flex; align-items:center; gap:3px; font-size:11px; color:var(--dim); }
+  .kl-amt { width:76px; min-height:38px; border-radius:10px; border:1px solid var(--line2); background:var(--card); color:var(--ink); padding:0 7px; font-size:12.5px; font-weight:700; text-align:right; font-variant-numeric:tabular-nums; }
+  .kl-seg { display:flex; border:1px solid var(--line2); border-radius:11px; overflow:hidden; }
+  .kl-seg button { min-height:38px; min-width:48px; border:0; background:var(--card); font-size:12px; font-weight:800; color:var(--sub); cursor:pointer; padding:0 8px; }
+  .kl-seg button[aria-pressed="true"] { background:var(--violet); color:var(--on-violet); }
+  .kl-seg button[data-keep="0"][aria-pressed="true"] { background:var(--coral); color:#fff; }
+  .keep-empty { font-size:13px; color:var(--sub); padding:14px; text-align:center; border:1px dashed var(--line2); border-radius:14px; }
+  .step3-summary { margin-top:10px; font-size:12.8px; color:var(--sub); line-height:1.7; }
+  .step3-summary b { color:var(--ink); }
+  @media (max-width: 520px) {
+    .kl-row { grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"name seg" "amt seg"; row-gap:4px; }
+    .kl-name { grid-area:name; } .kl-amt-wrap { grid-area:amt; } .kl-seg { grid-area:seg; }
+  }
+
+  /* ---------- result dashboard ---------- */
+  .dash-head { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+  .dash-head .kicker { margin:0 0 3px; font-size:11.5px; font-weight:800; letter-spacing:.03em; color:var(--violet); }
+  .dash-head h2 { font-size:clamp(19px, 3.4vw, 24px); }
+  .dash-actions { display:flex; gap:6px; flex-wrap:wrap; }
+  .btn-copy, .btn-report { min-height:44px; padding:0 14px; border-radius:12px; font-size:12.8px; font-weight:800; cursor:pointer; border:1px solid var(--line2); background:var(--card); color:var(--ink); }
+  .btn-copy:hover, .btn-report:hover { border-color:var(--violet); color:var(--violet); }
+  .btn-report { background:var(--violet); color:var(--on-violet); border-color:transparent; }
+  .btn-report:hover { color:var(--on-violet); filter:brightness(1.06); }
+  .dash-grid { display:grid; grid-template-columns:220px minmax(0,1fr); gap:14px; align-items:stretch; }
+  @media (max-width: 720px) { .dash-grid { grid-template-columns:1fr; } }
+  .score-box { background:var(--card2); border:1px solid var(--line); border-radius:18px; padding:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:6px; }
+  .score-svg { width:164px; height:164px; display:block; }
+  .score-svg .ring-bg { fill:none; stroke:var(--line); stroke-width:12; }
+  .score-svg .ring-fg { fill:none; stroke:var(--violet); stroke-width:12; stroke-linecap:round; transform:rotate(-90deg); transform-origin:82px 82px; transition:stroke-dashoffset .35s ease; }
+  .score-box[data-tone="good"] .ring-fg { stroke:var(--mint); }
+  .score-box[data-tone="ok"] .ring-fg { stroke:var(--violet); }
+  .score-box[data-tone="warn"] .ring-fg { stroke:var(--amber); }
+  .score-box[data-tone="bad"] .ring-fg { stroke:var(--coral); }
+  .score-svg .s-num { font-size:34px; font-weight:900; fill:var(--ink); letter-spacing:-.04em; }
+  .score-svg .s-unit { font-size:11px; font-weight:700; fill:var(--dim); }
+  .score-grade { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; padding:4px 11px; border-radius:999px; background:var(--violet-bg); color:var(--violet); }
+  .score-box[data-tone="good"] .score-grade { background:var(--mint-bg); color:var(--mint); }
+  .score-box[data-tone="warn"] .score-grade { background:var(--amber-bg); color:var(--amber); }
+  .score-box[data-tone="bad"] .score-grade { background:var(--coral-bg); color:var(--coral); }
+  #scoreDelta { margin:0; font-size:11.5px; color:var(--sub); line-height:1.55; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+  .kpi-cell { background:var(--card2); border:1px solid var(--line); border-radius:16px; padding:12px 13px; min-width:0; }
+  .kpi-cell span { display:block; font-size:11.5px; font-weight:700; color:var(--sub); }
+  .kpi-cell b { display:block; font-size:clamp(19px, 3.4vw, 25px); font-weight:900; letter-spacing:-.035em; font-variant-numeric:tabular-nums; line-height:1.25; overflow-wrap:anywhere; }
+  .kpi-cell b.coral { color:var(--coral); }
+  .kpi-cell b.mint { color:var(--mint); }
+  .kpi-cell em { display:block; font-style:normal; font-size:11px; color:var(--dim); line-height:1.5; }
+  .verdict { margin:12px 0 0; padding:12px 14px; border-radius:14px; background:var(--violet-l); border:1px solid var(--line); font-size:13.5px; font-weight:700; line-height:1.65; }
+  .findings { display:grid; gap:6px; margin-top:10px; }
+  .finding { display:flex; gap:9px; align-items:flex-start; padding:10px 12px; border-radius:13px; border:1px solid var(--line); background:var(--card); }
+  .finding .f-ico { flex:0 0 auto; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:900; background:var(--violet-bg); color:var(--violet); margin-top:1px; }
+  .finding.tone-bad { border-color:color-mix(in srgb, var(--coral) 35%, var(--line)); background:var(--coral-bg); }
+  .finding.tone-bad .f-ico { background:var(--coral); color:#fff; }
+  .finding.tone-warn { border-color:color-mix(in srgb, var(--amber) 35%, var(--line)); background:var(--amber-bg); }
+  .finding.tone-warn .f-ico { background:var(--amber); color:#fff; }
+  .finding.tone-good .f-ico { background:var(--mint); color:#fff; }
+  .finding.tone-good { border-color:color-mix(in srgb, var(--mint) 30%, var(--line)); }
+  .finding b { display:block; font-size:12.8px; letter-spacing:-.01em; }
+  .finding p { margin:2px 0 0; font-size:12px; color:var(--sub); line-height:1.6; }
+
+  /* ---------- upsell ---------- */
+  .upsell { margin-top:16px; padding:clamp(16px, 3vw, 22px); border-radius:var(--r); border:1.5px solid var(--violet); background:linear-gradient(180deg, var(--violet-l), var(--card)); box-shadow:var(--shadow); }
+  .usp-kicker { margin:0 0 4px; font-size:11.5px; font-weight:800; letter-spacing:.03em; color:var(--violet); }
+  .upsell h2 { margin:0 0 4px; font-size:clamp(17px, 3vw, 21px); letter-spacing:-.025em; line-height:1.35; }
+  .usp-sub { margin:0 0 12px; font-size:12.5px; color:var(--sub); line-height:1.65; }
+  .usp-cards { display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:8px; }
+  @media (max-width: 760px) { .usp-cards { grid-template-columns:1fr; } }
+  .usp-card { display:flex; flex-direction:column; gap:5px; text-decoration:none; color:inherit; padding:13px; border-radius:16px; border:1px solid var(--line); background:var(--card); transition:border-color .12s, transform .12s; }
+  .usp-card:hover { border-color:var(--violet); transform:translateY(-1px); }
+  .usp-card.primary { border-color:var(--violet); background:var(--card); box-shadow:0 16px 40px -30px var(--violet); }
+  .usp-badge { font-size:10.8px; font-weight:800; color:var(--sub); }
+  .usp-card.primary .usp-badge { color:var(--violet); }
+  .usp-card strong { font-size:13.5px; letter-spacing:-.015em; line-height:1.35; }
+  .usp-desc { font-size:11.8px; color:var(--sub); line-height:1.55; flex:1; }
+  .usp-go { display:inline-flex; align-items:center; justify-content:center; min-height:40px; border-radius:11px; padding:0 10px; font-size:12.3px; font-weight:800; background:var(--card2); color:var(--violet); border:1px solid var(--line); margin-top:4px; text-align:center; }
+  .usp-card.primary .usp-go { background:var(--cta); color:var(--cta-ink); border-color:transparent; }
+  .usp-note { margin:9px 0 0; font-size:11px; color:var(--dim); line-height:1.55; }
+
+  /* ---------- charts ---------- */
+  .chart-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; }
+  .chart-grid .card { margin-top:0; }
+  @media (max-width: 860px) { .chart-grid { grid-template-columns:1fr; gap:16px; } }
+  .chart-svg { display:block; width:100%; height:auto; margin-top:8px; }
+  .chart-meta { margin:6px 0 0; font-size:11.5px; color:var(--dim); line-height:1.6; }
+
+  /* ---------- tips ---------- */
+  .tips { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+  @media (max-width: 680px) { .tips { grid-template-columns:1fr; } }
+  .tip { background:var(--card2); border:1px solid var(--line); border-radius:15px; padding:12px 13px; }
+  .tip-k { display:block; font-size:11.5px; font-weight:800; color:var(--sub); }
+  .tip-v { display:block; font-size:20px; font-weight:900; letter-spacing:-.03em; color:var(--violet); font-variant-numeric:tabular-nums; }
+  .tip-d { display:block; font-size:11.8px; color:var(--sub); line-height:1.6; margin-top:2px; }
+
+  /* ---------- banner ---------- */
+  .banner { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:16px; padding:16px 18px; border-radius:20px; background:linear-gradient(120deg, var(--hero2), var(--hero3)); color:#fff; flex-wrap:wrap; }
+  .b-copy b { display:block; font-size:14px; letter-spacing:-.015em; line-height:1.4; }
+  .b-copy span { display:block; font-size:12px; color:var(--hero-sub); line-height:1.6; margin-top:3px; max-width:600px; }
+  .banner a { flex:0 0 auto; display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border-radius:12px; background:var(--hero-mint); color:#062b20; font-size:13px; font-weight:800; text-decoration:none; }
+
+  /* ---------- faq / related / picks / footer ---------- */
+  details.faq { border-bottom:1px solid var(--line); padding:11px 0; }
+  details.faq summary { cursor:pointer; font-size:13.5px; font-weight:800; letter-spacing:-.01em; list-style:none; display:flex; justify-content:space-between; gap:10px; }
+  details.faq summary::-webkit-details-marker { display:none; }
+  details.faq summary::after { content:"＋"; color:var(--violet); flex:0 0 auto; }
+  details.faq[open] summary::after { content:"－"; }
+  details.faq p { margin:8px 0 0; font-size:12.8px; color:var(--sub); line-height:1.75; }
+  .related h2 { margin:0 0 10px; font-size:16px; }
+  .more { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+  @media (max-width: 620px) { .more { grid-template-columns:1fr; } }
+  .more a { display:block; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:13px; padding:11px 12px; font-size:13px; font-weight:800; letter-spacing:-.01em; background:var(--card); }
+  .more a:hover { border-color:var(--violet); }
+  .more a span { display:block; font-size:11.5px; color:var(--sub); font-weight:500; margin-top:3px; line-height:1.55; }
+  .picks { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:18px; margin-top:16px; box-shadow:var(--shadow); }
+  .picks h2 { font-size:16px; margin:0 0 5px; }
+  .picks .lead { font-size:12.3px; color:var(--sub); margin:0 0 12px; line-height:1.6; }
+  .picks .list { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+  @media (max-width: 620px) { .picks .list { grid-template-columns:1fr; } }
+  .picks a.pick { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:13px; padding:12px 13px; background:var(--card2); }
+  .picks a.pick:hover { border-color:var(--violet); }
+  .picks a.pick strong { display:block; font-size:13px; margin-bottom:3px; letter-spacing:-.01em; }
+  .picks a.pick span { display:block; font-size:11.5px; color:var(--sub); line-height:1.55; }
+  .picks .coupang { font-size:11.5px; color:var(--sub); line-height:1.6; margin:12px 0 0; padding-top:10px; border-top:1px solid var(--line); }
+  .sitefoot { margin-top:22px; border-top:1px solid var(--line); padding-top:14px; font-size:11.5px; color:var(--sub); }
+  .sitefoot .fl { display:flex; flex-wrap:wrap; gap:2px 14px; margin-bottom:8px; }
+  .sitefoot a { color:var(--sub); text-decoration:none; }
+  .sitefoot a:hover { color:var(--violet); }
+  .sitefoot .note { line-height:1.7; margin:0 0 6px; }
+  .sitefoot .cr { opacity:.85; }
+
+  /* ---------- sticky CTA ---------- */
+  .sticky-cta { position:fixed; left:0; right:0; bottom:0; z-index:60; display:none; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:color-mix(in srgb, var(--card) 94%, transparent); border-top:1px solid var(--line); box-shadow:0 -12px 34px -24px rgba(0,0,0,.5); backdrop-filter:blur(8px); }
+  .sc-copy { min-width:0; }
+  .sc-copy span { display:block; font-size:11px; font-weight:700; color:var(--sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sc-copy b { display:block; font-size:13.5px; font-weight:900; letter-spacing:-.02em; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sticky-cta a { flex:0 0 auto; display:inline-flex; align-items:center; min-height:44px; padding:0 14px; border-radius:12px; background:var(--cta); color:var(--cta-ink); font-size:12.8px; font-weight:800; text-decoration:none; }
+  @media (max-width: 880px) { .sticky-cta { display:flex; } body { padding-bottom:96px; } }
+
+  /* ---------- modal / toast ---------- */
+  .modal { position:fixed; inset:0; z-index:70; background:rgba(12,9,32,.58); display:flex; align-items:flex-end; justify-content:center; padding:0; }
+  .modal[hidden] { display:none; }
+  @media (min-width: 640px) { .modal { align-items:center; padding:20px; } }
+  .modal-card { width:100%; max-width:560px; max-height:88vh; display:flex; flex-direction:column; background:var(--card); border-radius:24px 24px 0 0; overflow:hidden; }
+  @media (min-width: 640px) { .modal-card { border-radius:24px; } }
+  .modal-head { display:flex; align-items:center; justify-content:space-between; padding:16px 18px 10px; border-bottom:1px solid var(--line); }
+  .modal-head h2 { font-size:17px; margin:0; }
+  .modal-x { width:44px; height:44px; border-radius:12px; border:0; background:var(--card2); font-size:16px; cursor:pointer; }
+  .modal-body { padding:14px 18px; overflow:auto; }
+  .modal-foot { display:flex; gap:8px; padding:12px 18px calc(14px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); }
+  .modal-foot .btn-copy { flex:1; }
+  .btn-ghost { min-height:44px; padding:0 14px; border-radius:12px; border:1px solid var(--line2); background:var(--card); font-size:12.8px; font-weight:800; cursor:pointer; }
+  .rep-meta { font-size:11.5px; color:var(--dim); margin:0 0 10px; }
+  .rep-kpis { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; }
+  .rep-kpi { background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:8px 9px; min-width:0; }
+  .rep-kpi span { display:block; font-size:10.5px; color:var(--sub); font-weight:700; }
+  .rep-kpi b { display:block; font-size:13px; font-weight:900; letter-spacing:-.02em; overflow-wrap:anywhere; }
+  @media (max-width: 520px) { .rep-kpis { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+  .rep-sec { margin-top:12px; }
+  .rep-sec h3 { font-size:13px; margin:0 0 5px; }
+  .rep-sec ul { margin:0; padding-left:17px; }
+  .rep-sec li { font-size:12.2px; color:var(--sub); line-height:1.65; margin-bottom:3px; }
+  .rep-sec li b { color:var(--ink); }
+  .rep-prod { display:block; text-decoration:none; color:inherit; border:1px solid var(--violet); border-radius:13px; padding:11px 12px; background:var(--violet-l); }
+  .rep-prod strong { display:block; font-size:13px; }
+  .rep-prod span { display:block; font-size:11.8px; color:var(--sub); margin:3px 0; line-height:1.55; }
+  .rep-prod em { font-style:normal; font-size:12px; font-weight:800; color:var(--violet); }
+  .toast { position:fixed; left:50%; bottom:22px; transform:translate(-50%, 14px); z-index:80; background:var(--ink); color:var(--card); font-size:13px; font-weight:700; padding:11px 16px; border-radius:12px; box-shadow:0 16px 40px -16px rgba(0,0,0,.5); opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease; max-width:calc(100vw - 32px); text-align:center; }
+  .toast.show { opacity:1; transform:translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } html { scroll-behavior:auto; } }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2395161342888959" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">₩</span>
+      <span><b>구독 누수 연구소</b><small>생활·재테크 미니 툴 모음</small></span>
+    </a>
+    <a class="backlink" href="/">← 전체 계산기</a>
+  </header>
+
+  <section class="hero" aria-label="구독 누수 진단 요약">
+    <p class="kicker">● 2027 구독·고정비 누수 진단 · 30초</p>
+    <h1>구독료, 1년에 <em>얼마나</em> 새고 있을까?</h1>
+    <p class="lede">지금 결제 중인 구독을 고르고 연봉·고정비만 넣으면 <b>연간 구독료</b>, <b>연봉 대비 비율</b>, <b>중복 구독</b>, <b>진단 점수(0~100)</b>를 바로 보여드려요. 정리할 구독을 골라 <b>연간 절약액</b>과 10년 적립액까지 시뮬레이션해 보세요.</p>
+    <div class="hero-kpi" aria-live="polite">
+      <span class="hk-label" id="heroLabel">연간 구독료</span>
+      <strong id="heroLeak">—</strong>
+      <span id="heroSub">—</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn-p" href="#diag">30초 진단 시작 →</a>
+      <button type="button" class="btn-g" id="copyBtn">📋 결과 복사</button>
+      <button type="button" class="btn-g" id="reportBtn">📊 맞춤 리포트</button>
+    </div>
+  </section>
+
+  <section class="card diag" id="diag" aria-label="구독 누수 진단 입력">
+    <div class="steps" role="tablist" aria-label="진단 단계">
+      <button type="button" class="step-tab" role="tab" id="tab1" aria-selected="true" aria-controls="pane1" data-step="1"><i>1</i>구독 고르기</button>
+      <button type="button" class="step-tab" role="tab" id="tab2" aria-selected="false" aria-controls="pane2" data-step="2"><i>2</i>소득·고정비</button>
+      <button type="button" class="step-tab" role="tab" id="tab3" aria-selected="false" aria-controls="pane3" data-step="3"><i>3</i>정리 고르기</button>
+    </div>
+
+    <div class="step-pane" id="pane1" role="tabpanel" aria-labelledby="tab1">
+      <div class="step-head">
+        <div>
+          <h3>지금 결제 중인 구독을 모두 골라 주세요</h3>
+          <p>요금은 참고용 기본값이에요. 다음 단계에서 금액을 직접 고칠 수 있고, 없는 구독은 아래에서 추가할 수 있어요.</p>
+        </div>
+      </div>
+      <div class="cat-filter" id="catFilter" role="group" aria-label="카테고리 필터"></div>
+      <div class="cat-grid" id="catalog" role="group" aria-label="구독 목록"></div>
+      <div class="custom-row">
+        <input id="customName" type="text" maxlength="24" placeholder="직접 추가 (예: 와인 정기배송)" aria-label="직접 추가할 구독 이름">
+        <input id="customPrice" type="number" inputmode="numeric" min="0" step="100" placeholder="월 금액" aria-label="직접 추가할 구독 월 금액">
+        <button type="button" id="customAdd">＋ 추가</button>
+      </div>
+      <div class="selbar">
+        <span id="selSummary">0개 선택 · 월 ₩0</span>
+        <button type="button" class="linkbtn" id="clearSel">전체 해제</button>
+      </div>
+    </div>
+
+    <div class="step-pane" id="pane2" role="tabpanel" aria-labelledby="tab2" hidden>
+      <div class="step-head">
+        <div>
+          <h3>연봉과 월 고정비를 알려 주세요</h3>
+          <p>구독료가 연봉·고정비에서 차지하는 비중을 진단합니다. 값은 브라우저 안에서만 계산돼요.</p>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="salary">세전 연봉</label><output id="salaryOut" for="salary">—</output></div>
+        <input type="range" id="salary" min="24000000" max="150000000" step="1000000" value="42000000">
+        <div class="chips" id="salaryChips" role="group" aria-label="연봉 빠른 선택">
+          <button type="button" data-v="24000000">2,400만</button>
+          <button type="button" data-v="30000000">3,000만</button>
+          <button type="button" data-v="42000000">4,200만</button>
+          <button type="button" data-v="50000000">5,000만</button>
+          <button type="button" data-v="70000000">7,000만</button>
+          <button type="button" data-v="100000000">1억</button>
+        </div>
+        <p class="hint">세전 연봉 기준이에요. 월 수입은 연봉 ÷ 12로 계산합니다.</p>
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="fixed">월 고정비 (구독 제외)</label><output id="fixedOut" for="fixed">—</output></div>
+        <input type="range" id="fixed" min="0" max="5000000" step="50000" value="1250000">
+        <div class="chips" id="fixedChips" role="group" aria-label="고정비 빠른 선택">
+          <button type="button" data-v="500000">50만</button>
+          <button type="button" data-v="1000000">100만</button>
+          <button type="button" data-v="1250000">125만</button>
+          <button type="button" data-v="2000000">200만</button>
+          <button type="button" data-v="3000000">300만</button>
+        </div>
+        <p class="hint">집세·관리비·대출·통신비·보험료·교통 정기권처럼 매달 나가는 돈 (구독료 제외).</p>
+      </div>
+      <div class="step2-summary" id="step2Summary" aria-live="polite">—</div>
+    </div>
+
+    <div class="step-pane" id="pane3" role="tabpanel" aria-labelledby="tab3" hidden>
+      <div class="step-head">
+        <div>
+          <h3>유지할 구독과 정리할 구독을 골라 보세요</h3>
+          <p>'정리'를 누른 구독은 절약액에 바로 반영돼요. 이번 달에 한 번도 안 쓴 구독부터 '정리'로 바꿔 보세요.</p>
+        </div>
+      </div>
+      <div class="keep-tools">
+        <button type="button" class="chip-act" id="dupCutBtn">중복 카테고리 1개만 남기기</button>
+        <button type="button" class="chip-act" id="keepAllBtn">전부 유지</button>
+      </div>
+      <div class="keep-list" id="keepList"></div>
+      <div class="step3-summary" id="step3Summary">—</div>
+    </div>
+
+    <div class="step-nav">
+      <button type="button" id="prevBtn" disabled>← 이전</button>
+      <span id="stepCount">1 / 3</span>
+      <button type="button" id="nextBtn" class="primary">다음 →</button>
+    </div>
+  </section>
+
+  <section class="card" id="result" aria-label="구독 누수 진단 결과" aria-live="polite">
+    <div class="dash-head">
+      <div>
+        <p class="kicker">진단 결과</p>
+        <h2 id="resultTitle">내 구독 누수 리포트</h2>
+      </div>
+      <div class="dash-actions">
+        <button type="button" class="btn-copy" id="copyBtn2">📋 결과 복사하기</button>
+        <button type="button" class="btn-report" id="reportBtn2">📊 내 구독 맞춤 리포트</button>
+      </div>
+    </div>
+    <div class="dash-grid">
+      <div class="score-box" id="scoreBox" data-tone="ok">
+        <svg class="score-svg" viewBox="0 0 164 164" role="img" aria-label="구독 진단 점수">
+          <circle class="ring-bg" cx="82" cy="82" r="66"></circle>
+          <circle class="ring-fg" id="scoreArc" cx="82" cy="82" r="66" stroke-dasharray="414.69" stroke-dashoffset="414.69"></circle>
+          <text class="s-num" id="scoreNum" x="82" y="86" text-anchor="middle">—</text>
+          <text class="s-unit" x="82" y="106" text-anchor="middle">/ 100점</text>
+        </svg>
+        <span class="score-grade" id="scoreGrade">—</span>
+        <p id="scoreDelta">—</p>
+      </div>
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi-cell"><span>연간 구독료</span><b id="kAnnual">—</b><em id="kAnnualSub">—</em></div>
+          <div class="kpi-cell"><span>연봉 대비 구독료</span><b id="kRatio">—</b><em id="kRatioSub">권장 1% 이하</em></div>
+          <div class="kpi-cell"><span>정리 시 연 절약</span><b id="kCut" class="mint">—</b><em id="kCutSub">—</em></div>
+          <div class="kpi-cell"><span>10년 굴리면</span><b id="kFv">—</b><em id="kFvSub">—</em></div>
+        </div>
+        <p class="verdict" id="verdict">—</p>
+        <div class="findings" id="findings"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="upsell" id="upsell" aria-labelledby="uspHead">
+    <p class="usp-kicker">이 진단 결과에 맞춘 다음 단계</p>
+    <h2 id="uspHead">—</h2>
+    <p class="usp-sub" id="uspSub">—</p>
+    <div class="usp-cards" id="uspCards"></div>
+    <p class="usp-note">모든 상품은 제가 직접 만든 엑셀·PDF 템플릿이며, 링크는 제휴(검로드) 링크로 일정액의 수수료를 받을 수 있습니다. 가격·구성은 검로드 페이지 기준입니다.</p>
+  </section>
+
+  <div class="chart-grid" style="margin-top:16px;">
+    <section class="card" aria-label="12개월 누수 비교 차트">
+      <h2>12개월 누수 비교</h2>
+      <p class="psub" id="chartSub">—</p>
+      <svg class="chart-svg" id="leakChart" viewBox="0 0 500 300" role="img" aria-label="12개월 누적 구독 지출 비교 차트"></svg>
+      <p class="chart-meta" id="chartMeta">—</p>
+    </section>
+    <section class="card" aria-label="카테고리별 연간 구독료 차트">
+      <h2>카테고리별 연간 구독료</h2>
+      <p class="psub" id="catSub">—</p>
+      <svg class="chart-svg" id="catChart" viewBox="0 0 500 240" role="img" aria-label="카테고리별 연간 구독료 막대 차트"></svg>
+      <p class="chart-meta" id="catMeta">—</p>
+    </section>
+  </div>
+
+  <section class="card" aria-label="줄이면 생기는 돈">
+    <h2>여기서 하나만 바꿔도 생기는 돈</h2>
+    <p class="psub">지금 고른 구독과 연봉으로 바로 계산한 처방전입니다.</p>
+    <div class="tips" id="tips"></div>
+  </section>
+
+  <section class="banner" id="banner" aria-label="맞춤 템플릿 안내">
+    <div class="b-copy">
+      <b id="bannerHead">—</b>
+      <span id="bannerSub">—</span>
+    </div>
+    <a id="bannerBtn" href="#" target="_blank" rel="sponsored noopener">보기 →</a>
+  </section>
+
+  <section class="card" aria-label="자주 묻는 질문">
+    <h2>자주 묻는 질문</h2>
+    <p class="psub">진단 기준과 계산 방식을 그대로 설명합니다.</p>
+    <details class="faq"><summary>구독 누수 진단은 어떻게 계산하나요?</summary><p>1단계에서 고른 구독의 월 요금을 모두 더해 월 구독료를 구하고 ×12로 연간 구독료를 냅니다. 연간 구독료를 세전 연봉으로 나눠 '연봉 대비 구독료 비율'을 계산하고, 같은 카테고리(영상·음악·독서·AI·쇼핑·생활)에 2개 이상이면 중복 구독으로 봅니다. 이 세 가지에 개수 감점을 더해 0~100점의 진단 점수를 매기고, 3단계에서 '정리'로 표시한 구독의 월 요금 ×12를 연간 절약액으로 보여줍니다.</p></details>
+    <details class="faq"><summary>구독료는 연봉의 몇 %가 적당한가요?</summary><p>이 진단기는 구독료가 연봉의 1% 이하일 때 '권장 이내'로 봅니다. 연봉 4,000만원이면 연 40만원·월 약 3만 3천원 수준입니다. 1%를 넘으면 '살짝 초과', 3%를 넘으면 '주의', 5%를 넘으면 '누수 심각 구간'으로 진단합니다. 기준은 하나의 참고선일 뿐이므로 소득·가족 상황에 맞춰 판단하세요.</p></details>
+    <details class="faq"><summary>고정비 비율 50% 기준은 어디서 왔나요?</summary><p>월 소득을 고정비 50%·생활비 30%·저축 20%로 나누는 50/30/20 법칙의 고정비 상한입니다. 이 계산기는 구독료를 포함한 '고정비 + 구독료'를 월 수입(연봉 ÷ 12)과 비교해 50%를 넘으면 경고를 띄웁니다. 세금·4대보험을 뺀 실수령 기준이 아니므로 참고용으로만 봐 주세요.</p></details>
+    <details class="faq"><summary>중복 구독은 어떻게 판단하나요?</summary><p>같은 카테고리에 2개 이상을 골랐을 때 중복으로 봅니다. 예를 들어 넷플릭스·디즈니+·티빙을 함께 고르면 '영상 3개 중복'이 되고, 가장 비싼 1개만 남겼을 때 줄어드는 금액을 연간 절약 가능액으로 계산합니다. 카테고리는 영상·음악·독서·학습·AI·업무·쇼핑·멤버십·생활·건강 여섯 가지입니다.</p></details>
+    <details class="faq"><summary>진단 점수는 어떻게 매기나요?</summary><p>100점에서 시작해 개수(4개 이상 −6, 6개 이상 −12, 8개 이상 −18, 10개 이상 −25), 연봉 대비 비율(1% 초과 −7, 2% 초과 −15, 3% 초과 −22, 5% 초과 −30), 중복 1개당 −6(최대 −18)을 뺍니다. 85점 이상 '절약 달인', 70점 이상 '양호', 50점 이상 '주의', 50점 미만 '누수 심각'입니다. 3단계에서 정리를 고르면 '정리 후 예상 점수'도 함께 보여줍니다.</p></details>
+    <details class="faq"><summary>구독 요금 기본값이 실제와 다른데요?</summary><p>기본 요금은 2026년 12월 기준 국내 공개 요금을 참고용으로 적은 값입니다. 실제로는 요금제·프로모션·부가세·가족 요금제에 따라 다를 수 있어요. 3단계 목록에서 각 구독의 금액을 직접 고치거나, 1단계 아래 '직접 추가'로 이름과 월 금액을 넣으면 정확하게 진단할 수 있습니다.</p></details>
+    <details class="faq"><summary>연간 결제 할인 16%는 어떤 가정인가요?</summary><p>유튜브 프리미엄·밀리의 서재·어도비 같은 일부 서비스는 연간 결제 시 월간 대비 약 15~20% 할인을 제공합니다. 서비스마다 조건이 달라 이 계산기는 편의를 위해 영상·음악·독서·AI 카테고리에 16%를 가정치로 적용해 '연간 결제 전환 시 최대 절약액'을 보여줍니다. 실제 할인율과 해지·환불 조건은 각 서비스에서 확인하세요.</p></details>
+    <details class="faq"><summary>10년 후 금액은 어떻게 계산했나요?</summary><p>정리로 아낀 월 금액(정리를 고르지 않았으면 구독료의 20%)을 매월 말 적립한다고 가정하고, 연 수익률 4%에서 이자소득세 15.4%(소득세 14% + 지방소득세 1.4%)를 뺀 세후 수익률 약 3.38%로 120개월 월 복리 적립한 금액입니다. 예금·적금은 이자소득세 15.4%가 원천징수되며, ISA·연금저축처럼 세제가 다른 계좌는 수익률을 직접 조정해 비교해 보세요.</p></details>
+    <details class="faq"><summary>어떤 구독부터 정리해야 하나요?</summary><p>① 이번 달에 한 번도 쓰지 않은 구독 → ② 같은 카테고리 중복(가장 비싼 1개만 유지) → ③ 가장 비싼 단일 구독의 요금제 낮추기 → ④ 연간 결제 전환 순서로 쳐다보면 효과가 큽니다. 3단계에서 '정리'를 눌러 절약액을 확인하고, 결과 화면의 진단 신호에 어떤 항목이 가장 큰 누수인지 표시됩니다.</p></details>
+    <details class="faq"><summary>2027년에 달라지는 점이 있나요?</summary><p>2027년에는 국민연금 보험료율이 9.5%에서 10%로, 장기요양보험료율이 13.14%에서 13.90%로 올라 월 실수령액이 조금 줄어듭니다. 구독료를 줄여 아낀 돈은 세금이 이미 붙은 돈이라 그대로 절약액이 되고, 연봉 실수령액과 함께 보고 싶다면 아래의 '2026·2027 월급 배분 시뮬레이터'를 같이 사용해 보세요.</p></details>
+    <details class="faq"><summary>결과가 저장되나요?</summary><p>아니요. 입력한 구독·금액·연봉은 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다. 페이지를 닫으면 입력이 사라지니, 결과 복사하기나 맞춤 리포트 복사로 요약을 남겨 두고 12개월 구독 점검은 직접 만든 엑셀 템플릿에 기록해 보세요.</p></details>
+    <details class="faq"><summary>이 계산기는 세금 신고에 쓸 수 있나요?</summary><p>아니요. 구독료 참고 요금과 간단한 가정(권장 비율 1%, 고정비 50%, 할인 16%, 수익률 4%)으로 만든 참고용 진단입니다. 실제 구독 청구액·소득·세액은 각 서비스 결제 내역과 급여명세서, 세무 자료를 기준으로 확인하세요.</p></details>
+  </section>
+
+  <section class="card related" aria-label="함께 보면 좋은 계산기">
+    <h2>함께 보면 좋은 계산기</h2>
+    <div class="more">
+      <a href="/tools/salary-budget-calc/">2026·2027 월급 배분 시뮬레이터<span>연봉 실수령액에서 고정비·생활비·저축을 50/30/20으로 배분하고 12개월 저축 성장을 계산합니다.</span></a>
+      <a href="/tools/salary-calc/">2026 연봉 실수령액 계산기<span>4대보험과 근로소득세를 뺀 월 실수령액을 자세히 계산합니다.</span></a>
+      <a href="/tools/compound-calc/">예금·적금 이자 계산기<span>단리·복리와 이자소득세 15.4% 세후 만기 수령액을 비교합니다.</span></a>
+      <a href="/tools/savings-goal-calc/">목돈 만들기 · 목표 금액 달성 기간 계산기<span>목표 금액과 월 저축액으로 달성까지 걸리는 기간을 계산합니다.</span></a>
+      <a href="/tools/electricity-bill-calc/">2026 주택용 전기요금 계산기<span>누진 3단계 요금·부가세·전력기금까지 반영한 월 전기요금을 계산합니다.</span></a>
+      <a href="/tools/rent-calc/">2026 전월세 전환율 · 전세 vs 월세 비교 계산기<span>전세·월세 전환 이자와 주거비를 비교합니다.</span></a>
+    </div>
+  </section>
+
+  <section class="picks" aria-labelledby="picks-h">
+    <h2 id="picks-h">함께 쓰면 좋은 도구·템플릿</h2>
+    <p class="lead">오늘 진단한 구독 목록을 12개월 점검표로 이어 갈 수 있게 직접 만든 엑셀·PDF 템플릿입니다. 검로드에서 내려받습니다(영문판).</p>
+    <div class="list">
+      <a class="pick" href="https://jwhisper83.gumroad.com/l/2027-subscription-salary-simulator" target="_blank" rel="sponsored noopener">
+        <strong>2027 구독·고정비 컷 &amp; 연봉 실수령 시뮬레이터 (엑셀 4시트·PDF 가이드)</strong>
+        <span>구독 정리표 + 고정비 컷 + 연봉 실수령·저축 여력을 한 파일에서 관리하는 4시트 자동수식 엑셀 · $12</span>
+      </a>
+      <a class="pick" href="https://jwhisper83.gumroad.com/l/paycheck-budget-bill-calendar" target="_blank" rel="sponsored noopener">
+        <strong>Paycheck 월급 관리 · 고정지출 달력 (엑셀·구글시트)</strong>
+        <span>월급날 기준으로 고정지출·카드값·저축을 달력에 배치해 남는 돈을 확인하는 시트 · $9</span>
+      </a>
+    </div>
+    <p class="coupang">생활용품 추천 목록은 <a href="/links.html">꿀템 링크 모음</a>에서 봅니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+
+  <footer class="sitefoot">
+    <div class="fl">
+      <a href="/">전체 계산기</a>
+      <a href="/about.html">서비스 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/contact.html">문의하기</a>
+    </div>
+    <p class="note">모든 결과는 참고용 추정치이며 법적·세무·재무 자문이 아닙니다. 구독 요금은 2026년 12월 기준 공개 요금을 참고용으로 적은 값으로 실제 청구액과 다를 수 있습니다. 진단 기준(권장 구독료 연봉의 1%, 고정비 50%, 연간 결제 할인 16%, 적립 수익률 연 4%·이자소득세 15.4%, 이자소득세는 소득세법 제129조)을 가정한 값이며 2026. 12. 21. 작성했습니다.</p>
+    <div class="cr">© 2026 생활·재테크 미니 툴 모음</div>
+  </footer>
+</div>
+
+<div class="sticky-cta" id="stickyCta" role="complementary" aria-label="맞춤 템플릿 바로가기">
+  <div class="sc-copy">
+    <span id="stickyLabel">구독·고정비 컷 템플릿</span>
+    <b id="stickyVal">—</b>
+  </div>
+  <a id="stickyBtn" href="#" target="_blank" rel="sponsored noopener">보기 →</a>
+</div>
+
+<div class="modal" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="reportTitle">내 구독 맞춤 리포트</h2>
+      <button type="button" class="modal-x" id="reportClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body" id="reportBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn-copy" id="reportCopy">리포트 복사하기</button>
+      <button type="button" class="btn-ghost" id="reportClose2">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// 2027 구독·고정비 누수 진단기 — 핵심 계산 로직 (2026. 12. 21. 기준)
+// 이 도구는 세법 계산기가 아니라 구독·고정비 "진단" 도구입니다.
+//   - 구독료 기본값은 2026년 12월 기준 국내 공개 요금을 참고용으로 적은 값이며, 화면에서 직접 수정할 수 있습니다.
+//   - 권장 기준: 구독료 ≤ 연봉의 1%, 구독 포함 고정비 ≤ 월 실수령의 50%(50/30/20 법칙의 고정비 50%).
+//   - 절약액 적립: 연 수익률 4% 가정, 이자소득세 15.4%(소득세 14% + 지방소득세 1.4%)를 뺀 세후 수익률로 월 복리 적립.
+//   - 연간 결제 전환 할인: 서비스별 할인율이 달라 계산 편의를 위해 16%를 가정치로 적용합니다.
+const SL = {
+  INTEREST_TAX: 0.154,
+  RETURN_RATE: 0.04,
+  RECOMMEND_RATIO: 0.01,        // 연봉 대비 구독료 권장 상한 1%
+  FIXED_RATIO_LIMIT: 0.50,      // 월 수입 대비 구독 포함 고정비 상한 50%
+  ANNUAL_DISCOUNT: 0.16,        // 연간 결제 전환 할인 가정 16%
+  RECOMMEND_CUT_RATIO: 0.20,    // 구독료 20% 줄이기 벤치마크
+  CATS: {
+    video:   { label: "영상",       emoji: "🎬", annual: true },
+    music:   { label: "음악",       emoji: "🎵", annual: true },
+    reading: { label: "독서·학습",  emoji: "📚", annual: true },
+    ai:      { label: "AI·업무",    emoji: "🤖", annual: true },
+    shop:    { label: "쇼핑·멤버십", emoji: "🛍️", annual: false },
+    life:    { label: "생활·건강",  emoji: "🏃", annual: false }
+  },
+  CATALOG: [
+    { id: "netflix",   name: "넷플릭스 스탠다드",       cat: "video",   price: 13500, emoji: "🎬" },
+    { id: "youtubepremium", name: "유튜브 프리미엄",    cat: "video",   price: 14900, emoji: "▶️" },
+    { id: "disney",    name: "디즈니+ 스탠다드",        cat: "video",   price: 9900,  emoji: "🏰" },
+    { id: "tving",     name: "티빙 스탠다드",           cat: "video",   price: 7900,  emoji: "📺" },
+    { id: "wavve",     name: "웨이브 베이직",           cat: "video",   price: 7900,  emoji: "🌊" },
+    { id: "watcha",    name: "왓챠 베이직",             cat: "video",   price: 7900,  emoji: "🍿" },
+    { id: "appletv",   name: "애플 TV+",                cat: "video",   price: 6900,  emoji: "🍎" },
+    { id: "melon",     name: "멜론 스트리밍",           cat: "music",   price: 10900, emoji: "🎵" },
+    { id: "genie",     name: "지니 뮤직",               cat: "music",   price: 10900, emoji: "🎶" },
+    { id: "spotify",   name: "스포티파이 프리미엄",     cat: "music",   price: 10900, emoji: "🎧" },
+    { id: "applemusic", name: "애플 뮤직",              cat: "music",   price: 10900, emoji: "🎼" },
+    { id: "milli",     name: "밀리의 서재",             cat: "reading", price: 9900,  emoji: "📚" },
+    { id: "ridi",      name: "리디 셀렉트",             cat: "reading", price: 9900,  emoji: "📖" },
+    { id: "willa",     name: "윌라 오디오북",           cat: "reading", price: 9900,  emoji: "🎧" },
+    { id: "chatgpt",   name: "챗GPT Plus",              cat: "ai",      price: 29000, emoji: "🤖" },
+    { id: "claude",    name: "클로드 Pro",              cat: "ai",      price: 29000, emoji: "🧠" },
+    { id: "gemini",    name: "제미나이 AI Pro",         cat: "ai",      price: 29000, emoji: "✨" },
+    { id: "canva",     name: "캔바 프로",               cat: "ai",      price: 14000, emoji: "🎨" },
+    { id: "adobe",     name: "어도비 크리에이티브 클라우드", cat: "ai", price: 22000, emoji: "🖌️" },
+    { id: "m365",      name: "마이크로소프트 365",      cat: "ai",      price: 15000, emoji: "📊" },
+    { id: "notion",    name: "노션 플러스",             cat: "ai",      price: 14000, emoji: "📝" },
+    { id: "coupang",   name: "쿠팡 와우 멤버십 (쿠팡플레이 포함)", cat: "shop", price: 7890, emoji: "🚚" },
+    { id: "naverplus", name: "네이버+ 멤버십",          cat: "shop",    price: 4900,  emoji: "🟢" },
+    { id: "baemin",    name: "배민클럽",                cat: "shop",    price: 3900,  emoji: "🛵" },
+    { id: "icloud",    name: "iCloud+ 200GB",           cat: "life",    price: 3900,  emoji: "☁️" },
+    { id: "gym",       name: "헬스장·필라테스 정기권",  cat: "life",    price: 60000, emoji: "🏋️" }
+  ]
+};
+
+function slNum(v) { const x = Number(v); return isFinite(x) ? x : 0; }
+function slClamp(v, a, b) { return Math.min(Math.max(v, a), b); }
+function slRound(n) { return Math.round(slNum(n)); }
+
+// 월 세후 적립 수익률 (연 4% · 이자소득세 15.4% 차감)
+function slMonthlyRate() {
+  const netAnnual = SL.RETURN_RATE * (1 - SL.INTEREST_TAX);
+  return Math.pow(1 + netAnnual, 1 / 12) - 1;
+}
+
+// 매월 말 적립 가정 미래가치
+function slFutureValue(pmt, months) {
+  const p = Math.max(0, slNum(pmt)), n = Math.max(0, Math.floor(slNum(months)));
+  if (p <= 0 || n <= 0) return 0;
+  const r = slMonthlyRate();
+  if (r <= 0) return p * n;
+  return p * (Math.pow(1 + r, n) - 1) / r;
+}
+
+// 같은 카테고리 중복 구독 정보
+function slDupInfo(items) {
+  const byCat = {};
+  items.forEach(it => { (byCat[it.cat] = byCat[it.cat] || []).push(it); });
+  const dups = [];
+  Object.keys(byCat).forEach(cat => {
+    const arr = byCat[cat];
+    if (arr.length < 2) return;
+    const sorted = arr.slice().sort((a, b) => b.monthly - a.monthly);
+    const total = arr.reduce((s, it) => s + it.monthly, 0);
+    const extraMonthly = total - sorted[0].monthly;
+    dups.push({
+      cat: cat, label: (SL.CATS[cat] || SL.CATS.life).label,
+      count: arr.length, extraCount: arr.length - 1,
+      extraMonthly: extraMonthly, extraAnnual: extraMonthly * 12,
+      keepName: sorted[0].name, names: arr.map(a => a.name)
+    });
+  });
+  dups.sort((a, b) => b.extraMonthly - a.extraMonthly);
+  return dups;
+}
+
+// 진단 점수 (0~100): 개수 · 연봉 대비 비율 · 중복 감점
+function slScore(count, annual, salary, dupExtraCount) {
+  let s = 100;
+  if (count >= 10) s -= 25; else if (count >= 8) s -= 18; else if (count >= 6) s -= 12; else if (count >= 4) s -= 6;
+  const ratio = salary > 0 ? annual / salary : 0;
+  if (ratio > 0.05) s -= 30; else if (ratio > 0.03) s -= 22; else if (ratio > 0.02) s -= 15; else if (ratio > 0.01) s -= 7;
+  s -= Math.min(18, Math.max(0, dupExtraCount) * 6);
+  return Math.max(0, Math.min(100, Math.round(s)));
+}
+
+function slGrade(score) {
+  if (score >= 85) return { label: "절약 달인", tone: "good" };
+  if (score >= 70) return { label: "양호", tone: "ok" };
+  if (score >= 50) return { label: "주의", tone: "warn" };
+  return { label: "누수 심각", tone: "bad" };
+}
+
+function calcLeak(input) {
+  const inp = input || {};
+  const salary = Math.max(0, slNum(inp.salary));
+  const fixedMonthly = Math.max(0, slNum(inp.fixedMonthly));
+  const rawItems = Array.isArray(inp.items) ? inp.items : [];
+  const items = rawItems.map((it, i) => ({
+    id: String(it && it.id !== undefined ? it.id : ("x" + i)),
+    name: String((it && it.name) || "구독"),
+    cat: (it && SL.CATS[it.cat]) ? it.cat : "life",
+    monthly: Math.max(0, Math.round(slNum(it && it.monthly))),
+    keep: !(it && it.keep === false)
+  }));
+
+  const count = items.length;
+  const monthlyTotal = items.reduce((s, it) => s + it.monthly, 0);
+  const annualTotal = monthlyTotal * 12;
+  const monthlyIncome = salary / 12;
+  const ratio = salary > 0 ? annualTotal / salary : 0;
+
+  const kept = items.filter(it => it.keep);
+  const cutItems = items.filter(it => !it.keep);
+  const keptCount = kept.length;
+  const keepMonthly = kept.reduce((s, it) => s + it.monthly, 0);
+  const cutMonthly = cutItems.reduce((s, it) => s + it.monthly, 0);
+  const cutAnnual = cutMonthly * 12;
+  const afterAnnual = keepMonthly * 12;
+  const afterRatio = salary > 0 ? afterAnnual / salary : 0;
+
+  const fixedRatio = monthlyIncome > 0 ? (fixedMonthly + monthlyTotal) / monthlyIncome : 0;
+  const fixedRatioAfter = monthlyIncome > 0 ? (fixedMonthly + keepMonthly) / monthlyIncome : 0;
+
+  const dupInfo = slDupInfo(items);
+  const dupExtraMonthly = dupInfo.reduce((s, d) => s + d.extraMonthly, 0);
+  const dupExtraAnnual = dupExtraMonthly * 12;
+  const dupExtraCount = dupInfo.reduce((s, d) => s + d.extraCount, 0);
+
+  const dupInfoAfter = slDupInfo(kept);
+  const dupExtraCountAfter = dupInfoAfter.reduce((s, d) => s + d.extraCount, 0);
+
+  const score = slScore(count, annualTotal, salary, dupExtraCount);
+  const scoreAfter = slScore(keptCount, afterAnnual, salary, dupExtraCountAfter);
+  const grade = slGrade(score);
+  const gradeAfter = slGrade(scoreAfter);
+
+  // 카테고리별 집계 (선택된 구독 기준)
+  const catMap = {};
+  items.forEach(it => {
+    const c = catMap[it.cat] || (catMap[it.cat] = { cat: it.cat, label: SL.CATS[it.cat].label, emoji: SL.CATS[it.cat].emoji, monthly: 0, count: 0 });
+    c.monthly += it.monthly; c.count += 1;
+  });
+  const categories = Object.keys(catMap).map(k => {
+    const c = catMap[k];
+    return { cat: c.cat, label: c.label, emoji: c.emoji, monthly: c.monthly, annual: c.monthly * 12, count: c.count, share: monthlyTotal > 0 ? c.monthly / monthlyTotal : 0 };
+  }).sort((a, b) => b.monthly - a.monthly);
+
+  // 연간 결제 전환 가능 항목 (영상·음악·독서·AI 카테고리)
+  const annualEligible = items.filter(it => (SL.CATS[it.cat] || {}).annual);
+  const annualEligibleMonthly = annualEligible.reduce((s, it) => s + it.monthly, 0);
+  const annualSwitchSaving = Math.round(annualEligibleMonthly * 12 * SL.ANNUAL_DISCOUNT);
+
+  // 가장 비싼 구독
+  let top = null;
+  items.forEach(it => { if (!top || it.monthly > top.monthly) top = it; });
+
+  // 10년 적립 기준액: 사용자가 정리한 금액이 있으면 그 금액, 없으면 구독료 20% 벤치마크
+  const hasCut = cutMonthly > 0;
+  const benchMonthly = Math.round(monthlyTotal * SL.RECOMMEND_CUT_RATIO);
+  const basisMonthly = hasCut ? cutMonthly : benchMonthly;
+  const fv10 = slFutureValue(basisMonthly, 120);
+  const fv12 = slFutureValue(cutMonthly, 12);
+  const potAt12 = cutMonthly > 0 ? fv12 : 0;
+
+  // 12개월 시리즈: 지금대로 누적 지출 vs 정리 후 (남은 구독 지출 + 절약금 적립)
+  const series = [];
+  for (let m = 1; m <= 12; m++) {
+    const spendNow = monthlyTotal * m;
+    const spendAfter = keepMonthly * m;
+    const pot = slFutureValue(cutMonthly, m);
+    series.push({ month: m, spendNow: spendNow, spendAfter: spendAfter, pot: pot, totalAfter: spendAfter + pot });
+  }
+
+  const diagInput = { count: count, annualTotal: annualTotal, monthlyTotal: monthlyTotal, ratio: ratio, salary: salary,
+    fixedRatio: fixedRatio, fixedMonthly: fixedMonthly, dupInfo: dupInfo, dupExtraAnnual: dupExtraAnnual,
+    dupExtraMonthly: dupExtraMonthly, annualSwitchSaving: annualSwitchSaving, annualEligibleMonthly: annualEligibleMonthly,
+    top: top, score: score, grade: grade, scoreAfter: scoreAfter, gradeAfter: gradeAfter, cutMonthly: cutMonthly,
+    cutAnnual: cutAnnual, keepMonthly: keepMonthly, hasCut: hasCut, basisMonthly: basisMonthly, fv10: fv10 };
+
+  // ---- 진단 신호 ----
+  const signals = [];
+  const bad = (title, text) => signals.push({ tone: "bad", title: title, text: text });
+  const warn = (title, text) => signals.push({ tone: "warn", title: title, text: text });
+  const good = (title, text) => signals.push({ tone: "good", title: title, text: text });
+  const info = (title, text) => signals.push({ tone: "info", title: title, text: text });
+
+  if (count === 0) {
+    info("아직 고른 구독이 없어요", "1단계에서 지금 결제 중인 구독을 골라 주세요. 요금은 다음 단계에서 직접 고칠 수 있어요.");
+  } else {
+    dupInfo.forEach(d => {
+      bad("같은 카테고리 중복 — " + d.label + " " + d.count + "개",
+        "가장 비싼 '" + d.keepName + "' 1개만 남겨도 연 " + slWon(d.extraAnnual) + " (월 " + slWon(d.extraMonthly) + ")을 덜 써요.");
+    });
+    if (count >= 8) warn("구독 " + count + "개 — 관리 한계선", "월 " + slWon(monthlyTotal) + " · 연 " + slWon(annualTotal) + ". 8개를 넘으면 결제만 하고 안 쓰는 구독이 생기기 쉬워요.");
+    if (salary > 0) {
+      if (ratio > 0.05) bad("구독료가 연봉의 " + slPct(ratio) + " — 누수 심각 구간", "권장 1%(연 " + slWon(salary * SL.RECOMMEND_RATIO) + ")보다 연 " + slWon(annualTotal - salary * SL.RECOMMEND_RATIO) + " 더 내고 있어요.");
+      else if (ratio > 0.03) warn("구독료가 연봉의 " + slPct(ratio) + " — 권장 1%의 " + (ratio / SL.RECOMMEND_RATIO).toFixed(1) + "배", "권장 1%(연 " + slWon(salary * SL.RECOMMEND_RATIO) + ")보다 연 " + slWon(annualTotal - salary * SL.RECOMMEND_RATIO) + " 많아요.");
+      else if (ratio > SL.RECOMMEND_RATIO) info("구독료가 연봉의 " + slPct(ratio) + " — 권장 1% 살짝 초과", "권장 1%(연 " + slWon(salary * SL.RECOMMEND_RATIO) + ") 기준으로 연 " + slWon(annualTotal - salary * SL.RECOMMEND_RATIO) + " 줄이면 딱 맞아요.");
+      else good("구독료가 연봉의 " + slPct(ratio) + " — 권장 1% 이내", "연 " + slWon(annualTotal) + "은 연봉의 1%(" + slWon(salary * SL.RECOMMEND_RATIO) + ") 이하로 관리되고 있어요.");
+    }
+    if (top && count >= 3 && monthlyTotal > 0 && top.monthly / monthlyTotal >= 0.35) {
+      info("가장 비싼 구독 1개가 월 구독료의 " + slPct(top.monthly / monthlyTotal, 0), "'" + top.name + "' 월 " + slWon(top.monthly) + " · 연 " + slWon(top.monthly * 12) + ". 이 1개만 요금제를 낮춰도 효과가 커요.");
+    }
+    if (fixedMonthly > 0) {
+      if (fixedRatio >= SL.FIXED_RATIO_LIMIT) warn("구독 포함 고정비 비율 " + slPct(fixedRatio) + " — 50% 초과", "월 수입 " + slWon(monthlyIncome) + " 중 고정비 " + slWon(fixedMonthly + monthlyTotal) + ". 50/30/20 법칙 기준 고정비가 실수령의 절반을 넘어요.");
+      else good("구독 포함 고정비 비율 " + slPct(fixedRatio) + " — 50% 이내", "월 수입 " + slWon(monthlyIncome) + " 중 고정비 " + slWon(fixedMonthly + monthlyTotal) + "로 50/30/20 법칙 안에 있어요.");
+    }
+    if (annualSwitchSaving > 0) info("연간 결제로 바꾸면 연 최대 약 " + slWon(annualSwitchSaving), "연간 결제 가능한 카테고리(영상·음악·독서·AI) 월 " + slWon(annualEligibleMonthly) + "에 할인 16% 가정치를 적용한 금액이에요.");
+    if (hasCut) good("정리 계획 반영 — 연 " + slWon(cutAnnual) + " 절약", "점수 " + score + "점 → " + scoreAfter + "점 ('" + gradeAfter.label + "'). 정리 후 구독료는 연봉의 " + slPct(afterRatio) + "예요.");
+  }
+
+  // ---- 처방 팁 ----
+  const tips = [
+    { key: "중복 정리", value: dupExtraAnnual,
+      desc: dupExtraAnnual > 0
+        ? "같은 카테고리 중복 " + dupExtraCount + "개를 정리하면 연 " + slWon(dupExtraAnnual) + ". " + dupInfo[0].label + "은 '" + dupInfo[0].keepName + "'만 남기세요."
+        : "중복 구독은 없어요. 카테고리별 1개만 유지하면 계산기 값·로그인 관리도 함께 줄어요." },
+    { key: "연간 결제 전환", value: annualSwitchSaving,
+      desc: annualSwitchSaving > 0
+        ? "연간 결제 가능 항목 월 " + slWon(annualEligibleMonthly) + " → 16% 할인 가정 시 연 최대 " + slWon(annualSwitchSaving) + ". 실제 할인율·해지 조건을 확인하세요."
+        : "영상·음악·독서·AI 구독을 고르면 연간 결제 전환 절약액을 계산해 드려요." },
+    { key: "구독료 20% 줄이기", value: benchMonthly * 12,
+      desc: "쓰는 것만 남기고 20%를 덜어내면 월 " + slWon(benchMonthly) + " · 연 " + slWon(benchMonthly * 12) + ". " + (hasCut ? "지금 정리 계획은 연 " + slWon(cutAnnual) + "." : "3단계에서 정리할 구독을 골라 직접 시뮬레이션해 보세요.") },
+    { key: "절약액 10년 굴리기", value: fv10,
+      desc: "월 " + slWon(basisMonthly) + "을 연 4%(이자소득세 15.4% 뺀 세후 3.38%)로 120개월 적립하면 " + slWon(fv10) + ". 원금 " + slWon(basisMonthly * 120) + " + 수익 " + slWon(Math.max(0, fv10 - basisMonthly * 120)) + "." }
+  ];
+
+  // ---- 맞춤 추천 상품 ----
+  let primaryKey;
+  if (count === 0) primaryKey = "sub78";
+  else if (dupExtraCount > 0 || ratio >= 0.03 || count >= 8 || score < 55) primaryKey = "sub78";
+  else if (fixedRatio >= SL.FIXED_RATIO_LIMIT) primaryKey = "paycheck";
+  else if (hasCut) primaryKey = "budget2027";
+  else if (score >= 85) primaryKey = "networth";
+  else primaryKey = "sub78";
+
+  const verdict = count === 0
+    ? "아직 고른 구독이 없어요. 1단계에서 구독을 고르면 연간 누수액과 점수가 바로 계산돼요."
+    : slVerdict({ score: score, grade: grade, annualTotal: annualTotal, ratio: ratio, count: count, dupInfo: dupInfo, hasCut: hasCut, cutAnnual: cutAnnual, scoreAfter: scoreAfter, gradeAfter: gradeAfter, salary: salary, fixedRatio: fixedRatio });
+
+  return {
+    salary: salary, fixedMonthly: fixedMonthly, monthlyIncome: monthlyIncome,
+    items: items, count: count, monthlyTotal: monthlyTotal, annualTotal: annualTotal, ratio: ratio,
+    keptCount: keptCount, keepMonthly: keepMonthly, cutMonthly: cutMonthly, cutAnnual: cutAnnual,
+    afterAnnual: afterAnnual, afterRatio: afterRatio,
+    fixedRatio: fixedRatio, fixedRatioAfter: fixedRatioAfter,
+    dupInfo: dupInfo, dupExtraMonthly: dupExtraMonthly, dupExtraAnnual: dupExtraAnnual, dupExtraCount: dupExtraCount,
+    score: score, scoreAfter: scoreAfter, grade: grade, gradeAfter: gradeAfter,
+    categories: categories,
+    annualEligibleMonthly: annualEligibleMonthly, annualSwitchSaving: annualSwitchSaving,
+    top: top ? { id: top.id, name: top.name, monthly: top.monthly, annual: top.monthly * 12 } : null,
+    hasCut: hasCut, benchMonthly: benchMonthly, basisMonthly: basisMonthly,
+    fv10: fv10, fv12: fv12, potAt12: potAt12,
+    series: series, signals: signals, tips: tips, primaryKey: primaryKey, verdict: verdict
+  };
+}
+
+function slWon(n) { return "₩" + slRound(Math.abs(slNum(n))).toLocaleString("ko-KR"); }
+function slPct(x, d) { return ((slNum(x) || 0) * 100).toFixed(d === undefined ? 1 : d) + "%"; }
+
+function slVerdict(r) {
+  if (r.dupInfo.length > 0) {
+    return "같은 카테고리 중복 구독이 " + r.dupInfo.reduce((s, d) => s + d.extraCount, 0) + "개 있어요. 중복만 정리해도 연 " +
+      slWon(r.dupInfo.reduce((s, d) => s + d.extraAnnual, 0)) + " — 진단 점수는 " + r.score + "점('" + r.grade.label + "')예요.";
+  }
+  if (r.ratio > 0.05) {
+    return "구독료가 연봉의 " + slPct(r.ratio) + "(연 " + slWon(r.annualTotal) + "), 권장 1%의 " + (r.ratio / SL.RECOMMEND_RATIO).toFixed(1) + "배 — 누수 심각 구간이에요. 점수 " + r.score + "점으로 구독 정리가 먼저 필요해요.";
+  }
+  if (r.ratio > 0.03) {
+    return "구독료가 연봉의 " + slPct(r.ratio) + "(연 " + slWon(r.annualTotal) + "). 권장 1% 기준으로 연 " + slWon(Math.max(0, r.annualTotal - r.salary * SL.RECOMMEND_RATIO)) + "만 줄여도 크게 달라져요.";
+  }
+  if (r.hasCut) {
+    return "정리 계획대로라면 연 " + slWon(r.cutAnnual) + "이 남아요. 점수 " + r.score + "점 → " + r.scoreAfter + "점('" + r.gradeAfter.label + "'), 구독료는 연봉의 " + slPct(r.afterRatio) + "까지 내려가요.";
+  }
+  if (r.ratio > SL.RECOMMEND_RATIO && r.salary > 0) {
+    return "구독료가 연봉의 " + slPct(r.ratio) + "(연 " + slWon(r.annualTotal) + ") — 권장 1% 기준으로 연 " +
+      slWon(Math.max(0, r.annualTotal - r.salary * SL.RECOMMEND_RATIO)) + "만 줄이면 딱 맞아요. 점수 " + r.score + "점('" + r.grade.label + "'). 3단계에서 정리할 구독을 골라 보세요.";
+  }
+  if (r.count >= 8) {
+    return "구독 " + r.count + "개에 월 " + slWon(r.monthlyTotal) + ". 개수가 많아질수록 안 쓰는 구독이 섞이기 쉬워요 — 3단계에서 정리할 구독을 골라 보세요.";
+  }
+  return "구독료가 연봉의 " + slPct(r.ratio) + "(연 " + slWon(r.annualTotal) + ")로 권장 1% 이내예요. 점수 " + r.score + "점('" + r.grade.label + "') — 남는 돈을 10년 적립으로 이어 가세요.";
+}
+
+
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(Number(n) || 0).toLocaleString("ko-KR");
+const won = n => "₩" + fmt(Math.abs(Number(n) || 0));
+const pct = (x, d) => ((Number(x) || 0) * 100).toFixed(d === undefined ? 1 : d) + "%";
+function compactWon(v) {
+  v = Math.abs(Number(v) || 0);
+  if (v >= 100000000) { const e = v / 100000000; return (e >= 10 ? Math.round(e) : Math.round(e * 10) / 10) + "억"; }
+  if (v >= 10000) return fmt(v / 10000) + "만";
+  return fmt(v);
+}
+
+const PRODUCTS = {
+  sub78: {
+    name: "2027 구독·고정비 컷 & 연봉 실수령 시뮬레이터 (엑셀 4시트·PDF 가이드)",
+    desc: "구독 정리표 + 고정비 컷 + 연봉 실수령·저축 여력을 4시트 자동수식 엑셀로 관리 · $12",
+    url: "https://jwhisper83.gumroad.com/l/2027-subscription-salary-simulator",
+    tag: "구독·고정비 컷", cta: "구독 컷 시뮬레이터 보기 →", short: "구독·고정비 컷 시뮬레이터"
+  },
+  paycheck: {
+    name: "Paycheck 월급 관리 · 고정지출 달력 (엑셀·구글시트)",
+    desc: "월급날 기준 고정지출·카드값·저축을 달력에 배치해 남는 돈을 확인 · $9",
+    url: "https://jwhisper83.gumroad.com/l/paycheck-budget-bill-calendar",
+    tag: "고정비 달력", cta: "고정지출 달력 보기 →", short: "월급 관리·고정지출 달력"
+  },
+  budget2027: {
+    name: "2027 가계부 · 저축 챌린지 (PDF·엑셀)",
+    desc: "연간 예산을 한 번 정하고 12번 점검하는 가계부와 저축 챌린지 표 · 영문판 Lite $7부터",
+    url: "https://jwhisper83.gumroad.com/l/2027-budget-planner-savings-challenge",
+    tag: "1년 가계부", cta: "가계부·저축 챌린지 보기 →", short: "2027 가계부·저축 챌린지"
+  },
+  networth: {
+    name: "예산 · 순자산 플래너 (엑셀)",
+    desc: "월 예산과 예금·적금·부채 잔액을 한 파일에서 갱신하는 순자산 추적 시트 · $9",
+    url: "https://jwhisper83.gumroad.com/l/budget-net-worth-planner",
+    tag: "순자산 추적", cta: "순자산 플래너 보기 →", short: "예산·순자산 플래너"
+  }
+};
+const SECONDARY = {
+  sub78: ["paycheck", "budget2027"],
+  paycheck: ["sub78", "budget2027"],
+  budget2027: ["sub78", "networth"],
+  networth: ["budget2027", "sub78"]
+};
+
+const DEFAULT_IDS = ["netflix", "melon", "milli", "coupang", "chatgpt", "icloud"];
+const DEFAULTS = { salary: 42000000, fixedMonthly: 1250000 };
+
+const state = {
+  items: {},       // id -> {id,name,cat,monthly,emoji,custom}
+  keep: {},        // id -> true/false (undefined = true)
+  filter: "all",
+  step: 1,
+  customSeq: 0
+};
+
+function seedDefaults() {
+  state.items = {};
+  state.keep = {};
+  DEFAULT_IDS.forEach(id => {
+    const c = SL.CATALOG.find(x => x.id === id);
+    if (c) state.items[id] = { id: c.id, name: c.name, cat: c.cat, monthly: c.price, emoji: c.emoji, custom: false };
+  });
+  state.filter = "all";
+  state.step = 1;
+  state.customSeq = 0;
+  $("salary").value = DEFAULTS.salary;
+  $("fixed").value = DEFAULTS.fixedMonthly;
+}
+
+function selectedIds() { return Object.keys(state.items); }
+
+function getInputs() {
+  const items = selectedIds().map(id => {
+    const it = state.items[id];
+    return { id: it.id, name: it.name, cat: it.cat, monthly: Number(it.monthly) || 0, keep: state.keep[id] !== false };
+  });
+  return { salary: Number($("salary").value), fixedMonthly: Number($("fixed").value), items: items };
+}
+
+/* ---------- render: catalog ---------- */
+function renderFilter() {
+  const cats = [["all", "전체"]].concat(Object.keys(SL.CATS).map(k => [k, SL.CATS[k].emoji + " " + SL.CATS[k].label]));
+  $("catFilter").innerHTML = cats.map(c =>
+    '<button type="button" class="fchip" data-cat="' + c[0] + '" aria-pressed="' + (state.filter === c[0]) + '">' + c[1] + '</button>'
+  ).join("");
+}
+
+function renderCatalog() {
+  const list = SL.CATALOG.filter(c => state.filter === "all" || c.cat === state.filter);
+  $("catalog").innerHTML = list.map(c => {
+    const on = !!state.items[c.id];
+    return '<button type="button" class="sub-chip" role="checkbox" aria-checked="' + on + '" data-id="' + c.id + '">' +
+      '<span class="ci" aria-hidden="true">' + c.emoji + '</span>' +
+      '<span class="cn">' + c.name + '</span>' +
+      '<span class="cp">월 ' + fmt(state.items[c.id] ? state.items[c.id].monthly : c.price) + '원</span>' +
+      '</button>';
+  }).join("");
+}
+
+/* ---------- render: keep list (step 3) ---------- */
+function renderKeepList() {
+  const ids = selectedIds();
+  if (ids.length === 0) {
+    $("keepList").innerHTML = '<div class="keep-empty">아직 고른 구독이 없어요. 1단계에서 구독을 골라 주세요.</div>';
+    return;
+  }
+  $("keepList").innerHTML = ids.map(id => {
+    const it = state.items[id];
+    const keep = state.keep[id] !== false;
+    const cat = SL.CATS[it.cat];
+    return '<div class="kl-row' + (keep ? "" : " cut") + '" data-id="' + id + '">' +
+      '<div class="kl-name"><b>' + it.emoji + ' ' + escapeHtml(it.name) + '</b><small>' + cat.emoji + ' ' + cat.label + '</small></div>' +
+      '<div class="kl-amt-wrap"><input class="kl-amt" type="number" inputmode="numeric" min="0" step="100" value="' + Math.round(it.monthly) + '" aria-label="' + escapeHtml(it.name) + ' 월 요금">원</div>' +
+      '<div class="kl-seg" role="group" aria-label="' + escapeHtml(it.name) + ' 유지 여부">' +
+        '<button type="button" data-keep="1" aria-pressed="' + keep + '">유지</button>' +
+        '<button type="button" data-keep="0" aria-pressed="' + (!keep) + '">정리</button>' +
+      '</div>' +
+      '</div>';
+  }).join("");
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+/* ---------- step nav ---------- */
+function goStep(n) {
+  state.step = Math.max(1, Math.min(3, n));
+  for (let i = 1; i <= 3; i++) {
+    $("pane" + i).hidden = (i !== state.step);
+    const tab = $("tab" + i);
+    tab.setAttribute("aria-selected", i === state.step ? "true" : "false");
+    tab.classList.toggle("done", i < state.step);
+  }
+  $("prevBtn").disabled = state.step === 1;
+  $("nextBtn").textContent = state.step === 3 ? "진단 결과 보기 ↓" : "다음 →";
+  $("stepCount").textContent = state.step + " / 3";
+}
+
+/* ---------- main render ---------- */
+let current = null;
+
+function setProgress(el) {
+  const min = Number(el.min), max = Number(el.max), v = Number(el.value);
+  const p = max > min ? ((v - min) / (max - min)) * 100 : 0;
+  el.style.setProperty("--p", p.toFixed(1) + "%");
+}
+
+function render() {
+  const inp = getInputs();
+  const r = calcLeak(inp);
+  current = r;
+
+  // selects summary
+  const selCount = r.count;
+  $("selSummary").innerHTML = '<b>' + selCount + '개 선택</b> · 월 <b>' + won(r.monthlyTotal) + '</b> · 연 <b>' + won(r.annualTotal) + '</b>';
+  $("salaryOut").textContent = fmt(r.salary / 10000) + "만원";
+  $("fixedOut").textContent = won(r.fixedMonthly);
+  setProgress($("salary")); setProgress($("fixed"));
+
+  // ---- hero ----
+  $("heroLeak").innerHTML = won(r.annualTotal);
+  if (r.count === 0) {
+    $("heroLabel").textContent = "연간 구독료";
+    $("heroSub").textContent = "1단계에서 구독을 고르면 바로 계산돼요.";
+  } else {
+    $("heroLabel").textContent = "선택한 구독 " + r.count + "개 · 연간 구독료";
+    $("heroSub").textContent = "월 " + won(r.monthlyTotal) + " · 연봉의 " + pct(r.ratio) + " · 진단 점수 " + r.score + "점 (" + r.grade.label + ")" +
+      (r.hasCut ? " · 정리 시 연 " + won(r.cutAnnual) + " 절약" : "");
+  }
+
+  // ---- score ring ----
+  const C = 2 * Math.PI * 66;
+  const off = C * (1 - r.score / 100);
+  $("scoreArc").setAttribute("stroke-dasharray", C.toFixed(2));
+  $("scoreArc").setAttribute("stroke-dashoffset", off.toFixed(2));
+  $("scoreNum").textContent = r.score;
+  $("scoreGrade").textContent = r.grade.label;
+  $("scoreBox").dataset.tone = r.grade.tone;
+  $("scoreDelta").textContent = r.count === 0
+    ? "구독을 고르면 점수가 매겨져요"
+    : r.hasCut
+      ? "정리하면 " + r.score + "점 → " + r.scoreAfter + "점 (" + r.gradeAfter.label + ")"
+      : "3단계에서 정리할 구독을 고르면 '정리 후 점수'를 보여드려요";
+
+  // ---- KPIs ----
+  $("kAnnual").textContent = won(r.annualTotal);
+  $("kAnnualSub").textContent = "월 " + won(r.monthlyTotal) + " · 구독 " + r.count + "개";
+  $("kRatio").textContent = r.salary > 0 ? pct(r.ratio) : "—";
+  $("kRatio").classList.toggle("coral", r.ratio > SL.RECOMMEND_RATIO);
+  $("kRatioSub").textContent = r.salary > 0
+    ? "권장 1% = 연 " + won(r.salary * SL.RECOMMEND_RATIO) + (r.ratio > SL.RECOMMEND_RATIO ? " · 초과 " + won(r.annualTotal - r.salary * SL.RECOMMEND_RATIO) : " 이내")
+    : "연봉을 입력하세요";
+  $("kCut").textContent = r.hasCut ? won(r.cutAnnual) : won(0);
+  $("kCut").classList.toggle("mint", r.hasCut);
+  $("kCutSub").textContent = r.hasCut
+    ? "월 " + won(r.cutMonthly) + " · 구독 " + (r.count - r.keptCount) + "개 정리 → 연봉의 " + pct(r.afterRatio)
+    : "3단계에서 '정리'를 골라 보세요 · 구독료 20%면 연 " + won(r.benchMonthly * 12);
+  $("kFv").textContent = won(r.fv10);
+  $("kFvSub").textContent = r.hasCut
+    ? "월 " + won(r.cutMonthly) + " 절약분을 연 4% 세후 10년 적립"
+    : "구독료 20%(" + won(r.benchMonthly) + "/월)를 연 4% 세후 10년 적립 가정";
+
+  $("verdict").textContent = r.verdict;
+
+  // ---- findings ----
+  $("findings").innerHTML = r.signals.slice(0, 6).map(s => {
+    const ico = s.tone === "bad" ? "!" : s.tone === "warn" ? "!" : s.tone === "good" ? "✓" : "i";
+    return '<div class="finding tone-' + s.tone + '"><span class="f-ico" aria-hidden="true">' + ico + '</span><div><b>' + s.title + '</b><p>' + s.text + '</p></div></div>';
+  }).join("");
+
+  // ---- step summaries ----
+  if (r.salary > 0) {
+    $("step2Summary").innerHTML =
+      "월 수입 <b>" + won(r.monthlyIncome) + "</b> 기준 — 구독료 <b>" + won(r.monthlyTotal) + "</b>는 월 수입의 <b>" + pct(r.monthlyIncome > 0 ? r.monthlyTotal / r.monthlyIncome : 0) + "</b>, " +
+      "구독 포함 고정비 <b>" + won(r.fixedMonthly + r.monthlyTotal) + "</b>는 <b>" + pct(r.fixedRatio) + "</b>예요. " +
+      (r.fixedRatio >= SL.FIXED_RATIO_LIMIT ? "50%를 넘어 고정비 점검이 필요해요." : "50% 이내로 관리되고 있어요.");
+  } else {
+    $("step2Summary").textContent = "연봉을 입력하면 비율을 계산해 드려요.";
+  }
+  $("step3Summary").innerHTML = r.count === 0
+    ? "고른 구독이 없어요."
+    : "지금 월 <b>" + won(r.monthlyTotal) + "</b> → 정리 후 월 <b>" + won(r.keepMonthly) + "</b> · 연 절약 <b>" + won(r.cutAnnual) + "</b>" +
+      (r.hasCut ? " · 점수 <b>" + r.score + " → " + r.scoreAfter + "점</b>" : " (정리할 구독을 골라 보세요)");
+
+  paintUpsell(r);
+  paintLeakChart(r);
+  paintCatChart(r);
+  paintTips(r);
+  paintBanner(r);
+}
+
+function paintUpsell(r) {
+  const key = r.primaryKey;
+  let head, sub;
+  if (key === "sub78") {
+    if (r.dupInfo.length > 0) {
+      head = "같은 카테고리 중복 " + r.dupExtraCount + "개 — 연 " + won(r.dupExtraAnnual) + " 새고 있어요";
+      sub = "가장 비싼 것 1개만 남기고 나머지를 정리하면 연 " + won(r.dupExtraAnnual) + "이 남아요. 2027 구독·고정비 컷 시뮬레이터에 이 구독 목록을 그대로 옮겨 컷 후 연봉 실수령·저축 여력을 12개월 시트로 관리해 보세요.";
+    } else {
+      head = "구독료만 연 " + won(r.annualTotal) + " (" + pct(r.ratio) + ") — 2027년 구독 컷 플랜이 필요해요";
+      sub = "지금 점수 " + r.score + "점('" + r.grade.label + "'). 권장 1%(연 " + won(r.salary * SL.RECOMMEND_RATIO) + ")까지 줄이는 구독 컷 체크리스트와 연봉 실수령·고정비 시트를 4시트 엑셀에 담았어요.";
+    }
+  } else if (key === "paycheck") {
+    head = "구독 포함 고정비 비율 " + pct(r.fixedRatio) + " — 월급날 고정지출 달력부터";
+    sub = "고정비가 월 수입의 절반(" + won(r.monthlyIncome * 0.5) + ")을 넘었어요. 월급날 기준으로 집세·통신·보험·구독 납부일을 달력에 배치하면 새는 항목이 바로 보입니다.";
+  } else if (key === "budget2027") {
+    head = "정리하면 연 " + won(r.cutAnnual) + " 절약 — 이 돈을 12개월 저축으로 이어가세요";
+    sub = "정리 계획대로면 구독료가 연봉의 " + pct(r.ratio) + "에서 " + pct(r.afterRatio) + "로 내려가요. 아낀 월 " + won(r.cutMonthly) + "을 2027 가계부·저축 챌린지에 옮겨 매달 5분 점검으로 1년을 마감하세요.";
+  } else {
+    head = "구독 점수 " + r.score + "점 '" + r.grade.label + "' — 남는 돈은 순자산 기록으로";
+    sub = "구독료가 연봉의 " + pct(r.ratio) + "로 잘 관리되고 있어요. 매월 저축·투자 잔액과 부채를 한 파일에서 갱신하면 2027년 말 순자산이 자동으로 쌓입니다.";
+  }
+  $("uspHead").textContent = head;
+  $("uspSub").textContent = sub;
+
+  const card = (k, primary) => {
+    const it = PRODUCTS[k];
+    return '<a class="usp-card' + (primary ? " primary" : "") + '" href="' + it.url + '" target="_blank" rel="sponsored noopener">' +
+      '<span class="usp-badge">' + (primary ? "맞춤 추천" : "함께 보기") + ' · ' + it.tag + '</span>' +
+      '<strong>' + it.name + '</strong>' +
+      '<span class="usp-desc">' + it.desc + '</span>' +
+      '<span class="usp-go">' + (primary ? it.cta : "검로드에서 보기 →") + '</span>' +
+      '</a>';
+  };
+  $("uspCards").innerHTML = card(key, true) + SECONDARY[key].map(k => card(k, false)).join("");
+}
+
+function paintBanner(r) {
+  const p = PRODUCTS[r.primaryKey];
+  $("bannerHead").textContent = "이 진단, 한 번으로 끝내지 않으려면 — " + p.name;
+  $("bannerSub").textContent = "구독 " + r.count + "개 · 연 " + won(r.annualTotal) + " · 진단 점수 " + r.score + "점. " + p.desc;
+  const btn = $("bannerBtn");
+  btn.href = p.url; btn.textContent = p.cta;
+  $("stickyLabel").textContent = p.short;
+  $("stickyVal").textContent = r.count === 0 ? "구독을 고르면 진단 시작" : "연 " + won(r.annualTotal) + " · " + r.score + "점 (" + r.grade.label + ")";
+  const sb = $("stickyBtn");
+  sb.href = p.url; sb.textContent = p.cta;
+}
+
+function paintTips(r) {
+  $("tips").innerHTML = r.tips.map(t =>
+    '<article class="tip"><span class="tip-k">' + t.key + '</span><b class="tip-v">' + won(t.value) + '</b><span class="tip-d">' + t.desc + '</span></article>'
+  ).join("");
+}
+
+function paintLeakChart(r) {
+  const svg = $("leakChart");
+  const W = 500, H = 300, l = 62, rt = 16, t = 26, b = 32;
+  const pw = W - l - rt, ph = H - t - b, baseY = t + ph;
+  if (r.count === 0) {
+    svg.innerHTML = '<text x="' + (W / 2) + '" y="' + (t + ph / 2) + '" text-anchor="middle" fill="var(--sub)" font-size="14" font-weight="800">구독을 고르면 12개월 누수 곡선이 나타나요</text>' +
+      '<text x="' + (W / 2) + '" y="' + (t + ph / 2 + 22) + '" text-anchor="middle" fill="var(--dim)" font-size="11.5">1단계에서 지금 쓰는 구독을 선택해 주세요</text>';
+    $("chartSub").textContent = "지금대로 쓰면 12개월 동안 얼마가 나가는지, 정리하면 얼마가 남는지 비교합니다.";
+    $("chartMeta").textContent = "—";
+    return;
+  }
+  const effCut = r.hasCut ? r.cutMonthly : r.benchMonthly;
+  const effKeep = Math.max(0, r.monthlyTotal - effCut);
+  const ser = [];
+  for (let m = 1; m <= 12; m++) {
+    const spendNow = r.monthlyTotal * m;
+    const spendAfter = effKeep * m;
+    const pot = slFutureValue(effCut, m);
+    ser.push({ m: m, spendNow: spendNow, spendAfter: spendAfter, pot: pot });
+  }
+  const last = ser[11];
+  const maxVal = Math.max(last.spendNow, last.pot, 1) * 1.12;
+  const x = m => l + (m - 1) / 11 * pw;
+  const y = v => t + (1 - v / maxVal) * ph;
+
+  let h = '<defs><linearGradient id="gNow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--coral)" stop-opacity=".22"></stop><stop offset="1" stop-color="var(--coral)" stop-opacity="0"></stop></linearGradient>' +
+          '<linearGradient id="gGap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--violet)" stop-opacity=".38"></stop><stop offset="1" stop-color="var(--violet)" stop-opacity=".06"></stop></linearGradient></defs>';
+  for (let k = 0; k <= 4; k++) {
+    const v = maxVal * k / 4, yy = y(v);
+    h += '<line x1="' + l + '" y1="' + yy.toFixed(1) + '" x2="' + (W - rt) + '" y2="' + yy.toFixed(1) + '" stroke="var(--line)" stroke-width="1"></line>';
+    h += '<text x="' + (l - 8) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end" font-size="11" fill="var(--dim)">' + compactWon(v) + '</text>';
+  }
+  [1, 3, 6, 9, 12].forEach(m => {
+    h += '<text x="' + x(m).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" fill="var(--dim)">' + (m === 12 ? "12개월" : m + "월") + '</text>';
+  });
+  const nowPts = ser.map(p => x(p.m).toFixed(1) + "," + y(p.spendNow).toFixed(1)).join(" ");
+  const aftPts = ser.map(p => x(p.m).toFixed(1) + "," + y(p.spendAfter).toFixed(1)).join(" ");
+  const potPts = ser.map(p => x(p.m).toFixed(1) + "," + y(p.pot).toFixed(1)).join(" ");
+  const revAft = ser.slice().reverse().map(p => x(p.m).toFixed(1) + "," + y(p.spendAfter).toFixed(1)).join(" ");
+  // 지금대로 쓰면 면적 → 그 안에 정리 후와의 차이(절약분)를 진하게
+  h += '<polygon points="' + l + ',' + baseY + ' ' + nowPts + ' ' + x(12).toFixed(1) + ',' + baseY + '" fill="url(#gNow)"></polygon>';
+  h += '<polygon points="' + nowPts + ' ' + revAft + '" fill="url(#gGap)"></polygon>';
+  h += '<polyline points="' + nowPts + '" fill="none" stroke="var(--coral)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></polyline>';
+  h += '<polyline points="' + aftPts + '" fill="none" stroke="var(--violet)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></polyline>';
+  if (effCut > 0) h += '<polyline points="' + potPts + '" fill="none" stroke="var(--mint)" stroke-width="2.2" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"></polyline>';
+  const ex = x(12)
+  const eyNow = y(last.spendNow), eyAft = y(last.spendAfter), eyPot = y(last.pot);
+  h += '<circle cx="' + ex + '" cy="' + eyNow.toFixed(1) + '" r="4.4" fill="var(--coral)" stroke="var(--card)" stroke-width="2"></circle>';
+  h += '<text x="' + (ex - 8) + '" y="' + (eyNow - 9).toFixed(1) + '" text-anchor="end" font-size="12.5" font-weight="800" fill="var(--ink)" stroke="var(--card)" stroke-width="3" paint-order="stroke">' + won(last.spendNow) + '</text>';
+  h += '<circle cx="' + ex + '" cy="' + eyAft.toFixed(1) + '" r="4.4" fill="var(--violet)" stroke="var(--card)" stroke-width="2"></circle>';
+  h += '<text x="' + (ex - 8) + '" y="' + (eyAft + 17).toFixed(1) + '" text-anchor="end" font-size="12" font-weight="800" fill="var(--violet)" stroke="var(--card)" stroke-width="3" paint-order="stroke">' + won(last.spendAfter) + '</text>';
+  if (effCut > 0) {
+    h += '<circle cx="' + ex + '" cy="' + eyPot.toFixed(1) + '" r="4" fill="var(--mint)" stroke="var(--card)" stroke-width="2"></circle>';
+    h += '<text x="' + (ex - 8) + '" y="' + (eyPot - 9).toFixed(1) + '" text-anchor="end" font-size="11.5" font-weight="800" fill="var(--mint)" stroke="var(--card)" stroke-width="3" paint-order="stroke">적립 ' + won(last.pot) + '</text>';
+  }
+  // legend
+  h += '<line x1="' + l + '" y1="12" x2="' + (l + 15) + '" y2="12" stroke="var(--coral)" stroke-width="3" stroke-linecap="round"></line>';
+  h += '<text x="' + (l + 20) + '" y="15.5" font-size="11" font-weight="700" fill="var(--sub)">지금대로 쓰면</text>';
+  h += '<line x1="' + (l + 102) + '" y1="12" x2="' + (l + 117) + '" y2="12" stroke="var(--violet)" stroke-width="3" stroke-linecap="round"></line>';
+  h += '<text x="' + (l + 122) + '" y="15.5" font-size="11" font-weight="700" fill="var(--sub)">' + (r.hasCut ? "정리 후 쓰는 돈" : "20% 줄이면") + '</text>';
+  h += '<line x1="' + (l + 216) + '" y1="12" x2="' + (l + 231) + '" y2="12" stroke="var(--mint)" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round"></line>';
+  h += '<text x="' + (l + 236) + '" y="15.5" font-size="11" font-weight="700" fill="var(--sub)">적립 잔액</text>';
+  svg.innerHTML = h;
+
+  const diff12 = last.spendNow - last.spendAfter;
+  const gain = Math.max(0, (last.pot || 0) - diff12);
+  $("chartSub").textContent = r.hasCut
+    ? "구독 " + (r.count - r.keptCount) + "개 정리(월 " + won(r.cutMonthly) + " 절약) 후 남는 돈을 연 4% 세후로 적립한다고 가정한 12개월 비교입니다."
+    : "아직 정리할 구독을 고르지 않아 구독료 20%(월 " + won(r.benchMonthly) + ")를 줄이는 가정으로 그렸어요. 3단계에서 직접 골라 보세요.";
+  $("chartMeta").textContent = "12개월 절약 " + won(diff12) + " · 적립 잔액 " + won(last.pot) + " (적립 수익 " + won(gain) + ") · 10년 적립 " + won(r.fv10);
+}
+
+function paintCatChart(r) {
+  const svg = $("catChart");
+  const W = 500, l = 98, rt = 84, t = 20;
+  const cats = r.categories.slice(0, 6);
+  if (r.count === 0 || cats.length === 0) {
+    svg.innerHTML = '<text x="' + (W / 2) + '" y="110" text-anchor="middle" fill="var(--sub)" font-size="14" font-weight="800">구독을 고르면 카테고리별로 보여드려요</text>' +
+      '<text x="' + (W / 2) + '" y="132" text-anchor="middle" fill="var(--dim)" font-size="11.5">영상·음악·독서·AI·쇼핑·생활 6개 카테고리</text>';
+    $("catSub").textContent = "어느 카테고리에 돈이 몰려 있는지 막대로 보여줍니다.";
+    $("catMeta").textContent = "—";
+    return;
+  }
+  const rowH = 32;
+  const H = Math.max(150, t + cats.length * rowH + 26);
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  const rec = r.salary > 0 ? r.salary * SL.RECOMMEND_RATIO : 0;
+  const maxV = Math.max.apply(null, cats.map(c => c.annual).concat([rec || 0]).concat([1])) * 1.06;
+  const barMax = W - l - rt;
+  let h = "";
+  cats.forEach((c, i) => {
+    const bh = 20, by = t + i * rowH + (rowH - bh) / 2;
+    const bw = Math.max(4, Math.min(1, c.annual / maxV) * barMax);
+    h += '<text x="' + (l - 10) + '" y="' + (by + 14.5) + '" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">' + c.emoji + ' ' + c.label + '</text>';
+    h += '<rect x="' + l + '" y="' + by + '" width="' + barMax + '" height="' + bh + '" rx="8" fill="var(--line)" opacity=".55"></rect>';
+    h += '<rect x="' + l + '" y="' + by + '" width="' + bw.toFixed(1) + '" height="' + bh + '" rx="8" fill="var(--violet)"></rect>';
+    h += '<text x="' + (W - rt + 8) + '" y="' + (by + 14.5) + '" text-anchor="start" font-size="12" font-weight="800" fill="var(--ink)">' + won(c.annual) + '</text>';
+  });
+  if (rec > 0) {
+    const rx = l + Math.min(1, rec / maxV) * barMax;
+    h += '<line x1="' + rx.toFixed(1) + '" y1="' + (t - 6) + '" x2="' + rx.toFixed(1) + '" y2="' + (t + cats.length * rowH + 2) + '" stroke="var(--coral)" stroke-width="1.8" stroke-dasharray="5 4"></line>';
+    h += '<text x="' + Math.min(W - rt, rx + 4).toFixed(1) + '" y="' + (t - 8) + '" text-anchor="' + (rx > W - rt - 70 ? "end" : "start") + '" font-size="11" font-weight="800" fill="var(--coral)">권장 연 1% ' + compactWon(rec) + '</text>';
+  }
+  svg.innerHTML = h;
+  const top = cats[0];
+  $("catSub").textContent = "가장 많은 카테고리는 " + top.emoji + " " + top.label + " (" + won(top.annual) + ", 전체의 " + pct(top.share, 0) + ")입니다.";
+  $("catMeta").textContent = "연간 구독료 합계 " + won(r.annualTotal) + (rec > 0 ? " · 권장 1% 기준 " + won(rec) + " (" + (r.annualTotal > rec ? "+" + won(r.annualTotal - rec) + " 초과" : "이내") + ")" : "");
+}
+
+/* ---------- copy / report ---------- */
+function summaryText(r) {
+  const lines = [
+    "[2027 구독료 누수 진단]",
+    "구독 " + r.count + "개 · 월 " + fmt(r.monthlyTotal) + "원 · 연 " + fmt(r.annualTotal) + "원",
+    "연봉 " + fmt(r.salary / 10000) + "만원 대비 " + pct(r.ratio) + " (권장 1% = 연 " + fmt(r.salary * SL.RECOMMEND_RATIO) + "원)",
+    "진단 점수 " + r.score + "점 (" + r.grade.label + ")" + (r.hasCut ? " → 정리 후 " + r.scoreAfter + "점 (" + r.gradeAfter.label + ")" : ""),
+    r.hasCut ? "정리 계획: " + (r.count - r.keptCount) + "개 해지 → 월 " + fmt(r.cutMonthly) + "원 · 연 " + fmt(r.cutAnnual) + "원 절약" : "정리 계획: 아직 없음 (구독료 20%면 연 " + fmt(r.benchMonthly * 12) + "원)",
+    "10년 적립(" + (r.hasCut ? "정리 절약분" : "구독료 20%") + " · 연 4% 세후): " + fmt(r.fv10) + "원",
+    "https://jwh46701-cell.github.io/tools/subscription-leak-calc/"
+  ];
+  return lines.join("\n");
+}
+
+function reportText(r) {
+  const p = PRODUCTS[r.primaryKey];
+  const L = [];
+  L.push("■ 2027 구독료 누수 맞춤 리포트");
+  L.push("연봉 " + fmt(r.salary / 10000) + "만원 · 월 고정비(구독 제외) " + fmt(r.fixedMonthly) + "원");
+  L.push("구독 " + r.count + "개 · 월 " + fmt(r.monthlyTotal) + "원 · 연 " + fmt(r.annualTotal) + "원 (" + (r.items.map(it => it.name + " " + fmt(it.monthly) + "원").join(", ") || "없음") + ")");
+  L.push("연봉 대비 구독료 " + pct(r.ratio) + " · 구독 포함 고정비 비율 " + pct(r.fixedRatio));
+  L.push("진단 점수 " + r.score + "점 (" + r.grade.label + ")" + (r.hasCut ? " → 정리 후 " + r.scoreAfter + "점 (" + r.gradeAfter.label + ")" : ""));
+  L.push("");
+  L.push("─ 진단 신호");
+  r.signals.slice(0, 6).forEach((s, i) => L.push((i + 1) + ". " + s.title + " — " + s.text));
+  L.push("");
+  L.push("─ 지금 할 수 있는 3가지");
+  r.tips.slice(0, 3).forEach((t, i) => L.push("①②③"[i] + " " + t.key + ": " + fmt(t.value) + "원 — " + t.desc));
+  L.push("");
+  L.push("─ 추천 템플릿");
+  L.push(p.name + " — " + p.desc);
+  L.push(p.url);
+  L.push("");
+  L.push("※ 구독 요금은 참고용 기본값이며, 권장 1%·고정비 50%·할인 16%·수익률 연 4% 세후 3.38% 가정치입니다.");
+  L.push("https://jwh46701-cell.github.io/tools/subscription-leak-calc/");
+  return L.join("\n");
+}
+
+function reportHtml(r) {
+  const p = PRODUCTS[r.primaryKey];
+  const li = t => "<li>" + t + "</li>";
+  let h = '<p class="rep-meta">2026. 12. 21. 기준 · 브라우저 안에서만 계산된 결과입니다</p>';
+  h += '<div class="rep-kpis">' +
+    '<div class="rep-kpi"><span>연간 구독료</span><b>' + won(r.annualTotal) + '</b></div>' +
+    '<div class="rep-kpi"><span>연봉 대비</span><b>' + pct(r.ratio) + '</b></div>' +
+    '<div class="rep-kpi"><span>진단 점수</span><b>' + r.score + '점 · ' + r.grade.label + '</b></div>' +
+    '<div class="rep-kpi"><span>' + (r.hasCut ? "정리 시 연 절약" : "20% 줄이면 연") + '</span><b>' + won(r.hasCut ? r.cutAnnual : r.benchMonthly * 12) + '</b></div>' +
+    '</div>';
+  h += '<div class="rep-sec"><h3>진단</h3><ul>' + r.signals.slice(0, 6).map(s => li('<b>' + s.title + '</b> — ' + s.text)).join("") + '</ul></div>';
+  h += '<div class="rep-sec"><h3>지금 할 수 있는 3가지</h3><ul>' + r.tips.slice(0, 3).map((t, i) => li("①②③"[i] + ' <b>' + t.key + '</b>: ' + won(t.value) + ' — ' + t.desc)).join("") + '</ul></div>';
+  h += '<div class="rep-sec"><h3>추천 템플릿</h3><a class="rep-prod" href="' + p.url + '" target="_blank" rel="sponsored noopener"><strong>' + escapeHtml(p.name) + '</strong><span>' + escapeHtml(p.desc) + '</span><em>' + escapeHtml(p.cta) + '</em></a></div>';
+  return h;
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+}
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+  } catch (e) {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+
+function flashBtn(btn, text) {
+  const old = btn.dataset.old || btn.textContent;
+  btn.dataset.old = old;
+  btn.textContent = text;
+  setTimeout(() => { if (btn.dataset.old) { btn.textContent = btn.dataset.old; } }, 1700);
+}
+
+async function handleCopy(btn) {
+  if (!current) return;
+  const ok = await copyText(summaryText(current));
+  const msg = ok ? "결과를 복사했어요. 카톡·메모에 붙여 넣어 보세요." : "복사에 실패했어요. 길게 눌러 직접 복사해 주세요.";
+  flashBtn(btn, ok ? "✅ 복사했어요" : "복사 실패");
+  showToast(msg);
+}
+
+let lastFocus = null;
+function openReport() {
+  if (!current) return;
+  lastFocus = document.activeElement;
+  $("reportBody").innerHTML = reportHtml(current);
+  $("reportModal").hidden = false;
+  $("reportClose").focus();
+}
+function closeReport() {
+  $("reportModal").hidden = true;
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+
+/* ---------- events ---------- */
+function bind() {
+  // filter tabs
+  $("catFilter").addEventListener("click", e => {
+    const b = e.target.closest("button[data-cat]");
+    if (!b) return;
+    state.filter = b.dataset.cat;
+    renderFilter(); renderCatalog();
+  });
+  // catalog toggle
+  $("catalog").addEventListener("click", e => {
+    const b = e.target.closest(".sub-chip");
+    if (!b) return;
+    const id = b.dataset.id;
+    if (state.items[id]) {
+      delete state.items[id]; delete state.keep[id];
+    } else {
+      const c = SL.CATALOG.find(x => x.id === id);
+      state.items[id] = { id: c.id, name: c.name, cat: c.cat, monthly: c.price, emoji: c.emoji, custom: false };
+    }
+    renderCatalog(); renderKeepList(); render();
+  });
+  // custom add
+  $("customAdd").addEventListener("click", () => {
+    const name = $("customName").value.trim();
+    const price = Math.round(Number($("customPrice").value) || 0);
+    if (!name) { showToast("추가할 구독 이름을 입력해 주세요."); $("customName").focus(); return; }
+    if (price <= 0) { showToast("월 금액을 1원 이상 입력해 주세요."); $("customPrice").focus(); return; }
+    state.customSeq += 1;
+    const id = "custom-" + state.customSeq;
+    state.items[id] = { id: id, name: name.slice(0, 24), cat: "life", monthly: price, emoji: "➕", custom: true };
+    $("customName").value = ""; $("customPrice").value = "";
+    renderCatalog(); renderKeepList(); render();
+    showToast("'" + state.items[id].name + "' 구독을 추가했어요.");
+  });
+  // clear selection
+  $("clearSel").addEventListener("click", () => {
+    state.items = {}; state.keep = {};
+    renderCatalog(); renderKeepList(); render();
+  });
+  // slider + chips
+  $("salary").addEventListener("input", render);
+  $("fixed").addEventListener("input", render);
+  $("salaryChips").addEventListener("click", e => {
+    const b = e.target.closest("button[data-v]"); if (!b) return;
+    $("salary").value = b.dataset.v; render();
+  });
+  $("fixedChips").addEventListener("click", e => {
+    const b = e.target.closest("button[data-v]"); if (!b) return;
+    $("fixed").value = b.dataset.v; render();
+  });
+  // keep list: seg buttons
+  $("keepList").addEventListener("click", e => {
+    const b = e.target.closest(".kl-seg button"); if (!b) return;
+    const row = b.closest(".kl-row"); const id = row.dataset.id;
+    state.keep[id] = b.dataset.keep === "1";
+    renderKeepList(); render();
+  });
+  // keep list: amount edit
+  $("keepList").addEventListener("input", e => {
+    const inp = e.target.closest(".kl-amt"); if (!inp) return;
+    const row = inp.closest(".kl-row"); const id = row.dataset.id;
+    const v = Math.max(0, Math.round(Number(inp.value) || 0));
+    if (state.items[id]) state.items[id].monthly = v;
+    render();
+  });
+  $("keepList").addEventListener("change", e => {
+    const inp = e.target.closest(".kl-amt"); if (!inp) return;
+    const row = inp.closest(".kl-row"); const id = row.dataset.id;
+    if (state.items[id]) { inp.value = Math.round(state.items[id].monthly); }
+  });
+  $("dupCutBtn").addEventListener("click", () => {
+    const byCat = {};
+    selectedIds().forEach(id => { const it = state.items[id]; (byCat[it.cat] = byCat[it.cat] || []).push(id); });
+    let changed = 0;
+    Object.keys(byCat).forEach(cat => {
+      const arr = byCat[cat];
+      if (arr.length < 2) return;
+      const sorted = arr.slice().sort((a, b) => (state.items[b].monthly - state.items[a].monthly));
+      sorted.forEach((id, i) => { const wantKeep = i === 0; if ((state.keep[id] !== false) !== wantKeep) changed++; state.keep[id] = wantKeep; });
+    });
+    renderKeepList(); render();
+    showToast(changed > 0 ? "중복 카테고리에서 가장 비싼 1개만 남겼어요." : "정리할 중복 구독이 없어요.");
+  });
+  $("keepAllBtn").addEventListener("click", () => {
+    selectedIds().forEach(id => { state.keep[id] = true; });
+    renderKeepList(); render();
+    showToast("모든 구독을 '유지'로 되돌렸어요.");
+  });
+  // steps
+  $("tab1").addEventListener("click", () => goStep(1));
+  $("tab2").addEventListener("click", () => goStep(2));
+  $("tab3").addEventListener("click", () => goStep(3));
+  $("prevBtn").addEventListener("click", () => { goStep(state.step - 1); });
+  $("nextBtn").addEventListener("click", () => {
+    if (state.step < 3) { goStep(state.step + 1); }
+    else { $("result").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+  // copy / report
+  $("copyBtn").addEventListener("click", e => handleCopy(e.currentTarget));
+  $("copyBtn2").addEventListener("click", e => handleCopy(e.currentTarget));
+  $("reportBtn").addEventListener("click", openReport);
+  $("reportBtn2").addEventListener("click", openReport);
+  $("reportClose").addEventListener("click", closeReport);
+  $("reportClose2").addEventListener("click", closeReport);
+  $("reportModal").addEventListener("click", e => { if (e.target === $("reportModal")) closeReport(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("reportModal").hidden) closeReport(); });
+  $("reportCopy").addEventListener("click", async e => {
+    if (!current) return;
+    const btn = e.currentTarget;
+    const ok = await copyText(reportText(current));
+    flashBtn(btn, ok ? "✅ 복사했어요" : "복사 실패");
+    showToast(ok ? "맞춤 리포트를 복사했어요." : "복사에 실패했어요.");
+  });
+}
+
+seedDefaults();
+renderFilter();
+renderCatalog();
+renderKeepList();
+goStep(1);
+bind();
+render();
+</script>
+</body>
+</html>
