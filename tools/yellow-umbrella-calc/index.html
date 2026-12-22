@@ -102,6 +102,64 @@
   .sitefoot .cr { color:var(--sub); opacity:.85; }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2395161342888959" crossorigin="anonymous"></script>
+<!-- GA4 (Google Analytics 4) — 2026-12-22 전 페이지 적용 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2PBWF4PV9F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  (function () {
+    // 내부 트래픽 표시(선택): 이 페이지를 ?traffic_type=internal 로 한 번 열면 이 브라우저에 쿠키 ga_internal=1 을 남기고,
+    // 이후 방문도 traffic_type=internal 로 보내 GA4 '내부 트래픽' 데이터 필터의 대상이 됩니다.
+    var internal = false;
+    try {
+      if (/[?&]traffic_type=internal(?:&|$)/.test(location.search)) {
+        document.cookie = 'ga_internal=1; max-age=31536000; path=/; SameSite=Lax';
+        internal = true;
+      } else if (document.cookie.indexOf('ga_internal=1') !== -1) {
+        internal = true;
+      }
+    } catch (e) {}
+    gtag('config', 'G-2PBWF4PV9F', internal ? { traffic_type: 'internal' } : {});
+  })();
+</script>
+<script>
+  // 구매 CTA 클릭 이벤트 — 계산기 입력값 등 사용자 입력은 절대 전송하지 않고 링크 종류·위치만 전송
+  (function () {
+    function linkTarget(href) {
+      var host = '';
+      try { host = new URL(href, location.href).hostname.toLowerCase(); } catch (e) { return null; }
+      if (/(^|\.)payhip\.com$/.test(host)) return 'payhip';
+      if (/(^|\.)gumroad\.com$/.test(host)) return 'gumroad';
+      if (/(^|\.)ko-fi\.com$/.test(host)) return 'kofi';
+      if (/(^|\.)kmong\.com$/.test(host)) return 'kmong';
+      if (/(^|\.)coupang\.com$/.test(host)) return 'coupang';
+      if (/(^|\.)aliexpress\.(com|us)$/.test(host) || /(^|\.)al\.gs$/.test(host)) return 'ali';
+      return null;
+    }
+    var BUY = { gumroad: 1, payhip: 1, kofi: 1, kmong: 1 };
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(href)) return;
+      var target = linkTarget(href);
+      if (!target) return;
+      var slug = (document.body && document.body.getAttribute('data-tool')) ||
+        ((location.pathname.match(/^\/tools\/([^\/]+)\//) || [])[1]) ||
+        (location.pathname.replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').replace(/\/index$/, '')) ||
+        'home';
+      var product = '';
+      try { product = new URL(a.href).pathname.split('/').filter(Boolean).pop() || ''; } catch (_) {}
+      var placement = a.getAttribute('data-placement') || 'unknown';
+      if (typeof gtag === 'function') {
+        gtag('event', BUY[target] ? 'buy_cta_click' : 'affiliate_click', {
+          tool_slug: slug, target: target, product: product, placement: placement
+        });
+      }
+    }, true);
+  })();
+</script>
 </head>
 <body>
 <div class="wrap">
