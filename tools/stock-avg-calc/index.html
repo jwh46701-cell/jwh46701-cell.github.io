@@ -164,6 +164,39 @@
     }, true);
   })();
 </script>
+<style>
+  /* --- 심층 가이드(계산 원리·사례·FAQ·출처) 공통 --- */
+  .g-tag { display:inline-block; font-size:11px; font-weight:700; color:var(--accent); background:var(--soft); border-radius:999px; padding:2px 9px; margin:0 0 8px; letter-spacing:.01em; }
+  .g-guide p { font-size:12.5px; color:var(--ink); line-height:1.7; margin:0 0 11px; }
+  .g-guide h3 { font-size:13px; margin:15px 0 6px; color:var(--ink); letter-spacing:-.01em; }
+  .g-guide h3:first-child { margin-top:0; }
+  .g-guide ul, .g-guide ol { padding-left:18px; margin:0 0 12px; }
+  .g-guide li { font-size:12.5px; color:var(--ink); line-height:1.65; margin-bottom:5px; }
+  .g-guide .note { font-size:11.5px; color:var(--sub); line-height:1.65; margin:10px 0 0; }
+  .g-guide b { font-weight:600; }
+  .g-fig { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:12.5px; line-height:1.8; margin:0 0 12px; color:var(--ink); }
+  .g-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:2px 0 10px; }
+  .g-table { width:100%; border-collapse:collapse; font-size:12px; margin:0; }
+  .g-table th, .g-table td { padding:7px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; }
+  .g-table th { color:var(--sub); font-weight:600; font-size:11.5px; background:var(--bg); white-space:nowrap; }
+  .g-table td.num, .g-table th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .g-table td small, .g-table th small { display:block; color:var(--sub); font-size:10.5px; font-weight:400; margin-top:2px; }
+  .g-table tbody tr:last-child td { border-bottom:none; }
+  .g-faq { border-top:1px solid var(--line); padding:11px 0; }
+  .g-faq:first-of-type { border-top:none; padding-top:0; }
+  .g-faq:last-of-type { padding-bottom:0; }
+  .g-faq summary { font-size:13px; font-weight:600; cursor:pointer; line-height:1.55; color:var(--ink); }
+  .g-faq p { margin:8px 0 0; font-size:12.5px; color:var(--sub); line-height:1.7; }
+  .g-src { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:0 0 10px; }
+  .g-src ul { padding-left:16px; margin:0; }
+  .g-src li { font-size:11.5px; color:var(--sub); line-height:1.6; margin-bottom:5px; }
+  .g-src a { color:var(--accent); word-break:break-all; }
+  .g-more { display:grid; gap:8px; }
+  .g-more a { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:13px; font-weight:600; line-height:1.45; transition:border-color .15s; }
+  .g-more a:hover, .g-more a:focus { border-color:var(--accent); }
+  .g-more a span { display:block; font-size:11.5px; color:var(--sub); font-weight:400; margin-top:3px; line-height:1.5; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"물타기 계산은 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"새 평균단가 = (기존 수량 × 기존 평단가 + 추가 수량 × 매수가) ÷ 총 수량입니다. 예를 들어 50,000원에 100주를 보유한 상태에서 30,000원에 100주를 더 사면 (5,000,000 + 3,000,000) ÷ 200 = 40,000원이 됩니다. 수수료 반영을 켜면 실질 평단은 40,002원, 본전가는 40,088원입니다."}},{"@type":"Question","name":"본전가는 왜 평단보다 높나요?","acceptedAnswer":{"@type":"Answer","text":"매도할 때 증권거래세·농어촌특별세·수수료가 빠지기 때문입니다. 2026년 국내 주식 매도 비용률이 0.215%면 본전가 = 실질 평단 ÷ (1 − 0.00215)로 평단보다 약 0.2% 높습니다. 수수료·세금 반영을 끄면 본전가는 평단과 같아집니다."}},{"@type":"Question","name":"예산으로 살 때 수량이 왜 딱 맞지 않나요?","acceptedAnswer":{"@type":"Answer","text":"국내 주식은 1주 단위로만 매수하므로 1주 단위 매수를 켜면 예산 ÷ 매수가에서 소수점을 버립니다. 예산 100만원, 매수가 35,000원이면 28주(980,000원)만 매수됩니다. 미국 주식은 소수점 매수가 가능해 1주 단위 매수를 끄면 예산을 그대로 쓸 수 있습니다."}},{"@type":"Question","name":"2026년 증권거래세율은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"코스피는 0.05%에 농어촌특별세 0.15%가 더해져 매도 시 0.20%입니다. 코스닥·K-OTC 0.20%, 코넥스 0.10%이고 ETF·ETN·채권은 거래세가 없습니다. 2025년까지 코스피는 0%(농특세만)였는데 2026년부터 거래세가 다시 부과됩니다."}},{"@type":"Question","name":"해외 주식은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"통화를 달러로 바꾸고 환율을 넣으면 됩니다. 예를 들어 $150에 20주를 보유하고 $110에 10주를 더 사면 새 평단은 $136.67, 매수·매도 0.25% 반영 시 본전가는 $137.10입니다. 해외주식 양도소득세 22%(연 250만원 공제)는 연 단위 결산이라 이 계산기의 본전가에는 포함되지 않습니다."}},{"@type":"Question","name":"목표 수익률 매도가와 손절가는 어떻게 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"목표 수익률 매도가 = 실질 평단 × (1 + 목표 수익률) ÷ (1 − 매도 비용률), 손절가 = 실질 평단 × (1 − 손절률)입니다. 실질 평단 40,002원인 국내 예시에서 목표 +10%는 44,097원, 손절 −7%는 37,202원입니다."}}]}</script>
 </head>
 <body>
 <div class="wrap">
@@ -368,6 +401,118 @@
       </ul>
     </div>
   </div>
+  <div class="card">
+    <span class="g-tag">핵심 원리</span>
+    <h2>새 평균단가와 본전가는 이렇게 계산합니다</h2>
+    <div class="g-guide">
+      <p>물타기(추가 매수) 후 평균단가는 기존 매입금액에 추가 매입금액을 더하고 총 보유 수량으로 나눈 값입니다. <b>평단가는 낮아지지만 총 투자금과 손실 절대액은 늘어납니다.</b> 이 계산기는 매수·매도 수수료와 증권거래세까지 반영한 실질 본전가를 함께 보여줍니다.</p>
+      <div class="g-fig">
+        <b>새 평균단가</b> = (기존 수량 × 기존 평단가 + 추가 수량 × 매수가) ÷ (기존 수량 + 추가 수량)<br>
+        <b>실질 평단</b> = (기존 매입금액 + 추가 매입금액 × (1 + 매수 수수료율)) ÷ 총 수량<br>
+        <b>본전가</b> = 실질 평단 ÷ (1 − 매도 비용률) · 국내 매도 비용률 0.215%(증권거래세 0.05% + 농어촌특별세 0.15% + 수수료 0.015%)<br>
+        <b>본전 도달 상승률</b> = (본전가 ÷ 현재가 − 1) × 100<br>
+        <b>목표 매도가</b> = 실질 평단 × (1 + 목표 수익률) ÷ (1 − 매도 비용률) · <b>손절가</b> = 실질 평단 × (1 − 손절률)
+      </div>
+      <p>2026년 증권거래세는 <b>코스피 0.05%에 농어촌특별세 0.15%</b>가 더해져 매도 시 0.20%입니다(증권거래세법 시행령 제5조, 2026. 1. 1. 이후 양도분). 코스닥·K-OTC 0.20%, 코넥스 0.10%이고 ETF·ETN·채권은 거래세가 없습니다. 미국 주식은 증권거래세가 없고 수수료가 0.25% 안팎이며, 양도차익은 연 250만원 기본공제 후 22%로 분리과세되지만 연 단위 결산이라 본전가에는 넣지 않았습니다.</p>
+      <p>수수료·세금 반영을 켜면 국내 주식 본전가가 평단보다 0.2%가량 높아집니다. 새 평단이 40,000원이면 매수 수수료(0.015%)를 더한 실질 평단은 40,002원, 매도 비용(0.215%)을 뺀 본전가는 40,088원입니다.</p>
+      <p class="note"><b>기준일: 2026-12-24</b> · 참고용 계산이며 투자 권유가 아닙니다. 실제 수수료·세금·환율은 증권사와 시장 상황에 따라 달라집니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">사례별 계산</span>
+    <h2>물타기 전후 평단·본전가 비교</h2>
+    <div class="g-guide">
+      <h3>① 국내 주식 — 50,000원에 100주 보유, 현재가 35,000원</h3>
+      <div class="g-scroll">
+        <table class="g-table">
+          <thead>
+            <tr><th>추가 매수</th><th class="num">추가 투입금</th><th class="num">총 수량</th><th class="num">새 평단</th><th class="num">실질 평단</th><th class="num">본전가</th><th class="num">본전 도달 상승률</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>30,000원에 100주</td><td class="num">3,000,000</td><td class="num">200주</td><td class="num">40,000</td><td class="num">40,002</td><td class="num">40,088</td><td class="num">+14.5%</td></tr>
+            <tr><td>25,000원에 100주</td><td class="num">2,500,000</td><td class="num">200주</td><td class="num">37,500</td><td class="num">37,502</td><td class="num">37,583</td><td class="num">+7.4%</td></tr>
+            <tr><td>예산 100만원 · 35,000원 · 1주 단위</td><td class="num">980,000</td><td class="num">128주</td><td class="num">46,719</td><td class="num">46,720</td><td class="num">46,821</td><td class="num">+33.8%</td></tr>
+            <tr><td>예산 100만원 · 35,000원 · 소수점 허용</td><td class="num">1,000,000</td><td class="num">128.57주</td><td class="num">46,667</td><td class="num">46,668</td><td class="num">46,768</td><td class="num">+33.6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>50,000원짜리 100주가 35,000원으로 떨어졌을 때 30,000원에 100주를 더 사면 평단은 <b>40,000원(20% 하락)</b>으로 내려가고 본전 도달 상승률은 14.5%로 줄어듭니다. 다만 총 투자금은 500만원에서 800만원으로 늘고, 물타기 직후(35,000원)의 평가손실은 100만원이지만 주가가 25,000원까지 더 떨어지면 손실은 <b>300만원</b>으로 커집니다(물타기 전 100주였다면 250만원). 예산으로 살 때 1주 단위 매수를 켜면 100만원으로 35,000원 주식을 28주(980,000원)만 살 수 있어 새 평단이 46,719원으로 더 높아집니다.</p>
+      <h3>② 해외 주식 — $150에 20주 보유, $110에 10주 추가</h3>
+      <div class="g-scroll">
+        <table class="g-table">
+          <thead>
+            <tr><th>구분</th><th class="num">추가 투입</th><th class="num">총 수량</th><th class="num">새 평단</th><th class="num">실질 평단</th><th class="num">본전가</th><th class="num">목표 +10%</th><th class="num">손절 −7%</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>미국 주식(수수료 0.25% 반영)</td><td class="num">$1,100</td><td class="num">30주</td><td class="num">$136.67</td><td class="num">$136.76</td><td class="num">$137.10</td><td class="num">$150.81</td><td class="num">$127.19</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>해외 주식은 통화를 달러로 바꾸고 환율을 넣으면 됩니다. 본전가 $137.10은 현재가 $120 기준으로 +14.3%, 목표 수익률 10% 매도가는 $150.81, 손절 기준 −7%는 $127.19입니다. 해외주식 양도소득세 22%(연 250만원 공제)는 연 단위 결산이라 본전가에 포함되지 않았습니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">주의사항</span>
+    <h2>물타기 자주 하는 실수와 주의할 점</h2>
+    <div class="g-guide">
+      <ol>
+        <li><b>평단이 낮아지면 손실도 줄어든다고 생각하는 것</b> — 물타기는 손실률을 낮추는 것이지 손실을 줄이는 것이 아닙니다. 위 사례에서 물타기 직후(35,000원) 평가손실은 100만원이지만, 25,000원으로 더 떨어지면 손실은 300만원으로 커집니다.</li>
+        <li><b>하락 추세에서 기계적으로 물타는 것</b> — 추가 매수 전에 실적·공시 등 하락 사유를 확인하고, 미리 정한 금액을 나눠 사는 분할 매수와 손절 기준을 함께 정하세요.</li>
+        <li><b>총 투자금과 비중을 확인하지 않는 것</b> — 추가 매수 후 그 종목이 전체 자산에서 차지하는 비중이 커지면 포트폴리오 위험이 집중됩니다.</li>
+        <li><b>수수료·환전을 빼고 평단을 계산하는 것</b> — 이 계산기는 보유 수량 × 평단가로 기존 매입금액을 계산합니다. 실제 매입 총액(수수료·환전 스프레드 포함)과 다르면 평단이 달라집니다.</li>
+        <li><b>1주 단위·소수점 매수를 구분하지 않는 것</b> — 국내 주식은 1주 단위로만 매수할 수 있어 예산보다 적게 사집니다. 미국 주식은 소수점 매수가 가능하지만 증권사별 최소 단위와 환율이 다릅니다.</li>
+        <li><b>증권사 기본 요율을 그대로 쓰는 것</b> — 기본값은 2026년 국내 매수 0.015%·매도 0.215%, 해외 0.25% 안팎의 참고값입니다. 실제 요율로 바꿔야 본전가가 맞습니다.</li>
+        <li><b>해외주식 양도세를 본전가에 넣지 않은 것을 잊는 것</b> — 해외주식 양도차익은 연 250만원 기본공제 후 22% 분리과세로 연 단위 결산입니다. 매도 시점의 세금은 따로 확인하세요.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">자주 묻는 질문</span>
+    <h2>자주 묻는 질문</h2>
+    <div class="g-guide">
+      <details class="g-faq"><summary>물타기 계산은 어떻게 하나요?</summary><p>새 평균단가 = (기존 수량 × 기존 평단가 + 추가 수량 × 매수가) ÷ 총 수량입니다. 예를 들어 50,000원에 100주를 보유한 상태에서 30,000원에 100주를 더 사면 (5,000,000 + 3,000,000) ÷ 200 = 40,000원이 됩니다. 수수료 반영을 켜면 실질 평단은 40,002원, 본전가는 40,088원입니다.</p></details>
+      <details class="g-faq"><summary>본전가는 왜 평단보다 높나요?</summary><p>매도할 때 증권거래세·농어촌특별세·수수료가 빠지기 때문입니다. 2026년 국내 주식 매도 비용률이 0.215%면 본전가 = 실질 평단 ÷ (1 − 0.00215)로 평단보다 약 0.2% 높습니다. 수수료·세금 반영을 끄면 본전가는 평단과 같아집니다.</p></details>
+      <details class="g-faq"><summary>예산으로 살 때 수량이 왜 딱 맞지 않나요?</summary><p>국내 주식은 1주 단위로만 매수하므로 1주 단위 매수를 켜면 예산 ÷ 매수가에서 소수점을 버립니다. 예산 100만원, 매수가 35,000원이면 28주(980,000원)만 매수됩니다. 미국 주식은 소수점 매수가 가능해 1주 단위 매수를 끄면 예산을 그대로 쓸 수 있습니다.</p></details>
+      <details class="g-faq"><summary>2026년 증권거래세율은 얼마인가요?</summary><p>코스피는 0.05%에 농어촌특별세 0.15%가 더해져 매도 시 0.20%입니다. 코스닥·K-OTC 0.20%, 코넥스 0.10%이고 ETF·ETN·채권은 거래세가 없습니다. 2025년까지 코스피는 0%(농특세만)였는데 2026년부터 거래세가 다시 부과됩니다.</p></details>
+      <details class="g-faq"><summary>해외 주식은 어떻게 계산하나요?</summary><p>통화를 달러로 바꾸고 환율을 넣으면 됩니다. 예를 들어 $150에 20주를 보유하고 $110에 10주를 더 사면 새 평단은 $136.67, 매수·매도 0.25% 반영 시 본전가는 $137.10입니다. 해외주식 양도소득세 22%(연 250만원 공제)는 연 단위 결산이라 이 계산기의 본전가에는 포함되지 않습니다.</p></details>
+      <details class="g-faq"><summary>목표 수익률 매도가와 손절가는 어떻게 계산되나요?</summary><p>목표 수익률 매도가 = 실질 평단 × (1 + 목표 수익률) ÷ (1 − 매도 비용률), 손절가 = 실질 평단 × (1 − 손절률)입니다. 실질 평단 40,002원인 국내 예시에서 목표 +10%는 44,097원, 손절 −7%는 37,202원입니다.</p></details>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">공식 출처</span>
+    <h2>공식 참고 출처</h2>
+    <div class="g-guide">
+      <div class="g-src">
+        <ul>
+          <li><a href="https://www.law.go.kr/법령/%EC%A6%9D%EA%B6%8C%EA%B1%B0%EB%9E%98%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9" target="_blank" rel="noopener">국가법령정보센터 — 증권거래세법 시행령 (제5조 거래세율)</a></li>
+          <li><a href="https://www.law.go.kr/법령/%EB%86%8D%EC%96%B4%EC%B4%8C%ED%8A%B9%EB%B3%84%EC%84%B8%EB%B2%95" target="_blank" rel="noopener">국가법령정보센터 — 농어촌특별세법 (제5조)</a></li>
+          <li><a href="https://www.law.go.kr/법령/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95" target="_blank" rel="noopener">국가법령정보센터 — 소득세법 (제94조·제103조·제118조의2 해외주식 양도소득세)</a></li>
+          <li><a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청 — 해외주식 양도소득세 안내</a></li>
+          <li><a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스 — 양도소득세 신고</a></li>
+        </ul>
+      </div>
+      <p class="note">위 법령·기관 링크는 2026-12-24 기준 정상 접속을 확인했습니다. 이 계산기는 투자 권유가 아니며, 실제 수수료·세금·환율은 증권사와 시장 상황에 따라 달라집니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">함께 보기</span>
+    <h2>함께 보면 좋은 계산기</h2>
+    <div class="g-guide">
+    <div class="g-more">
+      <a href="/tools/overseas-stock-tax-calc/">2026 해외주식 양도소득세 계산기<span>손익통산과 연 250만원 공제, 22% 세액을 계산합니다.</span></a>
+      <a href="/tools/monthly-dividend-calc/">2027 월배당 목표 역산 계산기<span>목표 월배당에 필요한 투자원금과 배당소득세를 계산합니다.</span></a>
+      <a href="/tools/financial-income-tax-calc/">금융소득 종합과세 · 배당소득세 계산기<span>2,000만원 기준과 비교과세로 배당소득세를 계산합니다.</span></a>
+      <a href="/tools/crypto-tax-calc/">2029 가상자산 양도소득세 계산기<span>250만원 공제·22%·3년 손실 이월공제를 계산합니다.</span></a>
+    </div>
+
+    </div>
+  </div>
+
 </div>
 <script>
 const $ = id => document.getElementById(id);

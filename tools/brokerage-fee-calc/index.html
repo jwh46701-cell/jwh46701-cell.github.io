@@ -154,6 +154,38 @@
     }, true);
   })();
 </script>
+<style>
+  /* --- 심층 가이드(계산 원리·사례·FAQ·출처) 공통 --- */
+  .g-tag { display:inline-block; font-size:11px; font-weight:700; color:var(--accent); background:var(--soft); border-radius:999px; padding:2px 9px; margin:0 0 8px; letter-spacing:.01em; }
+  .g-guide p { font-size:12.5px; color:var(--ink); line-height:1.7; margin:0 0 11px; }
+  .g-guide h3 { font-size:13px; margin:15px 0 6px; color:var(--ink); letter-spacing:-.01em; }
+  .g-guide h3:first-child { margin-top:0; }
+  .g-guide ul, .g-guide ol { padding-left:18px; margin:0 0 12px; }
+  .g-guide li { font-size:12.5px; color:var(--ink); line-height:1.65; margin-bottom:5px; }
+  .g-guide .note { font-size:11.5px; color:var(--sub); line-height:1.65; margin:10px 0 0; }
+  .g-guide b { font-weight:600; }
+  .g-fig { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:12.5px; line-height:1.8; margin:0 0 12px; color:var(--ink); }
+  .g-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:2px 0 10px; }
+  .g-table { width:100%; border-collapse:collapse; font-size:12px; margin:0; }
+  .g-table th, .g-table td { padding:7px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; }
+  .g-table th { color:var(--sub); font-weight:600; font-size:11.5px; background:var(--bg); white-space:nowrap; }
+  .g-table td.num, .g-table th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .g-table td small, .g-table th small { display:block; color:var(--sub); font-size:10.5px; font-weight:400; margin-top:2px; }
+  .g-table tbody tr:last-child td { border-bottom:none; }
+  .g-faq { border-top:1px solid var(--line); padding:11px 0; }
+  .g-faq:first-of-type { border-top:none; padding-top:0; }
+  .g-faq:last-of-type { padding-bottom:0; }
+  .g-faq summary { font-size:13px; font-weight:600; cursor:pointer; line-height:1.55; color:var(--ink); }
+  .g-faq p { margin:8px 0 0; font-size:12.5px; color:var(--sub); line-height:1.7; }
+  .g-src { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:0 0 10px; }
+  .g-src ul { padding-left:16px; margin:0; }
+  .g-src li { font-size:11.5px; color:var(--sub); line-height:1.6; margin-bottom:5px; }
+  .g-src a { color:var(--accent); word-break:break-all; }
+  .g-more { display:grid; gap:8px; }
+  .g-more a { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:13px; font-weight:600; line-height:1.45; transition:border-color .15s; }
+  .g-more a:hover, .g-more a:focus { border-color:var(--accent); }
+  .g-more a span { display:block; font-size:11.5px; color:var(--sub); font-weight:400; margin-top:3px; line-height:1.5; }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -282,6 +314,97 @@
     <details class="faq"><summary>한도액이 적용되는 경우는 언제인가요?</summary><p>주택 매매·교환은 5천만원 미만 25만원, 5천만원 이상 2억원 미만 80만원이 한도입니다. 주택 임대차는 5천만원 미만 20만원, 5천만원 이상 1억원 미만 30만원이 한도입니다. 거래금액에 상한요율을 곱한 금액이 한도액을 넘으면 한도액까지만 받을 수 있습니다.</p></details>
     <details class="faq"><summary>주거용 오피스텔도 주택 요율이 적용되나요?</summary><p>지자체 조례로 정합니다. 서울시는 전용면적 85㎡ 이하 주거용 오피스텔에 주택 요율(매매 0.5% 이내, 임대 0.4% 이내)을 적용하고, 85㎡를 넘으면 주택 외 요율(0.9% 이내 협의)을 적용합니다. 계약 전에 관할 시·도 조례를 확인하세요.</p></details>
   </div>
+
+  <div class="card">
+    <span class="g-tag">핵심 원리</span>
+    <h2>중개보수는 상한요율 × 거래금액, 한도액이 있으면 한도액</h2>
+    <div class="g-guide">
+      <p>중개보수는 공인중개사법 제32조와 같은 법 시행규칙 제20조·별표 1의 <b>상한요율 안에서</b> 의뢰인과 개업공인중개사가 협의해 정합니다. 법에 정해진 '법정 수수료'가 아니라 상한선이므로 더 깎을 수 있습니다.</p>
+      <div class="g-fig">
+        <b>중개보수 상한</b> = min(거래금액 × 상한요율, 한도액)<br>
+        <b>부가세 포함 합계</b> = 중개보수 + 부가세 10%<br>
+        <b>월세 거래금액</b> = 보증금 + 월세 × 100 (5천만원 미만이면 보증금 + 월세 × 70)<br>
+        <b>한 사람 부담액</b> = 부가세 포함 합계 (한도액은 한 사람 부담액에 적용)
+      </div>
+      <p>주택 매매는 5억원 0.4%, 10억원 0.5%, 15억원 이상 0.7%이고 2억원 이상~9억원 미만 구간은 한도액이 없습니다. 주택 임대차는 0.3~0.6%로 5천만원 미만 20만원·5천만원~1억원 미만 30만원의 한도액이 있습니다. 주택 외(상가·토지 등)는 0.9% 이내에서 협의해 정하며 한도액은 없습니다.</p>
+      <p>요율표는 국토교통부령 범위에서 시·도 조례로 정합니다. 주거용 오피스텔과 100세대 미만 공동주택은 조례에 따라 주택 요율이 적용될 수 있으므로 계약 전에 관할 조례를 확인하세요.</p>
+      <p class="note"><b>기준일: 2026-12-24</b> · 공인중개사법 시행규칙 별표 1(2021. 10. 19. 시행) 기준입니다. 실제 부담액은 협의 결과와 계약서에 정한 부담 비율에 따라 달라집니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">사례별 계산</span>
+    <h2>5억 매매·3억 전세·월세의 중개보수</h2>
+    <div class="g-guide">
+      <div class="g-scroll">
+        <table class="g-table">
+          <thead>
+            <tr><th>거래</th><th class="num">거래금액</th><th class="num">상한요율</th><th class="num">중개보수(공급가액)</th><th class="num">부가세 10%</th><th class="num">합계</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>아파트 매매 5억원</td><td class="num">500,000,000</td><td class="num">0.4%</td><td class="num">2,000,000</td><td class="num">200,000</td><td class="num">2,200,000</td></tr>
+            <tr><td>아파트 매매 3억원</td><td class="num">300,000,000</td><td class="num">0.4%</td><td class="num">1,200,000</td><td class="num">120,000</td><td class="num">1,320,000</td></tr>
+            <tr><td>아파트 매매 10억원</td><td class="num">1,000,000,000</td><td class="num">0.5%</td><td class="num">5,000,000</td><td class="num">500,000</td><td class="num">5,500,000</td></tr>
+            <tr><td>아파트 매매 15억원</td><td class="num">1,500,000,000</td><td class="num">0.7%</td><td class="num">10,500,000</td><td class="num">1,050,000</td><td class="num">11,550,000</td></tr>
+            <tr><td>전세 3억원</td><td class="num">300,000,000</td><td class="num">0.3%</td><td class="num">900,000</td><td class="num">90,000</td><td class="num">990,000</td></tr>
+            <tr><td>전세 8억원</td><td class="num">800,000,000</td><td class="num">0.4%</td><td class="num">3,200,000</td><td class="num">320,000</td><td class="num">3,520,000</td></tr>
+            <tr><td>월세 보증금 1,000만원 · 월세 50만원</td><td class="num">60,000,000</td><td class="num">0.4%</td><td class="num">240,000</td><td class="num">24,000</td><td class="num">264,000</td></tr>
+            <tr><td>월세 보증금 500만원 · 월세 40만원</td><td class="num">33,000,000</td><td class="num">0.5%</td><td class="num">165,000</td><td class="num">16,500</td><td class="num">181,500</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>매매 5억원 아파트는 상한요율 0.4%로 중개보수 200만원, 부가세 20만원을 더해 <b>220만원</b>입니다. 매도인과 매수인이 각각 부담하면 한 사람이 220만원씩 내고 쌍방 합계는 440만원입니다. 실무에서는 협의로 나누는 경우가 많으니 계약 전에 부담 비율을 정하세요. 같은 5억원 매매에서 요율을 0.3%로 협의하면 중개보수 150만원, 부가세 포함 165만원으로 <b>55만원</b>이 줄어듭니다.</p>
+      <p>월세는 보증금 + (월세 × 100)으로 환산하고, 5천만원 미만이면 보증금 + (월세 × 70)으로 다시 계산합니다. 보증금 1,000만원·월세 50만원은 6,000만원(5천만~1억원 구간 0.4%)으로 264,000원, 보증금 500만원·월세 40만원은 1차 4,500만원이 5천만원 미만이라 3,300만원(0.5%)으로 다시 계산해 181,500원입니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">주의사항</span>
+    <h2>중개보수 자주 하는 실수와 주의할 점</h2>
+    <div class="g-guide">
+      <ol>
+        <li><b>부가세를 빠뜨리는 것</b> — 중개보수 공급가액에 부가세 10%가 붙습니다. 계약서에 부가세 포함 여부를 적어 두지 않으면 나중에 다툼이 생길 수 있습니다.</li>
+        <li><b>한도액을 쌍방 합계로 오해하는 것</b> — 5천만원 미만 매매 25만원, 5천만원~2억원 미만 매매 80만원, 임대차 5천만원 미만 20만원·5천만원~1억원 미만 30만원의 한도액은 한 사람이 내는 금액에 적용됩니다.</li>
+        <li><b>월세 거래금액을 잘못 환산하는 것</b> — 1차 계산(보증금 + 월세×100)이 5천만원 미만이면 70배로 다시 계산합니다. 환산 기준을 잘못 잡으면 요율 구간이 달라집니다.</li>
+        <li><b>오피스텔·소규모 공동주택은 조례를 확인하지 않는 것</b> — 주거용 오피스텔과 100세대 미만 공동주택은 지자체 조례에 따라 주택 요율이 적용될 수 있습니다(서울시는 전용 85㎡ 이하 주거용 오피스텔에 주택 요율).</li>
+        <li><b>주택 외 상가·토지에 주택 요율을 적용하는 것</b> — 상가·토지는 0.9% 이내 협의로 정하며 한도액이 없습니다. 이 계산기에서는 '주택 외'를 선택하세요.</li>
+        <li><b>지급 시기를 모르는 것</b> — 개업공인중개사와 약정이 없으면 중개대상물의 거래대금 지급이 완료된 날 지급하는 것이 원칙입니다.</li>
+        <li><b>상한요율을 넘겨 요구받는 것</b> — 상한요율을 넘는 금액은 이 계산기에서 자동으로 상한으로 조정됩니다. 실제로 상한을 넘겨 요구받았다면 관할 지자체에 문의하세요.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">공식 출처</span>
+    <h2>공식 참고 출처</h2>
+    <div class="g-guide">
+      <div class="g-src">
+        <ul>
+          <li><a href="https://www.law.go.kr/법령/%EA%B3%B5%EC%9D%B8%EC%A4%91%EA%B0%9C%EC%82%AC%EB%B2%95" target="_blank" rel="noopener">국가법령정보센터 — 공인중개사법 (제32조 중개보수)</a></li>
+          <li><a href="https://www.law.go.kr/법령/%EA%B3%B5%EC%9D%B8%EC%A4%91%EA%B0%9C%EC%82%AC%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99" target="_blank" rel="noopener">국가법령정보센터 — 공인중개사법 시행규칙 (제20조·별표 1 주택 중개보수 상한요율)</a></li>
+          <li><a href="https://www.law.go.kr/법령/%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95" target="_blank" rel="noopener">국가법령정보센터 — 주택임대차보호법 (전월세 계약)</a></li>
+          <li><a href="https://www.korea.kr" target="_blank" rel="noopener">대한민국 정책브리핑 — 국토교통부 부동산 중개보수 안내</a></li>
+          <li><a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스 — 지방세·주택 관련 안내</a></li>
+        </ul>
+      </div>
+      <p class="note">위 법령·기관 링크는 2026-12-24 기준 정상 접속을 확인했습니다. 시·도 조례와 계약서의 부담 비율에 따라 실제 금액이 달라질 수 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">함께 보기</span>
+    <h2>함께 보면 좋은 계산기</h2>
+    <div class="g-guide">
+    <div class="g-more">
+      <a href="/tools/rent-calc/">2026 전월세 전환율 · 전세 vs 월세 계산기<span>전월세 전환율과 전세·월세의 월 실질 주거비를 비교합니다.</span></a>
+      <a href="/tools/acquisition-tax-calc/">2026·2027 부동산 취득세 계산기<span>주택 수와 조정대상지역에 따른 취득세·지방교육세·농특세를 계산합니다.</span></a>
+      <a href="/tools/loan-calc/">2026 대출 이자·상환액 계산기<span>원리금균등·원금균등·만기일시 상환액과 총 이자를 계산합니다.</span></a>
+      <a href="/tools/prepayment-fee-calc/">2026 중도상환수수료 계산기<span>대출을 조기에 갚을 때 내는 수수료와 면제 조건을 계산합니다.</span></a>
+    </div>
+
+    </div>
+  </div>
+
 
   <section class="picks" aria-labelledby="picks-h">
     <h2 id="picks-h">함께 쓰면 좋은 도구·템플릿</h2>
