@@ -149,6 +149,39 @@
     }, true);
   })();
 </script>
+<style>
+  /* --- 심층 가이드(계산 원리·사례·FAQ·출처) 공통 --- */
+  .g-tag { display:inline-block; font-size:11px; font-weight:700; color:var(--accent); background:var(--soft); border-radius:999px; padding:2px 9px; margin:0 0 8px; letter-spacing:.01em; }
+  .g-guide p { font-size:12.5px; color:var(--ink); line-height:1.7; margin:0 0 11px; }
+  .g-guide h3 { font-size:13px; margin:15px 0 6px; color:var(--ink); letter-spacing:-.01em; }
+  .g-guide h3:first-child { margin-top:0; }
+  .g-guide ul, .g-guide ol { padding-left:18px; margin:0 0 12px; }
+  .g-guide li { font-size:12.5px; color:var(--ink); line-height:1.65; margin-bottom:5px; }
+  .g-guide .note { font-size:11.5px; color:var(--sub); line-height:1.65; margin:10px 0 0; }
+  .g-guide b { font-weight:600; }
+  .g-fig { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:12.5px; line-height:1.8; margin:0 0 12px; color:var(--ink); }
+  .g-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:2px 0 10px; }
+  .g-table { width:100%; border-collapse:collapse; font-size:12px; margin:0; }
+  .g-table th, .g-table td { padding:7px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; }
+  .g-table th { color:var(--sub); font-weight:600; font-size:11.5px; background:var(--bg); white-space:nowrap; }
+  .g-table td.num, .g-table th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .g-table td small, .g-table th small { display:block; color:var(--sub); font-size:10.5px; font-weight:400; margin-top:2px; }
+  .g-table tbody tr:last-child td { border-bottom:none; }
+  .g-faq { border-top:1px solid var(--line); padding:11px 0; }
+  .g-faq:first-of-type { border-top:none; padding-top:0; }
+  .g-faq:last-of-type { padding-bottom:0; }
+  .g-faq summary { font-size:13px; font-weight:600; cursor:pointer; line-height:1.55; color:var(--ink); }
+  .g-faq p { margin:8px 0 0; font-size:12.5px; color:var(--sub); line-height:1.7; }
+  .g-src { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:0 0 10px; }
+  .g-src ul { padding-left:16px; margin:0; }
+  .g-src li { font-size:11.5px; color:var(--sub); line-height:1.6; margin-bottom:5px; }
+  .g-src a { color:var(--accent); word-break:break-all; }
+  .g-more { display:grid; gap:8px; }
+  .g-more a { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:13px; font-weight:600; line-height:1.45; transition:border-color .15s; }
+  .g-more a:hover, .g-more a:focus { border-color:var(--accent); }
+  .g-more a span { display:block; font-size:11.5px; color:var(--sub); font-weight:400; margin-top:3px; line-height:1.5; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"퇴직금은 정확히 어떤 공식으로 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"퇴직금 = 1일 평균임금 × 30일 × 재직일수 ÷ 365입니다. 1일 평균임금 = 퇴직일 이전 3개월 임금 총액 ÷ 그 3개월의 총일수이고, 임금 총액에는 급여·수당뿐 아니라 연간 상여금과 연차수당의 3/12이 포함됩니다. 1일 평균임금이 1일 통상임금보다 낮으면 통상임금으로 계산합니다."}},{"@type":"Question","name":"상여금과 연차수당도 퇴직금에 포함되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 퇴직일 이전 3개월에 해당하는 상여금과 연차수당이 평균임금에 포함됩니다. 연간 상여금 1,200만원이면 300만원(1,200만 × 3/12), 연간 연차수당 240만원이면 60만원을 최근 3개월 임금에 더합니다. 최근 1년 동안 받은 금액을 입력하면 계산기가 3/12로 환산합니다."}},{"@type":"Question","name":"퇴직금에 붙는 세금은 얼마나 되나요?","acceptedAnswer":{"@type":"Answer","text":"퇴직소득세는 퇴직금 전액에 한 해 세율을 매기지 않고, 근속연수공제·환산급여공제를 거친 환산급여에 6~45% 기본세율을 적용한 뒤 근속연수로 조정합니다. 8년 근속·퇴직금 7,200만원 예시에서는 퇴직소득세 260만 7,500원 + 지방소득세 26만 750원 = 286만 8,250원(3.98%)이 빠지고 6,913만 1,750원을 받습니다. 퇴직금이 클수록 실효세율이 올라갑니다."}},{"@type":"Question","name":"1년 미만으로 퇴사하면 퇴직금을 못 받나요?","acceptedAnswer":{"@type":"Answer","text":"법정 퇴직금은 계속근로기간 1년 이상이고 4주 평균 1주 소정근로시간이 15시간 이상인 근로자에게 발생합니다. 1년 미만이면 법정 퇴직금은 없지만, 회사 취업규칙·근로계약에서 1년 미만에게도 지급하기로 정했다면 받을 수 있습니다. 1년 미만 기간의 월차·연차수당 정산은 별개로 챙겨야 합니다."}},{"@type":"Question","name":"퇴직금을 IRP로 받으면 세금이 줄어드나요?","acceptedAnswer":{"@type":"Answer","text":"IRP로 이체하면 당장은 퇴직소득세를 내지 않고 과세이연됩니다. 연금으로 나눠 받을 때 연금소득세(3.3~5.5%)가 붙어 세 부담이 줄어드는 경우가 많습니다. 다만 55세 이전에 연금 외로 인출하면 퇴직소득세가 추징되고, 연간 사적연금 1,500만원을 넘는 부분은 16.5% 분리과세 또는 종합과세 대상이 됩니다. 개인의 소득·나이·자금 필요에 따라 달라지므로 세무사·연금 전문가와 비교해 보세요."}},{"@type":"Question","name":"퇴직금 지급 기한과 지연이자는 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"회사는 퇴직일부터 14일 이내에 퇴직금을 지급해야 합니다(근로자퇴직급여 보장법 제9조). 근로자와 합의하면 기일을 연장할 수 있지만, 정당한 사유 없이 지연되면 지연이자(연 20%)가 붙고 노동청 진정 대상이 될 수 있습니다. 임금채권 소멸시효는 3년입니다."}},{"@type":"Question","name":"중간정산을 받은 적이 있는데 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"중간정산을 적법하게 받았다면 중간정산일 다음 날부터의 근속기간과 임금만으로 퇴직금을 다시 계산합니다. 주택구입(무주택자)·전세금 마련·6개월 이상 요양·임금피크제 등 법정 사유가 아니면 중간정산은 무효여서 퇴직 시 전체 근속기간을 합산해야 할 수 있으므로, 정산 내역과 사유를 확인하고 노무사·고용노동부에 상담하세요."}}]}</script>
 </head>
 <body>
 <div class="wrap">
@@ -251,6 +284,105 @@
         <li><b>연금계좌(IRP)로 이체</b>하면 퇴직소득세가 과세이연되어 당장은 0원이고, 연금으로 받을 때 연금소득세(3.3~5.5%)로 과세됩니다.</li>
         <li>반영하지 않는 것: DC형 운용손익, 중간정산 이력(정산일부터 재산정), 임원 퇴직소득 한도 초과분의 근로소득 전환, 비과세 소득(장해보상금 등), 회사 규정이 법정보다 많은 경우의 추가 지급액. 참고용 추정치이며 실제 세액은 홈택스 모의계산이나 회사 원천징수로 확인하세요.</li>
       </ul>
+    </div>
+  </div>
+  <div class="card">
+    <span class="g-tag">핵심 원리</span>
+    <h2>퇴직금과 퇴직소득세 계산 구조</h2>
+    <div class="g-guide">
+      <p>법정 퇴직금은 <b>1일 평균임금 × 30일 × 재직일수 ÷ 365</b>로 계산합니다(근로자퇴직급여 보장법 제8조). 여기서 1일 평균임금은 퇴직일 이전 <b>3개월 동안 지급된 임금 총액</b>을 그 3개월의 총일수(보통 89~92일)로 나눈 금액입니다. 상여금과 연차수당은 3개월치에 해당하는 금액(연간 지급액의 3/12)을 더해 넣습니다.</p>
+      <div class="g-fig">
+        <b>3개월 임금 총액</b> = 최근 3개월 급여 + 최근 1년 상여금 × 3/12 + 최근 1년 연차수당 × 3/12<br>
+        <b>1일 평균임금</b> = 3개월 임금 총액 ÷ 3개월 총일수 &nbsp;(예: 27,600,000원 ÷ 92일 = 300,000원)<br>
+        <b>퇴직금</b> = 1일 평균임금 × 30일 × 재직일수 ÷ 365<br>
+        <b>통상임금 하한</b> = 월 통상임금 ÷ 월 소정근로시간 × 8 &nbsp;— 평균임금이 이보다 낮으면 통상임금으로 계산
+      </div>
+      <p><b>2026-12-24 기준</b> 법정 퇴직금은 계속근로기간 <b>1년 이상</b>, 4주 평균 1주 소정근로시간 15시간 이상인 근로자에게 발생합니다. 1년 미만이면 법정 퇴직금이 없고, 15시간 미만 초단시간 근로자는 퇴직급여 제도 적용 대상이 아닙니다. DC형(확정기여형)은 회사가 매년 연간 임금총액의 1/12 이상을 근로자 계좌에 납입하고 운용손익은 근로자가 부담하며, DB형(확정급여형)은 퇴직 시점에 이 계산기처럼 퇴직금을 산정합니다.</p>
+      <p><b>퇴직금은 퇴직일부터 14일 이내</b>에 지급해야 합니다(근퇴법 제9조). 근로자와 합의하면 기일을 연장할 수 있지만, 지급이 늦어지면 지연이자(연 20%)가 붙을 수 있습니다. 다만 중간정산을 한 경우에는 정산한 날부터 다시 근속기간을 계산하고, 임금피크제·주택구입·6개월 이상 요양·천재지변 등 법이 정한 사유가 아니면 중간정산은 효력이 없을 수 있습니다.</p>
+      <p><b>퇴직소득세</b>는 퇴직금을 한 해 소득으로 보지 않고 근속연수로 나눠 환산급여를 만든 뒤 누진세율을 적용합니다. 퇴직금에서 근속연수공제를 빼고 → 남은 금액 × 12 ÷ 근속연수 = 환산급여 → 환산급여에서 환산급여공제를 빼 과세표준을 구하고 → 기본세율(6~45%)을 적용한 뒤 ÷ 12 × 근속연수로 되돌리고 → 지방소득세 10%를 더합니다(소득세법 제48조·제55조). 이 계산기는 근속연수를 월 단위로 환산해 계산하므로, 소득세법이 정한 "1년 미만 기간은 1년으로 본다"는 끝수 처리에 따라 실제 세액과 소액 차이가 날 수 있습니다.</p>
+      <p class="note"><b>기준일: 2026-12-24</b> · 이 계산기는 법정 퇴직금과 퇴직소득세의 간이 추정치입니다. DC형 운용손익, 중간정산 이력, 임원 퇴직소득 한도, 비과세 소득, 회사 규정이 법정보다 많은 경우의 추가 지급액은 반영하지 않았습니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">사례별 계산</span>
+    <h2>근속연수·급여별 퇴직금과 퇴직소득세 예시</h2>
+    <div class="g-guide">
+      <p>모두 2026년 12월 31일 퇴사, 3개월 임금 산정기간 92일 기준입니다. 예시의 "최근 3개월 급여·상여·연차"는 각 사례의 가정입니다.</p>
+      <div class="g-scroll">
+        <table class="g-table">
+          <thead>
+            <tr><th>사례</th><th class="num">재직일수</th><th class="num">3개월 임금 총액</th><th class="num">1일 평균임금</th><th class="num">퇴직금</th><th class="num">퇴직소득세+지방세</th><th class="num">실수령액</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2019-01-02 입사<br><small>8년 · 급여 2,400만+상여 1,200만+연차 240만</small></td><td class="num">2,920일</td><td class="num">27,600,000원</td><td class="num">300,000원</td><td class="num">72,000,000원</td><td class="num">2,868,250원 (3.98%)</td><td class="num">69,131,750원</td></tr>
+            <tr><td>2023-12-01 입사<br><small>3년 · 급여 1,200만, 상여·연차 없음</small></td><td class="num">1,126일</td><td class="num">12,000,000원</td><td class="num">130,435원</td><td class="num">12,071,471원</td><td class="num">185,219원 (1.53%)</td><td class="num">11,886,252원</td></tr>
+            <tr><td>2017-01-02 입사<br><small>10년 · 급여 3,000만+상여 600만+연차 240만</small></td><td class="num">3,650일</td><td class="num">32,100,000원</td><td class="num">348,913원</td><td class="num">104,673,913원</td><td class="num">4,686,656원 (4.48%)</td><td class="num">99,987,257원</td></tr>
+            <tr><td>2012-01-02 입사<br><small>15년 · 급여 6,000만+상여 1,200만+연차 240만</small></td><td class="num">5,477일</td><td class="num">63,600,000원</td><td class="num">691,304원</td><td class="num">311,200,596원</td><td class="num">30,806,724원 (9.90%)</td><td class="num">280,393,872원</td></tr>
+            <tr><td>2026-03-02 입사<br><small>1년 미만(304일)</small></td><td class="num">304일</td><td class="num">24,000,000원</td><td class="num">260,870원</td><td class="num">법정 퇴직금 없음<br><small>참고 산식 6,518,166원</small></td><td class="num">—</td><td class="num">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><b>8년 근속·퇴직금 7,200만원</b> 사례를 단계별로 보면, 근속연수공제 1,100만원을 빼고 남은 6,100만원을 8년으로 나눠 12를 곱한 환산급여는 9,150만원입니다. 환산급여공제 5,702.5만원을 빼면 과세표준 3,447.5만원이 되고, 24% 구간 기본세율을 적용한 환산산출세액 391만 1,250원을 ÷12 × 8로 되돌리면 퇴직소득세 260만 7,500원, 여기에 지방소득세 26만 750원을 더해 <b>총 286만 8,250원(퇴직금의 3.98%)</b>이 빠집니다.</p>
+      <p>같은 급여 수준이라도 <b>근속연수가 길수록 세율이 낮아집니다.</b> 15년 근속 사례는 퇴직금이 3억 1,120만원으로 8년 사례의 4배가 넘지만, 근속연수공제(2,750만원)와 환산급여공제가 커져 실효세율은 9.90%로 높아지고 실수령액은 2억 8,039만원이 됩니다. 퇴직금이 2배가 되면 세금은 2배가 아니라 그보다 더 늘어나는 구조(누진세율)이므로, 큰 퇴직금은 세금과 연금 수령 계획을 함께 세우는 것이 좋습니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">주의사항</span>
+    <h2>자주 하는 실수와 주의할 점</h2>
+    <div class="g-guide">
+      <ol>
+        <li><b>3개월을 90일로 나누는 것</b> — 3개월의 총일수는 퇴사일과 월의 길이에 따라 89~92일로 달라집니다. 이 계산기는 퇴사일 3개월 전 날부터 퇴사 전날까지의 실제 일수를 셉니다(위 예시는 92일). 90일로 나누면 평균임금과 퇴직금이 몇 % 달라질 수 있습니다.</li>
+        <li><b>상여금·연차수당을 빼고 계산하는 것</b> — 상여금과 연차수당도 평균임금에 포함됩니다. 최근 3개월에 해당하는 몫(연간 지급액 × 3/12)을 더해야 하며, 위 8년 사례에서는 상여 300만원 + 연차 60만원이 더해져 1일 평균임금이 300,000원이 되었습니다. 이를 빼면 퇴직금이 약 939만원 줄어듭니다.</li>
+        <li><b>통상임금 하한을 확인하지 않는 것</b> — 1일 평균임금이 1일 통상임금(월 통상임금 ÷ 월 소정근로시간 × 8)보다 낮으면 통상임금을 기준으로 퇴직금을 계산해야 합니다(근로기준법 시행령 제2조 제2항). 계산기의 "통상임금 하한 적용"에 월 통상임금을 넣으면 더 큰 쪽을 자동으로 씁니다.</li>
+        <li><b>1년 미만·초단시간 근로자를 착각하는 것</b> — 법정 퇴직금은 계속근로기간 1년 이상이고 4주 평균 1주 소정근로시간이 15시간 이상인 근로자에게 발생합니다. 1년 미만이면 법정 퇴직금이 없고(회사 규정으로 지급하는 경우는 별도), 15시간 미만이면 퇴직급여 제도 적용 대상이 아닙니다.</li>
+        <li><b>DC형·중간정산 이력을 반영하지 않는 것</b> — DC형은 매년 납입한 부담금과 운용손익이 적립금이 되어 이 계산기의 DB형 산식과 다릅니다. 중간정산을 받았다면 정산일 이후의 기간만으로 다시 계산해야 하므로, 과거 정산 이력을 확인하세요.</li>
+        <li><b>퇴직금을 모두 일시금으로 받는 것</b> — 퇴직금을 IRP(개인형 퇴직연금) 계좌로 이체하면 퇴직소득세를 바로 내지 않고 과세이연할 수 있습니다. 연금으로 받을 때는 연금소득세(3.3~5.5%)가 붙고, 연간 1,500만원을 넘는 사적연금은 16.5% 분리과세 또는 종합과세를 선택할 수 있습니다. 당장 목돈이 필요하지 않다면 세금·수령 계획을 비교해 보세요.</li>
+        <li><b>지급 기한과 근속연수 끝수를 무시하는 것</b> — 회사는 퇴직일부터 14일 이내에 퇴직금을 지급해야 하며, 지연되면 연 20% 지연이자가 붙을 수 있습니다. 또 소득세법은 근속연수의 1년 미만 기간을 1년으로 보지만 이 계산기는 월 단위로 환산하므로, 1년 미만 끝수가 있는 경우 실제 원천징수 세액과 차이가 날 수 있습니다.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">자주 묻는 질문</span>
+    <h2>자주 묻는 질문</h2>
+    <div class="g-guide">
+      <details class="g-faq"><summary>퇴직금은 정확히 어떤 공식으로 계산하나요?</summary><p>퇴직금 = 1일 평균임금 × 30일 × 재직일수 ÷ 365입니다. 1일 평균임금 = 퇴직일 이전 3개월 임금 총액 ÷ 그 3개월의 총일수이고, 임금 총액에는 급여·수당뿐 아니라 연간 상여금과 연차수당의 3/12이 포함됩니다. 1일 평균임금이 1일 통상임금보다 낮으면 통상임금으로 계산합니다.</p></details>
+      <details class="g-faq"><summary>상여금과 연차수당도 퇴직금에 포함되나요?</summary><p>네. 퇴직일 이전 3개월에 해당하는 상여금과 연차수당이 평균임금에 포함됩니다. 연간 상여금 1,200만원이면 300만원(1,200만 × 3/12), 연간 연차수당 240만원이면 60만원을 최근 3개월 임금에 더합니다. 최근 1년 동안 받은 금액을 입력하면 계산기가 3/12로 환산합니다.</p></details>
+      <details class="g-faq"><summary>퇴직금에 붙는 세금은 얼마나 되나요?</summary><p>퇴직소득세는 퇴직금 전액에 한 해 세율을 매기지 않고, 근속연수공제·환산급여공제를 거친 환산급여에 6~45% 기본세율을 적용한 뒤 근속연수로 조정합니다. 8년 근속·퇴직금 7,200만원 예시에서는 퇴직소득세 260만 7,500원 + 지방소득세 26만 750원 = 286만 8,250원(3.98%)이 빠지고 6,913만 1,750원을 받습니다. 퇴직금이 클수록 실효세율이 올라갑니다.</p></details>
+      <details class="g-faq"><summary>1년 미만으로 퇴사하면 퇴직금을 못 받나요?</summary><p>법정 퇴직금은 계속근로기간 1년 이상이고 4주 평균 1주 소정근로시간이 15시간 이상인 근로자에게 발생합니다. 1년 미만이면 법정 퇴직금은 없지만, 회사 취업규칙·근로계약에서 1년 미만에게도 지급하기로 정했다면 받을 수 있습니다. 1년 미만 기간의 월차·연차수당 정산은 별개로 챙겨야 합니다.</p></details>
+      <details class="g-faq"><summary>퇴직금을 IRP로 받으면 세금이 줄어드나요?</summary><p>IRP로 이체하면 당장은 퇴직소득세를 내지 않고 과세이연됩니다. 연금으로 나눠 받을 때 연금소득세(3.3~5.5%)가 붙어 세 부담이 줄어드는 경우가 많습니다. 다만 55세 이전에 연금 외로 인출하면 퇴직소득세가 추징되고, 연간 사적연금 1,500만원을 넘는 부분은 16.5% 분리과세 또는 종합과세 대상이 됩니다. 개인의 소득·나이·자금 필요에 따라 달라지므로 세무사·연금 전문가와 비교해 보세요.</p></details>
+      <details class="g-faq"><summary>퇴직금 지급 기한과 지연이자는 어떻게 되나요?</summary><p>회사는 퇴직일부터 14일 이내에 퇴직금을 지급해야 합니다(근로자퇴직급여 보장법 제9조). 근로자와 합의하면 기일을 연장할 수 있지만, 정당한 사유 없이 지연되면 지연이자(연 20%)가 붙고 노동청 진정 대상이 될 수 있습니다. 임금채권 소멸시효는 3년입니다.</p></details>
+      <details class="g-faq"><summary>중간정산을 받은 적이 있는데 어떻게 계산하나요?</summary><p>중간정산을 적법하게 받았다면 중간정산일 다음 날부터의 근속기간과 임금만으로 퇴직금을 다시 계산합니다. 주택구입(무주택자)·전세금 마련·6개월 이상 요양·임금피크제 등 법정 사유가 아니면 중간정산은 무효여서 퇴직 시 전체 근속기간을 합산해야 할 수 있으므로, 정산 내역과 사유를 확인하고 노무사·고용노동부에 상담하세요.</p></details>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">공식 출처</span>
+    <h2>공식 참고 출처</h2>
+    <div class="g-guide">
+      <div class="g-src">
+        <ul>
+          <li><a href="https://www.law.go.kr/법령/근로자퇴직급여보장법" target="_blank" rel="noopener">근로자퇴직급여 보장법 — 국가법령정보센터</a> : 제4조(적용 대상 15시간), 제8조(퇴직금·중간정산), 제9조(지급 기한 14일)</li>
+          <li><a href="https://www.law.go.kr/법령/근로기준법시행령" target="_blank" rel="noopener">근로기준법 시행령 — 국가법령정보센터</a> : 제2조(평균임금·통상임금)</li>
+          <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법 — 국가법령정보센터</a> : 제48조(퇴직소득공제), 제55조 제2항(퇴직소득 산출세액)</li>
+          <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7880&amp;mi=6600" target="_blank" rel="noopener">국세청 — 퇴직소득세 계산방법 및 근속연수·환산급여 공제표</a></li>
+          <li><a href="https://www.hometax.go.kr" target="_blank" rel="noopener">국세청 홈택스 — 퇴직소득세 모의계산</a></li>
+        </ul>
+      </div>
+      <p class="note">위 링크는 2026-12-24 기준 정상 접속을 확인했습니다. 실제 퇴직금·세액은 회사 급여 규정, 평균임금 산정 내역, 원천징수 방식에 따라 달라지므로 인사·노무 담당자 또는 세무 전문가에게 확인하세요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">함께 보기</span>
+    <h2>함께 보면 좋은 계산기</h2>
+    <div class="g-more">
+      <a href="/tools/unemployment-calc/">2026 실업급여(구직급여) 모의 계산기<span>퇴직 후 받을 수 있는 구직급여 일액과 수급 기간을 계산합니다.</span></a>
+      <a href="/tools/annual-leave-calc/">2026 연차 개수 · 미사용 연차수당 계산기<span>퇴사 전 남은 연차와 연차수당을 확인합니다.</span></a>
+      <a href="/tools/salary-calc/">2026 연봉 실수령액 계산기<span>재직 중 월 실수령액과 퇴직 후 소득을 비교해 볼 수 있습니다.</span></a>
+      <a href="/tools/pension-income-tax-calc/">2026 연금소득세 계산기<span>IRP·연금저축을 연금으로 받을 때의 세금을 계산합니다.</span></a>
     </div>
   </div>
 </div>
@@ -475,6 +607,7 @@ render();
       <a href="/">전체 계산기</a>
       <a href="/about.html">서비스 소개</a>
       <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관·면책조항</a>
       <a href="/contact.html">문의하기</a>
     </div>
     <p class="note">모든 계산 결과는 참고용 추정치이며 법적 효력이 없습니다. 실제 금액은 근무 형태, 회사 규정, 금융기관 약관에 따라 달라질 수 있습니다.</p>

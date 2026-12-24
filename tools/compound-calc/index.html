@@ -142,6 +142,39 @@
     }, true);
   })();
 </script>
+<style>
+  /* --- 심층 가이드(계산 원리·사례·FAQ·출처) 공통 --- */
+  .g-tag { display:inline-block; font-size:11px; font-weight:700; color:var(--accent); background:var(--soft); border-radius:999px; padding:2px 9px; margin:0 0 8px; letter-spacing:.01em; }
+  .g-guide p { font-size:12.5px; color:var(--ink); line-height:1.7; margin:0 0 11px; }
+  .g-guide h3 { font-size:13px; margin:15px 0 6px; color:var(--ink); letter-spacing:-.01em; }
+  .g-guide h3:first-child { margin-top:0; }
+  .g-guide ul, .g-guide ol { padding-left:18px; margin:0 0 12px; }
+  .g-guide li { font-size:12.5px; color:var(--ink); line-height:1.65; margin-bottom:5px; }
+  .g-guide .note { font-size:11.5px; color:var(--sub); line-height:1.65; margin:10px 0 0; }
+  .g-guide b { font-weight:600; }
+  .g-fig { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:12.5px; line-height:1.8; margin:0 0 12px; color:var(--ink); }
+  .g-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:2px 0 10px; }
+  .g-table { width:100%; border-collapse:collapse; font-size:12px; margin:0; }
+  .g-table th, .g-table td { padding:7px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; }
+  .g-table th { color:var(--sub); font-weight:600; font-size:11.5px; background:var(--bg); white-space:nowrap; }
+  .g-table td.num, .g-table th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .g-table td small, .g-table th small { display:block; color:var(--sub); font-size:10.5px; font-weight:400; margin-top:2px; }
+  .g-table tbody tr:last-child td { border-bottom:none; }
+  .g-faq { border-top:1px solid var(--line); padding:11px 0; }
+  .g-faq:first-of-type { border-top:none; padding-top:0; }
+  .g-faq:last-of-type { padding-bottom:0; }
+  .g-faq summary { font-size:13px; font-weight:600; cursor:pointer; line-height:1.55; color:var(--ink); }
+  .g-faq p { margin:8px 0 0; font-size:12.5px; color:var(--sub); line-height:1.7; }
+  .g-src { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:0 0 10px; }
+  .g-src ul { padding-left:16px; margin:0; }
+  .g-src li { font-size:11.5px; color:var(--sub); line-height:1.6; margin-bottom:5px; }
+  .g-src a { color:var(--accent); word-break:break-all; }
+  .g-more { display:grid; gap:8px; }
+  .g-more a { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:13px; font-weight:600; line-height:1.45; transition:border-color .15s; }
+  .g-more a:hover, .g-more a:focus { border-color:var(--accent); }
+  .g-more a span { display:block; font-size:11.5px; color:var(--sub); font-weight:400; margin-top:3px; line-height:1.5; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"단리와 복리는 얼마나 차이가 나나요?","acceptedAnswer":{"@type":"Answer","text":"단리는 원금에만 이자가 붙고, 복리는 이자에도 다시 이자가 붙습니다. 2026년 12월 기준 시중금리(연 3%대)에서는 1년 만기 예금의 단리·연복리 차이가 없고, 월복리와 단리의 차이도 1,000만원·1년에 3,530원 수준입니다. 기간이 3년 이상으로 길어지고 금리가 높을수록 차이가 커집니다."}},{"@type":"Question","name":"적금에 3% 금리가 적혀 있는데 실제 수익률이 1%대로 보이는 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"적금은 매달 나눠 넣기 때문에 첫 회차를 제외하면 돈이 맡겨진 기간이 1년보다 짧습니다. 1년 만기 적금의 평균 납입 기간은 약 6개월이어서, 연 3% 금리라도 총 납입액 대비 세후 수익률은 1.4% 안팎입니다. 적금 금리를 비교할 때는 금리 숫자와 함께 세후 연 수익률을 확인하세요."}},{"@type":"Question","name":"이자에 붙는 세금 15.4%는 어떻게 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"이자소득세 14%를 떼고, 그 세액의 10%인 지방소득세 1.4%를 더해 총 15.4%가 됩니다. 300,000원 이자라면 이자소득세 42,000원 + 지방소득세 4,200원 = 46,200원이 원천징수되어 253,800원을 받습니다. 계산기는 소득세와 지방소득세를 각각 10원 미만 절사합니다."}},{"@type":"Question","name":"세금을 아끼려면 ISA와 비과세종합저축 중 무엇이 유리한가요?","acceptedAnswer":{"@type":"Answer","text":"ISA는 연 2,000만원·총 1억원까지 넣을 수 있고 순이익 200만원(서민형·농어민형 400만원)까지 비과세, 초과분은 9.9% 분리과세되어 목돈 굴리기에 유리합니다. 비과세종합저축은 이자·배당 전액 비과세지만 1인당 5,000만원 한도이고 가입 대상이 제한됩니다(2026년부터 65세 이상은 기초연금 수급자 등). 두 계좌는 요건을 갖추면 함께 활용할 수 있습니다."}},{"@type":"Question","name":"2026년 기준금리와 예금 금리는 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"한국은행 기준금리는 2026년 11월 26일 연 3.25%로 인상됐습니다. 예금·적금 금리는 은행별로 기준금리와 시장금리, 우대조건에 따라 달라지므로 가입 직전에 각 은행의 실제 적용 금리를 확인해야 합니다. 이 계산기의 금리는 직접 입력하는 가정값입니다."}},{"@type":"Question","name":"은행이 파산하면 예금을 얼마까지 돌려받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"2025년 9월 1일부터 예금자보호 한도가 1인당 1억원으로 상향되었습니다. 은행·저축은행의 예·적금은 원금과 소정의 이자를 합쳐 금융회사별 1억원까지 보호되고, 예금 가입 시점과 관계없이 적용됩니다. 퇴직연금(DC·IRP)·연금저축·사고보험금은 일반 예금과 별도로 각각 1억원까지 보호됩니다. 펀드·주식 등 실적배당상품은 보호 대상이 아닙니다."}},{"@type":"Question","name":"이자소득이 2,000만원을 넘으면 세금이 얼마나 달라지나요?","acceptedAnswer":{"@type":"Answer","text":"이자·배당 등 금융소득이 연 2,000만원을 넘으면 초과분을 근로소득 등 다른 소득과 합산해 종합소득세(6~45%)로 계산합니다. 이미 원천징수된 14%는 기납부세액으로 빼고 차액을 납부합니다. 이자소득만 2,000만원을 조금 넘는 경우에도 세율이 15%·24% 구간으로 올라갈 수 있으므로, 예금 분산·ISA 활용을 세무사와 상담해 보는 것이 좋습니다."}}]}</script>
 </head>
 <body>
 <div class="wrap">
@@ -241,6 +274,123 @@
         <li>한 해 이자·배당 등 금융소득이 2,000만원을 넘으면 초과분이 종합과세 대상이 되어 세율이 달라질 수 있습니다. ISA·비과세종합저축·조합 예탁금 저율과세 상품은 과세 구분에서 세율을 직접 입력해 확인하세요.</li>
         <li>은행별 일할 계산·우대금리·중도해지 이율에 따라 실제 금액은 조금 달라질 수 있습니다. 참고용이며 법적 효력은 없습니다.</li>
       </ul>
+    </div>
+  </div>
+  <div class="card">
+    <span class="g-tag">핵심 원리</span>
+    <h2>예금·적금 이자는 어떤 공식으로 계산하나요?</h2>
+    <div class="g-guide">
+      <p>예금은 목돈을 한 번에 맡기고, 적금은 매달 같은 금액을 나눠 넣습니다. 같은 금리라도 <b>단리·연복리·월복리</b>와 <b>납입 시점(매월 초·말)</b>에 따라 이자가 달라지고, 이자에는 <b>15.4%</b>(이자소득세 14% + 지방소득세 1.4%)가 붙습니다. 이 계산기는 소득세와 지방소득세를 각각 10원 미만 절사해 실제 은행 원천징수와 비슷하게 맞췄습니다.</p>
+      <div class="g-fig">
+        <b>예금 단리</b> = 원금 × 연이율 × 개월 ÷ 12<br>
+        <b>예금 연복리</b> = 원금 × {(1 + 연이율)<sup>년</sup> − 1}<br>
+        <b>예금 월복리</b> = 원금 × {(1 + 연이율 ÷ 12)<sup>개월</sup> − 1}<br>
+        <b>적금(단리·매월 초)</b> = 월 납입액 × 연이율 × (남은 개월 수의 합 ÷ 12)&nbsp;&nbsp;— 첫 회차가 가장 오래 이자가 붙고 마지막 회차는 한 달치만 붙습니다.
+      </div>
+      <p><b>2026년 12월 기준</b> 한국은행 기준금리는 연 <b>3.25%</b>(2026년 11월 26일 인상)이고, 2026년 소비자물가 상승률은 2.7% 수준으로 전망됩니다. 같은 기간 3% 예금의 세후 연 수익률은 약 2.54%이므로 물가를 빼면 실질 수익은 사실상 0에 가깝습니다. 금리 숫자만 비교하지 말고 세금과 물가를 함께 보는 것이 중요합니다.</p>
+      <p><b>세금을 줄이는 대표 계좌</b>도 알아 두세요. <b>ISA(개인종합자산관리계좌)</b>는 연 2,000만원·총 1억원까지 납입할 수 있고, 만기(의무 3년) 정산 때 순이익 200만원(서민형·농어민형 400만원)까지 비과세, 초과분은 9.9% 분리과세됩니다. 2026년 12월 국회를 통과한 개정에 따라 2027년 1월 1일 이후 가입분부터는 국내 주식·국내 주식형 펀드 등에 투자하는 <b>생산적금융 ISA</b>가 새로 생기며, 이자·배당 전액 비과세, 연 2,000만원·총 2억원 한도가 적용될 예정입니다. <b>비과세종합저축</b>은 1인당 5,000만원 한도로 세금이 없지만, 2026년부터 65세 이상은 기초연금 수급자 등으로 가입 대상이 좁아졌습니다.</p>
+      <p>금융회사가 파산해도 <b>예금자보호 한도는 2025년 9월 1일부터 1인당 1억원</b>(원금과 소정의 이자 합계, 금융회사별)으로 올라갔습니다. 한 은행에 여러 계좌를 두면 합산해 1억원까지 보호되고, 다른 은행에 둔 예금은 각각 1억원까지 보호됩니다.</p>
+      <p class="note"><b>기준일: 2026-12-24</b> · 이 계산기는 만기 일시지급식 예금·적금을 단순한 수학 공식으로 계산한 참고용 추정치입니다. 은행별 일할 계산·우대금리·중도해지 이율·수수료는 반영하지 않았습니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">사례별 계산</span>
+    <h2>금액·기간·방식별 세후 이자 예시</h2>
+    <div class="g-guide">
+      <h3>① 목돈 예금 1,000만원 — 단리와 월복리 비교</h3>
+      <div class="g-scroll">
+        <table class="g-table">
+          <thead>
+            <tr><th>조건</th><th class="num">세전 이자</th><th class="num">세금(15.4%)</th><th class="num">세후 이자</th><th class="num">만기 수령액</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>연 3% · 12개월 · 단리</td><td class="num">300,000원</td><td class="num">46,200원</td><td class="num">253,800원</td><td class="num">10,253,800원</td></tr>
+            <tr><td>연 3% · 12개월 · 월복리</td><td class="num">304,160원</td><td class="num">46,830원</td><td class="num">257,330원</td><td class="num">10,257,330원</td></tr>
+            <tr><td>연 3% · 36개월 · 단리</td><td class="num">900,000원</td><td class="num">138,600원</td><td class="num">761,400원</td><td class="num">10,761,400원</td></tr>
+            <tr><td>연 3% · 36개월 · 월복리</td><td class="num">940,514원</td><td class="num">144,830원</td><td class="num">795,684원</td><td class="num">10,795,684원</td></tr>
+            <tr><td>연 4% · 12개월 · 단리</td><td class="num">400,000원</td><td class="num">61,600원</td><td class="num">338,400원</td><td class="num">10,338,400원</td></tr>
+            <tr><td>연 4% · 12개월 · 월복리</td><td class="num">407,415원</td><td class="num">62,730원</td><td class="num">344,685원</td><td class="num">10,344,685원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>12개월이면 연복리와 단리가 같지만(1년에 한 번 복리), 기간이 길어질수록 차이가 커집니다. 연 3% 1,000만원을 3년(36개월) 굴리면 월복리가 단리보다 세후 이자를 <b>34,284원</b> 더 줍니다. 반대로 금리가 3%에서 4%로 1%p 오르면 1년 단리 세후 이자가 84,600원 늘어납니다.</p>
+      <h3>② 매월 50만원 적금 — 납입 시점과 복리 방식 비교</h3>
+      <div class="g-scroll">
+        <table class="g-table">
+          <thead>
+            <tr><th>조건</th><th class="num">총 납입액</th><th class="num">세전 이자</th><th class="num">세금</th><th class="num">세후 이자</th><th class="num">만기 수령액</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>연 3% · 12개월 · 단리 · 매월 초</td><td class="num">6,000,000원</td><td class="num">97,500원</td><td class="num">15,010원</td><td class="num">82,490원</td><td class="num">6,082,490원</td></tr>
+            <tr><td>연 3% · 12개월 · 월복리 · 매월 초</td><td class="num">6,000,000원</td><td class="num">98,399원</td><td class="num">15,140원</td><td class="num">83,259원</td><td class="num">6,083,259원</td></tr>
+            <tr><td>연 3% · 12개월 · 단리 · 매월 말</td><td class="num">6,000,000원</td><td class="num">82,500원</td><td class="num">12,700원</td><td class="num">69,800원</td><td class="num">6,069,800원</td></tr>
+            <tr><td>연 4% · 12개월 · 월복리 · 매월 초</td><td class="num">6,000,000원</td><td class="num">131,602원</td><td class="num">20,260원</td><td class="num">111,342원</td><td class="num">6,111,342원</td></tr>
+            <tr><td>연 3% · 24개월 · 단리 · 매월 초</td><td class="num">12,000,000원</td><td class="num">375,000원</td><td class="num">57,750원</td><td class="num">317,250원</td><td class="num">12,317,250원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>매월 50만원씩 1년 동안 넣으면 총 납입액은 600만원이지만, 모든 돈이 1년 내내 이자를 받는 것이 아니므로 세전 이자는 10만원 안팎입니다. 총 납입액 대비 <b>세후 연 수익률</b>은 1.37%~1.86%로, 표시 금리(3~4%)의 절반 수준입니다. 적금 금리는 "만기까지 넣은 돈 전체"가 아니라 "회차별로 남은 기간"에만 붙는다는 점을 기억하세요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">주의사항</span>
+    <h2>자주 하는 실수와 주의할 점</h2>
+    <div class="g-guide">
+      <ol>
+        <li><b>광고의 '최고금리'만 보고 가입하는 것</b> — 우대금리는 급여이체·카드 사용·자동이체·마케팅 동의 등 조건을 모두 충족해야 받는 경우가 많습니다. 조건을 하나라도 못 채우면 기본금리만 적용되므로, 가입 전에 내가 실제로 받을 금리를 확인하세요.</li>
+        <li><b>적금 금리를 예금 금리처럼 비교하는 것</b> — 같은 3%라도 목돈 예금은 3% 가까이 붙지만 적금은 평균 납입 기간이 절반 정도라 체감 수익률이 1%대에 그칩니다. 적금은 '목돈 만들기' 상품, 예금은 '목돈 굴리기' 상품으로 구분해 보세요.</li>
+        <li><b>세전 금리로 세후 수익을 계산하는 것</b> — 일반과세 이자에는 15.4%가 붙습니다. 연 3% 단리 예금의 세후 수익률은 2.54%이며, 2026년 물가 상승률 전망(2.7%)을 빼면 실질 수익은 마이너스가 됩니다.</li>
+        <li><b>예금자보호 한도를 오해하는 것</b> — 보호 한도는 금융회사별 1인당 1억원(원금 + 소정의 이자)입니다. 같은 은행의 여러 계좌는 합산되며, 같은 금융그룹이라도 법인이 다른 은행이면 각각 보호됩니다. 펀드·주식·CMA·변액보험 등 실적배당 상품은 보호되지 않습니다.</li>
+        <li><b>금융소득 2,000만원 기준을 넘기는 것</b> — 한 해 이자·배당 등 금융소득이 2,000만원을 넘으면 초과분이 종합과세 대상이 되어 다른 소득과 합산해 6~45% 세율이 적용될 수 있습니다. 예금을 갈아타며 받은 중도해지 이자도 그 해 금융소득에 포함됩니다.</li>
+        <li><b>ISA·비과세종합저축의 조건을 확인하지 않는 것</b> — ISA는 의무 보유 3년 안에 해지하면 세제 혜택이 추징되고, 금융소득 종합과세 대상 이력이 있으면 가입이 제한될 수 있습니다. 비과세종합저축은 2026년부터 65세 이상의 가입 요건이 기초연금 수급자 등으로 바뀌었으므로 본인 또는 부모님 가입 전에 확인이 필요합니다.</li>
+        <li><b>중도해지 이율을 확인하지 않는 것</b> — 만기 전에 해지하면 약정이율보다 낮은 중도해지 이율이 적용되어 이자가 크게 줄 수 있습니다. 만기 자동연장된 예금도 금리가 낮아질 수 있으니 만기일에 맞춰 재점검하세요.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">자주 묻는 질문</span>
+    <h2>자주 묻는 질문</h2>
+    <div class="g-guide">
+      <details class="g-faq"><summary>단리와 복리는 얼마나 차이가 나나요?</summary><p>단리는 원금에만 이자가 붙고, 복리는 이자에도 다시 이자가 붙습니다. 2026년 12월 기준 시중금리(연 3%대)에서는 1년 만기 예금의 단리·연복리 차이가 없고, 월복리와 단리의 차이도 1,000만원·1년에 3,530원 수준입니다. 기간이 3년 이상으로 길어지고 금리가 높을수록 차이가 커집니다.</p></details>
+      <details class="g-faq"><summary>적금에 3% 금리가 적혀 있는데 실제 수익률이 1%대로 보이는 이유는 무엇인가요?</summary><p>적금은 매달 나눠 넣기 때문에 첫 회차를 제외하면 돈이 맡겨진 기간이 1년보다 짧습니다. 1년 만기 적금의 평균 납입 기간은 약 6개월이어서, 연 3% 금리라도 총 납입액 대비 세후 수익률은 1.4% 안팎입니다. 적금 금리를 비교할 때는 금리 숫자와 함께 세후 연 수익률을 확인하세요.</p></details>
+      <details class="g-faq"><summary>이자에 붙는 세금 15.4%는 어떻게 계산되나요?</summary><p>이자소득세 14%를 떼고, 그 세액의 10%인 지방소득세 1.4%를 더해 총 15.4%가 됩니다. 300,000원 이자라면 이자소득세 42,000원 + 지방소득세 4,200원 = 46,200원이 원천징수되어 253,800원을 받습니다. 계산기는 소득세와 지방소득세를 각각 10원 미만 절사합니다.</p></details>
+      <details class="g-faq"><summary>세금을 아끼려면 ISA와 비과세종합저축 중 무엇이 유리한가요?</summary><p>ISA는 연 2,000만원·총 1억원까지 넣을 수 있고 순이익 200만원(서민형·농어민형 400만원)까지 비과세, 초과분은 9.9% 분리과세되어 목돈 굴리기에 유리합니다. 비과세종합저축은 이자·배당 전액 비과세지만 1인당 5,000만원 한도이고 가입 대상이 제한됩니다(2026년부터 65세 이상은 기초연금 수급자 등). 두 계좌는 요건을 갖추면 함께 활용할 수 있습니다.</p></details>
+      <details class="g-faq"><summary>2026년 기준금리와 예금 금리는 어떻게 되나요?</summary><p>한국은행 기준금리는 2026년 11월 26일 연 3.25%로 인상됐습니다. 예금·적금 금리는 은행별로 기준금리와 시장금리, 우대조건에 따라 달라지므로 가입 직전에 각 은행의 실제 적용 금리를 확인해야 합니다. 이 계산기의 금리는 직접 입력하는 가정값입니다.</p></details>
+      <details class="g-faq"><summary>은행이 파산하면 예금을 얼마까지 돌려받을 수 있나요?</summary><p>2025년 9월 1일부터 예금자보호 한도가 1인당 1억원으로 상향되었습니다. 은행·저축은행의 예·적금은 원금과 소정의 이자를 합쳐 금융회사별 1억원까지 보호되고, 예금 가입 시점과 관계없이 적용됩니다. 퇴직연금(DC·IRP)·연금저축·사고보험금은 일반 예금과 별도로 각각 1억원까지 보호됩니다. 펀드·주식 등 실적배당상품은 보호 대상이 아닙니다.</p></details>
+      <details class="g-faq"><summary>이자소득이 2,000만원을 넘으면 세금이 얼마나 달라지나요?</summary><p>이자·배당 등 금융소득이 연 2,000만원을 넘으면 초과분을 근로소득 등 다른 소득과 합산해 종합소득세(6~45%)로 계산합니다. 이미 원천징수된 14%는 기납부세액으로 빼고 차액을 납부합니다. 이자소득만 2,000만원을 조금 넘는 경우에도 세율이 15%·24% 구간으로 올라갈 수 있으므로, 예금 분산·ISA 활용을 세무사와 상담해 보는 것이 좋습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">공식 출처</span>
+    <h2>공식 참고 출처</h2>
+    <div class="g-guide">
+      <div class="g-src">
+        <ul>
+          <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법 — 국가법령정보센터</a> : 제129조(이자소득 원천징수세율 14%), 금융소득 종합과세 기준</li>
+          <li><a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">조세특례제한법 — 국가법령정보센터</a> : 제88조의2(비과세종합저축), 제91조의18(ISA)</li>
+          <li><a href="https://www.kdic.or.kr/sp/dpstrprot/ProtSystFaq/selectScrn.do" target="_blank" rel="noopener">예금보험공사 — 예금자보호제도 FAQ (1억원 한도·보호 대상)</a></li>
+          <li><a href="https://www.kdic.or.kr/sp/dpstrprot/selectProtSystProtLmts.do" target="_blank" rel="noopener">예금보험공사 — 예금자보호 한도 안내</a></li>
+          <li><a href="https://finlife.fss.or.kr/finlife/main/contents.do?menuNo=700060" target="_blank" rel="noopener">금융감독원 금융상품한눈에 — 절세금융상품 현황</a></li>
+          <li><a href="https://www.bok.or.kr/portal/singl/baseRate/list.do?menuNo=200761" target="_blank" rel="noopener">한국은행 — 기준금리 추이</a></li>
+          <li><a href="https://www.bok.or.kr/portal/bbs/P0000559/view.do?menuNo=200789&amp;nttId=11067084" target="_blank" rel="noopener">한국은행 — 통화정책방향(2026. 11. 26.) 및 물가 전망</a></li>
+        </ul>
+      </div>
+      <p class="note">위 링크는 2026-12-24 기준 정상 접속을 확인했습니다. ISA·비과세종합저축·조합 예탁금의 세제는 개정이 잦으므로 가입 전 금융회사와 국세청 안내를 확인하세요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">함께 보기</span>
+    <h2>함께 보면 좋은 계산기</h2>
+    <div class="g-more">
+      <a href="/tools/savings-goal-calc/">목돈 만들기 · 목표 금액 달성 기간 계산기<span>목표 금액까지 매달 얼마를 얼마 동안 모아야 하는지 계산합니다.</span></a>
+      <a href="/tools/monthly-dividend-calc/">2027 월배당 목표 역산 계산기<span>목표 월배당에 필요한 투자원금과 배당소득세를 계산합니다.</span></a>
+      <a href="/tools/financial-income-tax-calc/">금융소득 종합과세 · 배당소득세 계산기<span>2,000만원 기준 종합과세와 배당소득세를 계산합니다.</span></a>
+      <a href="/tools/loan-calc/">2026 대출 이자·상환액 계산기<span>예금과 대출 금리를 비교할 때 참고할 상환액을 계산합니다.</span></a>
     </div>
   </div>
 </div>
@@ -413,6 +563,7 @@ render();
       <a href="/">전체 계산기</a>
       <a href="/about.html">서비스 소개</a>
       <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관·면책조항</a>
       <a href="/contact.html">문의하기</a>
     </div>
     <p class="note">모든 계산 결과는 참고용 추정치이며 법적 효력이 없습니다. 실제 금액은 근무 형태, 회사 규정, 금융기관 약관에 따라 달라질 수 있습니다.</p>

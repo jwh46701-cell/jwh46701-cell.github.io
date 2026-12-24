@@ -149,6 +149,39 @@
     }, true);
   })();
 </script>
+<style>
+  /* --- 심층 가이드(계산 원리·사례·FAQ·출처) 공통 --- */
+  .g-tag { display:inline-block; font-size:11px; font-weight:700; color:var(--accent); background:var(--soft); border-radius:999px; padding:2px 9px; margin:0 0 8px; letter-spacing:.01em; }
+  .g-guide p { font-size:12.5px; color:var(--ink); line-height:1.7; margin:0 0 11px; }
+  .g-guide h3 { font-size:13px; margin:15px 0 6px; color:var(--ink); letter-spacing:-.01em; }
+  .g-guide h3:first-child { margin-top:0; }
+  .g-guide ul, .g-guide ol { padding-left:18px; margin:0 0 12px; }
+  .g-guide li { font-size:12.5px; color:var(--ink); line-height:1.65; margin-bottom:5px; }
+  .g-guide .note { font-size:11.5px; color:var(--sub); line-height:1.65; margin:10px 0 0; }
+  .g-guide b { font-weight:600; }
+  .g-fig { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:12.5px; line-height:1.8; margin:0 0 12px; color:var(--ink); }
+  .g-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:2px 0 10px; }
+  .g-table { width:100%; border-collapse:collapse; font-size:12px; margin:0; }
+  .g-table th, .g-table td { padding:7px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; }
+  .g-table th { color:var(--sub); font-weight:600; font-size:11.5px; background:var(--bg); white-space:nowrap; }
+  .g-table td.num, .g-table th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .g-table td small, .g-table th small { display:block; color:var(--sub); font-size:10.5px; font-weight:400; margin-top:2px; }
+  .g-table tbody tr:last-child td { border-bottom:none; }
+  .g-faq { border-top:1px solid var(--line); padding:11px 0; }
+  .g-faq:first-of-type { border-top:none; padding-top:0; }
+  .g-faq:last-of-type { padding-bottom:0; }
+  .g-faq summary { font-size:13px; font-weight:600; cursor:pointer; line-height:1.55; color:var(--ink); }
+  .g-faq p { margin:8px 0 0; font-size:12.5px; color:var(--sub); line-height:1.7; }
+  .g-src { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:0 0 10px; }
+  .g-src ul { padding-left:16px; margin:0; }
+  .g-src li { font-size:11.5px; color:var(--sub); line-height:1.6; margin-bottom:5px; }
+  .g-src a { color:var(--accent); word-break:break-all; }
+  .g-more { display:grid; gap:8px; }
+  .g-more a { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:13px; font-weight:600; line-height:1.45; transition:border-color .15s; }
+  .g-more a:hover, .g-more a:focus { border-color:var(--accent); }
+  .g-more a span { display:block; font-size:11.5px; color:var(--sub); font-weight:400; margin-top:3px; line-height:1.5; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"연차는 몇 일 발생하나요?","acceptedAnswer":{"@type":"Answer","text":"1년 미만 근로자는 1개월 개근마다 1일(최대 11일), 1년간 80% 이상 출근한 근로자는 15일이 발생합니다. 3년 이상 계속근로하면 최초 1년을 초과하는 계속근로 연수 매 2년마다 1일이 가산되어 3~4년 16일, 5~6년 17일, 7~8년 18일 … 21년 이상 25일이 한도입니다(근로기준법 제60조)."}},{"@type":"Question","name":"2021년 3월 2일 입사했고 오늘이 2026년 12월 16일인데 연차는 며칠인가요?","acceptedAnswer":{"@type":"Answer","text":"근속 5년 9개월로 2026-03-02에 시작된 6년차 연차연도에 17일(기본 15일 + 가산 2일)이 발생했고, 사용기한은 2027-03-01입니다. 월 통상임금 300만원(주 40시간제) 기준 1일 통상임금은 114,833원이므로 5일 미사용 수당은 574,163원입니다."}},{"@type":"Question","name":"쓰지 않은 연차수당은 무조건 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"원칙적으로 사용하지 않은 연차에 대해 수당을 지급해야 합니다. 다만 회사가 근로기준법 제61조의 사용촉진 절차(소멸 6개월 전 기준 10일 이내 1차 서면 촉구 → 소멸 2개월 전까지 2차 서면 통보)를 적법하게 거쳤는데도 근로자가 사용하지 않았다면 보상 의무가 없습니다. 회사의 촉구·통보 서면이 있었는지 확인하세요."}},{"@type":"Question","name":"연차수당 청구권은 언제 사라지나요?","acceptedAnswer":{"@type":"Answer","text":"연차휴가미사용수당은 임금이므로 소멸시효가 3년입니다(근로기준법 제49조). 기산점은 연차유급휴가권을 취득한 날부터 1년이 지나 휴가의 불실시가 확정된 다음 날입니다(대법원 2023. 11. 16. 선고 2022다231403). 예를 들어 2023년에 발생해 2024년에 소멸된 연차수당은 2027년까지 청구할 수 있으니, 지급되지 않은 과거 연차수당이 있다면 시효를 확인하세요."}},{"@type":"Question","name":"회계연도 기준으로 연차를 부여하는 회사는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"매년 1월 1일에 연차가 발생해 12월 31일까지 사용합니다. 입사 첫해는 15일 × 재직월수 ÷ 12로 월할 계산하는 경우가 많고(최대 11일), 다음 해부터는 근속연수에 따라 15~25일이 발생합니다. 회사 취업규칙에 첫해 부여 방식을 확인하고, 계산기의 \"연차 부여 방식\"에서 회계연도를 선택해 계산해 보세요."}},{"@type":"Question","name":"아르바이트·단시간 근로자도 연차가 있나요?","acceptedAnswer":{"@type":"Answer","text":"상시 5인 이상 사업장에서 4주 평균 1주 소정근로시간이 15시간 이상인 단시간 근로자도 연차유급휴가가 발생합니다. 주 40시간에 비례해 부여·계산하므로, 주 20시간 근무자는 1일 통상임금이 주 40시간 근무자의 절반 수준입니다. 5인 미만 사업장이거나 주 15시간 미만이면 연차 규정이 적용되지 않습니다."}},{"@type":"Question","name":"2027년부터 연차 제도가 달라지는 게 있나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 6월 9일 개정된 근로기준법(법률 제21784호)에 따라 2027년 6월 10일부터 연차유급휴가를 대통령령이 정하는 시간 단위·일수 범위에서 분할 청구할 수 있고(제60조 제5항), 연차의 청구·사용을 이유로 해고 등 불리한 처우를 하는 것이 금지됩니다(제9항). 위반 시 처벌 규정도 마련되었습니다. 시행 전에 회사 취업규칙과 연차 사용 절차가 개정되는지 확인해 두세요."}}]}</script>
 </head>
 <body>
 <div class="wrap">
@@ -250,6 +283,106 @@
         <li><b>2025년 10월 23일 개정</b>: 육아기 근로시간 단축, 임신기 근로시간 단축으로 줄어든 시간도 출근한 것으로 보아 출근율 80% 판정과 연차 일수에서 불이익을 받지 않습니다(제60조 제6항).</li>
         <li>반영하지 않는 것: 결근·휴직으로 출근율 80%에 못 미칠 때의 일수 감액, 개근하지 못한 달의 월차, 회사가 법정보다 더 주는 연차, 이월·저축연차, 사용촉진 실제 시행 여부, 평균임금이 통상임금보다 높은 경우. 참고용 추정치이며 실제 일수·금액은 취업규칙과 회사 규정으로 확인하세요.</li>
       </ul>
+    </div>
+  </div>
+  <div class="card">
+    <span class="g-tag">핵심 원리</span>
+    <h2>연차유급휴가 일수와 연차수당 계산 기준</h2>
+    <div class="g-guide">
+      <p>연차유급휴가는 근로기준법 제60조에 따라 <b>1년 미만</b>이면 1개월 개근마다 1일(최대 11일), <b>1년 이상 80% 이상 출근</b>하면 15일이 발생합니다. 3년 이상 계속 근로하면 최초 1년을 초과하는 계속근로 연수 <b>매 2년마다 1일</b>이 가산되어 근속 3~4년 16일, 5~6년 17일, … 21년 이상은 <b>25일</b>이 한도입니다.</p>
+      <div class="g-fig">
+        <b>1년 미만</b> — 1개월 개근 시 1일 (최대 11일, 최초 1년의 근로가 끝날 때까지 사용)<br>
+        <b>1년 이상</b> — 15일 + ⌊(계속근로 연수 − 1) ÷ 2⌋일 (최대 25일)<br>
+        <b>1일 통상임금</b> = 월 통상임금 ÷ 월 소정근로시간 × 1일 소정근로시간(8시간)<br>
+        <b>미사용 연차수당</b> = 1일 통상임금 × 미사용 일수 (취업규칙에 정한 바가 없으면 통상임금)
+      </div>
+      <p>주 40시간제 사업장의 월 소정근로시간은 209시간(주 48시간 × 4.345주)이므로, 월 통상임금 300만원이면 시간급 14,354원, <b>1일 통상임금 114,833원</b>입니다. 2026년 최저임금 월 환산액 2,156,880원(시급 10,320원)을 받는 근로자의 1일 통상임금은 82,560원입니다.</p>
+      <p><b>연차 부여 방식</b>은 입사일 기준과 회계연도 기준이 있습니다. 입사일 기준은 입사기념일에 연차가 새로 발생해 1년 동안 사용합니다. 회계연도 기준은 매년 1월 1일에 발생해 12월 31일까지 사용하며, 입사 첫해는 월할(15일 × 재직월수 ÷ 12, 최대 11일)로 계산하는 경우가 많습니다. 회사가 회계연도 기준을 쓰더라도 근로자에게 불리하지 않아야 하며, 구체적인 부여 방식은 취업규칙·근로계약을 확인해야 합니다.</p>
+      <p><b>2026년 기준 주요 변경</b>도 알아 두세요. 2025년 10월 23일부터 육아기 근로시간 단축·임신기 근로시간 단축으로 줄어든 시간은 출근한 것으로 보아 출근율 80% 판정과 연차 일수에서 불이익을 받지 않습니다(제60조 제7항). 2026년 6월 9일 개정된 근로기준법(법률 제21784호)은 연차를 대통령령이 정하는 시간 단위·일수 범위에서 <b>분할 청구</b>할 수 있게 하고(제60조 제5항), 연차 청구·사용을 이유로 해고 등 불리한 처우를 금지합니다(제9항). 이 조항은 <b>2027년 6월 10일 시행 예정</b>입니다.</p>
+      <p class="note"><b>기준일: 2026-12-24</b> · 이 계산기는 근로기준법 제60조의 발생 일수와 통상임금 기준 연차수당을 단순 계산한 참고용 추정치입니다. 출근율 80% 미달에 따른 감액, 회사가 법정보다 더 주는 연차, 이월·저축연차, 사용촉진 시행 여부는 반영하지 않았습니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">사례별 계산</span>
+    <h2>입사일·근속연수별 연차 일수와 연차수당 예시</h2>
+    <div class="g-guide">
+      <p>월 통상임금 300만원, 월 소정근로시간 209시간(주 40시간제), 입사일 기준으로 계산한 예입니다. 1일 통상임금은 114,833원입니다.</p>
+      <div class="g-scroll">
+        <table class="g-table">
+          <thead>
+            <tr><th>입사일 (기준일 2026-12-16)</th><th>근속</th><th class="num">이번 연차연도 발생</th><th class="num">사용기한</th><th class="num">미사용 5일 수당</th><th class="num">전액 미사용 수당</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2021-03-02</td><td>5년 9개월</td><td class="num">17일 (15 + 가산 2)</td><td class="num">2027-03-01</td><td class="num">574,163원</td><td class="num">1,952,153원</td></tr>
+            <tr><td>2026-01-02</td><td>11개월</td><td class="num">11일 (월차)</td><td class="num">2027-01-01</td><td class="num">574,163원</td><td class="num">1,263,158원</td></tr>
+            <tr><td>2017-01-02</td><td>9년 11개월</td><td class="num">19일 (15 + 가산 4)</td><td class="num">2027-01-01</td><td class="num">574,163원</td><td class="num">2,181,818원</td></tr>
+            <tr><td>2005-01-02</td><td>21년 11개월</td><td class="num">25일 (한도)</td><td class="num">2027-01-01</td><td class="num">574,163원</td><td class="num">2,870,813원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><b>2021-03-02 입사</b>자의 경우 2026-03-02에 6년차 연차연도가 시작되어 17일(기본 15일 + 5년 초과 매 2년마다 1일 가산 2일)이 발생했고, 사용기한은 2027-03-01입니다. 2026-12-16 기준으로 5일을 쓰지 않았다면 연차수당은 114,833원 × 5일 = <b>574,163원</b>입니다. 17일을 모두 쓰지 않으면 1,952,153원이 됩니다.</p>
+      <p><b>2026-01-02 입사</b>자는 아직 1년 미만이라 11개월 개근으로 월차 11일이 발생했고, 최초 1년의 근로가 끝나는 2027-01-01까지 사용해야 합니다. 2027-01-02부터는 1년차 연차 15일이 새로 발생합니다. <b>2017-01-02 입사</b>자는 근속 9년 11개월로 19일(15 + 가산 4일), <b>2005-01-02 입사</b>자는 21년 이상으로 25일 한도가 적용됩니다.</p>
+      <p><b>통상임금이 다르면</b> — 월 통상임금 400만원이면 1일 통상임금 153,110원으로 5일 수당이 765,550원, 최저임금 월 2,156,880원 기준이면 1일 82,560원으로 5일 수당이 412,800원입니다. 연차수당은 세전 금액이고 근로소득으로 과세됩니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">주의사항</span>
+    <h2>자주 하는 실수와 주의할 점</h2>
+    <div class="g-guide">
+      <ol>
+        <li><b>1년 미만 월차를 1년 이상 연차처럼 계산하는 것</b> — 1년 미만 근로자는 1개월 개근마다 1일, 최대 11일까지 발생하고, 이 월차는 최초 1년의 근로가 끝날 때까지 사용해야 소멸합니다. 1년이 지나면 15일이 새로 발생하므로 1년 차에 15일과 11일을 합쳐 26일로 계산하면 안 됩니다.</li>
+        <li><b>회계연도 기준 첫해 월할 계산을 확인하지 않는 것</b> — 회계연도 기준 회사는 입사 첫해에 15일 × 재직월수 ÷ 12로 월할 부여하는 경우가 많고, 회사 취업규칙에 따라 월차(최대 11일)로 부여할 수도 있습니다. 내 회사의 부여 방식을 먼저 확인하세요.</li>
+        <li><b>사용촉진제도의 절차를 무시하는 것</b> — 회사가 연차 소멸 6개월 전 기준 10일 이내에 서면으로 1차 촉구하고, 사용자가 정한 시기를 소멸 2개월 전까지 서면으로 통보하는 절차를 적법하게 거쳤다면 소멸된 연차에 대한 수당 지급 의무가 없습니다. 반대로 절차를 지키지 않았다면 미사용 연차수당을 청구할 수 있습니다.</li>
+        <li><b>소멸시효 3년을 넘기는 것</b> — 연차휴가미사용수당은 임금이므로 청구권 소멸시효가 3년입니다. 대법원은 기산점을 "연차유급휴가권을 취득한 날부터 1년이 지나 휴가의 불실시가 확정된 다음 날"로 보았습니다(대법원 2023. 11. 16. 선고 2022다231403). 오래된 연차수당을 포기하지 말고 시효를 확인하세요.</li>
+        <li><b>통상임금에 무엇을 넣을지 잘못 아는 것</b> — 통상임금은 기본급과 직무·직책수당 등 정기적·일률적·고정적으로 지급되는 수당입니다. 연장·야간·휴일근로수당, 실비변상적 금품, 성과급(지급 여부가 불확정)은 원칙적으로 빠집니다. 다만 대법원 2024년 12월 19일 전원합의체 판결로 재직조건부 정기상여금 등도 통상임금에 포함될 수 있어, 회사의 통상임금 산정 기준이 달라졌는지 확인이 필요합니다.</li>
+        <li><b>5인 미만·15시간 미만 근로자에게 적용한다고 착각하는 것</b> — 연차유급휴가는 상시 5인 이상 사업장에서 4주 평균 1주 소정근로시간이 15시간 이상인 근로자에게 적용됩니다. 5인 미만 사업장, 주 15시간 미만 초단시간 근로자에게는 연차 규정이 적용되지 않습니다. 알바생도 5인 이상 사업장에서 주 15시간 이상이면 연차가 발생합니다.</li>
+        <li><b>퇴사 시 연차수당 정산과 퇴직금 반영을 빠뜨리는 것</b> — 퇴사할 때 남은 연차는 퇴직일 기준으로 수당 정산되어야 하고, 이 연차수당은 퇴직금 산정용 평균임금에 포함됩니다(최근 3개월 임금에 연간 연차수당의 3/12 반영). 퇴사 전에 남은 연차 일수와 연차수당 정산 내역을 확인하세요.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">자주 묻는 질문</span>
+    <h2>자주 묻는 질문</h2>
+    <div class="g-guide">
+      <details class="g-faq"><summary>연차는 몇 일 발생하나요?</summary><p>1년 미만 근로자는 1개월 개근마다 1일(최대 11일), 1년간 80% 이상 출근한 근로자는 15일이 발생합니다. 3년 이상 계속근로하면 최초 1년을 초과하는 계속근로 연수 매 2년마다 1일이 가산되어 3~4년 16일, 5~6년 17일, 7~8년 18일 … 21년 이상 25일이 한도입니다(근로기준법 제60조).</p></details>
+      <details class="g-faq"><summary>2021년 3월 2일 입사했고 오늘이 2026년 12월 16일인데 연차는 며칠인가요?</summary><p>근속 5년 9개월로 2026-03-02에 시작된 6년차 연차연도에 17일(기본 15일 + 가산 2일)이 발생했고, 사용기한은 2027-03-01입니다. 월 통상임금 300만원(주 40시간제) 기준 1일 통상임금은 114,833원이므로 5일 미사용 수당은 574,163원입니다.</p></details>
+      <details class="g-faq"><summary>쓰지 않은 연차수당은 무조건 받을 수 있나요?</summary><p>원칙적으로 사용하지 않은 연차에 대해 수당을 지급해야 합니다. 다만 회사가 근로기준법 제61조의 사용촉진 절차(소멸 6개월 전 기준 10일 이내 1차 서면 촉구 → 소멸 2개월 전까지 2차 서면 통보)를 적법하게 거쳤는데도 근로자가 사용하지 않았다면 보상 의무가 없습니다. 회사의 촉구·통보 서면이 있었는지 확인하세요.</p></details>
+      <details class="g-faq"><summary>연차수당 청구권은 언제 사라지나요?</summary><p>연차휴가미사용수당은 임금이므로 소멸시효가 3년입니다(근로기준법 제49조). 기산점은 연차유급휴가권을 취득한 날부터 1년이 지나 휴가의 불실시가 확정된 다음 날입니다(대법원 2023. 11. 16. 선고 2022다231403). 예를 들어 2023년에 발생해 2024년에 소멸된 연차수당은 2027년까지 청구할 수 있으니, 지급되지 않은 과거 연차수당이 있다면 시효를 확인하세요.</p></details>
+      <details class="g-faq"><summary>회계연도 기준으로 연차를 부여하는 회사는 어떻게 계산하나요?</summary><p>매년 1월 1일에 연차가 발생해 12월 31일까지 사용합니다. 입사 첫해는 15일 × 재직월수 ÷ 12로 월할 계산하는 경우가 많고(최대 11일), 다음 해부터는 근속연수에 따라 15~25일이 발생합니다. 회사 취업규칙에 첫해 부여 방식을 확인하고, 계산기의 "연차 부여 방식"에서 회계연도를 선택해 계산해 보세요.</p></details>
+      <details class="g-faq"><summary>아르바이트·단시간 근로자도 연차가 있나요?</summary><p>상시 5인 이상 사업장에서 4주 평균 1주 소정근로시간이 15시간 이상인 단시간 근로자도 연차유급휴가가 발생합니다. 주 40시간에 비례해 부여·계산하므로, 주 20시간 근무자는 1일 통상임금이 주 40시간 근무자의 절반 수준입니다. 5인 미만 사업장이거나 주 15시간 미만이면 연차 규정이 적용되지 않습니다.</p></details>
+      <details class="g-faq"><summary>2027년부터 연차 제도가 달라지는 게 있나요?</summary><p>2026년 6월 9일 개정된 근로기준법(법률 제21784호)에 따라 2027년 6월 10일부터 연차유급휴가를 대통령령이 정하는 시간 단위·일수 범위에서 분할 청구할 수 있고(제60조 제5항), 연차의 청구·사용을 이유로 해고 등 불리한 처우를 하는 것이 금지됩니다(제9항). 위반 시 처벌 규정도 마련되었습니다. 시행 전에 회사 취업규칙과 연차 사용 절차가 개정되는지 확인해 두세요.</p></details>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">공식 출처</span>
+    <h2>공식 참고 출처</h2>
+    <div class="g-guide">
+      <div class="g-src">
+        <ul>
+          <li><a href="https://www.law.go.kr/법령/근로기준법" target="_blank" rel="noopener">근로기준법 — 국가법령정보센터</a> : 제49조(임금채권 소멸시효 3년), 제60조(연차 유급휴가), 제61조(사용 촉진)</li>
+          <li><a href="https://www.law.go.kr/법령/근로기준법시행령" target="_blank" rel="noopener">근로기준법 시행령 — 국가법령정보센터</a> : 통상임금·연차 분할 청구 범위</li>
+          <li><a href="https://www.moel.go.kr/faq/faqView.do?seqRepeat=102" target="_blank" rel="noopener">고용노동부 — 연차유급휴가미사용수당 청구권의 기산일 및 시효</a></li>
+          <li><a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202502030304565140019" target="_blank" rel="noopener">고용노동부 빠른인터넷상담 — 주 15시간 이상·5인 이상 사업장의 연차 발생</a></li>
+          <li><a href="https://www.scourt.go.kr/supreme/news/NewsViewAction2.work?gubun=4&amp;searchOption=000100&amp;searchWord=&amp;seqnum=9576" target="_blank" rel="noopener">대법원 — 연차휴가미사용수당 청구권 소멸시효 기산점 (2023. 11. 16. 선고 2022다231403)</a></li>
+          <li><a href="https://www.minimumwage.go.kr/minWage/policy/decisionMain.do" target="_blank" rel="noopener">최저임금위원회 — 연도별 최저임금 결정현황</a></li>
+        </ul>
+      </div>
+      <p class="note">위 링크는 2026-12-24 기준 정상 접속을 확인했습니다. 연차 일수·통상임금 범위는 회사 취업규칙과 판례에 따라 달라질 수 있으므로, 실제 금액은 인사 담당자나 공인노무사에게 확인하세요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">함께 보기</span>
+    <h2>함께 보면 좋은 계산기</h2>
+    <div class="g-more">
+      <a href="/tools/severance-calc/">2026 퇴직금 · 퇴직소득세 계산기<span>연차수당이 포함된 퇴직금과 퇴직소득세를 계산합니다.</span></a>
+      <a href="/tools/pay-calc/">주휴수당 · 알바 급여 계산기<span>단시간 근로자의 주휴수당과 월 실수령액을 계산합니다.</span></a>
+      <a href="/tools/salary-calc/">2026 연봉 실수령액 계산기<span>월 통상임금과 급여 구성 항목을 확인할 때 함께 보세요.</span></a>
+      <a href="/tools/parental-leave-calc/">2026·2027 육아휴직 급여 계산기<span>육아휴직 기간의 급여와 연차 출근율 인정을 확인합니다.</span></a>
     </div>
   </div>
 </div>
@@ -487,6 +620,7 @@ render();
       <a href="/">전체 계산기</a>
       <a href="/about.html">서비스 소개</a>
       <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관·면책조항</a>
       <a href="/contact.html">문의하기</a>
     </div>
     <p class="note">모든 계산 결과는 참고용 추정치이며 법적 효력이 없습니다. 실제 금액은 근무 형태, 회사 규정, 금융기관 약관에 따라 달라질 수 있습니다.</p>

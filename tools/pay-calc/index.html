@@ -115,6 +115,43 @@
     }, true);
   })();
 </script>
+<style>
+  /* --- 심층 가이드(계산 원리·사례·FAQ·출처) 공통 --- */
+  .g-tag { display:inline-block; font-size:11px; font-weight:700; color:var(--accent); background:var(--soft); border-radius:999px; padding:2px 9px; margin:0 0 8px; letter-spacing:.01em; }
+  .g-guide p { font-size:12.5px; color:var(--ink); line-height:1.7; margin:0 0 11px; }
+  .g-guide h3 { font-size:13px; margin:15px 0 6px; color:var(--ink); letter-spacing:-.01em; }
+  .g-guide h3:first-child { margin-top:0; }
+  .g-guide ul, .g-guide ol { padding-left:18px; margin:0 0 12px; }
+  .g-guide li { font-size:12.5px; color:var(--ink); line-height:1.65; margin-bottom:5px; }
+  .g-guide .note { font-size:11.5px; color:var(--sub); line-height:1.65; margin:10px 0 0; }
+  .g-guide b { font-weight:600; }
+  .g-fig { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:12.5px; line-height:1.8; margin:0 0 12px; color:var(--ink); }
+  .g-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:2px 0 10px; }
+  .g-table { width:100%; border-collapse:collapse; font-size:12px; margin:0; }
+  .g-table th, .g-table td { padding:7px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; }
+  .g-table th { color:var(--sub); font-weight:600; font-size:11.5px; background:var(--bg); white-space:nowrap; }
+  .g-table td.num, .g-table th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .g-table td small, .g-table th small { display:block; color:var(--sub); font-size:10.5px; font-weight:400; margin-top:2px; }
+  .g-table tbody tr:last-child td { border-bottom:none; }
+  .g-faq { border-top:1px solid var(--line); padding:11px 0; }
+  .g-faq:first-of-type { border-top:none; padding-top:0; }
+  .g-faq:last-of-type { padding-bottom:0; }
+  .g-faq summary { font-size:13px; font-weight:600; cursor:pointer; line-height:1.55; color:var(--ink); }
+  .g-faq p { margin:8px 0 0; font-size:12.5px; color:var(--sub); line-height:1.7; }
+  .g-src { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:0 0 10px; }
+  .g-src ul { padding-left:16px; margin:0; }
+  .g-src li { font-size:11.5px; color:var(--sub); line-height:1.6; margin-bottom:5px; }
+  .g-src a { color:var(--accent); word-break:break-all; }
+  .g-more { display:grid; gap:8px; }
+  .g-more a { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:13px; font-weight:600; line-height:1.45; transition:border-color .15s; }
+  .g-more a:hover, .g-more a:focus { border-color:var(--accent); }
+  .g-more a span { display:block; font-size:11.5px; color:var(--sub); font-weight:400; margin-top:3px; line-height:1.5; }
+
+  h2 { font-size:15px; margin:0 0 10px; letter-spacing:-.01em; }
+  .note { font-size:11.5px; color:var(--sub); line-height:1.65; }
+  table { width:100%; border-collapse:collapse; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"주휴수당은 어떤 조건을 모두 갖춰야 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"① 4주 평균 1주 소정근로시간이 15시간 이상, ② 그 주의 소정근로일을 개근, ③ 다음 주에도 계속 근로할 것 — 세 가지를 모두 충족해야 합니다(근로기준법 제18조 제3항·제55조, 시행령 제30조). 상시 5인 미만 사업장에도 적용됩니다."}},{"@type":"Question","name":"주 15시간 미만으로 계약했는데 바쁜 주에 16시간 일했어요. 주휴수당을 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"원칙적으로 판단 기준은 실제 근무시간이 아니라 근로계약서상 소정근로시간이고, 4주 평균으로 봅니다. 계약서상 시간과 실제 근무가 계속 다르다면 근무표·출퇴근 기록·급여명세서를 남겨 두고 고용노동부 상담센터(1350)에 확인해 보세요. 실제 근무 형태가 계약과 다르면 계약 내용 자체가 문제가 될 수 있습니다."}},{"@type":"Question","name":"3.3%를 떼고 받는 알바인데 주휴수당도 청구할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네, 세금을 사업소득으로 처리했는지와 근로기준법상 근로자 여부는 별개입니다. 정해진 시간에 출근해 사용자의 지시를 받으며 일했다면 주휴수당·최저임금 규정이 적용될 수 있습니다. 지급되지 않으면 임금체불로 노동청에 진정할 수 있고, 임금채권 소멸시효는 3년입니다."}},{"@type":"Question","name":"지각하거나 조퇴한 주에는 주휴수당이 없나요?","acceptedAnswer":{"@type":"Answer","text":"지각·조퇴·외출은 결근이 아니므로 개근으로 인정됩니다. 그 시간만큼의 임금을 공제하는 것은 가능하지만, 주휴수당 자체를 없앨 근거는 되지 않습니다. 하루를 통째로 결근한 주에만 그 주의 주휴수당이 발생하지 않고, 다음 주는 다시 출근 여부로 판단합니다."}},{"@type":"Question","name":"5인 미만 사업장에서도 주휴수당을 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"받을 수 있습니다. 근로기준법 제55조 제1항(주휴)과 제18조 제3항(15시간 기준)은 5인 미만 사업장에도 적용되는 조항입니다. 다만 연장·야간·휴일 가산수당(제56조)과 연차유급휴가(제60조)는 5인 이상 사업장에만 적용됩니다."}},{"@type":"Question","name":"월급제인데 급여명세서에 주휴수당이 따로 없어요. 못 받는 건가요?","acceptedAnswer":{"@type":"Answer","text":"월급제는 월급 안에 주휴수당이 이미 포함된 경우가 많습니다. 다만 회사는 임금의 구성 항목과 계산 방법을 적은 임금명세서를 교부해야 하므로(근로기준법 제48조 제2항), 주휴수당이 별도 항목으로 적혀 있지 않다면 인사 담당자에게 확인해 보세요. 월급 총액이 최저임금(주휴수당 포함) 이상인지도 확인해야 합니다."}},{"@type":"Question","name":"2027년 최저임금과 원천징수율은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"2027년 최저임금은 시간급 10,700원(월 환산 2,236,300원, 209시간 기준)으로 2026년 10,320원보다 3.7% 올랐습니다(고용노동부 2026년 8월 5일 고시). 또 2027년 1월 1일 지급분부터 일반 인적용역 사업소득의 원천징수세율이 소득세 2% + 지방소득세 0.2% = 2.2%로 낮아집니다. 의료보건 용역, 보험모집인, 방문판매원, 음료품 배달 판매원 등은 종전 3.3%가 유지됩니다."}}]}</script>
 </head>
 <body>
 <div class="wrap">
@@ -130,6 +167,106 @@
       <div class="row"><span>주휴수당 (주 15시간↑)</span><strong id="juhyu">0원</strong></div>
       <div class="row"><span>월 환산 (×4.345주)</span><strong id="month">0원</strong></div>
       <div class="row total"><span>예상 실수령 (3.3% 공제)</span><strong id="net">0원</strong></div>
+    </div>
+  </div>
+  <div class="card">
+    <span class="g-tag">핵심 원리</span>
+    <h2>주휴수당과 알바 실수령액은 이렇게 계산합니다</h2>
+    <div class="g-guide">
+      <p>아르바이트 급여는 <b>시급 × 근무시간(주 기본급)</b>에 <b>주휴수당</b>을 더한 뒤, 소득세와 지방소득세를 떼고 계산합니다. 이 계산기는 주간 근무시간을 월 평균 <b>4.345주</b>(365일 ÷ 12개월 ÷ 7일)로 환산하고, 사업소득으로 신고되는 아르바이트에 흔히 쓰이는 <b>3.3% 공제</b>(소득세 3% + 지방소득세 0.3%)를 적용합니다.</p>
+      <div class="g-fig">
+        <b>주 기본급</b> = 시급 × 주간 근무시간<br>
+        <b>주휴수당</b> = (주 소정근로시간 ÷ 40) × 8 × 시급 &nbsp;— 주 15시간 이상이고, 주 40시간을 넘겨도 8시간분까지만 인정<br>
+        <b>월 환산(세전)</b> = (주 기본급 + 주휴수당) × 4.345<br>
+        <b>예상 실수령</b> = 월 환산 × (1 − 0.033)
+      </div>
+      <p><b>2026년 최저임금</b>은 시급 <b>10,320원</b>(일급 82,560원·월 환산 2,156,880원, 월 209시간 기준)이고, <b>2027년 1월 1일부터는 시급 10,700원</b>(3.7% 인상, 월 환산 2,236,300원)이 적용됩니다. 계산기의 기본 시급도 2026년 기준 10,320원으로 맞춰져 있으니, 2027년 급여를 미리 보고 싶다면 시급을 10,700원으로 바꿔 입력하면 됩니다.</p>
+      <p><b>주휴수당을 받으려면</b> 세 가지를 모두 채워야 합니다. 첫째, 4주 동안을 평균해 1주 소정근로시간이 15시간 이상이어야 합니다(근로기준법 제18조 제3항). 둘째, 그 주에 일하기로 정한 소정근로일을 빠짐없이 출근(개근)해야 합니다(같은 법 제55조, 시행령 제30조). 셋째, 다음 주에도 근로관계가 이어져야 합니다. 주휴일은 5인 이상 사업장뿐 아니라 5인 미만 사업장에도 적용됩니다.</p>
+      <p>여기서 <b>소정근로시간</b>은 실제로 일한 시간이 아니라 근로계약서에 적힌 근무시간입니다. 바빠서 연장근무를 했더라도 계약서상 시간이 주 14시간이라면 원칙적으로 주휴수당 대상이 아니고, 반대로 계약이 주 15시간 이상이면 그 주에 실근무가 조금 줄어도 요건을 충족합니다. 계산기가 4.345주를 곱하는 방식이라 최저임금 고시 월 환산액(209시간 기준)과는 몇천 원 차이가 날 수 있습니다. 4대보험료·소득세 공제를 정확히 반영한 월급은 <a href="/tools/salary-calc/">연봉 실수령액 계산기</a>에서 확인하세요.</p>
+      <p class="note"><b>기준일: 2026-12-24</b> · 이 계산기는 주휴수당과 3.3% 원천징수만 단순화한 참고용 추정치입니다. 4대보험 가입 여부, 회사 급여 기준, 연장·야간·휴일 가산수당, 실제 소득세 정산은 반영하지 않았습니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">사례별 계산</span>
+    <h2>근무시간별 주휴수당·월 실수령액 예시 (2026년 최저임금 기준)</h2>
+    <div class="g-guide">
+      <p>시급을 2026년 최저임금 10,320원으로 두고 주간 소정근로시간만 바꿔 계산한 예입니다. 주휴수당은 주 15시간부터 발생하고, 주 40시간을 넘으면 8시간분(82,560원)으로 상한됩니다.</p>
+      <div class="g-scroll">
+        <table class="g-table">
+          <thead>
+            <tr><th>주 소정근로</th><th class="num">주 기본급</th><th class="num">주휴수당</th><th class="num">월 환산(세전)</th><th class="num">3.3% 공제 후</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>14시간</td><td class="num">144,480원</td><td class="num">0원</td><td class="num">627,766원</td><td class="num">607,049원</td></tr>
+            <tr><td>15시간</td><td class="num">154,800원</td><td class="num">30,960원</td><td class="num">807,127원</td><td class="num">780,492원</td></tr>
+            <tr><td>20시간</td><td class="num">206,400원</td><td class="num">41,280원</td><td class="num">1,076,170원</td><td class="num">1,040,656원</td></tr>
+            <tr><td>25시간</td><td class="num">258,000원</td><td class="num">51,600원</td><td class="num">1,345,212원</td><td class="num">1,300,820원</td></tr>
+            <tr><td>40시간</td><td class="num">412,800원</td><td class="num">82,560원</td><td class="num">2,152,339원</td><td class="num">2,081,312원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><b>14시간과 15시간의 차이</b>가 특히 큽니다. 14시간이면 주휴수당이 0원이지만, 15시간이면 1주에 41,280원(기본급 10,320원 + 주휴수당 30,960원)이 늘어 월 환산으로 약 17만 3천 원이 차이 납니다. 한 주에 1시간을 더 일하기로 계약하는 것만으로도 받는 돈이 크게 달라지는 셈입니다.</p>
+      <p><b>2027년 최저임금(10,700원)</b>으로 같은 계산을 하면 주 20시간은 월 1,115,796원(3.3% 공제 후 1,078,975원), 주 40시간은 월 2,231,592원(공제 후 2,157,949원)이 됩니다. 다만 2027년 1월 1일 지급분부터 일반 프리랜서 인적용역 사업소득의 원천징수세율이 3%에서 2%로 내려가 지방소득세를 포함해 <b>2.2%</b>가 적용되므로, 내년 급여는 공제율도 함께 달라집니다(의료보건·보험모집인·방문판매원·음료품 배달 등 일부 업종은 3.3% 유지).</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">주의사항</span>
+    <h2>자주 하는 실수와 주의할 점</h2>
+    <div class="g-guide">
+      <ol>
+        <li><b>실제 근무시간과 계약서상 소정근로시간을 섞는 것</b> — 주휴수당은 연장근무를 포함한 실근무 시간이 아니라 근로계약서에 정한 소정근로시간을 기준으로 계산합니다. 주 5일 근무가 아니어도 1주 소정근로시간을 40시간과 비교해 비례 계산합니다(주 3일 × 8시간 = 24시간이면 주휴시간은 4.8시간).</li>
+        <li><b>4주 평균 대신 한 주만 보는 것</b> — 주마다 근무시간이 들쭉날쭉하면 4주(4주 미만 근무 시 그 기간)를 평균해 15시간 이상인지 판단합니다. 두 곳에서 일하면 사업장별로 따로 따집니다.</li>
+        <li><b>지각·조퇴를 결근으로 여기는 것</b> — 소정근로일에 출근만 했다면 지각·조퇴·외출은 결근이 아니므로 개근으로 봅니다. "지각 3회는 결근 1일"로 주휴수당을 깎는 사규는 효력을 인정받기 어렵습니다. 다만 하루를 통째로 결근하면 그 주의 주휴수당은 발생하지 않습니다.</li>
+        <li><b>"3.3%로 받으니 근로자가 아니다"라고 단정하는 것</b> — 세금 처리 방식과 법적 신분은 별개입니다. 정해진 시간에 출근하고 지시를 받으며 시급을 받는다면 근로기준법상 근로자일 수 있고, 주휴수당·최저임금·4대보험 대상 여부를 따져야 합니다.</li>
+        <li><b>3.3%와 4대보험 공제를 혼동하는 것</b> — 4대보험에 가입된 근로자는 2026년 기준 국민연금 4.75%, 건강보험 3.595%, 장기요양보험(건강보험료의 13.14%), 고용보험 0.9%에 근로소득세까지 빠지므로 3.3%보다 공제가 큽니다. 반대로 월 소정근로시간이 60시간(주 약 15시간) 미만인 단시간 근로자는 국민연금·건강보험 사업장가입 대상에서 빠지는 경우가 많고, 고용보험도 주 15시간 미만이면 계속근로 기간 등에 따라 적용되지 않을 수 있습니다.</li>
+        <li><b>3.3% 인하를 "세금이 줄었다"로 오해하는 것</b> — 2027년 원천징수율이 2.2%로 내려가도 1년 치 최종 세금은 다음 해 5월 종합소득세 신고 때 다시 정산합니다. 미리 떼는 돈이 줄어드는 만큼 환급이 줄거나 추가 납부가 생길 수 있습니다.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">자주 묻는 질문</span>
+    <h2>자주 묻는 질문</h2>
+    <div class="g-guide">
+      <details class="g-faq"><summary>주휴수당은 어떤 조건을 모두 갖춰야 받을 수 있나요?</summary><p>① 4주 평균 1주 소정근로시간이 15시간 이상, ② 그 주의 소정근로일을 개근, ③ 다음 주에도 계속 근로할 것 — 세 가지를 모두 충족해야 합니다(근로기준법 제18조 제3항·제55조, 시행령 제30조). 상시 5인 미만 사업장에도 적용됩니다.</p></details>
+      <details class="g-faq"><summary>주 15시간 미만으로 계약했는데 바쁜 주에 16시간 일했어요. 주휴수당을 받을 수 있나요?</summary><p>원칙적으로 판단 기준은 실제 근무시간이 아니라 근로계약서상 소정근로시간이고, 4주 평균으로 봅니다. 계약서상 시간과 실제 근무가 계속 다르다면 근무표·출퇴근 기록·급여명세서를 남겨 두고 고용노동부 상담센터(1350)에 확인해 보세요. 실제 근무 형태가 계약과 다르면 계약 내용 자체가 문제가 될 수 있습니다.</p></details>
+      <details class="g-faq"><summary>3.3%를 떼고 받는 알바인데 주휴수당도 청구할 수 있나요?</summary><p>네, 세금을 사업소득으로 처리했는지와 근로기준법상 근로자 여부는 별개입니다. 정해진 시간에 출근해 사용자의 지시를 받으며 일했다면 주휴수당·최저임금 규정이 적용될 수 있습니다. 지급되지 않으면 임금체불로 노동청에 진정할 수 있고, 임금채권 소멸시효는 3년입니다.</p></details>
+      <details class="g-faq"><summary>지각하거나 조퇴한 주에는 주휴수당이 없나요?</summary><p>지각·조퇴·외출은 결근이 아니므로 개근으로 인정됩니다. 그 시간만큼의 임금을 공제하는 것은 가능하지만, 주휴수당 자체를 없앨 근거는 되지 않습니다. 하루를 통째로 결근한 주에만 그 주의 주휴수당이 발생하지 않고, 다음 주는 다시 출근 여부로 판단합니다.</p></details>
+      <details class="g-faq"><summary>5인 미만 사업장에서도 주휴수당을 받을 수 있나요?</summary><p>받을 수 있습니다. 근로기준법 제55조 제1항(주휴)과 제18조 제3항(15시간 기준)은 5인 미만 사업장에도 적용되는 조항입니다. 다만 연장·야간·휴일 가산수당(제56조)과 연차유급휴가(제60조)는 5인 이상 사업장에만 적용됩니다.</p></details>
+      <details class="g-faq"><summary>월급제인데 급여명세서에 주휴수당이 따로 없어요. 못 받는 건가요?</summary><p>월급제는 월급 안에 주휴수당이 이미 포함된 경우가 많습니다. 다만 회사는 임금의 구성 항목과 계산 방법을 적은 임금명세서를 교부해야 하므로(근로기준법 제48조 제2항), 주휴수당이 별도 항목으로 적혀 있지 않다면 인사 담당자에게 확인해 보세요. 월급 총액이 최저임금(주휴수당 포함) 이상인지도 확인해야 합니다.</p></details>
+      <details class="g-faq"><summary>2027년 최저임금과 원천징수율은 얼마인가요?</summary><p>2027년 최저임금은 시간급 10,700원(월 환산 2,236,300원, 209시간 기준)으로 2026년 10,320원보다 3.7% 올랐습니다(고용노동부 2026년 8월 5일 고시). 또 2027년 1월 1일 지급분부터 일반 인적용역 사업소득의 원천징수세율이 소득세 2% + 지방소득세 0.2% = 2.2%로 낮아집니다. 의료보건 용역, 보험모집인, 방문판매원, 음료품 배달 판매원 등은 종전 3.3%가 유지됩니다.</p></details>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">공식 출처</span>
+    <h2>공식 참고 출처</h2>
+    <div class="g-guide">
+      <div class="g-src">
+        <ul>
+          <li><a href="https://www.law.go.kr/법령/근로기준법" target="_blank" rel="noopener">근로기준법 — 국가법령정보센터</a> : 제18조(15시간 기준), 제48조(임금명세서), 제55조(유급휴일), 제56조(가산수당)</li>
+          <li><a href="https://www.law.go.kr/법령/근로기준법시행령" target="_blank" rel="noopener">근로기준법 시행령 — 국가법령정보센터</a> : 제30조(유급휴일), 별표 2(단시간근로자 주휴시간)</li>
+          <li><a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202503240220358220682" target="_blank" rel="noopener">고용노동부 빠른인터넷상담 — 주휴수당 발생 요건</a></li>
+          <li><a href="https://www.minimumwage.go.kr/minWage/policy/decisionMain.do" target="_blank" rel="noopener">최저임금위원회 — 연도별 최저임금 결정현황 (2011~2027)</a></li>
+          <li><a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19744" target="_blank" rel="noopener">고용노동부 보도자료 — 2027년 적용 최저임금 시간급 10,700원 (2026. 8. 5.)</a></li>
+          <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법 — 국가법령정보센터</a> : 제129조(원천징수세율, 2027년 1월 1일 시행 개정 포함)</li>
+          <li><a href="https://www.4insure.or.kr/pbiz/ntcn/inscSmlCalcView.do" target="_blank" rel="noopener">4대사회보험 정보연계센터 — 2026년 4대보험료 모의계산</a></li>
+        </ul>
+      </div>
+      <p class="note">위 링크는 2026-12-24 기준 정상 접속을 확인했습니다. 최저임금·보험료율·세율은 매년 바뀌므로 급여를 확정하기 전에 공식 안내를 다시 확인하세요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">함께 보기</span>
+    <h2>함께 보면 좋은 계산기</h2>
+    <div class="g-more">
+      <a href="/tools/salary-calc/">2026 연봉 실수령액 계산기<span>4대보험료와 근로소득세까지 반영한 월 실수령액을 계산합니다.</span></a>
+      <a href="/tools/annual-leave-calc/">2026 연차 개수 · 미사용 연차수당 계산기<span>아르바이트·단시간 근로자의 연차 일수와 연차수당을 확인합니다.</span></a>
+      <a href="/tools/severance-calc/">2026 퇴직금 · 퇴직소득세 계산기<span>1년 이상 근무한 경우의 퇴직금과 예상 실수령액을 계산합니다.</span></a>
+      <a href="/tools/unemployment-calc/">2026 실업급여(구직급여) 모의 계산기<span>주 15시간 이상 근무 후 퇴사했을 때 받을 수 있는 실업급여를 계산합니다.</span></a>
     </div>
   </div>
 </div>
@@ -176,6 +313,7 @@ calc();
       <a href="/">전체 계산기</a>
       <a href="/about.html">서비스 소개</a>
       <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관·면책조항</a>
       <a href="/contact.html">문의하기</a>
     </div>
     <p class="note">모든 계산 결과는 참고용 추정치이며 법적 효력이 없습니다. 실제 금액은 근무 형태, 회사 규정, 금융기관 약관에 따라 달라질 수 있습니다.</p>

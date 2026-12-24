@@ -149,6 +149,39 @@
     }, true);
   })();
 </script>
+<style>
+  /* --- 심층 가이드(계산 원리·사례·FAQ·출처) 공통 --- */
+  .g-tag { display:inline-block; font-size:11px; font-weight:700; color:var(--accent); background:var(--soft); border-radius:999px; padding:2px 9px; margin:0 0 8px; letter-spacing:.01em; }
+  .g-guide p { font-size:12.5px; color:var(--ink); line-height:1.7; margin:0 0 11px; }
+  .g-guide h3 { font-size:13px; margin:15px 0 6px; color:var(--ink); letter-spacing:-.01em; }
+  .g-guide h3:first-child { margin-top:0; }
+  .g-guide ul, .g-guide ol { padding-left:18px; margin:0 0 12px; }
+  .g-guide li { font-size:12.5px; color:var(--ink); line-height:1.65; margin-bottom:5px; }
+  .g-guide .note { font-size:11.5px; color:var(--sub); line-height:1.65; margin:10px 0 0; }
+  .g-guide b { font-weight:600; }
+  .g-fig { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:12.5px; line-height:1.8; margin:0 0 12px; color:var(--ink); }
+  .g-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:2px 0 10px; }
+  .g-table { width:100%; border-collapse:collapse; font-size:12px; margin:0; }
+  .g-table th, .g-table td { padding:7px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; }
+  .g-table th { color:var(--sub); font-weight:600; font-size:11.5px; background:var(--bg); white-space:nowrap; }
+  .g-table td.num, .g-table th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .g-table td small, .g-table th small { display:block; color:var(--sub); font-size:10.5px; font-weight:400; margin-top:2px; }
+  .g-table tbody tr:last-child td { border-bottom:none; }
+  .g-faq { border-top:1px solid var(--line); padding:11px 0; }
+  .g-faq:first-of-type { border-top:none; padding-top:0; }
+  .g-faq:last-of-type { padding-bottom:0; }
+  .g-faq summary { font-size:13px; font-weight:600; cursor:pointer; line-height:1.55; color:var(--ink); }
+  .g-faq p { margin:8px 0 0; font-size:12.5px; color:var(--sub); line-height:1.7; }
+  .g-src { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:0 0 10px; }
+  .g-src ul { padding-left:16px; margin:0; }
+  .g-src li { font-size:11.5px; color:var(--sub); line-height:1.6; margin-bottom:5px; }
+  .g-src a { color:var(--accent); word-break:break-all; }
+  .g-more { display:grid; gap:8px; }
+  .g-more a { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:13px; font-weight:600; line-height:1.45; transition:border-color .15s; }
+  .g-more a:hover, .g-more a:focus { border-color:var(--accent); }
+  .g-more a span { display:block; font-size:11.5px; color:var(--sub); font-weight:400; margin-top:3px; line-height:1.5; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"BMI 몇부터 비만인가요?","acceptedAnswer":{"@type":"Answer","text":"대한비만학회 기준으로 18.5 미만은 저체중, 18.5~22.9는 정상, 23~24.9는 비만 전단계, 25~29.9는 1단계 비만, 30~34.9는 2단계 비만, 35 이상은 3단계 비만입니다. 세계보건기구(WHO) 기준(25 이상 과체중, 30 이상 비만)보다 한국·아시아 기준이 낮습니다."}},{"@type":"Question","name":"기초대사량과 활동 대사량은 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"기초대사량(BMR)은 몸을 움직이지 않고 누워 있을 때도 호흡·심장박동·체온 유지에 쓰이는 열량입니다. 활동 대사량(TDEE)은 여기에 걷기·운동·집안일·소화 등 활동을 더한 하루 총 소비 열량으로, BMR × 활동계수로 계산합니다. 식단을 짤 때 기준이 되는 값은 TDEE입니다."}},{"@type":"Question","name":"주 0.5kg 감량에는 하루 얼마를 덜 먹어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"체지방 1kg을 줄이는 데 약 7,700kcal가 필요하다고 보기 때문에, 주 0.5kg이면 하루 550kcal(7,700 × 0.5 ÷ 7)의 적자가 기준입니다. 남 30세·170cm·70kg(활동 1.375)의 TDEE 2,224kcal에서 550kcal를 빼면 하루 1,674kcal가 목표가 됩니다. 운동으로 200kcal를 더 쓰면 식사에서 줄이는 양을 그만큼 줄일 수 있습니다."}},{"@type":"Question","name":"근육이 많은데 BMI가 비만으로 나오면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"BMI는 체중을 키의 제곱으로 나누는 값이라 근육량을 구분하지 못합니다. 운동을 꾸준히 해 온 사람은 BMI 25 이상이어도 체지방률이 낮고 건강할 수 있습니다. 체성분 검사(체지방률·골격근량)와 허리둘레(남 90cm·여 85cm 기준)를 함께 보고, 조깅·근력 운동 같은 체력 지표로 판단하세요."}},{"@type":"Question","name":"단백질과 물은 얼마나 먹어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"계산기는 감량 시 근손실을 줄이기 위한 단순 기준으로 체중 1kg당 단백질 1.2g(70kg이면 84g), 물은 1kg당 33ml(70kg이면 2.3L)를 보여줍니다. 2020 한국인 영양소 섭취기준의 성인 단백질 권장섭취량은 남 65g·여 55g/일 수준이고, 운동을 병행하면 1.6g/kg까지 늘리기도 합니다. 물은 음식에서 얻는 수분을 포함해 총 수분 섭취를 봐야 하며, 신장·심장 질환이 있으면 제한량을 의사에게 확인하세요."}},{"@type":"Question","name":"목표 체중까지 걸리는 기간은 어떻게 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"감량(또는 증량)해야 할 체중을 주당 변화 속도로 나눠 계산합니다. 70kg에서 66kg까지 주 0.5kg 속도로 줄이면 8주, 66.2kg(정상 상한)까지 3.8kg이면 약 7.6주가 걸립니다. 실제로는 수분·근육량 변화, 대사 적응, 식단 준수율에 따라 달라지므로 4주 단위로 체중·허리둘레 추세를 점검하며 속도를 조정하세요."}},{"@type":"Question","name":"임신 중이거나 질환이 있으면 이 계산을 써도 되나요?","acceptedAnswer":{"@type":"Answer","text":"임신·수유 중에는 체중 증가와 영양 요구량이 달라지고, 갑상선 질환·당뇨·신장 질환·섭식장애·약 복용 중에는 일반 공식이 맞지 않을 수 있습니다. 이 계산기는 참고용이며 의학적 진단이 아니므로, 식단·운동을 바꾸기 전에 의사·영양사와 상담하세요. BMI 30 이상이거나 기저질환이 있으면 운동 강도를 올리기 전에 진료를 받는 것이 안전합니다."}}]}</script>
 </head>
 <body>
 <div class="wrap">
@@ -265,6 +298,120 @@
         <li><b>BMI의 한계</b>: 근육량이 많은 사람은 BMI가 높아도 지방이 적을 수 있고, 나이 든 사람은 같은 BMI에서도 근감소가 있을 수 있습니다. 허리둘레(남 90cm·여 85cm 이상)와 함께 보는 것이 좋습니다.</li>
         <li>참고용 추정치입니다. 질환이 있거나 임신 중이거나 약을 복용 중이라면 식단·운동을 바꾸기 전에 의사·영양사와 상담하세요.</li>
       </ul>
+    </div>
+  </div>
+  <div class="card">
+    <span class="g-tag">핵심 원리</span>
+    <h2>BMI·기초대사량·하루 칼로리는 어떻게 계산하나요?</h2>
+    <div class="g-guide">
+      <p>이 계산기는 <b>대한비만학회 BMI 기준</b>과 <b>Mifflin-St Jeor 공식(1990)</b>으로 비만도, 기초대사량(BMR), 활동 대사량(TDEE), 목표 칼로리를 계산합니다. BMI는 키와 체중만으로 비만도를 보는 가장 간단한 지표이고, BMR은 몸을 움직이지 않고 누워 있어도 쓰는 열량입니다.</p>
+      <div class="g-fig">
+        <b>BMI</b> = 체중(kg) ÷ 키(m)²<br>
+        <b>기초대사량(BMR)</b> = 10 × 체중(kg) + 6.25 × 키(cm) − 5 × 나이 + (남성 5 / 여성 −161)<br>
+        <b>활동 대사량(TDEE)</b> = BMR × 활동계수(1.2 / 1.375 / 1.55 / 1.725 / 1.9)<br>
+        <b>목표 칼로리</b> = 감량 시 TDEE − (주당 감량 kg × 7,700 ÷ 7), 증량 시 TDEE + 같은 값, 유지 시 TDEE
+      </div>
+      <h3>대한비만학회 BMI 분류 기준</h3>
+      <div class="g-scroll">
+        <table class="g-table">
+          <thead>
+            <tr><th>BMI(kg/m²)</th><th>분류</th><th>참고</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>18.5 미만</td><td>저체중</td><td>영양 상태 확인 필요</td></tr>
+            <tr><td>18.5~22.9</td><td>정상</td><td>계산기의 정상 체중 범위</td></tr>
+            <tr><td>23~24.9</td><td>비만 전단계(과체중)</td><td>체중 증가 주의</td></tr>
+            <tr><td>25~29.9</td><td>1단계 비만</td><td>체중 감량·건강검진 관리</td></tr>
+            <tr><td>30~34.9</td><td>2단계 비만</td><td>의사·영양사 상담 권장</td></tr>
+            <tr><td>35 이상</td><td>3단계 비만</td><td>전문 치료 상담 권장</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>세계보건기구(WHO)는 25 이상을 과체중, 30 이상을 비만으로 분류하지만, 한국을 포함한 아시아·태평양 지역은 같은 BMI에서도 내장지방 위험이 더 높아 <b>23 이상을 비만 전단계, 25 이상을 비만</b>으로 더 낮게 잡습니다. 체중이 정상 범위여도 허리둘레가 남성 90cm·여성 85cm 이상이면 복부비만으로 따로 관리해야 합니다.</p>
+      <p><b>체중 1kg을 줄이는 데 약 7,700kcal의 적자</b>가 필요하다고 단순 추정합니다. 주당 0.5kg 감량이면 하루 550kcal, 0.25kg이면 275kcal를 덜 먹거나 더 쓰는 셈입니다. 같은 적자라도 수면·스트레스·근육량·호르몬·약물에 따라 실제 변화 속도는 달라지므로, 계산 결과는 "시작점"으로만 쓰는 것이 좋습니다.</p>
+      <p class="note"><b>기준일: 2026-12-24</b> · 이 계산기는 Mifflin-St Jeor 공식과 입력한 활동계수·목표 속도를 단순 적용한 참고용 추정치이며 의학적 진단이나 치료 조언이 아닙니다. 질환이 있거나 임신·수유 중이거나 약을 복용 중이면 식단·운동을 바꾸기 전에 의사·영양사와 상담하세요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">사례별 계산</span>
+    <h2>성별·키·체중별 BMI와 하루 칼로리 예시</h2>
+    <div class="g-guide">
+      <p>활동량은 모두 "가벼운 활동(주 1~3회 운동, 활동계수 1.375)", 목표는 "감량 · 주 0.5kg"으로 놓고 계산한 예입니다.</p>
+      <div class="g-scroll">
+        <table class="g-table">
+          <thead>
+            <tr><th>사례</th><th class="num">BMI</th><th class="num">BMR</th><th class="num">TDEE</th><th class="num">목표 섭취</th><th class="num">단백질·물</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>남 30세 · 170cm · 70kg<br><small>BMI 24.2 비만 전단계</small></td><td class="num">24.2</td><td class="num">1,618 kcal</td><td class="num">2,224 kcal</td><td class="num">1,674 kcal</td><td class="num">84g · 2.3L</td></tr>
+            <tr><td>여 30세 · 160cm · 55kg<br><small>BMI 21.5 정상</small></td><td class="num">21.5</td><td class="num">1,239 kcal</td><td class="num">1,704 kcal</td><td class="num">1,200 kcal</td><td class="num">66g · 1.8L</td></tr>
+            <tr><td>남 45세 · 175cm · 90kg<br><small>BMI 29.4 1단계 비만</small></td><td class="num">29.4</td><td class="num">1,774 kcal</td><td class="num">2,439 kcal</td><td class="num">1,889 kcal</td><td class="num">108g · 3.0L</td></tr>
+            <tr><td>여 25세 · 165cm · 50kg<br><small>BMI 18.4 저체중</small></td><td class="num">18.4</td><td class="num">1,245 kcal</td><td class="num">1,712 kcal</td><td class="num">1,200 kcal</td><td class="num">60g · 1.6L</td></tr>
+            <tr><td>남 30세 · 170cm · 70kg<br><small>활동 보통(1.55)·감량</small></td><td class="num">24.2</td><td class="num">1,618 kcal</td><td class="num">2,507 kcal</td><td class="num">1,957 kcal</td><td class="num">84g · 2.3L</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><b>남 30세·170cm·70kg</b>을 자세히 보면 정상 체중 범위는 53.5~66.2kg이고, 표준체중(브로카)은 63.0kg입니다. BMI 24.2는 비만 전단계로, 66.2kg까지 3.8kg을 줄이면 정상 범위에 들어옵니다. 활동량이 가벼울 때 하루 소비 칼로리(TDEE)는 2,224kcal이고, 주 0.5kg 감량을 목표로 하면 하루 550kcal 적자인 1,674kcal를 먹게 됩니다.</p>
+      <p><b>여 30세·160cm·55kg</b>은 BMI 21.5로 정상이지만, 감량 목표를 그대로 적용하면 TDEE 1,704 − 550 = 1,154kcal가 되어 계산기가 안전 하한선인 <b>1,200kcal</b>로 막습니다. 이미 정상 범위라면 무리한 감량보다 근력 운동과 체중 유지가 낫습니다. <b>남 45세·175cm·90kg</b>은 BMI 29.4로 1단계 비만이며, 주 0.5kg 감량 시 하루 1,889kcal, 단백질 108g, 물 3.0L로 계산됩니다.</p>
+      <p><b>같은 사람도 활동계수에 따라 목표 칼로리가 달라집니다.</b> 남 30세·170cm·70kg에서 활동계수를 1.375에서 1.55로 올리면 TDEE가 2,224kcal에서 2,507kcal로 늘고, 감량 목표 섭취량도 1,674kcal에서 1,957kcal로 283kcal 늘어납니다. 활동량을 과대평가하면 실제 적자가 줄어 감량이 더디고, 과소평가하면 너무 적게 먹게 되므로 최근 2주 체중 변화를 보며 조정하세요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">주의사항</span>
+    <h2>자주 하는 실수와 주의할 점</h2>
+    <div class="g-guide">
+      <ol>
+        <li><b>BMI 하나로 건강을 판단하는 것</b> — BMI는 키와 체중만 보는 지표라 근육량이 많은 사람은 과체중·비만으로 나올 수 있고, 나이 든 사람은 같은 BMI에서도 근육이 적을 수 있습니다. 허리둘레·체지방률·혈압·혈당·콜레스테롤을 함께 확인하세요. 18세 미만은 성장도표, 임신 중에는 별도 기준을 씁니다.</li>
+        <li><b>기초대사량(BMR)을 하루 소비 칼로리로 착각하는 것</b> — BMR은 아무것도 하지 않을 때 쓰는 열량이고, 실제 하루 소비는 활동계수를 곱한 TDEE입니다. 남 30세·170cm·70kg의 BMR은 1,618kcal이지만 가벼운 활동을 하면 TDEE는 2,224kcal입니다.</li>
+        <li><b>활동계수를 과대평가하는 것</b> — "주 1~3회 운동"이면 1.375, "주 3~5회 운동·육체노동"이면 1.55입니다. 운동을 거의 하지 않는데 1.55~1.725를 고르면 하루 소비를 300~500kcal 과대평가하게 됩니다.</li>
+        <li><b>감량 속도를 너무 빠르게 잡는 것</b> — 주 0.75kg 이상 또는 하루 800kcal 이하의 극단적 적자는 근손실·탈수·요요·영양 불균형 위험이 커집니다. 체중의 0.5~1% 안팎(보통 주 0.25~0.5kg)이 일반적인 권장 속도이며, 계산기도 남성 1,500kcal·여성 1,200kcal 아래로 목표를 내리지 않도록 막아 두었습니다.</li>
+        <li><b>단백질·물 권장량을 모든 사람에게 적용하는 것</b> — 계산기의 단백질(체중 1kg당 1.2g)과 물(1kg당 33ml)은 일반 성인의 감량·운동을 위한 단순 기준입니다. 신장 질환, 심부전, 간 질환 등으로 단백질·수분을 제한해야 하는 사람은 의사·영양사의 지시를 따라야 합니다.</li>
+        <li><b>목표 체중을 정상 범위 밖으로 잡는 것</b> — 계산기는 목표 체중이 정상 체중 하한(18.5) 아래이거나 상한(22.9) 위이면 경고를 표시합니다. 체중 숫자보다 허리둘레·체력·검진 수치를 목표로 삼는 편이 오래갑니다.</li>
+        <li><b>체중을 하루 중 아무 때나 재는 것</b> — 체중은 수분·염분·식사·배변에 따라 하루에도 1~2kg 변합니다. 같은 조건(아침 기상 후 화장실 다녀온 뒤 공복)에서 주 1~2회 재어 평균 추세를 보는 것이 정확합니다.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">자주 묻는 질문</span>
+    <h2>자주 묻는 질문</h2>
+    <div class="g-guide">
+      <details class="g-faq"><summary>BMI 몇부터 비만인가요?</summary><p>대한비만학회 기준으로 18.5 미만은 저체중, 18.5~22.9는 정상, 23~24.9는 비만 전단계, 25~29.9는 1단계 비만, 30~34.9는 2단계 비만, 35 이상은 3단계 비만입니다. 세계보건기구(WHO) 기준(25 이상 과체중, 30 이상 비만)보다 한국·아시아 기준이 낮습니다.</p></details>
+      <details class="g-faq"><summary>기초대사량과 활동 대사량은 무엇이 다른가요?</summary><p>기초대사량(BMR)은 몸을 움직이지 않고 누워 있을 때도 호흡·심장박동·체온 유지에 쓰이는 열량입니다. 활동 대사량(TDEE)은 여기에 걷기·운동·집안일·소화 등 활동을 더한 하루 총 소비 열량으로, BMR × 활동계수로 계산합니다. 식단을 짤 때 기준이 되는 값은 TDEE입니다.</p></details>
+      <details class="g-faq"><summary>주 0.5kg 감량에는 하루 얼마를 덜 먹어야 하나요?</summary><p>체지방 1kg을 줄이는 데 약 7,700kcal가 필요하다고 보기 때문에, 주 0.5kg이면 하루 550kcal(7,700 × 0.5 ÷ 7)의 적자가 기준입니다. 남 30세·170cm·70kg(활동 1.375)의 TDEE 2,224kcal에서 550kcal를 빼면 하루 1,674kcal가 목표가 됩니다. 운동으로 200kcal를 더 쓰면 식사에서 줄이는 양을 그만큼 줄일 수 있습니다.</p></details>
+      <details class="g-faq"><summary>근육이 많은데 BMI가 비만으로 나오면 어떻게 하나요?</summary><p>BMI는 체중을 키의 제곱으로 나누는 값이라 근육량을 구분하지 못합니다. 운동을 꾸준히 해 온 사람은 BMI 25 이상이어도 체지방률이 낮고 건강할 수 있습니다. 체성분 검사(체지방률·골격근량)와 허리둘레(남 90cm·여 85cm 기준)를 함께 보고, 조깅·근력 운동 같은 체력 지표로 판단하세요.</p></details>
+      <details class="g-faq"><summary>단백질과 물은 얼마나 먹어야 하나요?</summary><p>계산기는 감량 시 근손실을 줄이기 위한 단순 기준으로 체중 1kg당 단백질 1.2g(70kg이면 84g), 물은 1kg당 33ml(70kg이면 2.3L)를 보여줍니다. 2020 한국인 영양소 섭취기준의 성인 단백질 권장섭취량은 남 65g·여 55g/일 수준이고, 운동을 병행하면 1.6g/kg까지 늘리기도 합니다. 물은 음식에서 얻는 수분을 포함해 총 수분 섭취를 봐야 하며, 신장·심장 질환이 있으면 제한량을 의사에게 확인하세요.</p></details>
+      <details class="g-faq"><summary>목표 체중까지 걸리는 기간은 어떻게 계산되나요?</summary><p>감량(또는 증량)해야 할 체중을 주당 변화 속도로 나눠 계산합니다. 70kg에서 66kg까지 주 0.5kg 속도로 줄이면 8주, 66.2kg(정상 상한)까지 3.8kg이면 약 7.6주가 걸립니다. 실제로는 수분·근육량 변화, 대사 적응, 식단 준수율에 따라 달라지므로 4주 단위로 체중·허리둘레 추세를 점검하며 속도를 조정하세요.</p></details>
+      <details class="g-faq"><summary>임신 중이거나 질환이 있으면 이 계산을 써도 되나요?</summary><p>임신·수유 중에는 체중 증가와 영양 요구량이 달라지고, 갑상선 질환·당뇨·신장 질환·섭식장애·약 복용 중에는 일반 공식이 맞지 않을 수 있습니다. 이 계산기는 참고용이며 의학적 진단이 아니므로, 식단·운동을 바꾸기 전에 의사·영양사와 상담하세요. BMI 30 이상이거나 기저질환이 있으면 운동 강도를 올리기 전에 진료를 받는 것이 안전합니다.</p></details>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">공식 출처</span>
+    <h2>공식 참고 출처</h2>
+    <div class="g-guide">
+      <div class="g-src">
+        <ul>
+          <li><a href="https://www.kosso.or.kr" target="_blank" rel="noopener">대한비만학회 — 비만 진료지침 및 BMI 분류 기준</a></li>
+          <li><a href="https://health.kdca.go.kr/healthinfo/" target="_blank" rel="noopener">질병관리청 국가건강정보포털 — 비만·체중관리 건강정보</a></li>
+          <li><a href="https://www.mohw.go.kr" target="_blank" rel="noopener">보건복지부 — 한국인 영양소 섭취기준(2020) 및 건강정책 안내</a></li>
+          <li><a href="https://www.law.go.kr/법령/국민건강보험법" target="_blank" rel="noopener">국민건강보험법 — 국가법령정보센터</a> : 건강검진(일반건강검진) 근거</li>
+        </ul>
+      </div>
+      <p class="note">위 링크는 2026-12-24 기준 정상 접속을 확인했습니다. BMI 기준과 영양 권장량은 학회·정부 지침 개정에 따라 바뀔 수 있으므로 최신 자료를 확인하세요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">함께 보기</span>
+    <h2>함께 보면 좋은 계산기</h2>
+    <div class="g-more">
+      <a href="/tools/salary-budget-calc/">2027 월급 배분 시뮬레이터<span>식비·운동비 등 생활비를 넣어 월급 배분과 연간 저축액을 계산합니다.</span></a>
+      <a href="/tools/health-insurance-calc/">지역가입자·프리랜서 건강보험료 계산기<span>건강검진·병원비와 함께 관리할 건강보험료를 계산합니다.</span></a>
+      <a href="/tools/annual-leave-calc/">2026 연차 개수 · 미사용 연차수당 계산기<span>휴가 일수를 확인해 운동·휴식 계획을 세워 보세요.</span></a>
+      <a href="/tools/savings-goal-calc/">목돈 만들기 · 목표 금액 달성 기간 계산기<span>운동·식단과 함께 장기 목표(목돈) 달성 기간을 계산합니다.</span></a>
     </div>
   </div>
 </div>
@@ -442,6 +589,7 @@ calc();
       <a href="/">전체 계산기</a>
       <a href="/about.html">서비스 소개</a>
       <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관·면책조항</a>
       <a href="/contact.html">문의하기</a>
     </div>
     <p class="note">모든 계산 결과는 참고용 추정치이며 의학적 진단이 아닙니다. 질환이 있거나 임신 중이라면 의사·영양사와 상담하세요.</p>

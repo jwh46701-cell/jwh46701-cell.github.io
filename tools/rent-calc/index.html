@@ -150,6 +150,39 @@
     }, true);
   })();
 </script>
+<style>
+  /* --- 심층 가이드(계산 원리·사례·FAQ·출처) 공통 --- */
+  .g-tag { display:inline-block; font-size:11px; font-weight:700; color:var(--accent); background:var(--soft); border-radius:999px; padding:2px 9px; margin:0 0 8px; letter-spacing:.01em; }
+  .g-guide p { font-size:12.5px; color:var(--ink); line-height:1.7; margin:0 0 11px; }
+  .g-guide h3 { font-size:13px; margin:15px 0 6px; color:var(--ink); letter-spacing:-.01em; }
+  .g-guide h3:first-child { margin-top:0; }
+  .g-guide ul, .g-guide ol { padding-left:18px; margin:0 0 12px; }
+  .g-guide li { font-size:12.5px; color:var(--ink); line-height:1.65; margin-bottom:5px; }
+  .g-guide .note { font-size:11.5px; color:var(--sub); line-height:1.65; margin:10px 0 0; }
+  .g-guide b { font-weight:600; }
+  .g-fig { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:12.5px; line-height:1.8; margin:0 0 12px; color:var(--ink); }
+  .g-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:2px 0 10px; }
+  .g-table { width:100%; border-collapse:collapse; font-size:12px; margin:0; }
+  .g-table th, .g-table td { padding:7px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; }
+  .g-table th { color:var(--sub); font-weight:600; font-size:11.5px; background:var(--bg); white-space:nowrap; }
+  .g-table td.num, .g-table th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .g-table td small, .g-table th small { display:block; color:var(--sub); font-size:10.5px; font-weight:400; margin-top:2px; }
+  .g-table tbody tr:last-child td { border-bottom:none; }
+  .g-faq { border-top:1px solid var(--line); padding:11px 0; }
+  .g-faq:first-of-type { border-top:none; padding-top:0; }
+  .g-faq:last-of-type { padding-bottom:0; }
+  .g-faq summary { font-size:13px; font-weight:600; cursor:pointer; line-height:1.55; color:var(--ink); }
+  .g-faq p { margin:8px 0 0; font-size:12.5px; color:var(--sub); line-height:1.7; }
+  .g-src { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:0 0 10px; }
+  .g-src ul { padding-left:16px; margin:0; }
+  .g-src li { font-size:11.5px; color:var(--sub); line-height:1.6; margin-bottom:5px; }
+  .g-src a { color:var(--accent); word-break:break-all; }
+  .g-more { display:grid; gap:8px; }
+  .g-more a { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:13px; font-weight:600; line-height:1.45; transition:border-color .15s; }
+  .g-more a:hover, .g-more a:focus { border-color:var(--accent); }
+  .g-more a span { display:block; font-size:11.5px; color:var(--sub); font-weight:400; margin-top:3px; line-height:1.5; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2026년 12월 현재 법정 전월세 전환율 상한은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"주택임대차보호법 제7조의2와 시행령 제9조에 따라 연 10%와 한국은행 기준금리 + 연 2% 중 낮은 비율입니다. 2026년 11월 26일 기준금리가 3.25%로 인상되어 법정 상한은 연 5.25%입니다. 기준금리가 바뀌면 상한도 함께 바뀝니다."}},{"@type":"Question","name":"새로 계약하는 월세가 전환율 5.25%를 넘으면 불법인가요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 5.25% 상한은 계약 기간 중이거나 갱신할 때 보증금의 전부·일부를 월세로 바꾸는 경우에만 적용됩니다. 새 임차인과 처음 맺는 시장 월세 계약에는 적용되지 않습니다. 다만 기존 계약을 갱신하면서 조건을 바꾸는 경우라면 상한을 확인해야 합니다."}},{"@type":"Question","name":"전세와 월세 중 어느 쪽이 유리한가요?","acceptedAnswer":{"@type":"Answer","text":"전세대출 금리·대출 비율·내 현금의 기회비용·월세 세액공제·거주 기간에 따라 달라집니다. 계산기 기본 조건(전세 3억, 보증금 1억·월세 90만원, 대출 4%, 대출 80%, 기회비용 3%)에서는 전세의 실질 주거비가 월 950,000원으로 반전세 1,216,667원보다 유리했습니다. 다만 대출금리가 오르거나 보증금 반환 위험이 큰 집이라면 월세가 나을 수 있으니, 내 조건을 넣어 비교해 보세요."}},{"@type":"Question","name":"버팀목 전세자금대출은 어떤 조건과 금리인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 10월 기준 무주택 세대주, 부부합산 연소득 5천만원 이하, 순자산 3.45억원 이하가 기본 조건입니다. 금리는 연 2.5~3.5%이고 한도는 수도권 1.2억원·수도권 외 8천만원(보증금의 70% 이내)입니다. 청년 전용(2.2~3.3%, 1.5억원)과 신혼부부·출산 가구 전용 상품이 따로 있으므로 자격에 맞는 상품을 먼저 확인하세요."}},{"@type":"Question","name":"월세 세액공제는 얼마를 돌려받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"총급여 5,500만원(종합소득 4,500만원) 이하이면 월세액의 17%, 5,500만원 초과~8,000만원(종합소득 7,000만원) 이하이면 15%를 세액공제합니다. 월세액은 연 1,000만원 한도(부부 합산)라 최대 170만원 또는 150만원입니다. 무주택 세대주 요건, 국민주택규모 85㎡ 이하 또는 기준시가 4억원 이하 주택, 전입신고 주소 일치 등의 조건을 모두 갖춰야 합니다."}},{"@type":"Question","name":"전세보증금 반환보증에 가입하려면 무엇을 확인해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"HUG(주택도시보증공사)·HF(한국주택금융공사) 등의 보증은 보증금·주택가격·선순위채권 비율, 임대인의 세금·보험 체납, 집의 권리관계를 심사합니다. 계약 전에 등기부등본과 임대인 체납 내역을 확인하고, 계약 후 전입신고·확정일자·임대차신고를 마친 뒤 보증기관과 은행에 신청하세요. 보증료는 기관·주택 유형에 따라 다릅니다."}},{"@type":"Question","name":"계약갱신요구권과 차임 증액 5% 상한은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"임차인은 계약 만료 6개월 전부터 2개월 전(2020년 12월 10일 이후 계약 기준)까지 계약갱신을 요구할 수 있고, 임대인은 정당한 사유 없이 거절하지 못합니다. 갱신요구권은 1회, 2년간 행사할 수 있으며, 갱신 시 차임·보증금은 5% 범위 안에서 조정할 수 있습니다(주택임대차보호법 제6조의3, 제7조)."}}]}</script>
 </head>
 <body>
 <div class="wrap">
@@ -260,6 +293,120 @@
         <li>비교표의 <b>반전세(보증금 절반)</b>와 <b>월세(보증금 0)</b>는 선택한 전환율로 전세보증금을 월세로 환산한 값입니다. 즉 같은 전환율을 적용했을 때 보증금을 얼마나 줄이고 월세를 얼마나 늘리는 조합인지를 보여줍니다.</li>
         <li>전세대출 보증료·보험료, 취득세·임대료 인상률, 대출 한도(보증금 대비 비율 상한), 금리 변동, 월세의 연 인상은 반영하지 않습니다. 실제 조건은 금융기관과 임대차 계약에 따라 다르며 참고용 추정치입니다.</li>
       </ul>
+    </div>
+  </div>
+  <div class="card">
+    <span class="g-tag">핵심 원리</span>
+    <h2>전월세 전환율과 실질 주거비 계산 원리</h2>
+    <div class="g-guide">
+      <p><b>전월세 전환율</b>은 전세보증금을 줄이는 대신 늘어나는 월세가 보증금 차액의 연 몇 %에 해당하는지를 나타내는 지표입니다. 이 값이 낮을수록 같은 월세를 내고도 보증금을 더 많이 잡고 있는 것이고, 높을수록 월세 조건이 불리하다고 볼 수 있습니다.</p>
+      <div class="g-fig">
+        <b>전월세 전환율(%)</b> = 월세 × 12 ÷ (전세 시세 − 매물 보증금) × 100<br>
+        <b>선택 전환율 기준 월세</b> = (전세 시세 − 매물 보증금) × 전환율 ÷ 12<br>
+        <b>실질 월 주거비</b> = 월세 + 전세대출 이자 + 내 현금 기회비용<br>
+        <b>전세대출 이자</b> = 보증금 × 대출 비율 × 대출금리 ÷ 12, &nbsp;<b>기회비용</b> = (보증금 − 대출금) × 기회비용률 ÷ 12
+      </div>
+      <p><b>법정 상한 전환율</b>은 주택임대차보호법 제7조의2에 따라 <b>연 10%와 (한국은행 기준금리 + 연 2%) 중 낮은 비율</b>입니다. 2026년 11월 26일 기준금리가 3.25%로 인상되면서 법정 상한은 <b>연 5.25%</b>가 되었습니다(시행령 제9조의 월차임 전환 산정률 10%, 이율 연 2%).</p>
+      <p>이 상한은 <b>계약 기간 중이거나 계약을 갱신할 때 보증금의 전부·일부를 월세로 바꾸는 경우</b>에만 적용됩니다. 임대인과 임차인이 합의해 전환하더라도 상한을 넘는 초과 부분은 효력이 없고, 상한 안에서 다시 정하게 됩니다. 반대로 <b>새로 맺는 계약의 시장 월세</b>에는 이 상한이 적용되지 않으므로, 신규 계약 매물의 전환율이 5.25%를 넘는다고 해서 곧바로 위법은 아닙니다. 기존 계약의 차임을 올릴 때 적용되는 <b>증액 5% 상한</b>(제7조)은 전월세 전환율과 별개 규정입니다.</p>
+      <p><b>전세·월세 비교</b>는 월세만 보면 안 됩니다. 전세는 목돈이 묶여 <b>대출이자</b>와 <b>내 돈의 기회비용</b>이 들고, 월세는 매달 나가는 돈이 있지만 목돈 부담이 줄어듭니다. 계산기는 같은 전세 시세를 기준으로 전세·반전세(매물)·반전세(보증금 절반)·월세(보증금 0)의 실질 월 주거비를 비교하고, 전세대출 금리가 어느 수준을 넘으면 유리해지는지 손익분기 금리도 보여줍니다.</p>
+      <p class="note"><b>기준일: 2026-12-24</b> · 법정 전환율은 한국은행 기준금리(2026. 11. 26. 3.25%)에 따라 5.25%를 적용했습니다. 이 계산기는 보증료·취득세·관리비·월세 인상·금리 변동을 반영하지 않은 참고용 추정치입니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">사례별 계산</span>
+    <h2>전월세 전환율과 전세·월세 비교 예시</h2>
+    <div class="g-guide">
+      <h3>① 매물의 전환율과 법정 상한 비교</h3>
+      <div class="g-scroll">
+        <table class="g-table">
+          <thead>
+            <tr><th>조건</th><th class="num">전환율</th><th class="num">5% 기준 월세</th><th class="num">법정 상한(5.25%) 월세</th><th>판정</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>전세 3억 · 보증금 1억 · 월세 90만원</td><td class="num">5.40%</td><td class="num">833,333원</td><td class="num">875,000원</td><td>상한보다 월 25,000원 높음</td></tr>
+            <tr><td>전세 4억 · 보증금 1.5억 · 월세 110만원</td><td class="num">5.28%</td><td class="num">1,041,667원</td><td class="num">1,093,750원</td><td>상한보다 월 6,250원 높음</td></tr>
+            <tr><td>전세 2.5억 · 보증금 5,000만원 · 월세 75만원</td><td class="num">4.50%</td><td class="num">833,333원</td><td class="num">875,000원</td><td>상한 이내</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>첫 번째 매물은 보증금 차액 2억원을 월세로 바꾸면서 연 1,080만원(5.40%)을 받는 조건입니다. 이 계약이 <b>갱신이나 보증금 전환</b>으로 이뤄진 것이라면 법정 상한 5.25%(월 875,000원)를 넘으므로, 초과분 월 25,000원은 효력이 없습니다. 다만 <b>새로 맺는 계약</b>이라면 시장 월세이므로 상한 위반이 아닙니다. 계약의 성격을 먼저 확인해야 합니다.</p>
+      <h3>② 실질 주거비 비교 — 대출금리 4%, 대출 비율 80%, 기회비용 3%</h3>
+      <div class="g-scroll">
+        <table class="g-table">
+          <thead>
+            <tr><th>유형 (전세 3억 기준)</th><th class="num">보증금</th><th class="num">월세</th><th class="num">대출이자</th><th class="num">기회비용</th><th class="num">실질 주거비</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>전세</td><td class="num">3억원</td><td class="num">0원</td><td class="num">800,000원</td><td class="num">150,000원</td><td class="num">950,000원</td></tr>
+            <tr><td>반전세 · 이 매물(1억 / 90만)</td><td class="num">1억원</td><td class="num">900,000원</td><td class="num">266,667원</td><td class="num">50,000원</td><td class="num">1,216,667원</td></tr>
+            <tr><td>반전세 · 보증금 절반(1.5억 / 62.5만)</td><td class="num">1.5억원</td><td class="num">625,000원</td><td class="num">400,000원</td><td class="num">75,000원</td><td class="num">1,100,000원</td></tr>
+            <tr><td>월세 · 보증금 0(125만)</td><td class="num">0원</td><td class="num">1,250,000원</td><td class="num">0원</td><td class="num">0원</td><td class="num">1,250,000원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>같은 전세 3억원 시세에서 대출 4%·대출 비율 80%·기회비용 3%를 가정하면, <b>전세의 실질 주거비가 월 950,000원으로 가장 낮고</b> 반전세(이 매물)는 1,216,667원으로 월 266,667원 더 비쌉니다. 전세대출 금리가 3.5%로 내려가면 전세는 850,000원, 반전세는 1,183,333원이 되어 차이가 월 333,333원으로 벌어집니다. 반대로 대출금리가 오르면 월세 쪽이 유리해질 수 있으니 계산기의 "전세대출 금리 민감도" 표로 내 금리를 넣어 확인하세요.</p>
+      <p><b>전세 2.5억원 시세(보증금 5,000만원·월세 75만원)</b>도 대출 4% 기준으로는 전세 791,667원, 반전세 908,333원으로 전세가 월 116,666원 유리합니다. 여기에 <b>월세 세액공제</b>(총급여 5,500만원 이하 17%, 8,000만원 이하 15%, 월세액 연 1,000만원 한도)까지 반영하면 월세의 실질 부담이 줄어들어 차이가 달라질 수 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">주의사항</span>
+    <h2>자주 하는 실수와 주의할 점</h2>
+    <div class="g-guide">
+      <ol>
+        <li><b>신규 계약에도 법정 전환율이 적용된다고 오해하는 것</b> — 법정 상한 5.25%는 계약 기간 중이거나 갱신할 때 보증금을 월세로 바꾸는 경우에만 적용됩니다. 새로 맺는 계약의 시장 월세에는 적용되지 않으니, 갱신·전환인지 신규 계약인지에 따라 판단이 달라집니다.</li>
+        <li><b>전세 시세 대신 매물 보증금으로 전환율을 계산하는 것</b> — 전환율의 분모는 "같은 집의 전세 시세 − 매물 보증금"입니다. 전세 시세를 실제 시세보다 낮게 잡으면 전환율이 과대계산되고, 높게 잡으면 과소계산됩니다. 국토교통부 실거래가·KB시세·공인중개사 시세를 함께 확인하세요.</li>
+        <li><b>전환율만 보고 전세·월세를 결정하는 것</b> — 전세는 대출이자·기회비용, 월세는 월세 부담과 월세 세액공제, 거주 기간·보증금 반환 위험까지 함께 봐야 합니다. 특히 전세대출 금리가 오르면 전세의 실질 주거비가 빠르게 올라갑니다.</li>
+        <li><b>전세대출 한도·보증비율을 확인하지 않는 것</b> — 버팀목 전세자금대출은 2026년 10월 기준 부부합산 연소득 5천만원 이하·순자산 3.45억원 이하 무주택 세대주가 대상이고, 금리 연 2.5~3.5%, 한도는 수도권 1.2억원·수도권 외 8천만원(보증금의 70% 이내)입니다. 1주택자는 수도권·규제지역 전세대출에 DSR이 적용되고 한도 2억원 제한 등 규제가 있으므로 실행 전에 확인하세요.</li>
+        <li><b>전입신고·확정일자·보증금 반환보증을 빠뜨리는 것</b> — 이사한 날 전입신고와 확정일자를 갖춰야 대항력·우선변제권이 생깁니다. 보증금이 큰 빌라·다가구는 HUG 전세보증금반환보증(전세안심보증) 가입 가능 여부를 계약 전에 확인하세요. 2027년 1월 1일부터 1주택자의 수도권·규제지역 전세대출 보증비율이 80%에서 70%로 내려갈 예정입니다.</li>
+        <li><b>월세 세액공제 요건을 놓치는 것</b> — 총급여 8,000만원(종합소득 7,000만원) 이하 무주택 세대주(또는 요건을 갖춘 세대원·배우자)가 국민주택규모 85㎡ 이하 또는 기준시가 4억원 이하 주택에 월세를 내고, 임대차계약서 주소와 주민등록 주소가 같아야 공제됩니다. 전입신고를 늦게 하면 그 이전 월세는 공제되지 않습니다.</li>
+        <li><b>전환 합의 없이 보증금을 월세로 바꾸는 것</b> — 전세를 월세로 바꾸려면 임대인의 동의와 합의가 필요합니다. 갱신되는 임대차는 원칙적으로 전 임대차와 같은 조건으로 계약된 것으로 보므로, 당사자 합의 없이 전환할 수 없습니다.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">자주 묻는 질문</span>
+    <h2>자주 묻는 질문</h2>
+    <div class="g-guide">
+      <details class="g-faq"><summary>2026년 12월 현재 법정 전월세 전환율 상한은 얼마인가요?</summary><p>주택임대차보호법 제7조의2와 시행령 제9조에 따라 연 10%와 한국은행 기준금리 + 연 2% 중 낮은 비율입니다. 2026년 11월 26일 기준금리가 3.25%로 인상되어 법정 상한은 연 5.25%입니다. 기준금리가 바뀌면 상한도 함께 바뀝니다.</p></details>
+      <details class="g-faq"><summary>새로 계약하는 월세가 전환율 5.25%를 넘으면 불법인가요?</summary><p>아닙니다. 5.25% 상한은 계약 기간 중이거나 갱신할 때 보증금의 전부·일부를 월세로 바꾸는 경우에만 적용됩니다. 새 임차인과 처음 맺는 시장 월세 계약에는 적용되지 않습니다. 다만 기존 계약을 갱신하면서 조건을 바꾸는 경우라면 상한을 확인해야 합니다.</p></details>
+      <details class="g-faq"><summary>전세와 월세 중 어느 쪽이 유리한가요?</summary><p>전세대출 금리·대출 비율·내 현금의 기회비용·월세 세액공제·거주 기간에 따라 달라집니다. 계산기 기본 조건(전세 3억, 보증금 1억·월세 90만원, 대출 4%, 대출 80%, 기회비용 3%)에서는 전세의 실질 주거비가 월 950,000원으로 반전세 1,216,667원보다 유리했습니다. 다만 대출금리가 오르거나 보증금 반환 위험이 큰 집이라면 월세가 나을 수 있으니, 내 조건을 넣어 비교해 보세요.</p></details>
+      <details class="g-faq"><summary>버팀목 전세자금대출은 어떤 조건과 금리인가요?</summary><p>2026년 10월 기준 무주택 세대주, 부부합산 연소득 5천만원 이하, 순자산 3.45억원 이하가 기본 조건입니다. 금리는 연 2.5~3.5%이고 한도는 수도권 1.2억원·수도권 외 8천만원(보증금의 70% 이내)입니다. 청년 전용(2.2~3.3%, 1.5억원)과 신혼부부·출산 가구 전용 상품이 따로 있으므로 자격에 맞는 상품을 먼저 확인하세요.</p></details>
+      <details class="g-faq"><summary>월세 세액공제는 얼마를 돌려받을 수 있나요?</summary><p>총급여 5,500만원(종합소득 4,500만원) 이하이면 월세액의 17%, 5,500만원 초과~8,000만원(종합소득 7,000만원) 이하이면 15%를 세액공제합니다. 월세액은 연 1,000만원 한도(부부 합산)라 최대 170만원 또는 150만원입니다. 무주택 세대주 요건, 국민주택규모 85㎡ 이하 또는 기준시가 4억원 이하 주택, 전입신고 주소 일치 등의 조건을 모두 갖춰야 합니다.</p></details>
+      <details class="g-faq"><summary>전세보증금 반환보증에 가입하려면 무엇을 확인해야 하나요?</summary><p>HUG(주택도시보증공사)·HF(한국주택금융공사) 등의 보증은 보증금·주택가격·선순위채권 비율, 임대인의 세금·보험 체납, 집의 권리관계를 심사합니다. 계약 전에 등기부등본과 임대인 체납 내역을 확인하고, 계약 후 전입신고·확정일자·임대차신고를 마친 뒤 보증기관과 은행에 신청하세요. 보증료는 기관·주택 유형에 따라 다릅니다.</p></details>
+      <details class="g-faq"><summary>계약갱신요구권과 차임 증액 5% 상한은 어떻게 되나요?</summary><p>임차인은 계약 만료 6개월 전부터 2개월 전(2020년 12월 10일 이후 계약 기준)까지 계약갱신을 요구할 수 있고, 임대인은 정당한 사유 없이 거절하지 못합니다. 갱신요구권은 1회, 2년간 행사할 수 있으며, 갱신 시 차임·보증금은 5% 범위 안에서 조정할 수 있습니다(주택임대차보호법 제6조의3, 제7조).</p></details>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">공식 출처</span>
+    <h2>공식 참고 출처</h2>
+    <div class="g-guide">
+      <div class="g-src">
+        <ul>
+          <li><a href="https://www.law.go.kr/법령/주택임대차보호법" target="_blank" rel="noopener">주택임대차보호법 — 국가법령정보센터</a> : 제6조의3(계약갱신 요구), 제7조(차임 증감 5%), 제7조의2(전월세 전환율 상한)</li>
+          <li><a href="https://www.law.go.kr/법령/주택임대차보호법시행령" target="_blank" rel="noopener">주택임대차보호법 시행령 — 국가법령정보센터</a> : 제9조(월차임 전환 산정률 10%, 이율 연 2%)</li>
+          <li><a href="https://www.bok.or.kr/portal/singl/baseRate/list.do?menuNo=200761" target="_blank" rel="noopener">한국은행 — 기준금리 추이 (2026. 11. 26. 3.25%)</a></li>
+          <li><a href="https://www.khug.or.kr/khmb/m/hg/gg/prop/propMain.jsp" target="_blank" rel="noopener">주택도시보증공사(HUG) — 주택전세자금대출·보증 안내</a></li>
+          <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239025&amp;mi=6645" target="_blank" rel="noopener">국세청 — 연말정산 종합 안내(월세액 세액공제)</a></li>
+          <li><a href="https://www.easylaw.go.kr/CSP/FileDownload.do?csmfldSeq=629&amp;flType=pdf&amp;onhunqnaYn=N" target="_blank" rel="noopener">법제처 찾기 쉬운 생활법령 — 주택임대차 안내 (PDF)</a></li>
+          <li><a href="https://www.fsc.go.kr/po010102/86606" target="_blank" rel="noopener">금융위원회 — 가계대출 관리방안(전세대출 규제 포함)</a></li>
+        </ul>
+      </div>
+      <p class="note">위 링크는 2026-12-24 기준 정상 접속을 확인했습니다. 기준금리·전세대출 규제·보증비율은 수시로 바뀌므로 계약 전에 공식 안내를 다시 확인하세요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">함께 보기</span>
+    <h2>함께 보면 좋은 계산기</h2>
+    <div class="g-more">
+      <a href="/tools/loan-calc/">2026 대출 이자·상환액 계산기<span>전세대출·주담대의 월 이자와 총 이자를 계산합니다.</span></a>
+      <a href="/tools/acquisition-tax-calc/">2026·2027 부동산 취득세 계산기<span>매매·전세·월세 계약 전에 취득세와 부대비용을 확인합니다.</span></a>
+      <a href="/tools/cheongyak-deposit-calc/">청약통장 예치금 · 1순위 자격 계산기<span>주택 청약을 준비할 때 필요한 예치금과 가입 기간을 계산합니다.</span></a>
+      <a href="/tools/compound-calc/">2026 예금·적금 이자 계산기<span>목돈의 기회비용을 따질 때 예금 금리와 세후 이자를 계산합니다.</span></a>
     </div>
   </div>
 </div>
@@ -443,6 +590,7 @@ render();
       <a href="/">전체 계산기</a>
       <a href="/about.html">서비스 소개</a>
       <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관·면책조항</a>
       <a href="/contact.html">문의하기</a>
     </div>
     <p class="note">모든 계산 결과는 참고용 추정치이며 법적 효력이 없습니다. 실제 금액은 근무 형태, 회사 규정, 금융기관 약관에 따라 달라질 수 있습니다.</p>

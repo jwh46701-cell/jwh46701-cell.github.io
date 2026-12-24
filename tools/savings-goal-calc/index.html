@@ -163,6 +163,39 @@
     }, true);
   })();
 </script>
+<style>
+  /* --- 심층 가이드(계산 원리·사례·FAQ·출처) 공통 --- */
+  .g-tag { display:inline-block; font-size:11px; font-weight:700; color:var(--accent); background:var(--soft); border-radius:999px; padding:2px 9px; margin:0 0 8px; letter-spacing:.01em; }
+  .g-guide p { font-size:12.5px; color:var(--ink); line-height:1.7; margin:0 0 11px; }
+  .g-guide h3 { font-size:13px; margin:15px 0 6px; color:var(--ink); letter-spacing:-.01em; }
+  .g-guide h3:first-child { margin-top:0; }
+  .g-guide ul, .g-guide ol { padding-left:18px; margin:0 0 12px; }
+  .g-guide li { font-size:12.5px; color:var(--ink); line-height:1.65; margin-bottom:5px; }
+  .g-guide .note { font-size:11.5px; color:var(--sub); line-height:1.65; margin:10px 0 0; }
+  .g-guide b { font-weight:600; }
+  .g-fig { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:12.5px; line-height:1.8; margin:0 0 12px; color:var(--ink); }
+  .g-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:2px 0 10px; }
+  .g-table { width:100%; border-collapse:collapse; font-size:12px; margin:0; }
+  .g-table th, .g-table td { padding:7px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; }
+  .g-table th { color:var(--sub); font-weight:600; font-size:11.5px; background:var(--bg); white-space:nowrap; }
+  .g-table td.num, .g-table th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .g-table td small, .g-table th small { display:block; color:var(--sub); font-size:10.5px; font-weight:400; margin-top:2px; }
+  .g-table tbody tr:last-child td { border-bottom:none; }
+  .g-faq { border-top:1px solid var(--line); padding:11px 0; }
+  .g-faq:first-of-type { border-top:none; padding-top:0; }
+  .g-faq:last-of-type { padding-bottom:0; }
+  .g-faq summary { font-size:13px; font-weight:600; cursor:pointer; line-height:1.55; color:var(--ink); }
+  .g-faq p { margin:8px 0 0; font-size:12.5px; color:var(--sub); line-height:1.7; }
+  .g-src { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:0 0 10px; }
+  .g-src ul { padding-left:16px; margin:0; }
+  .g-src li { font-size:11.5px; color:var(--sub); line-height:1.6; margin-bottom:5px; }
+  .g-src a { color:var(--accent); word-break:break-all; }
+  .g-more { display:grid; gap:8px; }
+  .g-more a { display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:13px; font-weight:600; line-height:1.45; transition:border-color .15s; }
+  .g-more a:hover, .g-more a:focus { border-color:var(--accent); }
+  .g-more a span { display:block; font-size:11.5px; color:var(--sub); font-weight:400; margin-top:3px; line-height:1.5; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"목표 1억원을 모으려면 매달 얼마를 넣어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"시드머니 1,000만원, 연 4% 월복리·세후 기준으로 매달 100만원씩 넣으면 79개월(6년 7개월) 뒤 약 1억 1,093만원이 됩니다. 기간을 5년으로 줄이려면 월 저축액을 130만~140만원대로 늘려야 하고, 10년으로 늘리면 월 60만원 안팎으로도 가능합니다. 계산기에 목표·기간을 바꿔 넣어 역산해 보세요."}},{"@type":"Question","name":"월 저축액을 10만원 늘리면 기간이 얼마나 줄어드나요?","acceptedAnswer":{"@type":"Answer","text":"목표 1억원·시드 1,000만원·연 4% 조건에서 월 100만원을 110만원으로 늘리면 79개월에서 72개월로 7개월, 120만원으로 늘리면 67개월로 12개월, 150만원으로 늘리면 55개월로 24개월 단축됩니다. 저축액이 적을수록 10만원 증액의 효과가 더 큽니다."}},{"@type":"Question","name":"연 4% 수익률은 현실적인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 기준 예·적금 금리는 연 2~3%대이고 기준금리는 3.25%입니다. 연 4%는 예·적금만으로는 달성하기 어렵고, 채권·배당주·ETF 등 위험자산을 일부 섞어야 가능한 수준입니다. 주식 기대수익은 더 높을 수 있지만 원금 손실 위험이 커지므로, 4%를 확정 수익처럼 계획에 넣지 말고 시나리오로 활용하세요."}},{"@type":"Question","name":"이자소득세 15.4%를 아끼려면 어떤 계좌를 써야 하나요?","acceptedAnswer":{"@type":"Answer","text":"ISA는 순이익 200만원(서민형·농어민형 400만원)까지 비과세, 초과분은 9.9% 분리과세이고 연 2,000만원·총 1억원까지 납입할 수 있습니다. 2027년 1월 1일 이후 가입분부터 생기는 생산적금융 ISA는 국내 주식·국내 주식형 펀드 등의 이자·배당을 전액 비과세해 주고 한도는 총 2억원입니다. 비과세종합저축은 이자·배당 전액 비과세지만 1인당 5,000만원 한도이고 가입 대상이 제한됩니다."}},{"@type":"Question","name":"단리와 월복리 중 어떤 방식을 써야 하나요?","acceptedAnswer":{"@type":"Answer","text":"일반 예·적금은 만기 일시과세·단리 구조가 많고, 이 계산기의 월복리는 이자에 매달 세금을 떼고 재투자하는 가정입니다. 목표 1억원·시드 1,000만원·월 100만원·연 4% 조건에서 기간은 둘 다 79개월이지만, 세후 이자는 월복리 1,209만원, 단리 1,113만 9,000원으로 약 95만원 차이가 납니다. 실제 상품의 이자 지급 방식(만기 일시·월 지급)을 확인해 입력하세요."}},{"@type":"Question","name":"목표 금액을 물가 상승을 반영해 정하려면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"미래에 필요한 금액 = 현재 필요한 금액 × (1 + 물가 상승률)기간으로 계산합니다. 예를 들어 10년 뒤 현재 가치 1억원이 필요하고 물가가 연 2.5% 오른다면 1억 × 1.02510 ≈ 1억 2,800만원을 목표로 잡아야 합니다. 계산기의 목표 금액을 이렇게 조정하거나, 수익률을 물가만큼 낮춰 실질 기준으로 계산해 보세요."}},{"@type":"Question","name":"비상금은 얼마나 따로 두어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"일반적으로 월 생활비의 3~6개월분을 비상금으로 권합니다. 실직·질병·이사처럼 갑작스러운 지출에 대비해 예금·파킹통장 등 언제든 꺼낼 수 있는 곳에 두고, 목표 저축·투자와는 분리해 관리하세요. 비상금을 목돈 목표에 포함해 계산하면 목표 달성 기간이 길어질 수 있습니다."}}]}</script>
 </head>
 <body>
 <div class="wrap">
@@ -303,6 +336,110 @@
         <li><b>세후 실효 연 수익률</b>은 월복리일 때 (1 + 연 수익률 ÷ 12 × 0.846)<sup>12</sup> − 1, 단리일 때 연 수익률 × 0.846입니다.</li>
         <li>수익률은 입력한 가정일 뿐이며 물가 상승률·수수료·세법 변경은 반영하지 않았습니다. 투자에는 원금 손실 위험이 있고, 이 계산기는 투자 권유가 아닙니다.</li>
       </ul>
+    </div>
+  </div>
+  <div class="card">
+    <span class="g-tag">핵심 원리</span>
+    <h2>목표 금액까지 걸리는 기간은 어떻게 계산하나요?</h2>
+    <div class="g-guide">
+      <p>목돈 목표를 세울 때는 <b>현재 시드머니</b>, <b>매월 저축액</b>, <b>예상 수익률</b>, <b>기간</b> 네 가지가 서로 맞물립니다. 이 계산기는 매월 초에 월 저축액을 넣은 뒤 한 달치 이자를 붙이고, 이자의 <b>15.4%</b>(이자소득세 14% + 지방소득세 1.4%)를 뗀 세후 이자를 다시 잔액에 더하는 <b>월복리</b> 방식으로, 잔액이 목표 금액을 처음 넘어서는 달을 찾아냅니다.</p>
+      <div class="g-fig">
+        <b>월복리(매월 초 납입)</b> — n개월 후 잔액 = S × (1 + i)<sup>n</sup> + M × (1 + i) × {(1 + i)<sup>n</sup> − 1} ÷ i<br>
+        <span style="font-size:11.5px">S = 시드머니, M = 월 저축액, i = 월 실효 이자율(연 수익률 ÷ 12 × 0.846)</span><br>
+        <b>단리</b> — 세전 이자 = (연 수익률 ÷ 12) × {S × n + M × n(n + 1) ÷ 2}<br>
+        <b>세후 실효 연 수익률</b> = (1 + 연 수익률 ÷ 12 × 0.846)<sup>12</sup> − 1 &nbsp;(월복리 기준)
+      </div>
+      <p>예를 들어 목표 1억원, 시드머니 1,000만원, 월 저축 100만원, 연 4% 월복리·세후 기준이면 <b>79개월(6년 7개월)</b> 뒤 목표를 넘어섭니다. 그동안 납입 원금은 8,900만원(시드 1,000만원 + 100만원 × 79개월)이고, 세전 이자 1,429만원에서 세금 220만원을 뺀 세후 이자 1,209만원이 더해져 예상 잔액은 1억 1,093만원이 됩니다. 세후 실효 연 수익률은 3.44%입니다.</p>
+      <p><b>수익률은 가정일 뿐입니다.</b> 2026년 12월 기준 한국은행 기준금리는 3.25%(2026. 11. 26.)이고, 2026년 소비자물가 상승률은 2.7%, 2027년은 2.4%로 전망됩니다. 연 4% 명목 수익을 올려도 물가 2.7%를 빼면 실질 수익은 1%대 초반에 그칩니다. 예·적금은 원금이 보호되는 대신 금리가 낮고, 주식·펀드는 기대수익이 높은 대신 원금 손실 위험이 있습니다. 이 계산기는 투자 권유가 아니며 입력한 수익률이 그대로 실현된다고 가정합니다.</p>
+      <p><b>세금과 제도</b>도 함께 알아 두세요. 일반 과세 이자·배당에는 15.4%가 붙고, 한 해 금융소득이 2,000만원을 넘으면 초과분이 종합과세 대상이 됩니다. <b>ISA</b>는 연 2,000만원·총 1억원까지 납입하고 순이익 200만원(서민형·농어민형 400만원)까지 비과세, 초과분은 9.9% 분리과세되며, 2027년 1월 1일 이후 가입분부터는 국내 투자 전용 <b>생산적금융 ISA</b>(이자·배당 전액 비과세, 총 2억원 한도)가 새로 생깁니다. <b>비과세종합저축</b>은 1인당 5,000만원 한도로 세금이 없지만 2026년부터 65세 이상은 기초연금 수급자 등으로 가입 대상이 좁아졌습니다. 예금자보호 한도는 2025년 9월 1일부터 <b>1인당 1억원</b>입니다.</p>
+      <p class="note"><b>기준일: 2026-12-24</b> · 이 계산기는 입력한 연 수익률이 매월 일정하게 유지된다고 가정한 참고용 추정치입니다. 실제 수익률은 시장 상황에 따라 달라지고, 물가 상승률·수수료·세법 변경·중도 인출은 반영하지 않았습니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">사례별 계산</span>
+    <h2>목표 금액·저축액·수익률별 달성 기간 예시</h2>
+    <div class="g-guide">
+      <p>모두 매월 초 납입, 월복리, 이자소득세 15.4% 세후 기준입니다.</p>
+      <div class="g-scroll">
+        <table class="g-table">
+          <thead>
+            <tr><th>목표</th><th class="num">시드머니</th><th class="num">월 저축</th><th class="num">연 수익률</th><th class="num">달성 기간</th><th class="num">달성 시 잔액</th><th class="num">세후 이자</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>3,000만원</td><td class="num">0원</td><td class="num">500,000원</td><td class="num">3%</td><td class="num">57개월 (4년 9개월)</td><td class="num">30,319,114원</td><td class="num">1,819,114원</td></tr>
+            <tr><td>5,000만원</td><td class="num">500만원</td><td class="num">1,000,000원</td><td class="num">4%</td><td class="num">42개월 (3년 6개월)</td><td class="num">50,275,189원</td><td class="num">3,275,189원</td></tr>
+            <tr><td>1억원</td><td class="num">1,000만원</td><td class="num">1,000,000원</td><td class="num">4%</td><td class="num">79개월 (6년 7개월)</td><td class="num">101,093,152원</td><td class="num">12,093,152원</td></tr>
+            <tr><td>1억원</td><td class="num">0원</td><td class="num">1,000,000원</td><td class="num">3%</td><td class="num">91개월 (7년 7개월)</td><td class="num">100,442,588원</td><td class="num">9,442,588원</td></tr>
+            <tr><td>1억원</td><td class="num">1,000만원</td><td class="num">1,000,000원</td><td class="num">7%</td><td class="num">72개월 (6년)</td><td class="num">100,878,073원</td><td class="num">18,878,073원</td></tr>
+            <tr><td>1억원</td><td class="num">1,000만원</td><td class="num">1,000,000원</td><td class="num">0%</td><td class="num">90개월 (7년 6개월)</td><td class="num">100,000,000원</td><td class="num">0원</td></tr>
+            <tr><td>3억원</td><td class="num">3,000만원</td><td class="num">2,000,000원</td><td class="num">5%</td><td class="num">106개월 (8년 10개월)</td><td class="num">300,962,347원</td><td class="num">58,962,347원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><b>수익률의 효과</b> — 목표 1억원·시드 1,000만원·월 100만원에서 수익률이 0%이면 90개월, 2% 84개월, 3% 81개월, 4% 79개월, 5% 76개월, 7% 72개월입니다. 0%와 4%의 차이는 11개월인데 4%와 7%의 차이는 7개월에 그칩니다. 수익률을 1~2%p 높이려다 위험을 키우기보다 <b>매달 꾸준히 넣는 금액</b>을 지키는 것이 더 확실한 경우가 많습니다.</p>
+      <p><b>저축액을 늘리면</b> — 목표 1억원·시드 1,000만원·연 4% 조건에서 월 100만원을 110만원으로 10% 늘리면 79개월이 72개월로 <b>7개월</b>, 120만원으로 늘리면 67개월로 <b>12개월</b>, 150만원으로 늘리면 55개월로 <b>24개월</b> 단축됩니다. 반대로 같은 목표에 시드머니가 1,000만원에서 0원으로 줄면 기간이 11개월 더 길어집니다.</p>
+      <p><b>단리·세전과 비교하면</b> — 같은 조건에서 단리로 계산하면 79개월로 기간은 같지만 세후 이자는 1,113만 9,000원으로 월복리(1,209만 3,152원)보다 약 95만원 적습니다. 비과세 상품(ISA·비과세종합저축 등)으로 세금을 떼지 않으면 77개월로 2개월 빨라지고 잔액은 100,831,461원이 됩니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">주의사항</span>
+    <h2>자주 하는 실수와 주의할 점</h2>
+    <div class="g-guide">
+      <ol>
+        <li><b>기대수익률을 확정 수익처럼 넣는 것</b> — 예·적금은 연 3% 안팎의 확정에 가까운 수익이지만, 주식·펀드·ETF의 연 7% 기대수익은 변동성이 큽니다. 원금이 반토막 날 수도 있는 상품에 확정금리 목표를 세우면 중간에 계획이 흔들리므로, 수익률은 "낙관·기본·비관" 세 가지로 나눠 보세요.</li>
+        <li><b>물가 상승률을 빼지 않는 것</b> — 2026년 물가 상승률 전망은 2.7%(2027년 2.4%)입니다. 연 4% 수익을 올려도 물가를 빼면 실질 수익률은 1%대 초반이고, 6년 7개월 뒤 1억원의 현재 가치는 물가 2.5% 가정 시 약 8,500만원입니다. 목표 금액을 정할 때는 "그때의 화폐 가치"를 함께 봐야 합니다.</li>
+        <li><b>비상금 없이 전액을 장기 저축·투자로 넣는 것</b> — 목표 기간이 길수록 중간에 병원비·실직·이사비가 생길 수 있습니다. 생활비 3~6개월분의 비상금을 따로 두고, 비상금은 예금·파킹통장처럼 언제든 꺼낼 수 있는 곳에 두세요.</li>
+        <li><b>세금·수수료를 반영하지 않는 것</b> — 일반과세 이자·배당에는 15.4%가 붙고, 펀드·ETF·주식에는 운용·매매 수수료와 세금(해외주식 양도소득세 22%, 배당소득세 15.4% 등)이 발생합니다. ISA·연금계좌·비과세종합저축 등 절세 계좌의 한도와 의무 보유 기간을 확인해 활용하세요.</li>
+        <li><b>ISA를 중도 해지하는 것</b> — ISA는 의무 보유 3년 안에 해지하면 그동안 받은 세제 혜택이 추징됩니다. 목표 기간이 3년 미만이면 ISA보다 일반 예금·적금이 맞을 수 있으므로, 돈을 쓸 시점과 계좌의 의무 보유 기간을 맞춰야 합니다.</li>
+        <li><b>목표만 세우고 월 저축액을 점검하지 않는 것</b> — 목표 금액과 기간을 정하면 월 저축액이 자동으로 역산됩니다. 월급날 자동이체로 먼저 떼어놓고, 6개월마다 실제 저축액·수익률을 점검해 목표와의 차이를 조정하세요.</li>
+        <li><b>금리 변동을 무시하는 것</b> — 예·적금 금리는 기준금리(2026. 11. 26. 3.25%)와 시장금리에 따라 바뀝니다. 가입할 때의 고정금리 상품을 활용하거나, 금리 하락·상승 시나리오별로 기간을 다시 계산해 보세요.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">자주 묻는 질문</span>
+    <h2>자주 묻는 질문</h2>
+    <div class="g-guide">
+      <details class="g-faq"><summary>목표 1억원을 모으려면 매달 얼마를 넣어야 하나요?</summary><p>시드머니 1,000만원, 연 4% 월복리·세후 기준으로 매달 100만원씩 넣으면 79개월(6년 7개월) 뒤 약 1억 1,093만원이 됩니다. 기간을 5년으로 줄이려면 월 저축액을 130만~140만원대로 늘려야 하고, 10년으로 늘리면 월 60만원 안팎으로도 가능합니다. 계산기에 목표·기간을 바꿔 넣어 역산해 보세요.</p></details>
+      <details class="g-faq"><summary>월 저축액을 10만원 늘리면 기간이 얼마나 줄어드나요?</summary><p>목표 1억원·시드 1,000만원·연 4% 조건에서 월 100만원을 110만원으로 늘리면 79개월에서 72개월로 7개월, 120만원으로 늘리면 67개월로 12개월, 150만원으로 늘리면 55개월로 24개월 단축됩니다. 저축액이 적을수록 10만원 증액의 효과가 더 큽니다.</p></details>
+      <details class="g-faq"><summary>연 4% 수익률은 현실적인가요?</summary><p>2026년 12월 기준 예·적금 금리는 연 2~3%대이고 기준금리는 3.25%입니다. 연 4%는 예·적금만으로는 달성하기 어렵고, 채권·배당주·ETF 등 위험자산을 일부 섞어야 가능한 수준입니다. 주식 기대수익은 더 높을 수 있지만 원금 손실 위험이 커지므로, 4%를 확정 수익처럼 계획에 넣지 말고 시나리오로 활용하세요.</p></details>
+      <details class="g-faq"><summary>이자소득세 15.4%를 아끼려면 어떤 계좌를 써야 하나요?</summary><p>ISA는 순이익 200만원(서민형·농어민형 400만원)까지 비과세, 초과분은 9.9% 분리과세이고 연 2,000만원·총 1억원까지 납입할 수 있습니다. 2027년 1월 1일 이후 가입분부터 생기는 생산적금융 ISA는 국내 주식·국내 주식형 펀드 등의 이자·배당을 전액 비과세해 주고 한도는 총 2억원입니다. 비과세종합저축은 이자·배당 전액 비과세지만 1인당 5,000만원 한도이고 가입 대상이 제한됩니다.</p></details>
+      <details class="g-faq"><summary>단리와 월복리 중 어떤 방식을 써야 하나요?</summary><p>일반 예·적금은 만기 일시과세·단리 구조가 많고, 이 계산기의 월복리는 이자에 매달 세금을 떼고 재투자하는 가정입니다. 목표 1억원·시드 1,000만원·월 100만원·연 4% 조건에서 기간은 둘 다 79개월이지만, 세후 이자는 월복리 1,209만원, 단리 1,113만 9,000원으로 약 95만원 차이가 납니다. 실제 상품의 이자 지급 방식(만기 일시·월 지급)을 확인해 입력하세요.</p></details>
+      <details class="g-faq"><summary>목표 금액을 물가 상승을 반영해 정하려면 어떻게 하나요?</summary><p>미래에 필요한 금액 = 현재 필요한 금액 × (1 + 물가 상승률)<sup>기간</sup>으로 계산합니다. 예를 들어 10년 뒤 현재 가치 1억원이 필요하고 물가가 연 2.5% 오른다면 1억 × 1.025<sup>10</sup> ≈ 1억 2,800만원을 목표로 잡아야 합니다. 계산기의 목표 금액을 이렇게 조정하거나, 수익률을 물가만큼 낮춰 실질 기준으로 계산해 보세요.</p></details>
+      <details class="g-faq"><summary>비상금은 얼마나 따로 두어야 하나요?</summary><p>일반적으로 월 생활비의 3~6개월분을 비상금으로 권합니다. 실직·질병·이사처럼 갑작스러운 지출에 대비해 예금·파킹통장 등 언제든 꺼낼 수 있는 곳에 두고, 목표 저축·투자와는 분리해 관리하세요. 비상금을 목돈 목표에 포함해 계산하면 목표 달성 기간이 길어질 수 있습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">공식 출처</span>
+    <h2>공식 참고 출처</h2>
+    <div class="g-guide">
+      <div class="g-src">
+        <ul>
+          <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법 — 국가법령정보센터</a> : 제129조(이자·배당소득 원천징수세율 14%), 금융소득 종합과세</li>
+          <li><a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">조세특례제한법 — 국가법령정보센터</a> : 제88조의2(비과세종합저축), 제91조의18(ISA)</li>
+          <li><a href="https://www.kdic.or.kr/sp/dpstrprot/ProtSystFaq/selectScrn.do" target="_blank" rel="noopener">예금보험공사 — 예금자보호제도 FAQ (1인당 1억원 한도)</a></li>
+          <li><a href="https://finlife.fss.or.kr/finlife/main/contents.do?menuNo=700060" target="_blank" rel="noopener">금융감독원 금융상품한눈에 — 절세금융상품 현황</a></li>
+          <li><a href="https://www.bok.or.kr/portal/singl/baseRate/list.do?menuNo=200761" target="_blank" rel="noopener">한국은행 — 기준금리 추이</a></li>
+          <li><a href="https://www.bok.or.kr/portal/bbs/P0000559/view.do?menuNo=200789&amp;nttId=11067084" target="_blank" rel="noopener">한국은행 — 통화정책방향(2026. 11. 26.) 물가 전망</a></li>
+          <li><a href="https://mofe.go.kr" target="_blank" rel="noopener">재정경제부 — 세제개편안·ISA 제도 안내</a></li>
+        </ul>
+      </div>
+      <p class="note">위 링크는 2026-12-24 기준 정상 접속을 확인했습니다. 수익률은 시장 상황에 따라 달라지며, 이 계산기는 투자 권유나 수익 보장이 아닙니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="g-tag">함께 보기</span>
+    <h2>함께 보면 좋은 계산기</h2>
+    <div class="g-more">
+      <a href="/tools/compound-calc/">2026 예금·적금 이자 계산기<span>예금·적금의 단리·복리 세후 이자를 계산합니다.</span></a>
+      <a href="/tools/monthly-dividend-calc/">2027 월배당 목표 역산 계산기<span>목표 월배당에 필요한 투자원금과 배당소득세를 계산합니다.</span></a>
+      <a href="/tools/salary-budget-calc/">2027 월급 배분 시뮬레이터<span>월 실수령액에서 저축 가능액을 계산합니다.</span></a>
+      <a href="/tools/subscription-leak-calc/">구독료 누수 진단기<span>고정 구독료를 줄여 저축 여력을 만들어 보세요.</span></a>
     </div>
   </div>
 </div>
@@ -681,6 +818,7 @@ render();
       <a href="/index.html">전체 계산기</a>
       <a href="/about.html">서비스 소개</a>
       <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관·면책조항</a>
       <a href="/contact.html">문의하기</a>
     </div>
     <p class="note">모든 계산 결과는 참고용 추정치이며 투자 권유가 아닙니다. 실제 수익률·세금은 상품과 시장 상황에 따라 달라질 수 있습니다.</p>
