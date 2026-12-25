@@ -1,0 +1,445 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-25T14:25:00+09:00",
+  "producer": "pickle",
+  "consumer": "muse (Meta Threads / Instagram / Facebook)",
+  "source_repository": "jwh46701-cell/jwh46701-cell.github.io",
+  "source_branch_at_creation": "draft/muse-bridge-1225",
+  "constraints": {
+    "no_numeric_edits": true,
+    "no_external_news_urls": true,
+    "no_affiliate_or_promo_spam": true,
+    "disclose_own_product": true,
+    "require_user_approval_before_post": true,
+    "no_new_tools_or_products": true,
+    "use_only_provided_links": true,
+    "keep_utm_parameters": true,
+    "muse_read_only_on_repo": true,
+    "allowed_link_domains": [
+      "jwh46701.tistory.com",
+      "jwh46701-cell.github.io",
+      "jwhisper83.gumroad.com",
+      "youtube.com",
+      "www.youtube.com"
+    ],
+    "utm_medium": "muse",
+    "utm_sources": [
+      "threads",
+      "instagram",
+      "facebook"
+    ],
+    "approval_note": "초안을 사용자에게 보여 주고 승인을 받은 뒤에만 게시. 승인 전 자동 게시·예약 게시 금지.",
+    "disclosure_text": "직접 만든 계산기·상품입니다(제휴 링크 아님)."
+  },
+  "items": [
+    {
+      "id": "2026-12-25-183",
+      "status": "ready",
+      "campaign": "183",
+      "published_at": "2026-12-25",
+      "topic": "2026 연금저축·IRP 세액공제 — 연 900만 원 한도, 연금저축 600만 원 경계",
+      "hook": "같은 900만 원을 연금저축에만 넣으면 99만 원, 연금저축 600만 원 + IRP 300만 원으로 나누면 148만 5,000원 — 12월 31일 전에 달라지는 49만 5,000원.",
+      "verified_numbers": [
+        {
+          "label": "연금저축계좌 공제 대상 한도",
+          "value": "연 600만 원"
+        },
+        {
+          "label": "연금저축 + 퇴직연금계좌(IRP·DC 본인 추가납입) 합산 한도",
+          "value": "연 900만 원"
+        },
+        {
+          "label": "공제율",
+          "value": "총급여 5,500만 원 이하(종합소득금액 4,500만 원 이하) 15% / 초과 12% (지방소득세 포함 16.5% / 13.2%)"
+        },
+        {
+          "label": "연금저축에만 900만 원 넣었을 때 총 절세",
+          "value": "99만 원",
+          "note": "공제 대상 600만 원: 소득세 90만 원 + 지방소득세 9만 원 (15% 구간)"
+        },
+        {
+          "label": "연금저축 600만 원 + IRP 300만 원 총 절세",
+          "value": "148만 5,000원",
+          "note": "15% 구간: 소득세 135만 원 + 지방소득세 13만 5,000원"
+        },
+        {
+          "label": "연금저축 600만 + IRP 300만 vs 연금저축에만 900만 차이",
+          "value": "+49만 5,000원"
+        },
+        {
+          "label": "12% 구간 연금저축에만 900만 원",
+          "value": "79만 2,000원"
+        },
+        {
+          "label": "12% 구간 연금저축 600만 + IRP 300만",
+          "value": "118만 8,000원"
+        },
+        {
+          "label": "12% 구간 차이",
+          "value": "+39만 6,000원"
+        },
+        {
+          "label": "총급여 5,500만 원 → 5,500만 1원 (600+300)",
+          "value": "148만 5,000원 → 118만 8,000원 (−29만 7,000원)"
+        },
+        {
+          "label": "ISA 만기 전환 추가 한도",
+          "value": "전환금액의 10%, 최대 300만 원 (기본 한도와 별도)"
+        },
+        {
+          "label": "ISA 3,000만 원 전환 + 900만 원 (15% 구간)",
+          "value": "최대 198만 원",
+          "note": "공제 대상 1,200만 원: 소득세 180만 원 + 지방소득세 18만 원"
+        },
+        {
+          "label": "ISA 1,000만 원 전환 + 900만 원 (15% 구간)",
+          "value": "165만 원"
+        },
+        {
+          "label": "ISA 3,000만 원 전환 + 900만 원 (12% 구간)",
+          "value": "158만 4,000원"
+        },
+        {
+          "label": "ISA 1,000만 원 전환 + 900만 원 (12% 구간)",
+          "value": "132만 원"
+        },
+        {
+          "label": "연금계좌 연간 납입한도",
+          "value": "1,800만 원 + ISA 전환금액"
+        },
+        {
+          "label": "산출세액 한도",
+          "value": "남은 산출세액 50만 원이면 총 55만 원, 100만 원이면 110만 원까지만 공제"
+        },
+        {
+          "label": "2026년 귀속 납입 마감",
+          "value": "2026년 12월 31일까지"
+        },
+        {
+          "label": "2027년 청년 IRP·DC 공제율",
+          "value": "15% (2027년 1월 1일 이후 납입분, 소득 수준 무관, 대상 범위는 시행령에서 확정)"
+        },
+        {
+          "label": "총급여 6,000만 원 청년 IRP 300만 원",
+          "value": "2026년 39만 6,000원 → 2027년 49만 5,000원 (+9만 9,000원)"
+        },
+        {
+          "label": "총급여 6,000만 원 청년 IRP 900만 원",
+          "value": "2026년 118만 8,000원 → 2027년 148만 5,000원 (+29만 7,000원)"
+        }
+      ],
+      "caveats": [
+        "납입연도 전환 특례(시행령 제118조의3) 미반영",
+        "주택 다운사이징 차액·기초연금수급자 부동산 양도차액 추가 납입 미반영",
+        "2027년 생산적금융 ISA 전환금액 추가 한도 미반영",
+        "ISA 전환금액의 2027년 청년 15% 적용 여부는 시행령 확인 필요",
+        "다른 세액공제·감면과의 상호 한도 미반영",
+        "중도해지·연금 수령 시점별 과세 미반영",
+        "연간 납입한도 초과 경고는 연금저축·IRP 합계 1,800만 원 기준(ISA 전환금액 가산은 문구 안내만)",
+        "참고용 추정치이며 세무·법률 자문 아님"
+      ],
+      "links": {
+        "shorts_url": "https://youtube.com/shorts/Cjz7H843Ius",
+        "threads": {
+          "blog_url": "https://jwh46701.tistory.com/183?utm_source=threads&utm_medium=muse&utm_campaign=183",
+          "tool_url": "https://jwh46701-cell.github.io/tools/pension-tax-credit-calc/?utm_source=threads&utm_medium=muse&utm_campaign=183",
+          "product_url": "https://jwhisper83.gumroad.com/l/2027-budget-planner-savings-challenge?utm_source=threads&utm_medium=muse&utm_campaign=183",
+          "shorts_url": "https://youtube.com/shorts/Cjz7H843Ius"
+        },
+        "instagram": {
+          "blog_url": "https://jwh46701.tistory.com/183?utm_source=instagram&utm_medium=muse&utm_campaign=183",
+          "tool_url": "https://jwh46701-cell.github.io/tools/pension-tax-credit-calc/?utm_source=instagram&utm_medium=muse&utm_campaign=183",
+          "product_url": "https://jwhisper83.gumroad.com/l/2027-budget-planner-savings-challenge?utm_source=instagram&utm_medium=muse&utm_campaign=183",
+          "shorts_url": "https://youtube.com/shorts/Cjz7H843Ius"
+        },
+        "facebook": {
+          "blog_url": "https://jwh46701.tistory.com/183?utm_source=facebook&utm_medium=muse&utm_campaign=183",
+          "tool_url": "https://jwh46701-cell.github.io/tools/pension-tax-credit-calc/?utm_source=facebook&utm_medium=muse&utm_campaign=183",
+          "product_url": "https://jwhisper83.gumroad.com/l/2027-budget-planner-savings-challenge?utm_source=facebook&utm_medium=muse&utm_campaign=183",
+          "shorts_url": "https://youtube.com/shorts/Cjz7H843Ius"
+        }
+      },
+      "shorts_schedule": "2026-12-28 17:30 (Asia/Seoul) 공개 예약",
+      "threads_draft": [
+        "연금저축에 900만 원을 넣으면 세금이 99만 원만 줄어듭니다.\n같은 900만 원을 연금저축 600만 원 + IRP 300만 원으로 나누면 148만 5,000원.\n총급여 5,500만 원 이하 기준, 12월 31일 전에 달라지는 49만 5,000원입니다.",
+        "왜 600만 원에서 잘릴까요?\n연금저축계좌 세액공제 한도는 연 600만 원, 연금저축 + 퇴직연금계좌(IRP·DC 본인 추가납입) 합산 한도는 연 900만 원입니다.\n연금저축에만 900만 원을 넣으면 300만 원이 공제 대상에서 빠집니다.",
+        "경계는 총급여 5,500만 원(근로 외 종합소득이 있으면 종합소득금액 4,500만 원)입니다.\n1원이라도 넘기면 공제율이 15% → 12%로 내려가 900만 원 기준 절세액이 148만 5,000원 → 118만 8,000원, 29만 7,000원 줄어듭니다.",
+        "ISA를 3년 채워 만기 후 60일 이내 연금계좌로 옮기면 전환금액의 10%(최대 300만 원)가 추가 한도로 붙습니다.\n900만 원 + ISA 3,000만 원이면 최대 198만 원까지 돌려받습니다. 2027년 1월 1일부터는 청년 IRP·DC 납입분 공제율이 소득과 관계없이 15%로 오릅니다(대상 범위는 시행령에서 확정).",
+        "🧮 내 총급여·납입액으로 1분 만에 계산: https://jwh46701-cell.github.io/tools/pension-tax-credit-calc/?utm_source=threads&utm_medium=muse&utm_campaign=183\n돌려받은 돈을 2027년 저축 계획으로 잇고 싶다면 직접 만든 상품 2027 Budget Planner & Savings Challenge($7~, 제휴 링크 아님): https://jwhisper83.gumroad.com/l/2027-budget-planner-savings-challenge?utm_source=threads&utm_medium=muse&utm_campaign=183"
+      ],
+      "instagram_caption": "연금저축에 900만 원을 넣으면 세금이 99만 원만 줄어듭니다. 💸\n같은 900만 원을 연금저축 600만 원 + IRP 300만 원으로 나누면 148만 5,000원. 12월 31일 전에 바꿀 수 있는 49만 5,000원입니다. (총급여 5,500만 원 이하 기준)\n\n📌 꼭 기억할 4가지\n1️⃣ 연금저축 한도 연 600만 원 · 연금저축+IRP·DC 합산 연 900만 원\n2️⃣ 총급여 5,500만 원(종합소득금액 4,500만 원)을 1원이라도 넘기면 15% → 12%, 148만 5,000원 → 118만 8,000원 (−29만 7,000원)\n3️⃣ ISA 3년 만기 후 60일 이내 연금계좌로 옮기면 전환금액의 10%(최대 300만 원) 추가 한도 → 900만 원 + ISA 3,000만 원이면 최대 198만 원\n4️⃣ 2027년 1월 1일부터 청년 IRP·DC 납입분은 소득과 관계없이 15% (대상 범위는 시행령에서 확정)\n\n🧮 내 총급여·납입액으로 1분 만에 계산 ↓\n무료 계산기: https://jwh46701-cell.github.io/tools/pension-tax-credit-calc/?utm_source=instagram&utm_medium=muse&utm_campaign=183\n\n직접 만든 계산기·상품입니다(제휴 링크 아님). 참고용 추정치이며 세무 자문이 아닙니다.\n돌려받은 돈을 2027년 저축 계획으로 잇고 싶다면 직접 만든 상품 2027 Budget Planner & Savings Challenge($7~): https://jwhisper83.gumroad.com/l/2027-budget-planner-savings-challenge?utm_source=instagram&utm_medium=muse&utm_campaign=183\n심층 글: https://jwh46701.tistory.com/183?utm_source=instagram&utm_medium=muse&utm_campaign=183\n쇼츠: https://youtube.com/shorts/Cjz7H843Ius",
+      "instagram_hashtags": [
+        "#연말정산",
+        "#연금저축",
+        "#IRP",
+        "#세액공제",
+        "#2026연말정산",
+        "#절세",
+        "#연말정산환급금",
+        "#ISA",
+        "#퇴직연금",
+        "#직장인재테크",
+        "#재테크",
+        "#세테크",
+        "#연금저축세액공제",
+        "#돈버는법",
+        "#머니루틴"
+      ],
+      "facebook_post": "연금저축에 900만 원을 넣어도 세금은 99만 원만 줄어듭니다. 💸\n\n연금저축계좌 세액공제 한도는 연 600만 원, 연금저축 + 퇴직연금계좌(IRP·DC 본인 추가납입) 합산 한도는 연 900만 원입니다. 같은 900만 원을 연금저축 600만 원 + IRP 300만 원으로 나누면 총 절세액이 148만 5,000원으로 49만 5,000원 늘어납니다. (총급여 5,500만 원 이하 기준)\n\n✔️ 총급여 5,500만 원(근로 외 종합소득이 있으면 종합소득금액 4,500만 원)을 1원이라도 넘기면 공제율이 15% → 12%로 내려가 900만 원 기준 절세액이 148만 5,000원 → 118만 8,000원, 29만 7,000원 줄어듭니다.\n✔️ ISA를 3년 채워 만기 후 60일 이내 연금계좌로 옮기면 전환금액의 10%(최대 300만 원)가 추가 한도로 붙어, 900만 원 + ISA 3,000만 원이면 최대 198만 원까지 돌려받습니다.\n✔️ 2026년 귀속분은 12월 31일까지 납입한 금액이 대상입니다.\n\n내 총급여와 납입액으로 바로 계산해 보세요.\n🧮 무료 계산기: https://jwh46701-cell.github.io/tools/pension-tax-credit-calc/?utm_source=facebook&utm_medium=muse&utm_campaign=183\n📄 심층 글: https://jwh46701.tistory.com/183?utm_source=facebook&utm_medium=muse&utm_campaign=183\n\n돌려받은 돈을 2027년 저축 계획으로 잇고 싶다면 직접 만든 상품 2027 Budget Planner & Savings Challenge($7~, 제휴 링크 아님): https://jwhisper83.gumroad.com/l/2027-budget-planner-savings-challenge?utm_source=facebook&utm_medium=muse&utm_campaign=183\n\n※ 참고용 추정치이며 세무 자문이 아닙니다. 직접 만든 계산기·상품입니다."
+    },
+    {
+      "id": "2026-12-25-184",
+      "status": "ready",
+      "campaign": "184",
+      "published_at": "2026-12-25",
+      "topic": "2026 대출 이자·상환액 — 원리금균등·원금균등·만기일시 3종 비교",
+      "hook": "3억 원을 30년·연 4%로 빌리면 첫 달 이자는 세 방식 모두 100만 원. 그런데 30년 총이자는 180,500,071원에서 360,000,000원까지 벌어집니다.",
+      "verified_numbers": [
+        {
+          "label": "기준 대출 조건",
+          "value": "3억 원 · 30년 · 연 4% · 거치 없음"
+        },
+        {
+          "label": "첫 달 이자 (3종 동일)",
+          "value": "1,000,000원"
+        },
+        {
+          "label": "원리금균등",
+          "value": "매월 1,432,246원 × 360회, 총 이자 215,608,483원, 총 상환 515,608,483원 (원금 대비 71.87%)"
+        },
+        {
+          "label": "원리금균등 마지막 회차",
+          "value": "1,432,169원 (회차별 원 단위 반올림 정리)"
+        },
+        {
+          "label": "원금균등",
+          "value": "첫 달 1,833,333원 → 마지막 달 836,231원, 총 이자 180,500,071원 (원금 대비 60.17%)"
+        },
+        {
+          "label": "만기일시",
+          "value": "매월 이자 1,000,000원, 총 이자 360,000,000원 (원금 대비 120.00%), 만기 상환 301,000,000원"
+        },
+        {
+          "label": "첫 달 갚는 원금",
+          "value": "원리금균등 432,246원 / 원금균등 833,333원 / 만기일시 0원"
+        },
+        {
+          "label": "12개월 뒤 잔액",
+          "value": "원리금균등 294,716,890원 / 원금균등 290,000,004원 / 만기일시 300,000,000원"
+        },
+        {
+          "label": "원금균등 − 원리금균등",
+          "value": "총 이자 35,108,412원 적음, 첫 달 401,087원 더 냄"
+        },
+        {
+          "label": "만기일시 − 원금균등 총 이자 차이",
+          "value": "179,499,929원"
+        },
+        {
+          "label": "만기일시 − 원리금균등 총 이자 차이",
+          "value": "144,391,517원"
+        },
+        {
+          "label": "금리 4% → 5% (원리금균등)",
+          "value": "월 상환액 +178,219원, 총 이자 +64,158,808원"
+        },
+        {
+          "label": "금리 4% → 3% (원리금균등)",
+          "value": "월 상환액 −167,434원, 총 이자 −60,276,102원"
+        },
+        {
+          "label": "30년 → 40년 (원리금균등)",
+          "value": "월 상환액 −178,431원, 총 이자 +86,223,184원, 원금 대비 이자 100.61%"
+        },
+        {
+          "label": "거치 1년 (원리금균등)",
+          "value": "월 상환액 1,457,920원 (+25,674원), 총 이자 219,356,415원 (+3,747,932원)"
+        },
+        {
+          "label": "중도상환수수료 기준",
+          "value": "대출기간이 3년을 넘으면 실행일부터 3년째 되는 날까지(윤년 끼면 1,096일)가 기준 만기, 그 뒤 0원. 부동산담보대출은 매년 최초 대출금액의 10%(3억 원이면 3,000만 원)까지 면제"
+        },
+        {
+          "label": "중도상환수수료 예시",
+          "value": "3억 원·30년·연 4%, 수수료율 0.55%, 2026년 1월 1일 실행 기준: 1억 원을 1년 뒤 상환 시 256,784원, 3년 하루 전 351원, 3년째 되는 날 0원"
+        },
+        {
+          "label": "계산기 기본값 예시 (1억 원·4.5%·30년)",
+          "value": "원리금균등 506,685원·총 이자 82,406,841원 / 원금균등 652,778원·67,687,447원 / 만기일시 375,000원·135,000,000원"
+        }
+      ],
+      "caveats": [
+        "우대금리·변동금리 미반영",
+        "중도상환수수료는 별도 계산기 기준(본 계산기 미반영)",
+        "인지세·근저당 설정비·보증료·감정평가비 미반영",
+        "일수 단위 이자 계산 미반영(월 단위·회차별 원 단위 반올림으로 실제 은행과 수십만 원 차이 가능)",
+        "DSR·LTV 심사 미반영",
+        "상환 방식 변경 절차 미반영",
+        "기본값 표의 정적 원금균등 총이자 67,687,446원은 라이브 함수값 67,687,447원과 1원 차이(본문·검증은 함수값 사용)",
+        "참고용 추정치이며 대출·법률 자문 아님"
+      ],
+      "links": {
+        "shorts_url": "https://youtube.com/shorts/owTG_CR5PaE",
+        "threads": {
+          "blog_url": "https://jwh46701.tistory.com/184?utm_source=threads&utm_medium=muse&utm_campaign=184",
+          "tool_url": "https://jwh46701-cell.github.io/tools/loan-calc/?utm_source=threads&utm_medium=muse&utm_campaign=184",
+          "product_url": "https://jwhisper83.gumroad.com/l/debt-payoff-planner?utm_source=threads&utm_medium=muse&utm_campaign=184",
+          "shorts_url": "https://youtube.com/shorts/owTG_CR5PaE"
+        },
+        "instagram": {
+          "blog_url": "https://jwh46701.tistory.com/184?utm_source=instagram&utm_medium=muse&utm_campaign=184",
+          "tool_url": "https://jwh46701-cell.github.io/tools/loan-calc/?utm_source=instagram&utm_medium=muse&utm_campaign=184",
+          "product_url": "https://jwhisper83.gumroad.com/l/debt-payoff-planner?utm_source=instagram&utm_medium=muse&utm_campaign=184",
+          "shorts_url": "https://youtube.com/shorts/owTG_CR5PaE"
+        },
+        "facebook": {
+          "blog_url": "https://jwh46701.tistory.com/184?utm_source=facebook&utm_medium=muse&utm_campaign=184",
+          "tool_url": "https://jwh46701-cell.github.io/tools/loan-calc/?utm_source=facebook&utm_medium=muse&utm_campaign=184",
+          "product_url": "https://jwhisper83.gumroad.com/l/debt-payoff-planner?utm_source=facebook&utm_medium=muse&utm_campaign=184",
+          "shorts_url": "https://youtube.com/shorts/owTG_CR5PaE"
+        }
+      },
+      "shorts_schedule": "2026-12-29 08:00 (Asia/Seoul) 공개 예약",
+      "threads_draft": [
+        "3억 원을 30년·연 4%로 빌리면 첫 달 이자는 세 방식 모두 100만 원입니다.\n그런데 30년 총이자는 원금균등 180,500,071원, 원리금균등 215,608,483원, 만기일시 360,000,000원.\n같은 조건인데 만기일시는 원금균등보다 179,499,929원 더 냅니다.",
+        "차이는 첫 달에 갚는 원금에서 시작됩니다.\n원리금균등 432,246원, 원금균등 833,333원, 만기일시 0원.\n원리금균등은 매월 1,432,246원, 원금균등은 첫 달 1,833,333원 → 마지막 달 836,231원으로 줄어듭니다.",
+        "금리 4%가 5%로 오르면?\n원리금균등 월 상환액 178,219원, 30년 총이자 64,158,808원이 늘어납니다.\n30년을 40년으로 늘리면 월 부담은 178,431원 줄지만 총이자는 86,223,184원 늘고, 원금 대비 이자는 100.61%가 됩니다.",
+        "중도상환수수료도 경계가 있습니다.\n대출기간이 3년을 넘으면 실행일부터 3년째 되는 날까지(윤년 끼면 1,096일)가 기준. 3억·30년·연 4%, 수수료율 0.55%, 2026년 1월 1일 실행 기준 1억 원을 1년 뒤 갚으면 256,784원, 3년 하루 전 351원, 3년째 되는 날 0원입니다.",
+        "🧮 내 대출 조건으로 3종 상환액 비교: https://jwh46701-cell.github.io/tools/loan-calc/?utm_source=threads&utm_medium=muse&utm_campaign=184\n여러 대출 갚는 순서가 필요하면 직접 만든 상품 Debt Payoff Planner($12, 제휴 링크 아님): https://jwhisper83.gumroad.com/l/debt-payoff-planner?utm_source=threads&utm_medium=muse&utm_campaign=184"
+      ],
+      "instagram_caption": "3억 원을 30년·연 4%로 빌리면, 첫 달 이자는 세 방식 모두 100만 원입니다. 🏦\n그런데 30년 동안 내는 총이자는 180,500,071원에서 360,000,000원까지 벌어집니다.\n\n📊 같은 3억 원·30년·연 4%, 거치 없음 기준\n• 원금균등: 첫 달 1,833,333원 → 마지막 달 836,231원 / 총이자 180,500,071원\n• 원리금균등: 매월 1,432,246원 × 360회 / 총이자 215,608,483원\n• 만기일시: 매월 이자 1,000,000원 + 만기 301,000,000원 / 총이자 360,000,000원\n\n📌 숫자로 보는 경계\n• 원리금균등 vs 원금균등: 총이자 차이 35,108,412원 (첫 달 401,087원 더 냄)\n• 금리 4% → 5%: 월 178,219원, 총이자 64,158,808원 증가\n• 30년 → 40년: 월 178,431원 줄지만 총이자 86,223,184원 증가 (원금 대비 이자 100.61%)\n• 중도상환수수료: 대출기간 3년 초과 시 실행일부터 3년 창이 기준, 부동산담보대출은 매년 최초 대출금액의 10%(3억 원이면 3,000만 원)까지 면제. 3억·30년·4%, 수수료율 0.55%, 2026년 1월 1일 실행 기준 1억 원을 1년 뒤 갚으면 256,784원, 3년 하루 전 351원, 3년째 되는 날 0원\n\n🧮 내 대출 조건으로 3종 상환액·총이자 1분 계산 ↓\n무료 계산기: https://jwh46701-cell.github.io/tools/loan-calc/?utm_source=instagram&utm_medium=muse&utm_campaign=184\n\n직접 만든 계산기·상품입니다(제휴 링크 아님). 참고용 추정치이며 대출·법률 자문이 아닙니다.\n여러 대출의 갚는 순서가 필요하다면 직접 만든 상품 Debt Payoff Planner($12): https://jwhisper83.gumroad.com/l/debt-payoff-planner?utm_source=instagram&utm_medium=muse&utm_campaign=184\n심층 글: https://jwh46701.tistory.com/184?utm_source=instagram&utm_medium=muse&utm_campaign=184\n쇼츠: https://youtube.com/shorts/owTG_CR5PaE",
+      "instagram_hashtags": [
+        "#대출이자",
+        "#원리금균등",
+        "#원금균등",
+        "#만기일시",
+        "#대출상환",
+        "#대출계산기",
+        "#중도상환수수료",
+        "#주택담보대출",
+        "#신용대출",
+        "#부채관리",
+        "#재테크",
+        "#직장인재테크",
+        "#돈관리",
+        "#머니루틴",
+        "#머니도파민"
+      ],
+      "facebook_post": "3억 원을 30년·연 4%로 빌리면 첫 달 이자는 세 방식 모두 100만 원입니다. 그런데 30년 총이자는 180,500,071원에서 360,000,000원까지 벌어집니다. 🏦\n\n• 원금균등: 첫 달 1,833,333원 → 마지막 달 836,231원 / 총이자 180,500,071원\n• 원리금균등: 매월 1,432,246원 × 360회 / 총이자 215,608,483원\n• 만기일시: 매월 이자 1,000,000원 + 만기 301,000,000원 / 총이자 360,000,000원\n\n원리금균등은 원금균등보다 총이자가 35,108,412원 많고, 만기일시는 원금균등보다 179,499,929원 많습니다. 금리가 4%에서 5%로 오르면 원리금균등의 월 상환액은 178,219원, 총이자는 64,158,808원 늘어납니다. 30년을 40년으로 늘리면 월 부담은 178,431원 줄지만 총이자는 86,223,184원 늘고 원금 대비 이자는 100.61%가 됩니다.\n\n중도상환수수료는 대출기간이 3년을 넘으면 실행일부터 3년째 되는 날까지(윤년이 끼면 1,096일)가 기준이고 그 뒤에는 0원입니다. 부동산담보대출은 매년 최초 대출금액의 10%(3억 원이면 3,000만 원)까지 면제됩니다. 3억·30년·4%, 수수료율 0.55%, 2026년 1월 1일 실행 기준 1억 원을 1년 뒤 갚으면 256,784원, 3년 하루 전 351원입니다.\n\n내 대출 조건으로 바로 비교해 보세요.\n🧮 무료 계산기: https://jwh46701-cell.github.io/tools/loan-calc/?utm_source=facebook&utm_medium=muse&utm_campaign=184\n📄 심층 글: https://jwh46701.tistory.com/184?utm_source=facebook&utm_medium=muse&utm_campaign=184\n\n여러 대출의 갚는 순서가 필요하다면 직접 만든 상품 Debt Payoff Planner($12, 제휴 링크 아님): https://jwhisper83.gumroad.com/l/debt-payoff-planner?utm_source=facebook&utm_medium=muse&utm_campaign=184\n\n※ 참고용 추정치이며 대출·법률 자문이 아닙니다. 직접 만든 계산기·상품입니다."
+    },
+    {
+      "id": "2026-12-25-185",
+      "status": "ready",
+      "campaign": "185",
+      "published_at": "2026-12-25",
+      "topic": "2026 부동산 중개수수료(복비) — 9억·12억·15억 경계와 상한요율",
+      "hook": "8억 9,999만 원 아파트 복비는 부가세 포함 3,959,956원, 9억 원은 4,950,000원 — 딱 1만 원 차이로 990,044원이 뜹니다.",
+      "verified_numbers": [
+        {
+          "label": "8억 9,999만 원 매매",
+          "value": "3,959,956원",
+          "note": "공급 3,599,960원 + 부가세 359,996원, 상한요율 0.4%"
+        },
+        {
+          "label": "9억 원 매매",
+          "value": "4,950,000원",
+          "note": "공급 4,500,000원 + 부가세 450,000원, 상한요율 0.5%"
+        },
+        {
+          "label": "1만 원 차이 1인 부담 증가",
+          "value": "990,044원"
+        },
+        {
+          "label": "쌍방 합계",
+          "value": "8억 9,999만 원 7,919,912원 / 9억 원 9,900,000원 (차이 1,980,088원)"
+        },
+        {
+          "label": "12억 경계",
+          "value": "11억 9,999만 원 6,599,450원 → 12억 원 7,920,000원 (+1,320,550원, 쌍방 차이 2,641,100원)"
+        },
+        {
+          "label": "15억 경계",
+          "value": "14억 9,999만 원 9,899,340원 → 15억 원 11,550,000원 (+1,650,660원, 쌍방 차이 3,301,320원)"
+        },
+        {
+          "label": "15억 원 0.5% 협의",
+          "value": "8,250,000원 (상한 11,550,000원보다 3,300,000원 절감)"
+        },
+        {
+          "label": "주택 매매·교환 상한요율표",
+          "value": "5천만 원 미만 0.6%(한도 250,000원) / 5천만~2억 원 미만 0.5%(한도 800,000원) / 2억~9억 원 미만 0.4% / 9억~12억 원 미만 0.5% / 12억~15억 원 미만 0.6% / 15억 원 이상 0.7%"
+        },
+        {
+          "label": "임대차·월세 환산",
+          "value": "전세는 임대차 요율표 0.3~0.6%, 월세는 보증금 + 월세×100(5천만 원 미만이면 ×70)"
+        },
+        {
+          "label": "부가세",
+          "value": "10% 별도"
+        },
+        {
+          "label": "5억 원 매매 예시",
+          "value": "2,000,000원 (0.4%)"
+        },
+        {
+          "label": "근거·기준일",
+          "value": "공인중개사법 제32조, 같은 법 시행규칙 제20조·별표1(2021. 10. 19. 시행), 계산기 기준일 2026-12-24"
+        }
+      ],
+      "caveats": [
+        "지자체 조례(주거용 오피스텔·100세대 미만 공동주택) 미반영",
+        "계약서에 정한 부담 비율 미반영",
+        "실제 협의 결과 미반영",
+        "참고용 상한액이며 법률·중개 자문 아님"
+      ],
+      "links": {
+        "shorts_url": "https://youtube.com/shorts/f6AguWGrGko",
+        "threads": {
+          "blog_url": "https://jwh46701.tistory.com/185?utm_source=threads&utm_medium=muse&utm_campaign=185",
+          "tool_url": "https://jwh46701-cell.github.io/tools/brokerage-fee-calc/?utm_source=threads&utm_medium=muse&utm_campaign=185",
+          "product_url": "https://jwhisper83.gumroad.com/l/2027-rent-lease-workbook?utm_source=threads&utm_medium=muse&utm_campaign=185",
+          "shorts_url": "https://youtube.com/shorts/f6AguWGrGko"
+        },
+        "instagram": {
+          "blog_url": "https://jwh46701.tistory.com/185?utm_source=instagram&utm_medium=muse&utm_campaign=185",
+          "tool_url": "https://jwh46701-cell.github.io/tools/brokerage-fee-calc/?utm_source=instagram&utm_medium=muse&utm_campaign=185",
+          "product_url": "https://jwhisper83.gumroad.com/l/2027-rent-lease-workbook?utm_source=instagram&utm_medium=muse&utm_campaign=185",
+          "shorts_url": "https://youtube.com/shorts/f6AguWGrGko"
+        },
+        "facebook": {
+          "blog_url": "https://jwh46701.tistory.com/185?utm_source=facebook&utm_medium=muse&utm_campaign=185",
+          "tool_url": "https://jwh46701-cell.github.io/tools/brokerage-fee-calc/?utm_source=facebook&utm_medium=muse&utm_campaign=185",
+          "product_url": "https://jwhisper83.gumroad.com/l/2027-rent-lease-workbook?utm_source=facebook&utm_medium=muse&utm_campaign=185",
+          "shorts_url": "https://youtube.com/shorts/f6AguWGrGko"
+        }
+      },
+      "shorts_schedule": "2026-12-29 17:30 (Asia/Seoul) 공개 예약",
+      "threads_draft": [
+        "8억 9,999만 원 아파트 매매 복비는 부가세 포함 3,959,956원.\n1만 원만 올려 9억 원이 되면 4,950,000원 — 1만 원 차이로 990,044원이 뜁니다.\n상한요율이 2억~9억 원 미만 0.4%에서 9억~12억 원 미만 0.5%로 다시 오르기 때문입니다.",
+        "경계는 9억 원만이 아닙니다.\n12억 경계: 11억 9,999만 원 6,599,450원 → 12억 원 7,920,000원 (+1,320,550원)\n15억 경계: 14억 9,999만 원 9,899,340원 → 15억 원 11,550,000원 (+1,650,660원)",
+        "법이 정한 건 정가가 아니라 상한요율입니다.\n15억 원 매매도 0.5%로 협의하면 8,250,000원 — 상한 11,550,000원보다 3,300,000원 적습니다.\n부가세 10%는 별도, 월세는 보증금 + 월세×100(5천만 원 미만이면 ×70)으로 환산합니다.",
+        "주택 매매 상한요율: 5천만 원 미만 0.6%(한도 250,000원) / 5천만~2억 원 미만 0.5%(한도 800,000원) / 2억~9억 원 미만 0.4% / 9억~12억 원 미만 0.5% / 12억~15억 원 미만 0.6% / 15억 원 이상 0.7%.\n9억·12억·15억 경계에서 요율이 다시 오릅니다.",
+        "🧮 내 매매가·보증금으로 복비 상한 1분 계산: https://jwh46701-cell.github.io/tools/brokerage-fee-calc/?utm_source=threads&utm_medium=muse&utm_campaign=185\n계약 전 체크리스트는 직접 만든 상품 2027 전월세·매수 워크북($9~, 제휴 링크 아님): https://jwhisper83.gumroad.com/l/2027-rent-lease-workbook?utm_source=threads&utm_medium=muse&utm_campaign=185"
+      ],
+      "instagram_caption": "8억 9,999만 원 아파트 매매 복비는 부가세 포함 3,959,956원.\n딱 1만 원 올려 9억 원이 되면 4,950,000원 — 1만 원 차이로 990,044원이 뜹니다. 🏠\n\n이유는 상한요율 구간이 2억~9억 원 미만 0.4%에서 9억~12억 원 미만 0.5%로 다시 오르기 때문입니다.\n\n📌 경계별로 보면\n• 9억 경계: 8억 9,999만 원 3,959,956원 → 9억 원 4,950,000원 (1인 +990,044원, 쌍방 +1,980,088원)\n• 12억 경계: 11억 9,999만 원 6,599,450원 → 12억 원 7,920,000원 (+1,320,550원)\n• 15억 경계: 14억 9,999만 원 9,899,340원 → 15억 원 11,550,000원 (+1,650,660원)\n\n✔️ 법이 정한 건 정가가 아니라 상한요율입니다. 15억 원 매매도 0.5%로 협의하면 8,250,000원으로 상한 11,550,000원보다 3,300,000원 적습니다.\n✔️ 부가세 10%는 별도. 전세는 임대차 요율표 0.3~0.6%, 월세는 보증금 + 월세×100(5천만 원 미만이면 ×70)으로 환산합니다.\n\n🧮 내 매매가·보증금으로 복비 상한 1분 계산 ↓\n무료 계산기: https://jwh46701-cell.github.io/tools/brokerage-fee-calc/?utm_source=instagram&utm_medium=muse&utm_campaign=185\n\n직접 만든 계산기·상품입니다(제휴 링크 아님). 참고용 상한액이며 법률·중개 자문이 아닙니다.\n계약 전 체크리스트가 필요하면 직접 만든 상품 2027 전월세·매수 워크북($9~): https://jwhisper83.gumroad.com/l/2027-rent-lease-workbook?utm_source=instagram&utm_medium=muse&utm_campaign=185\n심층 글: https://jwh46701.tistory.com/185?utm_source=instagram&utm_medium=muse&utm_campaign=185\n쇼츠: https://youtube.com/shorts/f6AguWGrGko",
+      "instagram_hashtags": [
+        "#부동산중개수수료",
+        "#복비",
+        "#중개보수",
+        "#부동산",
+        "#아파트매매",
+        "#전세",
+        "#월세",
+        "#전월세",
+        "#부동산세금",
+        "#내집마련",
+        "#공인중개사법",
+        "#부동산계산기",
+        "#재테크",
+        "#머니루틴",
+        "#머니도파민"
+      ],
+      "facebook_post": "8억 9,999만 원 아파트 매매 복비는 부가세 포함 3,959,956원입니다. 그런데 1만 원만 올려 9억 원이 되면 4,950,000원 — 1만 원 차이로 990,044원이 뜹니다. 🏠\n\n공인중개사법 시행규칙 별표1의 상한요율이 2억 원 이상~9억 원 미만 0.4%에서, 9억 원 이상~12억 원 미만 0.5%로 다시 올라가기 때문입니다.\n\n✔️ 12억 경계: 11억 9,999만 원 6,599,450원 → 12억 원 7,920,000원 (+1,320,550원)\n✔️ 15억 경계: 14억 9,999만 원 9,899,340원 → 15억 원 11,550,000원 (+1,650,660원)\n✔️ 법이 정한 것은 정가가 아니라 상한요율입니다. 15억 원 매매도 0.5%로 협의하면 8,250,000원으로 상한 11,550,000원보다 3,300,000원 적습니다.\n✔️ 부가세 10%는 별도. 전세는 임대차 요율표 0.3~0.6%, 월세는 보증금 + 월세×100(5천만 원 미만이면 ×70)으로 환산합니다.\n\n내 매매가·보증금으로 복비 상한을 바로 확인해 보세요.\n🧮 무료 계산기: https://jwh46701-cell.github.io/tools/brokerage-fee-calc/?utm_source=facebook&utm_medium=muse&utm_campaign=185\n📄 심층 글: https://jwh46701.tistory.com/185?utm_source=facebook&utm_medium=muse&utm_campaign=185\n\n계약 전 체크리스트가 필요하다면 직접 만든 상품 2027 전월세·매수 워크북($9~, 제휴 링크 아님): https://jwhisper83.gumroad.com/l/2027-rent-lease-workbook?utm_source=facebook&utm_medium=muse&utm_campaign=185\n\n※ 참고용 상한액이며 법률·중개 자문이 아닙니다. 직접 만든 계산기·상품입니다."
+    }
+  ]
+}
