@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-25T14:25:00+09:00",
+  "status": "template_no_data",
+  "owner": "pickle (작성) → muse (참고·댓글 FAQ 보고)",
+  "source": {
+    "ga4_metric_filter": "session source/medium contains utm_medium=muse (utm_source in threads, instagram, facebook)",
+    "ga4_property": "데이터 없음",
+    "comment_sources": [
+      "threads",
+      "instagram",
+      "facebook"
+    ],
+    "note": "측정 전 값은 모두 \"데이터 없음\". 추정치를 넣지 않는다. 뮤즈 댓글 집계는 뮤즈가 보고한 값만 반영한다."
+  },
+  "cadence": {
+    "unit": "weekly",
+    "timezone": "Asia/Seoul",
+    "report_day": "매주 월요일 (피클이 직전 주 데이터로 갱신)"
+  },
+  "definition": {
+    "sessions": "GA4 세션 수 (utm_medium=muse)",
+    "engaged_sessions": "GA4 관여 세션 수",
+    "outbound_clicks": "GA4 외부 링크 클릭 수 (블로그·계산기·상품·쇼츠 목적지별)",
+    "tool_sessions": "계산기 페이지(tools/*) 세션 수",
+    "comments_total": "뮤즈가 보고한 해당 주 게시물 댓글 수 합계",
+    "faq": "댓글에서 반복 질문을 요약한 목록 (질문·채널·횟수·원문 링크)",
+    "orders": "UTM muse 유입 주문 수 (Gumroad 등 판매 채널 확인값)",
+    "revenue_usd": "UTM muse 유입 매출(USD)"
+  },
+  "weeks": [
+    {
+      "week_id": "2026-12-25_2026-12-31",
+      "start_date": "2026-12-25",
+      "end_date": "2026-12-31",
+      "status": "pending",
+      "collected_at": "데이터 없음",
+      "ga4": {
+        "filter": "utm_medium=muse",
+        "by_source": {
+          "threads": {
+            "sessions": "데이터 없음",
+            "engaged_sessions": "데이터 없음",
+            "outbound_clicks": {
+              "blog": "데이터 없음",
+              "tool": "데이터 없음",
+              "product": "데이터 없음",
+              "shorts": "데이터 없음"
+            },
+            "key_events": "데이터 없음"
+          },
+          "instagram": {
+            "sessions": "데이터 없음",
+            "engaged_sessions": "데이터 없음",
+            "outbound_clicks": {
+              "blog": "데이터 없음",
+              "tool": "데이터 없음",
+              "product": "데이터 없음",
+              "shorts": "데이터 없음"
+            },
+            "key_events": "데이터 없음"
+          },
+          "facebook": {
+            "sessions": "데이터 없음",
+            "engaged_sessions": "데이터 없음",
+            "outbound_clicks": {
+              "blog": "데이터 없음",
+              "tool": "데이터 없음",
+              "product": "데이터 없음",
+              "shorts": "데이터 없음"
+            },
+            "key_events": "데이터 없음"
+          }
+        },
+        "by_campaign": {
+          "183": {
+            "sessions": "데이터 없음",
+            "tool_sessions": "데이터 없음",
+            "outbound_clicks_total": "데이터 없음",
+            "product_outbound_clicks": "데이터 없음"
+          },
+          "184": {
+            "sessions": "데이터 없음",
+            "tool_sessions": "데이터 없음",
+            "outbound_clicks_total": "데이터 없음",
+            "product_outbound_clicks": "데이터 없음"
+          },
+          "185": {
+            "sessions": "데이터 없음",
+            "tool_sessions": "데이터 없음",
+            "outbound_clicks_total": "데이터 없음",
+            "product_outbound_clicks": "데이터 없음"
+          }
+        }
+      },
+      "muse_report": {
+        "posts_published": 0,
+        "posts_held_for_approval": 0,
+        "comments_total": "데이터 없음",
+        "faq": [],
+        "top_hooks": [],
+        "reported_at": "데이터 없음"
+      },
+      "sales": {
+        "utm_muse_orders": "데이터 없음",
+        "utm_muse_revenue_usd": "데이터 없음",
+        "by_product": {
+          "2027-budget-planner-savings-challenge": "데이터 없음",
+          "debt-payoff-planner": "데이터 없음",
+          "2027-rent-lease-workbook": "데이터 없음"
+        }
+      },
+      "notes": "데이터 없음"
+    }
+  ],
+  "totals_to_date": {
+    "as_of": "데이터 없음",
+    "sessions": "데이터 없음",
+    "engaged_sessions": "데이터 없음",
+    "outbound_clicks": "데이터 없음",
+    "comments_total": "데이터 없음",
+    "utm_muse_orders": "데이터 없음",
+    "utm_muse_revenue_usd": "데이터 없음"
+  },
+  "faq_backlog": [],
+  "data_gaps": [
+    "GA4 utm_medium=muse 첫 주 데이터: 데이터 없음",
+    "뮤즈 게시·댓글 보고: 데이터 없음",
+    "UTM muse 유입 주문·매출: 데이터 없음"
+  ]
+}
