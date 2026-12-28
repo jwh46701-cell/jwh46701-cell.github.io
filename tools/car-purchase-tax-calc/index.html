@@ -1160,7 +1160,7 @@ function drawBars(svgEl, categories, series, opts) {
       const y = padT + plotH - h;
       const w = Math.max(3, slot - 3);
       html += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="2.5" fill="${series[si].color}"/>`;
-      if (v > 0 && w >= 11) {
+      if (!opts.hideValues && v > 0 && w >= 11) {
         html += `<text x="${(x + w / 2).toFixed(1)}" y="${(y - 3).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="700" fill="var(--sub)">${esc(opts.vFmt(v))}</text>`;
       }
     });
@@ -1309,9 +1309,10 @@ function render() {
   drawBars($("priceChart"), cats, [
     { color: "var(--cobalt)" },
     { color: "var(--amber)" }
-  ], { yFmt: v => manLabel(v), vFmt: v => manLabel(v) });
+  ], { yFmt: v => manLabel(v), vFmt: v => manLabel(v), hideValues: true });
   $("priceLegend").innerHTML = `<span><i style="background:var(--cobalt)"></i>2026년 반출·취득 (12/31까지)</span><span><i style="background:var(--amber)"></i>내 조건 (${esc(tLbl)} · ${esc(yearLabel(p.releaseYear))} 반출 · ${esc(yearLabel(p.acquireYear))} 취득)</span>`;
   $("priceChartSub").textContent = `${tLbl} · 차량 가격 3,000만~1억원 · 초기 세금 합계(개소세+교육세+부가세+취득세) 비교`;
+  $("priceChartMeta").textContent = `${shortWon(p.price)} 기준 초기 세금: 2026년 ${shortWon(b.totalTax)} → 내 조건 ${shortWon(s.totalTax)} (${signedWon(r.deltaTax)}). 초기 세금 = 개별소비세(감면 후)+교육세+부가가치세+취득세(감면 후) 합계입니다.`;
 
   /* 감면 한도 차트 */
   const capCats = [2026, 2027, 2028, 2029].map(y => ({
