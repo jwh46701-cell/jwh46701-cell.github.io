@@ -284,3 +284,14 @@ eSIM 구매 전에 궁금하실 만한 것만 짧게 정리해 드려요.
 - **보조 CTA `2027 여행 플래너`는 직접 만든 상품(제휴 링크 아님)** — Lite $9 / Pro $15 / Complete $19 (Gumroad, 2026-12-30 HTTP 200 확인). 모든 게시물·DM에 "직접 만든 상품(제휴 링크 아님)" 고지.
 - 이번 주제에 맞는 자사 무료 웹툴은 없어 웹툴 링크는 넣지 않았습니다.
 - **실제 게시·예약 게시·자동 DM 발송은 정우현 님 승인 카드 확인 전까지 미실행** · 게시 대상 계정 `this_and_that0000` (Instagram·Threads·Facebook), `woo_hyeon_jung`은 보류 유지.
+
+---
+
+## 6) 반영 완료 기록 (2026-12-30)
+
+- GitHub `main` 커밋: `8ab43cbfca27eceb78f1be6fe2ee34946df42e51` (부모 `952fad7`) — `muse-bridge/assets/travel-carousel-261230/`(slide 4장·captions.md) + `muse-bridge/queue.json` 10번째 항목 `travel-carousel-261230`
+- GitHub Pages 빌드 `built` → 라이브 검증 `ALL_OK = True`(RAW·Pages 200 + SHA-256 일치, live queue 10건, 1~6탄 자산 30개·기존 사이트 200) — `source/live_check.txt`
+- 뮤즈 메일: 스레드 `1a2b22f0e40fc7d3` 최신 메시지 `1a2c1e0dc1590fef`(LOG-125, 2026-12-29 21:57 KST)에 답장 1회 발송 — messageId `1a2c4a25b7d7ee4a` (`SENT`), 중복 0건. `LOG-126` 기록·새 게시 슬롯 제안 요청.
+- 제휴 링크: `https://myrealt.rip/1MMpTb5` (mylink_id 11556283) — 2026-12-30 10:35 KST partner.myrealtrip.com 발급, HTTP 301 → 최종 `https://www.myrealtrip.com/mysim?utm_source=mktpartner&t_scope=604800&mylink_id=11556283` (브라우저 렌더 확인, 대상 페이지 HTTP 200)
+- 증빙: `side-hustle/evidence/2026-12-30/mysim-1230-notes.md` · `mrt_mysim_link_created-2026-12-30-103531.png` · `mrt_mysim_landing-2026-12-30-103638.png`
+- 실제 게시·예약 게시·자동 DM: 정우현 님 승인 카드 확인 전 미실행.
