@@ -1192,7 +1192,11 @@ function manLabel(v) {
   v = Math.round(Number(v) || 0);
   if (v === 0) return "0";
   if (v >= 100000000) return (Math.round(v / 10000000) / 10) + "억";
-  return fmt(v / 10000) + "만";
+  if (v >= 10000) {
+    const m = Math.round(v / 1000) / 10;
+    return (m % 1 === 0 ? String(m) : m.toFixed(1)) + "만";
+  }
+  return fmt(v) + "원";
 }
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1402,9 +1406,10 @@ function render() {
 
   $("kElig27").textContent = statusText(r.status27);
   $("kElig27").className = r.status27 === "none" ? "bad" : "good";
-  $("kElig27Sub").textContent = r.status27 === "none" ? "월 80만원 미만 · 예외 미해당" : `사업장 ${r.eligibleCount27}곳 / ${n}곳 가입`;
+  const seniorOut = p.workerType === "senior65" && !p.existing;
+  $("kElig27Sub").textContent = seniorOut ? "65세 이후 새로 고용 · 적용 제외" : (r.status27 === "none" ? "월 80만원 미만 · 예외 미해당" : `사업장 ${r.eligibleCount27}곳 / ${n}곳 가입`);
   $("kElig26").textContent = statusText(r.status26);
-  $("kElig26Sub").textContent = r.status26 === "none" ? "주 15시간 미만 · 예외 미해당" : `사업장 ${r.eligibleCount26}곳 / ${n}곳 가입`;
+  $("kElig26Sub").textContent = r.status26 === "none" ? (seniorOut ? "65세 이후 새로 고용 · 적용 제외" : "주 15시간 미만 · 예외 미해당") : `사업장 ${r.eligibleCount26}곳 / ${n}곳 가입`;
   $("kWorker").textContent = won(r.worker27);
   $("kWorkerSub").textContent = `2026년 ${fmt(r.worker26)}원 → ${signedWon(r.deltaWorker)} (연 ${signedWon(r.deltaWorker * 12)})`;
   $("kEmployer").textContent = won(r.employer27);
@@ -1413,7 +1418,7 @@ function render() {
   /* 주의 문구 */
   const notes = [];
   if (p.workerType === "senior65" && !p.existing) notes.push("65세 이후 새로 고용된 사람은 고용안정·직업능력개발사업과 실업급여가 적용되지 않습니다(고용보험법 제10조 제3항). 산재보험은 별도로 적용됩니다.");
-  if (r.status27 === "none" && r.rows.some(x => x.pay < r.threshold)) notes.push("월 보수 80만원 미만이어도 3개월 이상 계속 근로하면 가입됩니다(제10조 제2항 제2호). 복수 사업장이면 보수합산 합계 80만원 이상 + 신청으로 가입할 수 있습니다.");
+  if (r.status27 === "none" && !(p.workerType === "senior65" && !p.existing) && r.rows.some(x => x.pay < r.threshold)) notes.push("월 보수 80만원 미만이어도 3개월 이상 계속 근로하면 가입됩니다(제10조 제2항 제2호). 복수 사업장이면 보수합산 합계 80만원 이상 + 신청으로 가입할 수 있습니다.");
   if (r.multi && r.sumOk && r.allUnder) notes.push("모든 사업장의 보수가 80만원 미만이고 합산이 80만원 이상입니다 — 보수합산 신청 시 모든 사업장에서 가입하며, 보험료는 사업장별로 각각 부과됩니다.");
   if (r.multi && !r.allUnder) notes.push("일부 사업장만 80만원 이상이면 그 사업장만 기본 규칙으로 가입됩니다. 80만원 미만 사업장은 3개월 이상 계속 근로·일용근로자·기존 가입자에 해당해야 가입됩니다.");
   if (p.existing) notes.push("2026년 말 이전 기존 가입자로 체크했습니다 — 2027년 1월 1일 전 피보험자는 보수가 80만원 아래로 내려가도 최초 이직 전까지 자격이 유지됩니다(법 부칙 제2조). 새로 시작한 사업장은 체크를 해제하세요.");
