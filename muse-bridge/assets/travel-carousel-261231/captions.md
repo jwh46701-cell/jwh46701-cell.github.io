@@ -268,4 +268,8 @@
 
 ## 6) 반영 완료 기록
 
-- **2026-12-31** — 8탄 제작·검수·배포·전달 완료 (커밋 SHA·라이브 검증 결과·뮤즈 메일 발송 ID는 배포 후 아래에 기록).
+- **2026-12-31 10:40~10:42 KST** — 8탄(`travel-carousel-261231`) 제작·검수: 오리지널 배경 2장(`images`), 1080×1350 슬라이드 4장 렌더(레이아웃 넘침 0건 — `source/render_report.json`), 4장 직접 눈 검수.
+- **2026-12-31 10:43 KST** — GitHub `main` 커밋 `964429fe988dee9aa7f8b567a83649e8bf98c0f7`(assets 4장·captions.md + queue.json 11번째 항목, 기존 10개 항목·constraints 동치 보존). Pages build `built`(964429f) 확인 후 RAW·PAGES 전 자산 HTTP 200·SHA-256 일치, 기존 사이트 파일(`index.html`·`ads.txt`·`sitemap.xml`·`robots.txt` 등) 200, 1~7탄 자산 200 (`source/live_check.txt`).
+- **2026-12-31 10:44 KST** — 이 6절 기록 추가 커밋 push 후 재검증(아래 `source/live_check.txt` 갱신).
+- **2026-12-31 10:46 KST** — 뮤즈 전달 메일 발송: 스레드 `1a2b22f0e40fc7d3`, 수신자 `jwh4670@muse.ai` 단독, `In-Reply-To` 메시지 `1a2c98dd285250c1`, 발송 메시지 ID **`1a2c9c6ac61d36a7`** (`SENT`, `To: jwh4670@muse.ai` only, 중복 검색 1건 = 이 메일뿐). LOG-136 기록 요청(LOG-137이 09:44 메일에 선사용이라면 다음 연번 요청).
+- 외부 게시·자동 DM·시트 수정은 하지 않음(승인 카드 대기). `partner.myrealtrip.com` 미접속.
