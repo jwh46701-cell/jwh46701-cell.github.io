@@ -1432,14 +1432,14 @@ function render() {
     verdict = `최근 3개 과세기간 중 금융소득 종합과세 대상자였던 경우 ISA(일반 ISA·생산적금융 ISA)에 가입할 수 없습니다. 일반 계좌로 이자·배당 이익 <b>${fmt(r.profit)}원</b>에 15.4%를 과세해 세금 <b>${fmt(r.taxGeneral)}원</b>, 세후 <b>${fmt(A.general.net)}원</b>입니다.`;
   } else if (!r.mature) {
     verdict = `보유 기간 ${p.years}년은 의무 계약기간 3년에 못 미쳐 <b>중도해지</b>로 봅니다. ISA 혜택이 추징되어 세 계좌 모두 일반 과세(15.4%)와 같습니다 — 세금 <b>${fmt(r.taxGeneral)}원</b>, 세후 <b>${fmt(A.general.net)}원</b>.` +
-      (r.youthEligible ? ` 청년 소득공제도 납입금액의 2.4%(${fmt(Math.round(r.invested * Core.R.YOUTH_CLAWBACK_RATE))}원)까지 추징 대상이라 혜택이 상쇄됩니다(실제 추징 ${fmt(r.youthClawback)}원).` : "");
+      (r.youthEligible && p.type === "pisa" ? ` 청년 소득공제도 납입금액의 2.4%(${fmt(Math.round(r.invested * Core.R.YOUTH_CLAWBACK_RATE))}원)까지 추징 대상이라 혜택이 상쇄됩니다(실제 추징 ${fmt(r.youthClawback)}원).` : "");
   } else if (p.type === "pisa") {
     verdict = `생산적금융 ISA는 이자·배당 이익 <b>${fmt(r.profit)}원</b> 전액이 비과세되어 <b>세금 0원</b>입니다. 일반 계좌(세금 ${fmt(A.general.tax)}원)보다 <b>${fmt(r.chosenVsGeneral - r.chosenYouthNet)}원</b> 절세, 일반 ISA(세금 ${fmt(A.isa.tax)}원)보다 <b>${fmt(A.isa.tax)}원</b> 더 받습니다.` +
       (r.chosenYouthNet > 0 ? ` 청년 소득공제(연 ${fmt(r.youthAnnualDeduction)}원 × ${p.years}년)로 세금을 <b>${fmt(r.chosenYouthNet)}원</b> 더 줄여, 총 절세 효과는 <b>${fmt(r.chosenVsGeneral)}원</b>입니다.` : (r.youthEligible ? ` 청년 소득공제 추징 ${fmt(r.youthClawback)}원이 반영됐습니다.` : " 청년 요건을 체크하면 납입액 10%(연 200만원 한도) 소득공제 절세까지 계산합니다."));
     if (!lc.ok) verdict += ` 다만 매년 ${fmt(p.annual)}원 × ${p.years}년은 연간 납입한도를 ${lc.failYear}년차에 넘습니다(균등 최대 연 ${fmt(lc.maxUniform)}원).`;
   } else if (p.type === "isa") {
     verdict = `일반 ISA는 이익 <b>${fmt(r.profit)}원</b> 중 비과세 한도 ${fmt(r.isaExemptLimit)}원을 빼고 남은 ${fmt(A.isa.taxable)}원에 9.9%를 적용해 세금 <b>${fmt(A.isa.tax)}원</b>, 일반 계좌보다 <b>${fmt(A.general.tax - A.isa.tax)}원</b> 절세입니다.` +
-      (r.youth ? " 청년 소득공제(납입액 10%, 연 200만원)는 생산적금융 ISA에만 있습니다." : "");
+      (p.youth ? " 청년 소득공제(납입액 10%, 연 200만원)는 생산적금융 ISA에만 있습니다." : "");
   } else {
     verdict = `일반 계좌는 이자·배당 이익 <b>${fmt(r.profit)}원</b> 전액에 15.4%를 과세해 세금 <b>${fmt(r.taxGeneral)}원</b>입니다. 생산적금융 ISA라면 세금이 0원이 되어 <b>${fmt(A.pisa.benefit)}원</b> 절세, 일반 ISA라면 <b>${fmt(A.isa.benefit)}원</b> 절세입니다.`;
   }
@@ -1466,7 +1466,7 @@ function render() {
   $("kYouth").textContent = won(r.chosenYouthNet);
   $("kYouth").className = r.chosenYouthNet > 0 ? "good" : "";
   if (p.type !== "pisa") $("kYouthSub").textContent = "생산적금융 ISA 청년가입자만 해당";
-  else if (!r.youthEligible) $("kYouthSub").textContent = r.blocked ? "ISA 가입 제한" : "청년 요건 체크 시 반영 (연 200만원 한도)";
+  else if (!r.youthEligible) $("kYouthSub").textContent = p.blocked ? "ISA 가입 제한" : "청년 요건 체크 시 반영 (연 200만원 한도)";
   else $("kYouthSub").textContent = `연 소득공제 ${fmt(r.youthAnnualDeduction)}원 × ${p.years}년 × 한계세율 ${pct2(p.marginal)} (지방세 포함)` + (r.youthClawback > 0 ? ` · 추징 ${fmt(r.youthClawback)}원` : "");
   $("kEff").textContent = pct2(r.effectiveRate);
   $("kEffSub").textContent = `${typeLabel(p.type)} 세금 ${fmt(chosen.tax)}원 ÷ 세전 평가액 ${fmt(r.gross)}원`;
@@ -1475,7 +1475,7 @@ function render() {
   const notes = [];
   if (p.blocked) notes.push("최근 3개 과세기간 중 한 번이라도 이자·배당소득 합계 2,000만원을 넘어 금융소득 종합과세 대상자였던 사람은 ISA(일반·생산적금융)에 가입할 수 없고 비과세·소득공제도 적용되지 않습니다(조세특례제한법 제91조의29 제1항·제91조의18 제1항).");
   if (r.eligible && !r.mature) notes.push("보유 기간이 3년 미만이면 중도해지로 보아 과세특례(비과세)가 추징됩니다. 계산기는 추징 후 세금을 일반 과세 15.4%로 추정했습니다(사망·해외이주 등 부득이한 사유 제외).");
-  if (r.youthEligible && !r.mature) notes.push(`청년 소득공제 추징: 납입금액 합계 ${fmt(r.invested)}원 × 2.4% = ${fmt(Math.round(r.invested * Core.R.YOUTH_CLAWBACK_RATE))}원과 그동안 감면받은 세액 ${fmt(r.youthSavedTotal)}원 중 적은 금액(${fmt(r.youthClawback)}원)을 추징해 혜택이 상쇄됩니다.`);
+  if (r.youthEligible && !r.mature && p.type === "pisa") notes.push(`청년 소득공제 추징: 납입금액 합계 ${fmt(r.invested)}원 × 2.4% = ${fmt(Math.round(r.invested * Core.R.YOUTH_CLAWBACK_RATE))}원과 그동안 감면받은 세액 ${fmt(r.youthSavedTotal)}원 중 적은 금액(${fmt(r.youthClawback)}원)을 추징해 혜택이 상쇄됩니다.`);
   if (r.generalComposite) notes.push(`일반 계좌는 연 이자·배당이 2,000만원을 넘으면 종합과세 대상입니다(추정 연평균 이익 ${fmt(Math.round(r.avgAnnualProfit))}원). 계산기는 15.4%만 반영했으므로 실제 세금은 더 클 수 있습니다.`);
   if (p.type === "isa" && r.youthEligible) notes.push("청년 소득공제(납입액 10%, 연 200만원 한도)는 생산적금융 ISA 청년가입자만 받습니다 — 일반 ISA에서는 해당 없음.");
   if (p.type === "pisa" && p.lowIncome) notes.push("서민형·농어민형 400만원 비과세 한도는 일반 ISA에만 해당합니다. 생산적금융 ISA는 한도 없이 이익 전액이 비과세입니다.");
@@ -1504,14 +1504,14 @@ function render() {
   cmpRows.push({ l: "이자·배당 이익", v: [fmt(r.profit) + "원", fmt(r.profit) + "원", fmt(r.profit) + "원"] });
   cmpRows.push({ l: "비과세·공제", text: true, v: [
     "—",
-    r.isaStatus === "ok" ? `한도 ${fmt(r.isaExemptLimit)}원 중 ${fmt(A.isa.exemptUsed)}원 비과세` : (r.eligible ? "3년 미만 — 추징" : "가입 제한"),
-    r.pisaStatus === "ok" ? `이익 전액 ${fmt(r.profit)}원 비과세` : (r.eligible ? "3년 미만 — 추징" : "가입 제한")
+    A.isa.status === "ok" ? `한도 ${fmt(r.isaExemptLimit)}원 중 ${fmt(A.isa.exemptUsed)}원 비과세` : (r.eligible ? "3년 미만 — 추징" : "가입 제한"),
+    A.pisa.status === "ok" ? `이익 전액 ${fmt(r.profit)}원 비과세` : (r.eligible ? "3년 미만 — 추징" : "가입 제한")
   ] });
   cmpRows.push({ l: "과세 대상 이익", v: [fmt(r.profit) + "원", fmt(A.isa.taxable) + "원", fmt(A.pisa.taxable) + "원"] });
   cmpRows.push({ l: "적용 세율", text: true, v: [
     "15.4%",
-    r.isaStatus === "ok" ? "9.9% (초과분 분리과세)" : (r.eligible ? "15.4% (추징 추정)" : "15.4%"),
-    r.pisaStatus === "ok" ? "0% (비과세)" : (r.eligible ? "15.4% (추징 추정)" : "15.4%")
+    A.isa.status === "ok" ? "9.9% (초과분 분리과세)" : (r.eligible ? "15.4% (추징 추정)" : "15.4%"),
+    A.pisa.status === "ok" ? "0% (비과세)" : (r.eligible ? "15.4% (추징 추정)" : "15.4%")
   ] });
   cmpRows.push({ l: "만기 세금", v: [fmt(A.general.tax) + "원", fmt(A.isa.tax) + "원", fmt(A.pisa.tax) + "원"], total: true });
   cmpRows.push({ l: "세후 수령액", v: [fmt(A.general.net) + "원", fmt(A.isa.net) + "원", fmt(A.pisa.net) + "원"], total: true });
