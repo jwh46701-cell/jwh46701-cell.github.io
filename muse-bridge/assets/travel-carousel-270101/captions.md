@@ -273,4 +273,9 @@
 
 ## 6) 반영 완료 기록
 
-- (반영 후 갱신 예정)
+- **커밋 1 (자산 5개 + queue.json 12번째 항목)**: `47592869a8932fa155ba15688364cfbaa71583db` — origin/main, 원격의 `75c8398`(isa-tax-calc) 뒤로 rebase 후 푸시. 되돌리기: `cd /workspace/repo && git revert --no-edit 4759286 && git push origin main`
+- **라이브 검증**: GitHub Pages build `built`(commit 4759286) 확인 후 `source/live_check.txt` — RAW·PAGES 새 자산 5개 + queue.json HTTP 200·SHA-256 일치, 기존 사이트 파일 9개 200, 1~8탄 자산 전수 200, `ALL_OK = True` (2027-01-01 10:49:45 KST).
+- **queue.json**: 항목 11 → 12, 기존 11개 항목·constraints deep-equal 보존, `python3 -m json.tool` 통과. updated_at `2026-12-31T10:43:04+09:00` → `2027-01-01T10:48:40+09:00`.
+- **뮤즈 메일**: 스레드 `1a2b22f0e40fc7d3`, 수신자 `jwh4670@muse.ai` 단독(To only, cc/bcc 없음), 답장 대상 메시지 `1a2ce74bb746cbe6`(뮤즈, 2027-01-01 08:34 KST), 발송 ID `1a2cef1316f5d741` — `SENT`, 2027-01-01 10:50:43 KST. 발송 전 중복 검색 0건 → 발송 후 1건(이 메일).
+- **요청 사항**: 04_실행로그·성과 다음 빈 연번 `LOG-155` 기록 요청(오늘 08:30 PF-B57이 LOG-154로 기재), 기존 슬롯(오늘 1/1 6건·내일 1/2 4건)과 겹치지 않는 게시 시간 제안 요청.
+- **남은 확인**: 정우현 님 메인폰 승인 카드 → 승인 후 `this_and_that0000` 게시·자동 DM. `woo_hyeon_jung` 보류 유지. 트립닷컴 파트너 정산 은행 정보 미입력 — 정산 전 정우현 님 입력 필요.
