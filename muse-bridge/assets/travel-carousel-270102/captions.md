@@ -281,4 +281,11 @@
 
 ## 6) 반영 완료 기록
 
-(커밋·라이브 검증·뮤즈 메일 기록은 반영 후 이 절에 추가합니다.)
+- **커밋 1 (자산 5개 + queue.json 13번째 항목)**: `3e8383ecb9d6301084333554dd6a8bac171ecd75` — origin/main, 직전 `f336b3c` 뒤에 푸시. 되돌리기: `cd /workspace/repo && git revert --no-edit 3e8383e && git push origin main`
+- **라이브 검증**: GitHub Pages build `built`(commit 3e8383e) 확인 후 `source/live_check.txt` — RAW·PAGES 새 자산 5개 + queue.json HTTP 200·SHA-256 일치, 기존 사이트 파일 9개 200, 1~9탄 자산 전수 200, `ALL_OK = True` (2027-01-02 10:43:33 KST).
+  - queue.json sha256 `d464b1b02b7be3e075de7a96729869b7b2c6a1718b5b23525f882a6f868d5139`
+  - slide_01 `ba17d8d5c427` · slide_02 `77d6cbb3636a` · slide_03 `0211dbed2b05` · slide_04 `10550d682789` · captions.md `60e5e94cf306` (앞 12자리)
+- **queue.json**: 항목 12 → 13, 기존 12개 항목·constraints deep-equal 보존, `python3 -m json.tool` 통과. updated_at `2027-01-01T10:48:40+09:00` → `2027-01-02T10:42:11+09:00`.
+- **뮤즈 메일**: 스레드 `1a2b22f0e40fc7d3`, 수신자 `jwh4670@muse.ai` 단독(To only, cc/bcc 없음), 답장 대상 메시지 `1a2d3d94a371cf8e`(뮤즈, 2027-01-02 09:42 KST — PF-S49 게시·LOG-166 기록 메일), 발송 ID `1a2d41189d9cb7c7` — `SENT`, 2027-01-02 10:44:08 KST. 발송 전 중복 검색 0건 → 발송 후 1건(이 메일).
+- **요청 사항**: 04_실행로그·성과 다음 빈 연번 `LOG-167` 기록 요청(LOG-165 PF-T68·LOG-166 PF-S49 사용), 기존 슬롯(오늘 1/2 6건 — 10:30 PF-T65 IG 카드·12:00 Day8·15:00 PF-T67·17:00 PF-S46·19:00 캐러셀 9탄·21:00 PF-T70)과 겹치지 않는 게시 시간 제안 요청.
+- **남은 확인**: 정우현 님 메인폰 승인 카드 → 승인 후 `this_and_that0000` 게시·자동 DM. `woo_hyeon_jung` 보류 유지. 트립닷컴 파트너 정산 은행 정보 미입력 — 정산 전 정우현 님 입력 필요.
